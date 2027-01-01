@@ -197,6 +197,10 @@
     {
      "page": "bayesian-examples",
      "title": "Fitting Models with JAGS"
+    },
+    {
+     "page": "bayesian-model-averaging",
+     "title": "Bayesian Model Averaging"
     }
    ]
   },
@@ -880,6 +884,36 @@
    "div": "prp-zeros-trick",
    "kind": "prp",
    "title": "A Poisson variable is zero with a probability proportional to a chosen likelihood",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "rme/bayesian-model-averaging#def-bma",
+   "site": "rme",
+   "page": "bayesian-model-averaging",
+   "div": "def-bma",
+   "kind": "def",
+   "title": "Bayesian model averaging",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "rme/bayesian-model-averaging#def-pip",
+   "site": "rme",
+   "page": "bayesian-model-averaging",
+   "div": "def-pip",
+   "kind": "def",
+   "title": "Posterior inclusion probability",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "rme/bayesian-model-averaging#def-posterior-model-probability",
+   "site": "rme",
+   "page": "bayesian-model-averaging",
+   "div": "def-posterior-model-probability",
+   "kind": "def",
+   "title": "Posterior model probability",
    "external": false,
    "position": 0
   },
@@ -6461,7 +6495,7 @@
    "kind": "def",
    "title": "Bayesian deviance",
    "external": false,
-   "position": 1
+   "position": 2
   },
   {
    "id": "rme/mcmc-diagnostics#def-dic",
@@ -6471,7 +6505,7 @@
    "kind": "def",
    "title": "Deviance information criterion",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "rme/mcmc-diagnostics#def-effective-parameters",
@@ -6481,7 +6515,7 @@
    "kind": "def",
    "title": "Effective number of parameters",
    "external": false,
-   "position": 3
+   "position": 4
   },
   {
    "id": "rme/mcmc-diagnostics#def-mean-bayes-deviance",
@@ -6491,7 +6525,7 @@
    "kind": "def",
    "title": "Posterior mean deviance",
    "external": false,
-   "position": 2
+   "position": 3
   },
   {
    "id": "rme/mcmc-diagnostics#def-psrf",
@@ -6511,7 +6545,17 @@
    "kind": "prp",
    "title": "The deviance information criterion is the posterior mean deviance plus the effective number of parameters",
    "external": false,
-   "position": 5
+   "position": 6
+  },
+  {
+   "id": "rme/mcmc-diagnostics#thm-centering-correlation",
+   "site": "rme",
+   "page": "mcmc-diagnostics",
+   "div": "thm-centering-correlation",
+   "kind": "thm",
+   "title": "Centering at the weighted mean makes the two estimated coefficients uncorrelated",
+   "external": false,
+   "position": 1
   },
   {
    "id": "rme/multiple-logistic-regression#cor-deviance-pearson-ratio",
@@ -9672,6 +9716,14 @@
   [
    "rme/automated-predictor-selection#thm-press-shortcut",
    "rme/linear-model-diagnostics#def-resid-fitted"
+  ],
+  [
+   "rme/bayesian-model-averaging#def-bma",
+   "rme/bayesian-model-averaging#def-posterior-model-probability"
+  ],
+  [
+   "rme/bayesian-model-averaging#def-pip",
+   "rme/bayesian-model-averaging#def-posterior-model-probability"
   ],
   [
    "rme/binary-outcome-associations#cor-equal-odds",
@@ -15120,6 +15172,18 @@
   [
    "rme/mcmc-diagnostics#prp-dic-mean-deviance",
    "rme/mcmc-diagnostics#def-mean-bayes-deviance"
+  ],
+  [
+   "rme/mcmc-diagnostics#thm-centering-correlation",
+   "rme/Intro-to-GLMs#def-glm"
+  ],
+  [
+   "rme/mcmc-diagnostics#thm-centering-correlation",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/mcmc-diagnostics#thm-centering-correlation",
+   "rme/Intro-to-GLMs#def-link-function"
   ],
   [
    "rme/multiple-logistic-regression#cor-deviance-pearson-ratio",

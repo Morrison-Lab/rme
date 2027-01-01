@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 4:44:31 (UTC)
+Last modified: 2027-01-01: 6:03:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -389,7 +389,7 @@ $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ is a right-continuous step function that
 
 - For any time $t$ in weeks, we know that 6-MP patients with times greater than $t$ have not relapsed, and those with relapse time less than $t$ have relapsed, but we don’t know if patients with censored time less than $t$ have relapsed or not.
 
-- The procedure we usually use is the [Kaplan-Meier product-limit](#def-KM-estimator) estimator of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn).
+- The standard [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) is the [Kaplan-Meier product-limit estimator](#def-KM-estimator) [\[3, p. 92\]](#ref-klein2003survival).
 
 - The [Kaplan-Meier estimator](#def-KM-estimator) is a step function (like the [empirical cdf](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf)), which changes value only at the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) times, not at the censoring times.
 

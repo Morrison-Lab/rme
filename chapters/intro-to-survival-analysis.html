@@ -342,6 +342,16 @@ window.movedAnchors = {
 })();
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-cor.callout {
   border-left-color: #00838F;
 }
@@ -351,6 +361,26 @@ div.callout-cor.callout-style-default .callout-header {
 div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-def.callout {
+  border-left-color: #1B5E20;
+}
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
+}
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-cnj.callout {
   border-left-color: #558B2F;
@@ -372,6 +402,26 @@ div.callout-solution .callout-toggle::before {  background-image: url('data:imag
 div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-tbl.callout {
+  border-left-color: #757575;
+}
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-fig.callout {
+  border-left-color: #757575;
+}
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-remark.callout {
   border-left-color: #AD1457;
 }
@@ -382,15 +432,15 @@ div.callout-remark .callout-toggle::before {  background-image: url('data:image/
 div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-def.callout {
-  border-left-color: #1B5E20;
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
 }
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
 }
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-prp.callout {
   border-left-color: #827717;
@@ -411,56 +461,6 @@ div.callout-lem.callout-style-default .callout-header {
 div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-fig.callout {
-  border-left-color: #757575;
-}
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-tbl.callout {
-  border-left-color: #757575;
-}
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -869,6 +869,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../chapters/bayesian-examples.html">
  <span class="dropdown-text">Fitting Models with JAGS</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/bayesian-model-averaging.html">
+ <span class="dropdown-text">Bayesian Model Averaging</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Review</li>
         <li>
@@ -1260,6 +1264,12 @@ window.Quarto = {
  <span class="menu-text">Fitting Models with JAGS</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/bayesian-model-averaging.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bayesian Model Averaging</span></a>
+  </div>
+</li>
       </ul>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -1399,7 +1409,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2027-01-01: 4:44:31 (UTC)</p>
+      <p class="date">Last modified: 2027-01-01: 6:03:54 (UTC)</p>
     </div>
   </div>
   
@@ -1639,12 +1649,15 @@ Note
 <section id="distributions-of-time-to-event-data" class="level2 smaller" data-number="3.1"><h2 class="smaller anchored" data-number="3.1" data-anchor-id="distributions-of-time-to-event-data">
 <span class="header-section-number">3.1</span> Distributions of Time-to-Event Data</h2>
 <ul>
-<li>The distribution of event times is asymmetric and can be long-tailed, and starts at 0 (that is, <span class="math inline">\({\Pr\mathopen{}\left(T &lt; 0\right)\mathclose{}} = 0\)</span>).</li>
-<li>The base distribution is not <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">normal</a>, but <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential</a>.</li>
-<li>There are usually <strong>censored</strong> observations, which are ones in which the failure time is not observed.</li>
+<li>
+<a href="#def-time-to-event">Event times</a> are never negative, and typically have skewed <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distributions</a> with long tails <span class="citation" data-cites="dobson4e"><a href="#ref-dobson4e" role="doc-biblioref">[4, <span class="nocase">p.&nbsp;223</span>]</a></span>.</li>
+<li>We start from the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a>, not from the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian distribution</a>, which gives a positive <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> to negative times.</li>
+<li>Some <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> can be <strong><a href="#def-right-censor">censored</a></strong>: we do not know when the <a href="../chapters/Intro-to-GLMs.html#def-outcome-event">event</a> happened.</li>
 <li>Often, these event times are <strong><a href="#def-right-censor">right-censored</a></strong>, meaning that we know that the event occurred after some known time <span class="math inline">\(t\)</span>, but we don’t know the actual event time, as when a patient is still alive at the end of the study.</li>
 <li>Observations can also be <strong><a href="#def-left-censor">left-censored</a></strong>, meaning we know the event has already happened at time <span class="math inline">\(t\)</span>, or <strong><a href="../chapters/nonparametric-survival-analysis.html#def-interval-censoring">interval-censored</a></strong>, <!-- check-forward-crossrefs: allow: the Nonparametric Survival Analysis chapter defines this term --> meaning that we only know that the event happened between times <span class="math inline">\(t_1\)</span> and <span class="math inline">\(t_2\)</span>.</li>
-<li>Analysis is difficult if censoring is associated with treatment.</li>
+<li>Censoring can be more common in one <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">treatment group</a> than in another. <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimates</a> for each group are still valid if the participants who are censored at each time are representative of those in their group who are still <a href="../chapters/nonparametric-survival-analysis.html#def-risk-set">at risk</a> <!-- check-forward-crossrefs: allow: this list previews ideas that come later in the chapter --> at that time <span class="citation" data-cites="kleinbaum2012survival"><a href="#ref-kleinbaum2012survival" role="doc-biblioref">[5, <span class="nocase">pp.&nbsp;38–41</span>]</a></span>.</li>
+<li>If the censored participants are not representative, then the estimates can be <a href="https://morrison-lab.github.io/sds/estimation.html#def-bias" class="cross-site-xref">biased</a>, as in <a href="#exm-informative-censoring" class="quarto-xref">Example&nbsp;4.24</a>. <!-- check-forward-crossrefs: allow: this list previews an example that comes later in the chapter -->
+</li>
 </ul>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
@@ -1661,7 +1674,7 @@ Note
 <div id="def-right-censor" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3.1 (Right censoring)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- wiktionary-link: no-entry: right censoring -->
-<p><strong>Right censoring</strong> happens when a person’s <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a> ends before their event. <!-- check-term-links: allow: a happening such as a death, not a probability event --> We then know only that their event time <span class="math inline">\(T\)</span> is later than <!-- check-term-links: allow: a happening such as a death, not a probability event --> the time <span class="math inline">\(y\)</span> of their last contact <span class="citation" data-cites="klein2003survival wikipedia_censoring_statistics"><a href="#ref-klein2003survival" role="doc-biblioref">[4, <span class="nocase">p.&nbsp;65</span>]</a>, <a href="#ref-wikipedia_censoring_statistics" role="doc-biblioref">[5]</a></span>:</p>
+<p><strong>Right censoring</strong> happens when a person’s <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a> ends before their event. <!-- check-term-links: allow: a happening such as a death, not a probability event --> We then know only that their event time <span class="math inline">\(T\)</span> is later than <!-- check-term-links: allow: a happening such as a death, not a probability event --> the time <span class="math inline">\(y\)</span> of their last contact <span class="citation" data-cites="klein2003survival wikipedia_censoring_statistics"><a href="#ref-klein2003survival" role="doc-biblioref">[6, <span class="nocase">p.&nbsp;65</span>]</a>, <a href="#ref-wikipedia_censoring_statistics" role="doc-biblioref">[7]</a></span>:</p>
 <!-- def-lhs-ok: what right censoring tells us about the event time -->
 <p><span id="eq-right-censoring"><span class="math display">\[T &gt; y \tag{3.1}\]</span></span></p>
 </div>
@@ -1707,7 +1720,7 @@ Note
 <div id="def-left-censor" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3.2 (Left censoring)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- wiktionary-link: no-entry: left censoring -->
-<p><strong>Left censoring</strong> happens when a person’s event has already happened <!-- check-term-links: allow: a happening such as a death, not a probability event --> before the start of their <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a>. We then know only that their event time <span class="math inline">\(T\)</span> is earlier than <!-- check-term-links: allow: a happening such as a death, not a probability event --> the first time <span class="math inline">\(t\)</span> that we saw them <span class="citation" data-cites="klein2003survival wikipedia_censoring_statistics"><a href="#ref-klein2003survival" role="doc-biblioref">[4, <span class="nocase">p.&nbsp;70</span>]</a>, <a href="#ref-wikipedia_censoring_statistics" role="doc-biblioref">[5]</a></span>:</p>
+<p><strong>Left censoring</strong> happens when a person’s event has already happened <!-- check-term-links: allow: a happening such as a death, not a probability event --> before the start of their <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a>. We then know only that their event time <span class="math inline">\(T\)</span> is earlier than <!-- check-term-links: allow: a happening such as a death, not a probability event --> the first time <span class="math inline">\(t\)</span> that we saw them <span class="citation" data-cites="klein2003survival wikipedia_censoring_statistics"><a href="#ref-klein2003survival" role="doc-biblioref">[6, <span class="nocase">p.&nbsp;70</span>]</a>, <a href="#ref-wikipedia_censoring_statistics" role="doc-biblioref">[7]</a></span>:</p>
 <!-- def-lhs-ok: what left censoring tells us about the event time -->
 <p><span id="eq-left-censoring"><span class="math display">\[T &lt; t \tag{3.2}\]</span></span></p>
 </div>
@@ -2178,7 +2191,7 @@ Figure&nbsp;4.2: <a href="https://morrison-lab.github.io/pds/cumulative-distribu
 <p><span class="theorem-title"><strong>Definition 4.1 (Survival function, survivor function)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-graph: @fig-exp-survfuns, after the next example, graphs this function for four exponential distributions -->
 <!-- local-definition-ok: rme states the survival function for a time-to-event variable and reads it as the expected surviving fraction of a trial population; pds's definition is for any random variable -->
-<p>Given a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random time-to-event variable</a> <span class="math inline">\(T\)</span>, the <strong><a href="https://morrison-lab.github.io/pds/survival-hazard.html#def-surv-fn" class="cross-site-xref">survival function</a></strong> or <strong>survivor function</strong>, <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denoted</a> <span class="math inline">\(\mathbb{S}(t)\)</span>, is the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <!-- check-literal-math-letters: allow: t is the time at which the survival function is evaluated --> that the event time is later than <span class="math inline">\(t\)</span> <!-- check-term-links: allow: "event time" is the time-to-event variable T named on the first line of this div, not a probability event --> <span class="citation" data-cites="wikipedia_survival_function wikipedia_survivor_function"><a href="#ref-wikipedia_survival_function" role="doc-biblioref">[6]</a>, <a href="#ref-wikipedia_survivor_function" role="doc-biblioref">[7]</a></span>:</p>
+<p>Given a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random time-to-event variable</a> <span class="math inline">\(T\)</span>, the <strong><a href="https://morrison-lab.github.io/pds/survival-hazard.html#def-surv-fn" class="cross-site-xref">survival function</a></strong> or <strong>survivor function</strong>, <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denoted</a> <span class="math inline">\(\mathbb{S}(t)\)</span>, is the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <!-- check-literal-math-letters: allow: t is the time at which the survival function is evaluated --> that the event time is later than <span class="math inline">\(t\)</span> <!-- check-term-links: allow: "event time" is the time-to-event variable T named on the first line of this div, not a probability event --> <span class="citation" data-cites="wikipedia_survival_function wikipedia_survivor_function"><a href="#ref-wikipedia_survival_function" role="doc-biblioref">[8]</a>, <a href="#ref-wikipedia_survivor_function" role="doc-biblioref">[9]</a></span>:</p>
 <p><span id="eq-def-surv-fn"><span class="math display">\[{\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(T &gt; t\right)\mathclose{}} \tag{4.4}\]</span></span></p>
 <p>If the <a href="#def-time-to-event">event</a> in a clinical trial is death, then <span class="math inline">\(\mathbb{S}(t)\)</span> is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expected</a> fraction of the original population at time 0 who have survived up to time <span class="math inline">\(t\)</span> and are still alive at time <span class="math inline">\(t\)</span>.</p>
 </div>
@@ -2461,7 +2474,7 @@ Figure&nbsp;4.3: <a href="#def-surv-fn">Survival functions</a> <span class="math
 <div id="callout-26" class="callout-26-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>This proof covers a <span class="math inline">\(T\)</span> with a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> <span class="math inline">\(\mathbb{f}(t)\)</span>. It is adapted from the StatProofBook proof “Mean of non-negative random variable” <span class="citation" data-cites="statproofbook"><a href="#ref-statproofbook" role="doc-biblioref">[8]</a></span> at <a href="https://statproofbook.github.io/P/mean-nnrvar.html" class="uri">https://statproofbook.github.io/P/mean-nnrvar.html</a>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>This proof covers a <span class="math inline">\(T\)</span> with a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> <span class="math inline">\(\mathbb{f}(t)\)</span>. It is adapted from the StatProofBook proof “Mean of non-negative random variable” <span class="citation" data-cites="statproofbook"><a href="#ref-statproofbook" role="doc-biblioref">[10]</a></span> at <a href="https://statproofbook.github.io/P/mean-nnrvar.html" class="uri">https://statproofbook.github.io/P/mean-nnrvar.html</a>.</p>
 <div class="callout callout-style-simple callout-fig no-icon" data-layout-ncol="2">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -2675,7 +2688,7 @@ Figure&nbsp;4.5: <a href="#def-surv-fn">Survival function</a> of a <a href="http
 <p><span class="theorem-title"><strong>Definition 4.2 (Inverse survival function (survival quantile function))</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-example-placement: allow: the example needs the formula that the proposition right after this definition proves -->
 <!-- no-graph: @fig-isf-exp-rates graphs four inverse survival functions right after the proposition that gives their formula -->
-<p>Let <span class="math inline">\(T\)</span> be a <a href="#def-time-to-event">random time-to-event variable</a> with <a href="#def-surv-fn">survival function</a> <span class="math inline">\(\mathbb{S}\)</span>, and let <span class="math inline">\(p\)</span> be a <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> that is neither 0 nor 1. The <strong>inverse survival function</strong> (ISF) of <span class="math inline">\(T\)</span> at <span class="math inline">\(p\)</span>, also called the <strong>survival quantile function</strong> (SQF), is the earliest time at which the <a href="#def-surv-fn">survival probability</a> <span class="math inline">\({\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}\)</span> is at most <span class="math inline">\(p\)</span> <span class="citation" data-cites="klein2003survival"><a href="#ref-klein2003survival" role="doc-biblioref">[4, <span class="nocase">p.&nbsp;33</span>]</a></span>:</p>
+<p>Let <span class="math inline">\(T\)</span> be a <a href="#def-time-to-event">random time-to-event variable</a> with <a href="#def-surv-fn">survival function</a> <span class="math inline">\(\mathbb{S}\)</span>, and let <span class="math inline">\(p\)</span> be a <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> that is neither 0 nor 1. The <strong>inverse survival function</strong> (ISF) of <span class="math inline">\(T\)</span> at <span class="math inline">\(p\)</span>, also called the <strong>survival quantile function</strong> (SQF), is the earliest time at which the <a href="#def-surv-fn">survival probability</a> <span class="math inline">\({\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}\)</span> is at most <span class="math inline">\(p\)</span> <span class="citation" data-cites="klein2003survival"><a href="#ref-klein2003survival" role="doc-biblioref">[6, <span class="nocase">p.&nbsp;33</span>]</a></span>:</p>
 <!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
 <p><span id="eq-def-inv-surv-fn"><span class="math display">\[\mathbb{S}^{-1}(p) \stackrel{\text{def}}{=}\inf\mathopen{}\left\{t \ge 0 : {\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} \le p\right\}\mathclose{} \tag{4.17}\]</span></span></p>
 <p>The symbol <span class="math inline">\(\inf\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denotes</a> the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum" class="cross-site-xref">infimum</a> of a set.</p>
@@ -2814,7 +2827,7 @@ Figure&nbsp;4.6: <a href="https://morrison-lab.github.io/pds/random-variables.ht
 <div id="callout-32" class="callout-32-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-median-survival" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4.3 (Median survival time)</strong></span> Let <span class="math inline">\(T\)</span> be a <a href="#def-time-to-event">random time-to-event variable</a> with <a href="#def-surv-fn">survival function</a> <span class="math inline">\(\mathbb{S}\)</span>. The <strong>median survival time</strong> <span class="math inline">\(t_{\text{med}}\)</span> of <span class="math inline">\(T\)</span> is the earliest time at which the <a href="#def-surv-fn">survival probability</a> <span class="math inline">\({\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}\)</span> is at most one half <span class="citation" data-cites="wiktionary_median_survival_time klein2003survival"><a href="#ref-klein2003survival" role="doc-biblioref">[4, <span class="nocase">p.&nbsp;33</span>]</a>, <a href="#ref-wiktionary_median_survival_time" role="doc-biblioref">[9]</a></span>. It is the <a href="#def-inv-surv-fn">inverse survival function</a> of <span class="math inline">\(T\)</span> at 0.5:</p>
+<p><span class="theorem-title"><strong>Definition 4.3 (Median survival time)</strong></span> Let <span class="math inline">\(T\)</span> be a <a href="#def-time-to-event">random time-to-event variable</a> with <a href="#def-surv-fn">survival function</a> <span class="math inline">\(\mathbb{S}\)</span>. The <strong>median survival time</strong> <span class="math inline">\(t_{\text{med}}\)</span> of <span class="math inline">\(T\)</span> is the earliest time at which the <a href="#def-surv-fn">survival probability</a> <span class="math inline">\({\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}\)</span> is at most one half <span class="citation" data-cites="wiktionary_median_survival_time klein2003survival"><a href="#ref-klein2003survival" role="doc-biblioref">[6, <span class="nocase">p.&nbsp;33</span>]</a>, <a href="#ref-wiktionary_median_survival_time" role="doc-biblioref">[11]</a></span>. It is the <a href="#def-inv-surv-fn">inverse survival function</a> of <span class="math inline">\(T\)</span> at 0.5:</p>
 <p><span id="eq-def-median-survival"><span class="math display">\[
 \begin{aligned}
 t_{\text{med}}
@@ -3273,7 +3286,7 @@ Figure&nbsp;4.9: <a href="#def-surv-fn">Survival function</a> and <a href="https
 <div id="def-hazard" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4.4 (Hazard function, hazard rate, hazard rate function)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- local-definition-ok: rme's survival chapters state the hazard as the conditional density their sources write; pds's definition is the general limit form -->
-<p>The <strong>hazard function</strong> (also called the <strong>hazard rate</strong> or <strong>hazard rate function</strong>) of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variable</a> <span class="math inline">\(T\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> whose value at <span class="math inline">\(t\)</span> is the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-pdf" class="cross-site-xref">conditional density</a> of <span class="math inline">\(T\)</span> at <span class="math inline">\(t\)</span>, given <span class="math inline">\(T \ge t\)</span> <span class="citation" data-cites="wikipedia_hazard_function wikipedia_hazard_rate wiktionary_function"><a href="#ref-wikipedia_hazard_function" role="doc-biblioref">[10]</a>, <a href="#ref-wikipedia_hazard_rate" role="doc-biblioref">[11]</a>, <a href="#ref-wiktionary_function" role="doc-biblioref">[12]</a></span>:</p>
+<p>The <strong>hazard function</strong> (also called the <strong>hazard rate</strong> or <strong>hazard rate function</strong>) of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variable</a> <span class="math inline">\(T\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> whose value at <span class="math inline">\(t\)</span> is the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-pdf" class="cross-site-xref">conditional density</a> of <span class="math inline">\(T\)</span> at <span class="math inline">\(t\)</span>, given <span class="math inline">\(T \ge t\)</span> <span class="citation" data-cites="wikipedia_hazard_function wikipedia_hazard_rate wiktionary_function"><a href="#ref-wikipedia_hazard_function" role="doc-biblioref">[12]</a>, <a href="#ref-wikipedia_hazard_rate" role="doc-biblioref">[13]</a>, <a href="#ref-wiktionary_function" role="doc-biblioref">[14]</a></span>:</p>
 <p><span id="eq-def-hazard"><span class="math display">\[
 {\mathbb{h}}(t) \stackrel{\text{def}}{=}{{\mathbb{p}\mathopen{}\left(T = t \mid T \ge t\right)\mathclose{}}}
 \tag{4.29}\]</span></span></p>
@@ -5250,7 +5263,7 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 <p><span class="theorem-title"><strong>Definition 4.11 (Non-informative censoring)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- wiktionary-link: no-entry: non-informative censoring -->
 <!-- def-prose-ok: two conditions, which the list states with their equations -->
-<p>Let <span class="math inline">\(T\)</span> be a participant’s event time, <!-- check-term-links: allow: a happening such as a death, not a probability event --> and let <span class="math inline">\(C\)</span> be their <a href="#def-right-censor">censoring</a> time. Let <span class="math inline">\(\theta_T\)</span> be the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameters</a> of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> of <span class="math inline">\(T\)</span>, and let <span class="math inline">\(\theta_C\)</span> be the parameters of the distribution of <span class="math inline">\(C\)</span>. <strong>Non-informative censoring</strong> is censoring for which both of these conditions hold <span class="citation" data-cites="klein2003survival"><a href="#ref-klein2003survival" role="doc-biblioref">[4, <span class="nocase">Ch. 3</span>]</a></span>:</p>
+<p>Let <span class="math inline">\(T\)</span> be a participant’s event time, <!-- check-term-links: allow: a happening such as a death, not a probability event --> and let <span class="math inline">\(C\)</span> be their <a href="#def-right-censor">censoring</a> time. Let <span class="math inline">\(\theta_T\)</span> be the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameters</a> of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> of <span class="math inline">\(T\)</span>, and let <span class="math inline">\(\theta_C\)</span> be the parameters of the distribution of <span class="math inline">\(C\)</span>. <strong>Non-informative censoring</strong> is censoring for which both of these conditions hold <span class="citation" data-cites="klein2003survival"><a href="#ref-klein2003survival" role="doc-biblioref">[6, <span class="nocase">Ch. 3</span>]</a></span>:</p>
 <ol type="1">
 <li>
 <span class="math inline">\(T\)</span> and <span class="math inline">\(C\)</span> are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a>, <span class="math inline">\(T \perp\!\!\!\perp C\)</span>, so that <span class="math inline">\({\Pr\mathopen{}\left(T &gt; t, C &gt; c\right)\mathclose{}} = \mathbb{S}_T(t)\,\mathbb{S}_C(c)\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for all</a> <span class="math inline">\(t, c \ge 0\)</span>, where <span class="math inline">\(\mathbb{S}_T\)</span> and <span class="math inline">\(\mathbb{S}_C\)</span> are the <a href="#def-surv-fn">survival functions</a> of <span class="math inline">\(T\)</span> and <span class="math inline">\(C\)</span>.</li>
@@ -5262,7 +5275,7 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 </div>
 </div>
 <div class="notes">
-<p>Terminology varies across textbooks: some authors call condition 1 <em>independent censoring</em> and reserve <em>non-informative censoring</em> for condition 2 <span class="citation" data-cites="kleinbaum2012survival"><a href="#ref-kleinbaum2012survival" role="doc-biblioref">[15, <span class="nocase">Ch. 1</span>]</a></span>. In this chapter, “non-informative censoring” means both conditions together, since the likelihood factorization in this section uses both.</p>
+<p>Terminology varies across textbooks: some authors call condition 1 <em>independent censoring</em> and reserve <em>non-informative censoring</em> for condition 2 <span class="citation" data-cites="kleinbaum2012survival"><a href="#ref-kleinbaum2012survival" role="doc-biblioref">[5, <span class="nocase">Ch. 1</span>]</a></span>. In this chapter, “non-informative censoring” means both conditions together, since the likelihood factorization in this section uses both.</p>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-93-contents" aria-controls="callout-93" aria-expanded="true" aria-label="Toggle callout">
@@ -5382,7 +5395,7 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 </div>
 </div>
 </div>
-<p>Analyses of <a href="#def-time-to-event">event times</a> typically assume that <a href="#def-noninformative-censoring">censoring is non-informative</a>.</p>
+<p>The <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier estimator</a>, the <a href="../chapters/nonparametric-survival-analysis.html#def-logrank-test">log-rank test</a>, <!-- check-forward-crossrefs: allow: this sentence names the methods that later sections cover --> and the <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> <!-- check-forward-crossrefs: allow: this sentence names the methods that later sections cover --> all need <span class="math inline">\(T\)</span> and <span class="math inline">\(C\)</span> to be <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> for valid inference from <a href="#def-right-censor">right-censored</a> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> <span class="citation" data-cites="kleinbaum2012survival"><a href="#ref-kleinbaum2012survival" role="doc-biblioref">[5, <span class="nocase">p.&nbsp;43</span>]</a></span>. The two times have to be independent within each group or <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> that the analysis compares, but not in all the groups combined <span class="citation" data-cites="kleinbaum2012survival"><a href="#ref-kleinbaum2012survival" role="doc-biblioref">[5, <span class="nocase">pp.&nbsp;38–41</span>]</a></span>.</p>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-95-contents" aria-controls="callout-95" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -6396,8 +6409,8 @@ Figure&nbsp;5.2: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def
 <ul>
 <li>Any <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> on <span class="math inline">\([0,\infty)\)</span> can be a <a href="#def-surv-fn">survival</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a>.</li>
 <li>The long tail of a survival distribution can be on the right, as for the times in remission in <a href="#exm-time-to-event" class="quarto-xref">Example&nbsp;2.1</a>, or on the left, as for the ages at death in <a href="#exm-us-age-death-skew" class="quarto-xref">Example&nbsp;5.5</a>.</li>
-<li>The <a href="https://morrison-lab.github.io/pds/distributions.html#sec-weibull" class="cross-site-xref">Weibull</a> is a generalization of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential</a>. It is the most widely used parametric survival model <span class="citation" data-cites="kleinbaum2012survival"><a href="#ref-kleinbaum2012survival" role="doc-biblioref">[15, <span class="nocase">p.&nbsp;304</span>]</a></span>.</li>
-<li>Other distributions for <a href="#def-time-to-event">survival times</a> are the <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">gamma</a>, <a href="#def-lognormal">log-normal</a>, <a href="#def-loglogistic">log-logistic</a>, <!-- check-forward-crossrefs: allow: this list names the distributions that the rest of this section defines --> Gompertz, inverse Gaussian, and Pareto <!-- check-term-links: allow: the inverse Gaussian distribution is a different family from the Gaussian distribution --> <span class="citation" data-cites="klein2003survival"><a href="#ref-klein2003survival" role="doc-biblioref">[4, <span class="nocase">p.&nbsp;37</span>]</a></span>.</li>
+<li>The <a href="https://morrison-lab.github.io/pds/distributions.html#sec-weibull" class="cross-site-xref">Weibull</a> is a generalization of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential</a>. It is the most widely used parametric survival model <span class="citation" data-cites="kleinbaum2012survival"><a href="#ref-kleinbaum2012survival" role="doc-biblioref">[5, <span class="nocase">p.&nbsp;304</span>]</a></span>.</li>
+<li>Other distributions for <a href="#def-time-to-event">survival times</a> are the <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">gamma</a>, <a href="#def-lognormal">log-normal</a>, <a href="#def-loglogistic">log-logistic</a>, <!-- check-forward-crossrefs: allow: this list names the distributions that the rest of this section defines --> Gompertz, inverse Gaussian, and Pareto <!-- check-term-links: allow: the inverse Gaussian distribution is a different family from the Gaussian distribution --> <span class="citation" data-cites="klein2003survival"><a href="#ref-klein2003survival" role="doc-biblioref">[6, <span class="nocase">p.&nbsp;37</span>]</a></span>.</li>
 <li>Most of what we do going forward is non-parametric or semi-parametric, but sometimes these parametric distributions provide a useful approach.</li>
 </ul>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
@@ -6618,7 +6631,7 @@ Figure&nbsp;5.4: <a href="#def-surv-fn">Survival</a> and <a href="#def-hazard">h
 <div id="callout-126" class="callout-126-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-lognormal" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5.1 (Log-normal distribution)</strong></span> A positive <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variable</a> <span class="math inline">\(T\)</span> has a <strong>log-normal distribution</strong> if its <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> has a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian (normal) distribution</a> <span class="citation" data-cites="klein2003survival wiktionary_log-normal_distribution"><a href="#ref-klein2003survival" role="doc-biblioref">[4, <span class="nocase">Sec. 2.5</span>]</a>, <a href="#ref-wiktionary_log-normal_distribution" role="doc-biblioref">[27]</a></span>:</p>
+<p><span class="theorem-title"><strong>Definition 5.1 (Log-normal distribution)</strong></span> A positive <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variable</a> <span class="math inline">\(T\)</span> has a <strong>log-normal distribution</strong> if its <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> has a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian (normal) distribution</a> <span class="citation" data-cites="klein2003survival wiktionary_log-normal_distribution"><a href="#ref-klein2003survival" role="doc-biblioref">[6, <span class="nocase">Sec. 2.5</span>]</a>, <a href="#ref-wiktionary_log-normal_distribution" role="doc-biblioref">[27]</a></span>:</p>
 <p><span id="eq-def-lognormal"><span class="math display">\[{\operatorname{log}\mathopen{}\left\{T\right\}\mathclose{}} \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}} \tag{5.19}\]</span></span></p>
 </div>
 </div>
@@ -6703,7 +6716,7 @@ Figure&nbsp;5.5: <a href="#def-surv-fn">Survival</a> and <a href="#def-hazard">h
 <div id="callout-128" class="callout-128-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-loglogistic" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5.2 (Log-logistic distribution)</strong></span> A positive <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(T\)</span> has a <strong>log-logistic distribution</strong> with <a href="#def-median-survival">median</a> <span class="math inline">\(m &gt; 0\)</span> and shape <span class="math inline">\(\alpha &gt; 0\)</span> if its <a href="#def-surv-fn">survival function</a> is <span class="citation" data-cites="klein2003survival"><a href="#ref-klein2003survival" role="doc-biblioref">[4, <span class="nocase">Sec. 2.5</span>]</a></span>:</p>
+<p><span class="theorem-title"><strong>Definition 5.2 (Log-logistic distribution)</strong></span> A positive <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(T\)</span> has a <strong>log-logistic distribution</strong> with <a href="#def-median-survival">median</a> <span class="math inline">\(m &gt; 0\)</span> and shape <span class="math inline">\(\alpha &gt; 0\)</span> if its <a href="#def-surv-fn">survival function</a> is <span class="citation" data-cites="klein2003survival"><a href="#ref-klein2003survival" role="doc-biblioref">[6, <span class="nocase">Sec. 2.5</span>]</a></span>:</p>
 <p><span id="eq-def-loglogistic"><span class="math display">\[\mathbb{S}(t) \stackrel{\text{def}}{=}\frac{1}{1 + (t/m)^{\alpha}}, \quad t \ge 0 \tag{5.21}\]</span></span></p>
 </div>
 </div>
@@ -7030,64 +7043,64 @@ Table&nbsp;5.1: Shape of the <a href="#def-hazard">hazard</a>, and chance of get
 <div class="csl-right-inline">
 <span class="nocase">E. J. Freireich <em>et al.</em></span>, <span>“The effect of 6-mercaptopurine on the duration of steroid-induced remissions in acute leukemia,”</span> <em>Blood</em>, vol. 21, pp. 699–716, 1963.</div>
 </div>
-<div id="ref-klein2003survival" class="csl-entry" role="listitem">
+<div id="ref-dobson4e" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">A. J. Dobson and A. G. Barnett, <em>An introduction to generalized linear models</em>, 4th ed. CRC press, 2018. Available: <a href="https://doi.org/10.1201/9781315182780">https://doi.org/10.1201/9781315182780</a>
+</div>
+</div>
+<div id="ref-kleinbaum2012survival" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div>
+<div class="csl-right-inline">D. G. Kleinbaum and M. Klein, <em>Survival analysis: A self-learning text</em>, 3rd ed. Springer, 2012. Available: <a href="https://link.springer.com/book/10.1007/978-1-4419-6646-9">https://link.springer.com/book/10.1007/978-1-4419-6646-9</a>
+</div>
+</div>
+<div id="ref-klein2003survival" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div>
 <div class="csl-right-inline">J. P. Klein and M. L. Moeschberger, <em>Survival analysis: Techniques for censored and truncated data</em>, vol. 1230. Springer, 2003. Available: <a href="https://link.springer.com/book/10.1007/b97377">https://link.springer.com/book/10.1007/b97377</a>
 </div>
 </div>
 <div id="ref-wikipedia_censoring_statistics" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div>
+<div class="csl-left-margin">[7] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Censoring (statistics) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Censoring_(statistics)">https://en.wikipedia.org/wiki/Censoring_(statistics)</a>
 </div>
 </div>
 <div id="ref-wikipedia_survival_function" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[6] </div>
+<div class="csl-left-margin">[8] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Survival function — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Survival_function">https://en.wikipedia.org/wiki/Survival_function</a>
 </div>
 </div>
 <div id="ref-wikipedia_survivor_function" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[7] </div>
+<div class="csl-left-margin">[9] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Survival function — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Survivor_function">https://en.wikipedia.org/wiki/Survivor_function</a>
 </div>
 </div>
 <div id="ref-statproofbook" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[8] </div>
+<div class="csl-left-margin">[10] </div>
 <div class="csl-right-inline">J. Soch, Ed., <em>The book of statistical proofs</em>. Zenodo, 2023. Available: <a href="https://doi.org/10.5281/ZENODO.4305949">https://doi.org/10.5281/ZENODO.4305949</a>
 </div>
 </div>
 <div id="ref-wiktionary_median_survival_time" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[9] </div>
+<div class="csl-left-margin">[11] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Median survival time — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/median_survival_time">https://en.wiktionary.org/wiki/median_survival_time</a>
 </div>
 </div>
 <div id="ref-wikipedia_hazard_function" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[10] </div>
+<div class="csl-left-margin">[12] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Failure rate — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Hazard_function">https://en.wikipedia.org/wiki/Hazard_function</a>
 </div>
 </div>
 <div id="ref-wikipedia_hazard_rate" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[11] </div>
+<div class="csl-left-margin">[13] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Survival analysis — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Hazard_rate">https://en.wikipedia.org/wiki/Hazard_rate</a>
 </div>
 </div>
 <div id="ref-wiktionary_function" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[12] </div>
+<div class="csl-left-margin">[14] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Function — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/function">https://en.wiktionary.org/wiki/function</a>
 </div>
 </div>
-<div id="ref-dobson4e" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[13] </div>
-<div class="csl-right-inline">A. J. Dobson and A. G. Barnett, <em>An introduction to generalized linear models</em>, 4th ed. CRC press, 2018. Available: <a href="https://doi.org/10.1201/9781315182780">https://doi.org/10.1201/9781315182780</a>
-</div>
-</div>
 <div id="ref-vittinghoff2e" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[14] </div>
-<div class="csl-right-inline">E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, <em>Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models</em>, 2nd ed. Springer, 2012. Available: <a href="https://doi.org/10.1007/978-1-4614-1353-0">https://doi.org/10.1007/978-1-4614-1353-0</a>
-</div>
-</div>
-<div id="ref-kleinbaum2012survival" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[15] </div>
-<div class="csl-right-inline">D. G. Kleinbaum and M. Klein, <em>Survival analysis: A self-learning text</em>, 3rd ed. Springer, 2012. Available: <a href="https://link.springer.com/book/10.1007/978-1-4419-6646-9">https://link.springer.com/book/10.1007/978-1-4419-6646-9</a>
+<div class="csl-right-inline">E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, <em>Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models</em>, 2nd ed. Springer, 2012. Available: <a href="https://doi.org/10.1007/978-1-4614-1353-0">https://doi.org/10.1007/978-1-4614-1353-0</a>
 </div>
 </div>
 <div id="ref-me4" class="csl-entry" role="listitem">
@@ -7470,7 +7483,7 @@ window.addEventListener("hashchange", function () {
 });
 </script></section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
 <ol>
-<li id="fn1"><p>for example in <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#ref-dobson4e" role="doc-biblioref">[13]</a></span>; <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#ref-vittinghoff2e" role="doc-biblioref">[14]</a></span>; <span class="citation" data-cites="klein2003survival">Klein and Moeschberger <a href="#ref-klein2003survival" role="doc-biblioref">[4]</a></span>; <span class="citation" data-cites="kleinbaum2012survival">Kleinbaum and Klein <a href="#ref-kleinbaum2012survival" role="doc-biblioref">[15]</a></span>; <span class="citation" data-cites="wikipedia_survival_analysis">Wikipedia contributors <a href="#ref-wikipedia_survival_analysis" role="doc-biblioref">[2]</a></span><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>for example in <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#ref-dobson4e" role="doc-biblioref">[4]</a></span>; <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#ref-vittinghoff2e" role="doc-biblioref">[15]</a></span>; <span class="citation" data-cites="klein2003survival">Klein and Moeschberger <a href="#ref-klein2003survival" role="doc-biblioref">[6]</a></span>; <span class="citation" data-cites="kleinbaum2012survival">Kleinbaum and Klein <a href="#ref-kleinbaum2012survival" role="doc-biblioref">[5]</a></span>; <span class="citation" data-cites="wikipedia_survival_analysis">Wikipedia contributors <a href="#ref-wikipedia_survival_analysis" role="doc-biblioref">[2]</a></span><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn2"><p>for example, in <span class="citation" data-cites="me4">Rothman et al. <a href="#ref-me4" role="doc-biblioref">[16]</a></span>; <!-- check-inline-examples: allow: a list of sources, not an example --> <span class="citation" data-cites="kalbfleisch2011statistical">Kalbfleisch and Prentice <a href="#ref-kalbfleisch2011statistical" role="doc-biblioref">[17]</a></span>; <span class="citation" data-cites="wikipedia_proportional_hazards">Wikipedia contributors <a href="#ref-wikipedia_proportional_hazards" role="doc-biblioref">[18]</a></span><a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn3"><p>Some sources write <span class="math inline">\(\Lambda(t)\)</span> instead of <span class="math inline">\({\mathbb{H}}(t)\)</span>. <span class="citation" data-cites="wikipedia_survival_analysis">Wikipedia contributors <a href="#ref-wikipedia_survival_analysis" role="doc-biblioref">[2]</a></span> gives both symbols. The <a href="https://morrison-lab.github.io/pds/survival-hazard.html#def-cuhaz" class="cross-site-xref">definition for any random variable</a> <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral" class="cross-site-xref">integrates</a> from <span class="math inline">\(-\infty\)</span>.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol></section></div></main><!-- /main --><script>

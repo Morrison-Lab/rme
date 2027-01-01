@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 4:44:31 (UTC)
+Last modified: 2027-01-01: 6:03:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -186,18 +186,19 @@ Survival analysis is a framework for modeling [time-to-event variables](#def-tim
 
 ## 3.1 Distributions of Time-to-Event Data
 
-- The distribution of event times is asymmetric and can be long-tailed, and starts at 0 (that is, ${\Pr\mathopen{}\left(T < 0\right)\mathclose{}} = 0$).
-- The base distribution is not [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal), but [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential).
-- There are usually **censored** observations, which are ones in which the failure time is not observed.
+- [Event times](#def-time-to-event) are never negative, and typically have skewed [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) with long tails [\[4, p. 223\]](#ref-dobson4e).
+- We start from the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), not from the [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal), which gives a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) to negative times.
+- Some [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) can be **[censored](#def-right-censor)**: we do not know when the [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) happened.
 - Often, these event times are **[right-censored](#def-right-censor)**, meaning that we know that the event occurred after some known time $t$, but we don’t know the actual event time, as when a patient is still alive at the end of the study.
 - Observations can also be **[left-censored](#def-left-censor)**, meaning we know the event has already happened at time $t$, or **[interval-censored](../chapters/nonparametric-survival-analysis.llms.md#def-interval-censoring)**, meaning that we only know that the event happened between times $t_1$ and $t_2$.
-- Analysis is difficult if censoring is associated with treatment.
+- Censoring can be more common in one [treatment group](https://morrison-lab.github.io/pds/distributions.html#def-exposure) than in another. [Estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) for each group are still valid if the participants who are censored at each time are representative of those in their group who are still [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) at that time [\[5, pp. 38–41\]](#ref-kleinbaum2012survival).
+- If the censored participants are not representative, then the estimates can be [biased](https://morrison-lab.github.io/sds/estimation.html#def-bias), as in [Example 4.24](#exm-informative-censoring).
 
 > **NOTE:**
 >
 > **Definition 3.1 (Right censoring)**
 >
-> **Right censoring** happens when a person’s [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) ends before their event. We then know only that their event time $T$ is later than the time $y$ of their last contact [\[4, p. 65\]](#ref-klein2003survival), [\[5\]](#ref-wikipedia_censoring_statistics):
+> **Right censoring** happens when a person’s [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) ends before their event. We then know only that their event time $T$ is later than the time $y$ of their last contact [\[6, p. 65\]](#ref-klein2003survival), [\[7\]](#ref-wikipedia_censoring_statistics):
 >
 > $$T > y \tag{3.1}$$
 
@@ -214,7 +215,7 @@ Survival analysis is a framework for modeling [time-to-event variables](#def-tim
 >
 > **Definition 3.2 (Left censoring)**
 >
-> **Left censoring** happens when a person’s event has already happened before the start of their [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up). We then know only that their event time $T$ is earlier than the first time $t$ that we saw them [\[4, p. 70\]](#ref-klein2003survival), [\[5\]](#ref-wikipedia_censoring_statistics):
+> **Left censoring** happens when a person’s event has already happened before the start of their [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up). We then know only that their event time $T$ is earlier than the first time $t$ that we saw them [\[6, p. 70\]](#ref-klein2003survival), [\[7\]](#ref-wikipedia_censoring_statistics):
 >
 > $$T < t \tag{3.2}$$
 
@@ -484,7 +485,7 @@ For survival data, a more important quantity is the **survival function**:
 >
 > **Definition 4.1 (Survival function, survivor function)**
 >
-> Given a [random time-to-event variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$, the **[survival function](https://morrison-lab.github.io/pds/survival-hazard.html#def-surv-fn)** or **survivor function**, [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $\mathbb{S}(t)$, is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the event time is later than $t$ [\[6\]](#ref-wikipedia_survival_function), [\[7\]](#ref-wikipedia_survivor_function):
+> Given a [random time-to-event variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$, the **[survival function](https://morrison-lab.github.io/pds/survival-hazard.html#def-surv-fn)** or **survivor function**, [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $\mathbb{S}(t)$, is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the event time is later than $t$ [\[8\]](#ref-wikipedia_survival_function), [\[9\]](#ref-wikipedia_survivor_function):
 >
 > $${\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(T > t\right)\mathclose{}} \tag{4.4}$$
 >
@@ -652,7 +653,7 @@ In [Figure 4.3](#fig-exp-survfuns), a larger [rate](https://morrison-lab.github
 
 > **NOTE:**
 >
-> *Proof*. This proof covers a $T$ with a [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\mathbb{f}(t)$. It is adapted from the StatProofBook proof “Mean of non-negative random variable” [\[8\]](#ref-statproofbook) at <https://statproofbook.github.io/P/mean-nnrvar.html>.
+> *Proof*. This proof covers a $T$ with a [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\mathbb{f}(t)$. It is adapted from the StatProofBook proof “Mean of non-negative random variable” [\[10\]](#ref-statproofbook) at <https://statproofbook.github.io/P/mean-nnrvar.html>.
 >
 > > **NOTE:**
 > >
@@ -797,7 +798,7 @@ In [Figure 4.3](#fig-exp-survfuns), a larger [rate](https://morrison-lab.github
 >
 > **Definition 4.2 (Inverse survival function (survival quantile function))**
 >
-> Let $T$ be a [random time-to-event variable](#def-time-to-event) with [survival function](#def-surv-fn) $\mathbb{S}$, and let $p$ be a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that is neither 0 nor 1. The **inverse survival function** (ISF) of $T$ at $p$, also called the **survival quantile function** (SQF), is the earliest time at which the [survival probability](#def-surv-fn) ${\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}$ is at most $p$ [\[4, p. 33\]](#ref-klein2003survival):
+> Let $T$ be a [random time-to-event variable](#def-time-to-event) with [survival function](#def-surv-fn) $\mathbb{S}$, and let $p$ be a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that is neither 0 nor 1. The **inverse survival function** (ISF) of $T$ at $p$, also called the **survival quantile function** (SQF), is the earliest time at which the [survival probability](#def-surv-fn) ${\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}$ is at most $p$ [\[6, p. 33\]](#ref-klein2003survival):
 >
 > $$\mathbb{S}^{-1}(p) \stackrel{\text{def}}{=}\inf\mathopen{}\left\{t \ge 0 : {\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} \le p\right\}\mathclose{} \tag{4.17}$$
 >
@@ -868,7 +869,7 @@ In [Figure 4.3](#fig-exp-survfuns), a larger [rate](https://morrison-lab.github
 
 > **NOTE:**
 >
-> **Definition 4.3 (Median survival time)** Let $T$ be a [random time-to-event variable](#def-time-to-event) with [survival function](#def-surv-fn) $\mathbb{S}$. The **median survival time** $t_{\text{med}}$ of $T$ is the earliest time at which the [survival probability](#def-surv-fn) ${\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}$ is at most one half [\[4, p. 33\]](#ref-klein2003survival), [\[9\]](#ref-wiktionary_median_survival_time). It is the [inverse survival function](#def-inv-surv-fn) of $T$ at 0.5:
+> **Definition 4.3 (Median survival time)** Let $T$ be a [random time-to-event variable](#def-time-to-event) with [survival function](#def-surv-fn) $\mathbb{S}$. The **median survival time** $t_{\text{med}}$ of $T$ is the earliest time at which the [survival probability](#def-surv-fn) ${\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}$ is at most one half [\[6, p. 33\]](#ref-klein2003survival), [\[11\]](#ref-wiktionary_median_survival_time). It is the [inverse survival function](#def-inv-surv-fn) of $T$ at 0.5:
 >
 > $$\begin{aligned}
 > t_{\text{med}}
@@ -1160,7 +1161,7 @@ Another important quantity is the **hazard function**:
 >
 > **Definition 4.4 (Hazard function, hazard rate, hazard rate function)**
 >
-> The **hazard function** (also called the **hazard rate** or **hazard rate function**) of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ is the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) whose value at $t$ is the [conditional density](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-pdf) of $T$ at $t$, given $T \ge t$ [\[10\]](#ref-wikipedia_hazard_function), [\[11\]](#ref-wikipedia_hazard_rate), [\[12\]](#ref-wiktionary_function):
+> The **hazard function** (also called the **hazard rate** or **hazard rate function**) of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ is the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) whose value at $t$ is the [conditional density](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-pdf) of $T$ at $t$, given $T \ge t$ [\[12\]](#ref-wikipedia_hazard_function), [\[13\]](#ref-wikipedia_hazard_rate), [\[14\]](#ref-wiktionary_function):
 >
 > $${\mathbb{h}}(t) \stackrel{\text{def}}{=}{{\mathbb{p}\mathopen{}\left(T = t \mid T \ge t\right)\mathclose{}}}
 > \tag{4.29}$$
@@ -2227,12 +2228,12 @@ These [likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) 
 >
 > **Definition 4.11 (Non-informative censoring)**
 >
-> Let $T$ be a participant’s event time, and let $C$ be their [censoring](#def-right-censor) time. Let $\theta_T$ be the [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) of the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $T$, and let $\theta_C$ be the parameters of the distribution of $C$. **Non-informative censoring** is censoring for which both of these conditions hold [\[4, Ch. 3\]](#ref-klein2003survival):
+> Let $T$ be a participant’s event time, and let $C$ be their [censoring](#def-right-censor) time. Let $\theta_T$ be the [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) of the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $T$, and let $\theta_C$ be the parameters of the distribution of $C$. **Non-informative censoring** is censoring for which both of these conditions hold [\[6, Ch. 3\]](#ref-klein2003survival):
 >
 > 1.  $T$ and $C$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), $T \perp\!\!\!\perp C$, so that ${\Pr\mathopen{}\left(T > t, C > c\right)\mathclose{}} = \mathbb{S}_T(t)\,\mathbb{S}_C(c)$ [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $t, c \ge 0$, where $\mathbb{S}_T$ and $\mathbb{S}_C$ are the [survival functions](#def-surv-fn) of $T$ and $C$.
 > 2.  $\theta_T$ and $\theta_C$ share no parameters, so that the distribution of $C$ tells us nothing about $\theta_T$.
 
-Terminology varies across textbooks: some authors call condition 1 *independent censoring* and reserve *non-informative censoring* for condition 2 [\[15, Ch. 1\]](#ref-kleinbaum2012survival). In this chapter, “non-informative censoring” means both conditions together, since the likelihood factorization in this section uses both.
+Terminology varies across textbooks: some authors call condition 1 *independent censoring* and reserve *non-informative censoring* for condition 2 [\[5, Ch. 1\]](#ref-kleinbaum2012survival). In this chapter, “non-informative censoring” means both conditions together, since the likelihood factorization in this section uses both.
 
 > **NOTE:**
 >
@@ -2332,7 +2333,7 @@ Terminology varies across textbooks: some authors call condition 1 *independent 
 >
 > This answer is twice the true value in [Equation 4.80](#eq-informative-censoring-truth).
 
-Analyses of [event times](#def-time-to-event) typically assume that [censoring is non-informative](#def-noninformative-censoring).
+The [Kaplan-Meier estimator](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator), the [log-rank test](../chapters/nonparametric-survival-analysis.llms.md#def-logrank-test), and the [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) all need $T$ and $C$ to be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) for valid inference from [right-censored](#def-right-censor) [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[5, p. 43\]](#ref-kleinbaum2012survival). The two times have to be independent within each group or [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) that the analysis compares, but not in all the groups combined [\[5, pp. 38–41\]](#ref-kleinbaum2012survival).
 
 > **NOTE:**
 >
@@ -2912,8 +2913,8 @@ Later, the [Parametric Survival Models](../chapters/parametric-survival-models.l
 
 - Any [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) on $[0,\infty)$ can be a [survival](#def-surv-fn) [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution).
 - The long tail of a survival distribution can be on the right, as for the times in remission in [Example 2.1](#exm-time-to-event), or on the left, as for the ages at death in [Example 5.5](#exm-us-age-death-skew).
-- The [Weibull](https://morrison-lab.github.io/pds/distributions.html#sec-weibull) is a generalization of the [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential). It is the most widely used parametric survival model [\[15, p. 304\]](#ref-kleinbaum2012survival).
-- Other distributions for [survival times](#def-time-to-event) are the [gamma](https://morrison-lab.github.io/pds/distributions.html#def-gamma), [log-normal](#def-lognormal), [log-logistic](#def-loglogistic), Gompertz, inverse Gaussian, and Pareto [\[4, p. 37\]](#ref-klein2003survival).
+- The [Weibull](https://morrison-lab.github.io/pds/distributions.html#sec-weibull) is a generalization of the [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential). It is the most widely used parametric survival model [\[5, p. 304\]](#ref-kleinbaum2012survival).
+- Other distributions for [survival times](#def-time-to-event) are the [gamma](https://morrison-lab.github.io/pds/distributions.html#def-gamma), [log-normal](#def-lognormal), [log-logistic](#def-loglogistic), Gompertz, inverse Gaussian, and Pareto [\[6, p. 37\]](#ref-klein2003survival).
 - Most of what we do going forward is non-parametric or semi-parametric, but sometimes these parametric distributions provide a useful approach.
 
 > **NOTE:**
@@ -3073,7 +3074,7 @@ plot_surv_dist <- function(surv, haz, name) {
 
 > **NOTE:**
 >
-> **Definition 5.1 (Log-normal distribution)** A positive [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ has a **log-normal distribution** if its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) has a [Gaussian (normal) distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [\[4, Sec. 2.5\]](#ref-klein2003survival), [\[27\]](#ref-wiktionary_log-normal_distribution):
+> **Definition 5.1 (Log-normal distribution)** A positive [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ has a **log-normal distribution** if its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) has a [Gaussian (normal) distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [\[6, Sec. 2.5\]](#ref-klein2003survival), [\[27\]](#ref-wiktionary_log-normal_distribution):
 >
 > $${\operatorname{log}\mathopen{}\left\{T\right\}\mathclose{}} \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}} \tag{5.19}$$
 
@@ -3119,7 +3120,7 @@ plot_surv_dist <- function(surv, haz, name) {
 
 > **NOTE:**
 >
-> **Definition 5.2 (Log-logistic distribution)** A positive [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ has a **log-logistic distribution** with [median](#def-median-survival) $m > 0$ and shape $\alpha > 0$ if its [survival function](#def-surv-fn) is [\[4, Sec. 2.5\]](#ref-klein2003survival):
+> **Definition 5.2 (Log-logistic distribution)** A positive [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ has a **log-logistic distribution** with [median](#def-median-survival) $m > 0$ and shape $\alpha > 0$ if its [survival function](#def-surv-fn) is [\[6, Sec. 2.5\]](#ref-klein2003survival):
 >
 > $$\mathbb{S}(t) \stackrel{\text{def}}{=}\frac{1}{1 + (t/m)^{\alpha}}, \quad t \ge 0 \tag{5.21}$$
 
@@ -3318,51 +3319,51 @@ E. J. Freireich *et al.*, “The effect of 6-mercaptopurine on the duration of s
 
 \[4\]
 
-J. P. Klein and M. L. Moeschberger, *Survival analysis: Techniques for censored and truncated data*, vol. 1230. Springer, 2003. Available: <https://link.springer.com/book/10.1007/b97377>
+A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. Available: <https://doi.org/10.1201/9781315182780>
 
 \[5\]
 
-Wikipedia contributors, “Censoring (statistics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Censoring_(statistics)>
+D. G. Kleinbaum and M. Klein, *Survival analysis: A self-learning text*, 3rd ed. Springer, 2012. Available: <https://link.springer.com/book/10.1007/978-1-4419-6646-9>
 
 \[6\]
 
-Wikipedia contributors, “Survival function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Survival_function>
+J. P. Klein and M. L. Moeschberger, *Survival analysis: Techniques for censored and truncated data*, vol. 1230. Springer, 2003. Available: <https://link.springer.com/book/10.1007/b97377>
 
 \[7\]
 
-Wikipedia contributors, “Survival function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Survivor_function>
+Wikipedia contributors, “Censoring (statistics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Censoring_(statistics)>
 
 \[8\]
 
-J. Soch, Ed., *The book of statistical proofs*. Zenodo, 2023. Available: <https://doi.org/10.5281/ZENODO.4305949>
+Wikipedia contributors, “Survival function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Survival_function>
 
 \[9\]
 
-Wiktionary contributors, “Median survival time — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/median_survival_time>
+Wikipedia contributors, “Survival function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Survivor_function>
 
 \[10\]
 
-Wikipedia contributors, “Failure rate — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Hazard_function>
+J. Soch, Ed., *The book of statistical proofs*. Zenodo, 2023. Available: <https://doi.org/10.5281/ZENODO.4305949>
 
 \[11\]
 
-Wikipedia contributors, “Survival analysis — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Hazard_rate>
+Wiktionary contributors, “Median survival time — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/median_survival_time>
 
 \[12\]
 
-Wiktionary contributors, “Function — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/function>
+Wikipedia contributors, “Failure rate — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Hazard_function>
 
 \[13\]
 
-A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. Available: <https://doi.org/10.1201/9781315182780>
+Wikipedia contributors, “Survival analysis — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Hazard_rate>
 
 \[14\]
 
-E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models*, 2nd ed. Springer, 2012. Available: <https://doi.org/10.1007/978-1-4614-1353-0>
+Wiktionary contributors, “Function — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/function>
 
 \[15\]
 
-D. G. Kleinbaum and M. Klein, *Survival analysis: A self-learning text*, 3rd ed. Springer, 2012. Available: <https://link.springer.com/book/10.1007/978-1-4419-6646-9>
+E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models*, 2nd ed. Springer, 2012. Available: <https://doi.org/10.1007/978-1-4614-1353-0>
 
 \[16\]
 
@@ -3416,7 +3417,7 @@ Back to top
 
 ## Footnotes
 
-[^1]: for example in Dobson and Barnett [\[13\]](#ref-dobson4e); Vittinghoff et al. [\[14\]](#ref-vittinghoff2e); Klein and Moeschberger [\[4\]](#ref-klein2003survival); Kleinbaum and Klein [\[15\]](#ref-kleinbaum2012survival); Wikipedia contributors [\[2\]](#ref-wikipedia_survival_analysis)
+[^1]: for example in Dobson and Barnett [\[4\]](#ref-dobson4e); Vittinghoff et al. [\[15\]](#ref-vittinghoff2e); Klein and Moeschberger [\[6\]](#ref-klein2003survival); Kleinbaum and Klein [\[5\]](#ref-kleinbaum2012survival); Wikipedia contributors [\[2\]](#ref-wikipedia_survival_analysis)
 
 [^2]: for example, in Rothman et al. [\[16\]](#ref-me4); Kalbfleisch and Prentice [\[17\]](#ref-kalbfleisch2011statistical); Wikipedia contributors [\[18\]](#ref-wikipedia_proportional_hazards)
 

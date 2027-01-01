@@ -16,7 +16,7 @@ What case-control and cross-sectional studies can estimate
 
 Published
 
-Last modified: 2027-01-01: 4:44:31 (UTC)
+Last modified: 2027-01-01: 6:03:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -768,7 +768,14 @@ The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) in the 
 >
 > David Rocke’s [Epi 204 lecture on 20 April 2021](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-20.mp4) covers this topic ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture7ConditionalLikelihood.pdf)) [\[9\]](#ref-rocke2021epi204).
 
-Investigators often choose [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) who resemble a particular case, for example in age or in the hospital that treated them. The analysis has to take that choice into account.
+Investigators can choose [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) who match a particular [case](https://morrison-lab.github.io/sds/categorical-tests.html#def-case), for example in age or in the hospital that treated them. If the matching variables are [confounders](../chapters/causal-inference.llms.md#def-confounder), comparing each case with its own controls removes their [confounding](../chapters/causal-inference.llms.md#def-confounding-obs) [\[8, pp. 171–172\]](#ref-vittinghoff2e).
+
+Whether matching helps depends on the matching variables:
+
+- **Strong confounders:** matching can make the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) more [precise](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) [\[8, p. 172\]](#ref-vittinghoff2e).
+- **Not confounders:** matching can make the estimates less precise, and the study loses each case for which no control matches [\[8, pp. 172–173\]](#ref-vittinghoff2e).
+
+The analysis has to take the matching into account. An ordinary [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) would need an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) for each matched case, and that is often too many [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) to estimate reliably [\[8, p. 172\]](#ref-vittinghoff2e).
 
 > **NOTE:**
 >

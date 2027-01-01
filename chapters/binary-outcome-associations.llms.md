@@ -16,7 +16,7 @@ Risks, odds, odds ratios, and the logit and expit functions
 
 Published
 
-Last modified: 2027-01-01: 4:44:31 (UTC)
+Last modified: 2027-01-01: 6:03:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2447,11 +2447,11 @@ The chapter on study designs shows why [sampling](../chapters/study-designs.llms
 
 #### Odds Ratios in Cross-Sectional Studies
 
-- If a cross-sectional study is a uniform probability sample of a population (which it rarely is), then we can estimate [prevalence](https://morrison-lab.github.io/sds/classification.html#def-prevalence) (sometimes called “prevalence risk” or just “risk”) using standard methods [\[15\]](#ref-LEEJAMES1994ORoR), and we can thus also estimate prevalence differences, [prevalence ratios](../chapters/study-designs.llms.md#def-prevalence-ratio), and prevalence [odds ratios](#def-OR) comparing sub-populations.
+- If a cross-sectional study is a uniform [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of a [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population), so that everyone has the same chance of being chosen, then we can estimate [prevalence](https://morrison-lab.github.io/sds/classification.html#def-prevalence) (sometimes called “prevalence risk” or just “risk”) using standard methods [\[15\]](#ref-LEEJAMES1994ORoR), and we can thus also estimate prevalence differences, [prevalence ratios](../chapters/study-designs.llms.md#def-prevalence-ratio), and prevalence [odds ratios](#def-OR) comparing sub-populations.
 
 - If the cross-sectional study is a stratified probability sample, then we can estimate prevalence, prevalence differences, prevalence ratios, and prevalence odds ratios using specialized methods for complex surveys [\[16\]](#ref-lumleyComplexSurveys2010).
 
-- If the study has sampling biases that we cannot adjust for with survey weights, such as in a convenience sample, then we cannot validly estimate [prevalence](https://morrison-lab.github.io/sds/classification.html#def-prevalence), prevalence differences, or [prevalence ratios](../chapters/study-designs.llms.md#def-prevalence-ratio). We can validly estimate the prevalence *[odds](#def-odds)* [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) if the chance of being sampled depends on the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) but not on the [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure), as in a [case-control study](#sec-CC-studies). Otherwise, [the sampling can change the odds ratio too](../chapters/study-designs.llms.md#exm-or-sampled).
+- If the study has sampling biases that we cannot adjust for with survey weights, such as in a convenience sample, then we cannot validly estimate [prevalence](https://morrison-lab.github.io/sds/classification.html#def-prevalence), prevalence differences, or [prevalence ratios](../chapters/study-designs.llms.md#def-prevalence-ratio). We can validly estimate the prevalence *[odds](#def-odds)* [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) if the chance of being [sampled](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) depends on only one of these variables: the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), as in a [case-control study](#sec-CC-studies), or the [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure). If that chance depends on both variables, [the sampling can change the odds ratio too](../chapters/study-designs.llms.md#exm-or-sampled).
 
 ## 1.4 The logit and expit functions
 

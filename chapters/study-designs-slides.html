@@ -1069,7 +1069,15 @@ Figure&nbsp;3: The <a href="../chapters/binary-outcome-associations.html#def-OR"
 </div>
 </div>
 </div>
-<p>Investigators often choose <a href="https://morrison-lab.github.io/sds/categorical-tests.html#def-control" class="cross-site-xref">controls</a> who resemble a particular case, for example in age or in the hospital that treated them. The analysis has to take that choice into account.</p>
+<p>Investigators can choose <a href="https://morrison-lab.github.io/sds/categorical-tests.html#def-control" class="cross-site-xref">controls</a> who match a particular <a href="https://morrison-lab.github.io/sds/categorical-tests.html#def-case" class="cross-site-xref">case</a>, for example in age or in the hospital that treated them. If the matching variables are <a href="../chapters/causal-inference.html#def-confounder">confounders</a>, <!-- check-forward-crossrefs: allow: points ahead to the page on causal inference --> comparing each case with its own controls removes their <a href="../chapters/causal-inference.html#def-confounding-obs">confounding</a> <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[8, <span class="nocase">pp.&nbsp;171–172</span>]</a></span>. <!-- check-forward-crossrefs: allow: points ahead to the page on causal inference --></p>
+<p>Whether matching helps depends on the matching variables:</p>
+<ul>
+<li>
+<strong>Strong confounders:</strong> matching can make the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> more <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-precision" class="cross-site-xref">precise</a> <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[8, <span class="nocase">p.&nbsp;172</span>]</a></span>.</li>
+<li>
+<strong>Not confounders:</strong> matching can make the estimates less precise, and the study loses each case for which no control matches <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[8, <span class="nocase">pp.&nbsp;172–173</span>]</a></span>.</li>
+</ul>
+<p>The analysis has to take the matching into account. An ordinary <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression model</a> <!-- check-forward-crossrefs: allow: points ahead to the page that defines the model --> would need an <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept" class="cross-site-xref">intercept term</a> for each matched case, and that is often too many <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameters</a> to estimate reliably <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[8, <span class="nocase">p.&nbsp;172</span>]</a></span>.</p>
 </section><section class="slide level2"><div id="def-matched-set" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5 (Matched set)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a group of people -->

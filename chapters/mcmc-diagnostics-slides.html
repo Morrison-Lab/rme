@@ -655,7 +655,7 @@ Figure&nbsp;2: The mean of each chain, with one <a href="https://morrison-lab.gi
 <span class="header-section-number">3</span> The importance of parameterization</h1>
 
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does --><p>Two ways to write the same model can give chains that move very differently <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[1, in Chapter 13, pp.&nbsp;299–302]</a></span>. A strong <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> between two <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameters</a> in the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior" class="cross-site-xref">posterior</a> slows a sampler down. Its candidates then mostly miss the narrow band that holds most of the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior" class="cross-site-xref">posterior probability</a>, as in the <a href="../chapters/mcmc.html#def-gibbs-sampler">Gibbs sampler</a> of <a href="../chapters/mcmc.html#exm-gibbs-bivariate-normal">Example: Gibbs sampling from a correlated Gaussian target</a> with correlation 0.99.</p>
-<p>Subtracting the mean of a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a>, called <em>centering</em>, often removes most of the correlation between its <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> and the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a>. It changes the interpretation of the intercept term. The slope and every <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> stay the same.</p>
+<p>Subtracting the mean of a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> is called <em>centering</em>. If the values of the covariate are far from 0 compared with their spread, then centering removes most of the correlation between its <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> and the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a>, as <a href="#/thm-centering-correlation" class="quarto-xref">Theorem&nbsp;1</a> shows. Centering changes the interpretation of the intercept term. The slope and every <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> stay the same.</p>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does --><div id="exm-centered-dose" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (Centering the dose repairs the beetle sampler)</strong></span> The model of <a href="#/exm-beetle-chains" class="quarto-xref">Example&nbsp;1</a> has another form, with the centered dose <span class="math inline">\(x_i - {\bar{x}}\)</span>:</p>
 <p><span id="eq-beetle-centered"><span class="math display">\[
@@ -704,6 +704,239 @@ Figure&nbsp;3: <a href="../chapters/mcmc.html#def-trace-plot">Trace plots</a> of
 </div>
 <p>Now both chains accept about 40% of the candidates, and they meet within 50 iterations. The <a href="#/def-psrf">potential scale reduction factor</a> of the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> falls from about 24 to 1.001.</p>
 </div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does --><div id="thm-centering-correlation" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 1 (Centering at the weighted mean makes the two estimated coefficients uncorrelated)</strong></span> Let a <a href="../chapters/Intro-to-GLMs.html#def-glm">generalized linear model</a> have one <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a>, with <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> <span class="math inline">\(\beta_0^* + \beta_1 \mathopen{}\left(x_i - c\right)\mathclose{}\)</span> for <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span>, where the center <span class="math inline">\(c\)</span> is a number that we choose. Let the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf" class="cross-site-xref">observed information matrix</a> of the two <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> <span class="math inline">\(\hat{\beta}_0^*\)</span> and <span class="math inline">\(\hat{\beta}_1\)</span> be</p>
+<p><span id="eq-centering-information"><span class="math display">\[
+\underbrace{\mathbf{J}}_{2 \times 2}
+= \sum_{i=1}^{n} w_i
+\begin{pmatrix}1 &amp; x_i - c \\ x_i - c &amp; {\mathopen{}\left(x_i - c\right)\mathclose{}}^{2}\end{pmatrix}
+\tag{4}\]</span></span></p>
+<p>where the weight <span class="math inline">\(w_i\)</span> is minus the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative" class="cross-site-xref">second derivative</a> <span class="math inline">\(\ell_i''\)</span> of the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> of observation <span class="math inline">\(i\)</span> with respect to its linear predictor, and every weight is positive. Let <span class="math inline">\({\bar{x}}_w\)</span> be the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average" class="cross-site-xref">weighted mean</a> of the covariate, and let <span class="math inline">\(v\)</span> be its weighted <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a>:</p>
+<p><span id="eq-centering-weighted-moments"><span class="math display">\[
+\begin{aligned}
+{\bar{x}}_w &amp;\stackrel{\text{def}}{=}\frac{\sum_{i=1}^{n} w_i x_i}{\sum_{i=1}^{n} w_i}
+\\
+v &amp;\stackrel{\text{def}}{=}\frac{\sum_{i=1}^{n} w_i {\mathopen{}\left(x_i - {\bar{x}}_w\right)\mathclose{}}^{2}}{\sum_{i=1}^{n} w_i}
+\end{aligned}
+\tag{5}\]</span></span></p>
+<p>If the covariate takes at least two values, then the <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> <span class="math inline">\(r\)</span> that the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x" class="cross-site-xref">covariance matrix</a> <span class="math inline">\({\mathopen{}\left(\mathbf{J}\right)\mathclose{}}^{-1}\)</span> gives for the two estimates is:</p>
+<p><span id="eq-centering-correlation"><span class="math display">\[
+r = \frac{c - {\bar{x}}_w}{\sqrt{{\mathopen{}\left(c - {\bar{x}}_w\right)\mathclose{}}^{2} + v}}
+\tag{6}\]</span></span></p>
+<p>This correlation is 0 if the center is the weighted mean.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><strong>The form of <span class="math inline">\(\mathbf{J}\)</span>:</strong> the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span> depends on the two <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> only through its <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a>. The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivatives</a> of that linear predictor with respect to <span class="math inline">\(\beta_0^*\)</span> and <span class="math inline">\(\beta_1\)</span> are 1 and <span class="math inline">\(x_i - c\)</span>, and its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative" class="cross-site-xref">second derivatives</a> are 0. So, by the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule" class="cross-site-xref">chain rule</a>, <a href="#/eq-centering-information" class="quarto-xref">Equation&nbsp;4</a> holds for every <a href="../chapters/Intro-to-GLMs.html#def-link-function">link function</a>.</p>
+<p>Let <span class="math inline">\(A \stackrel{\text{def}}{=}\sum_{i=1}^{n} w_i\)</span> be the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the weights. By <a href="#/eq-centering-weighted-moments" class="quarto-xref">Equation&nbsp;5</a>, <span class="math inline">\(\sum_{i=1}^{n} w_i x_i = A {\bar{x}}_w\)</span>, and <span class="math inline">\(\sum_{i=1}^{n} w_i {\mathopen{}\left(x_i - {\bar{x}}_w\right)\mathclose{}}^{2} = A v\)</span>.</p>
+<p><strong>The <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-off-diagonal-entry" class="cross-site-xref">off-diagonal entry</a> of <span class="math inline">\(\mathbf{J}\)</span>:</strong></p>
+<p><span id="eq-prf-centering-off-diagonal"><span class="math display">\[
+\begin{aligned}
+\sum_{i=1}^{n} w_i \mathopen{}\left(x_i - c\right)\mathclose{}
+&amp;= \sum_{i=1}^{n} w_i x_i - c \sum_{i=1}^{n} w_i
+&amp;&amp; \text{(split the sum)}
+\\
+&amp;= A {\bar{x}}_w - c A
+&amp;&amp; \text{(substitute the two sums)}
+\\
+&amp;= A \mathopen{}\left({\bar{x}}_w - c\right)\mathclose{}
+&amp;&amp; \text{(factor out } A \text{)}
+\end{aligned}
+\tag{7}\]</span></span></p>
+<p>With <span class="math inline">\(c = {\bar{x}}_w\)</span>, this calculation gives:</p>
+<p><span id="eq-prf-centering-deviations"><span class="math display">\[
+\sum_{i=1}^{n} w_i \mathopen{}\left(x_i - {\bar{x}}_w\right)\mathclose{} = 0
+\tag{8}\]</span></span></p>
+<p><strong>The lower-right entry of <span class="math inline">\(\mathbf{J}\)</span>:</strong> let <span class="math inline">\(d \stackrel{\text{def}}{=}{\bar{x}}_w - c\)</span>. Then <span class="math inline">\(x_i - c\)</span> equals <span class="math inline">\(\mathopen{}\left(x_i - {\bar{x}}_w\right)\mathclose{} + d\)</span>, and:</p>
+<p><span id="eq-prf-centering-lower-right"><span class="math display">\[
+\begin{aligned}
+\sum_{i=1}^{n} w_i {\mathopen{}\left(x_i - c\right)\mathclose{}}^{2}
+&amp;= \sum_{i=1}^{n} w_i {\mathopen{}\left(\mathopen{}\left(x_i - {\bar{x}}_w\right)\mathclose{} + d\right)\mathclose{}}^{2}
+\\
+&amp;\quad \text{(substitute)}
+\\
+&amp;= \sum_{i=1}^{n} w_i \mathopen{}\left[{\mathopen{}\left(x_i - {\bar{x}}_w\right)\mathclose{}}^{2} + 2 d \mathopen{}\left(x_i - {\bar{x}}_w\right)\mathclose{} + d^2\right]\mathclose{}
+\\
+&amp;\quad \text{(expand the square)}
+\\
+&amp;= \sum_{i=1}^{n} w_i {\mathopen{}\left(x_i - {\bar{x}}_w\right)\mathclose{}}^{2}
+\\
+&amp;\quad + 2 d \sum_{i=1}^{n} w_i \mathopen{}\left(x_i - {\bar{x}}_w\right)\mathclose{}
+\\
+&amp;\quad + d^2 \sum_{i=1}^{n} w_i
+\\
+&amp;\quad \text{(split the sum)}
+\\
+&amp;= A v + 2 d \cdot 0 + d^2 A
+\\
+&amp;\quad \text{(substitute the three sums)}
+\\
+&amp;= A \mathopen{}\left(v + d^2\right)\mathclose{}
+\\
+&amp;\quad \text{(factor out } A \text{)}
+\end{aligned}
+\tag{9}\]</span></span></p>
+<p><strong>The <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse" class="cross-site-xref">inverse</a>:</strong> the three entries are <span class="math inline">\(A\)</span>, <span class="math inline">\(A d\)</span>, and <span class="math inline">\(A \mathopen{}\left(v + d^2\right)\mathclose{}\)</span>, so the <a href="https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant" class="cross-site-xref">determinant</a> is</p>
+<p><span id="eq-prf-centering-determinant"><span class="math display">\[
+\begin{aligned}
+&amp;A \cdot A \mathopen{}\left(v + d^2\right)\mathclose{} - A d \cdot A d
+\\
+&amp;\quad = A^2 v + A^2 d^2 - A^2 d^2
+&amp;&amp; \text{(distribute)}
+\\
+&amp;\quad = A^2 v
+&amp;&amp; \text{(subtract the equal terms)}
+\end{aligned}
+\tag{10}\]</span></span></p>
+<p>It is positive, because the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> takes at least two values and every weight is positive. The inverse is:</p>
+<p><span id="eq-prf-centering-inverse"><span class="math display">\[
+\underbrace{{\mathopen{}\left(\mathbf{J}\right)\mathclose{}}^{-1}}_{2 \times 2}
+= \frac{1}{A^2 v}
+\begin{pmatrix}A \mathopen{}\left(v + d^2\right)\mathclose{} &amp; -A d \\ -A d &amp; A\end{pmatrix}
+\tag{11}\]</span></span></p>
+<p><strong>The <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a>:</strong></p>
+<p><span id="eq-prf-centering-correlation"><span class="math display">\[
+\begin{aligned}
+r
+&amp;= \frac{-A d / \mathopen{}\left(A^2 v\right)\mathclose{}}{\sqrt{\mathopen{}\left[A \mathopen{}\left(v + d^2\right)\mathclose{} / \mathopen{}\left(A^2 v\right)\mathclose{}\right]\mathclose{} \cdot \mathopen{}\left[A / \mathopen{}\left(A^2 v\right)\mathclose{}\right]\mathclose{}}}
+\\
+&amp;\quad \text{(covariance over the square root of the product of variances)}
+\\
+&amp;= \frac{-A d / \mathopen{}\left(A^2 v\right)\mathclose{}}{\sqrt{A^2 \mathopen{}\left(v + d^2\right)\mathclose{} / {\mathopen{}\left(A^2 v\right)\mathclose{}}^{2}}}
+\\
+&amp;\quad \text{(multiply the fractions)}
+\\
+&amp;= \frac{-A d / \mathopen{}\left(A^2 v\right)\mathclose{}}{\sqrt{A^2 \mathopen{}\left(v + d^2\right)\mathclose{}} / \mathopen{}\left(A^2 v\right)\mathclose{}}
+\\
+&amp;\quad \text{(take } A^2 v \text{ out of the square root)}
+\\
+&amp;= \frac{-A d}{\sqrt{A^2 \mathopen{}\left(v + d^2\right)\mathclose{}}}
+\\
+&amp;\quad \text{(multiply the top and bottom by } A^2 v \text{)}
+\\
+&amp;= \frac{-A d}{A \sqrt{v + d^2}}
+\\
+&amp;\quad \text{(} A &gt; 0 \text{)}
+\\
+&amp;= \frac{-d}{\sqrt{v + d^2}}
+\\
+&amp;\quad \text{(divide the top and bottom by } A \text{)}
+\\
+&amp;= \frac{c - {\bar{x}}_w}{\sqrt{{\mathopen{}\left(c - {\bar{x}}_w\right)\mathclose{}}^{2} + v}}
+\\
+&amp;\quad \text{(substitute } -d = c - {\bar{x}}_w \text{)}
+\end{aligned}
+\tag{12}\]</span></span></p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does --><div id="exm-centering-correlation" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (Three centers for the beetle dose give three correlations)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares three numbers, which the table gives -->
+<p><a href="#/tbl-centering-correlation" class="quarto-xref">Table&nbsp;1</a> compares three centers for the dose in the model of <a href="#/exm-centered-dose" class="quarto-xref">Example&nbsp;3</a>. The model is a <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression model</a> for groups of beetles. The weight of group <span class="math inline">\(i\)</span> in <a href="#/thm-centering-correlation" class="quarto-xref">Theorem&nbsp;1</a> is the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of its number of deaths, where <span class="math inline">\(n_i\)</span> is the number of beetles in the group and <span class="math inline">\(\hat{\pi}_i\)</span> is its estimated <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of death:</p>
+<p><span id="eq-centering-logistic-weight"><span class="math display">\[
+w_i = n_i \hat{\pi}_i \mathopen{}\left(1 - \hat{\pi}_i\right)\mathclose{}
+\tag{13}\]</span></span></p>
+<p>The table also gives the <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> in the draws of the model with the centered dose. A draw has an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a> <span class="math inline">\(\beta_0^*\)</span> and a <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> <span class="math inline">\(\beta_1\)</span> for the dose centered at its mean <span class="math inline">\({\bar{x}}\)</span>. Its <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> at dose <span class="math inline">\(x\)</span> can also be centered at <span class="math inline">\(c\)</span>:</p>
+<p><span id="eq-recentered-draw"><span class="math display">\[
+\begin{aligned}
+\beta_0^* + \beta_1 \mathopen{}\left(x- {\bar{x}}\right)\mathclose{}
+&amp;= \beta_0^* + \beta_1 \mathopen{}\left(\mathopen{}\left(c - {\bar{x}}\right)\mathclose{} + \mathopen{}\left(x- c\right)\mathclose{}\right)\mathclose{}
+\\ &amp;\quad \text{(add } c - c = 0 \text{ inside the parentheses)}
+\\
+&amp;= {{\color{teal}{\beta_0^* + \beta_1 \mathopen{}\left(c - {\bar{x}}\right)\mathclose{}}}} + \beta_1 \mathopen{}\left(x- c\right)\mathclose{}
+\\ &amp;\quad \text{(distribute } \beta_1 \text{)}
+\end{aligned}
+\tag{14}\]</span></span></p>
+<p>So the draw has the same slope at the center <span class="math inline">\(c\)</span>, and its intercept term there is <span class="math inline">\({{\color{teal}{\beta_0^* + \beta_1 \mathopen{}\left(c - {\bar{x}}\right)\mathclose{}}}}\)</span>.</p>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="co"># Uses `beetle` and `mean_dose`, made in _code-beetle-chains.qmd, and</span></span>
+<span id="cb8-2"><a aria-label="2"></a><span class="co"># `kept_draws`, made in _exm-psrf.qmd.</span></span>
+<span id="cb8-3"><a aria-label="3"></a><span class="co"># nolint start: object_usage_linter.</span></span>
+<span id="cb8-4"><a aria-label="4"></a>dose_fit <span class="ot">&lt;-</span> beetle <span class="sc">|&gt;</span></span>
+<span id="cb8-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">death_proportion =</span> died <span class="sc">/</span> exposed) <span class="sc">|&gt;</span></span>
+<span id="cb8-6"><a aria-label="6"></a>  <span class="fu">glm</span>(</span>
+<span id="cb8-7"><a aria-label="7"></a>    <span class="at">formula =</span> death_proportion <span class="sc">~</span> dose,</span>
+<span id="cb8-8"><a aria-label="8"></a>    <span class="at">family =</span> <span class="st">"binomial"</span>,</span>
+<span id="cb8-9"><a aria-label="9"></a>    <span class="at">weights =</span> exposed</span>
+<span id="cb8-10"><a aria-label="10"></a>  )</span>
+<span id="cb8-11"><a aria-label="11"></a><span class="fu">stopifnot</span>(<span class="st">"the fit converged"</span> <span class="ot">=</span> dose_fit<span class="sc">$</span>converged)</span>
+<span id="cb8-12"><a aria-label="12"></a>dose_weights <span class="ot">&lt;-</span> <span class="fu">weights</span>(dose_fit, <span class="at">type =</span> <span class="st">"working"</span>)</span>
+<span id="cb8-13"><a aria-label="13"></a>weighted_mean <span class="ot">&lt;-</span> <span class="fu">weighted.mean</span>(beetle<span class="sc">$</span>dose, dose_weights)</span>
+<span id="cb8-14"><a aria-label="14"></a>squared_deviations <span class="ot">&lt;-</span> (beetle<span class="sc">$</span>dose <span class="sc">-</span> weighted_mean)<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb8-15"><a aria-label="15"></a>weighted_variance <span class="ot">&lt;-</span> <span class="fu">weighted.mean</span>(squared_deviations, dose_weights)</span>
+<span id="cb8-16"><a aria-label="16"></a>centered_draws <span class="ot">&lt;-</span> kept_draws <span class="sc">|&gt;</span></span>
+<span id="cb8-17"><a aria-label="17"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(version <span class="sc">==</span> <span class="st">"Logit, centered dose"</span>)</span>
+<span id="cb8-18"><a aria-label="18"></a>posterior_correlation <span class="ot">&lt;-</span> <span class="cf">function</span>(center) {</span>
+<span id="cb8-19"><a aria-label="19"></a>  moved <span class="ot">&lt;-</span> centered_draws<span class="sc">$</span>intercept <span class="sc">+</span></span>
+<span id="cb8-20"><a aria-label="20"></a>    centered_draws<span class="sc">$</span>slope <span class="sc">*</span> (center <span class="sc">-</span> mean_dose)</span>
+<span id="cb8-21"><a aria-label="21"></a>  <span class="fu">cor</span>(moved, centered_draws<span class="sc">$</span>slope)</span>
+<span id="cb8-22"><a aria-label="22"></a>}</span>
+<span id="cb8-23"><a aria-label="23"></a><span class="co"># nolint end</span></span>
+<span id="cb8-24"><a aria-label="24"></a>centering_table <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb8-25"><a aria-label="25"></a>  <span class="sc">~</span>center, <span class="sc">~</span>value,</span>
+<span id="cb8-26"><a aria-label="26"></a>  <span class="st">"0 (raw dose)"</span>, <span class="dv">0</span>,</span>
+<span id="cb8-27"><a aria-label="27"></a>  <span class="st">"Mean dose"</span>, mean_dose,</span>
+<span id="cb8-28"><a aria-label="28"></a>  <span class="st">"Weighted mean dose"</span>, weighted_mean</span>
+<span id="cb8-29"><a aria-label="29"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb8-30"><a aria-label="30"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb8-31"><a aria-label="31"></a>    <span class="at">gap =</span> value <span class="sc">-</span> weighted_mean,</span>
+<span id="cb8-32"><a aria-label="32"></a>    <span class="at">theorem =</span> gap <span class="sc">/</span> <span class="fu">sqrt</span>(gap<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> weighted_variance),</span>
+<span id="cb8-33"><a aria-label="33"></a>    <span class="at">posterior =</span> purrr<span class="sc">::</span><span class="fu">map_dbl</span>(value, posterior_correlation)</span>
+<span id="cb8-34"><a aria-label="34"></a>  )</span>
+<span id="cb8-35"><a aria-label="35"></a>centering_table <span class="sc">|&gt;</span></span>
+<span id="cb8-36"><a aria-label="36"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(</span>
+<span id="cb8-37"><a aria-label="37"></a>    <span class="at">Center =</span> center,</span>
+<span id="cb8-38"><a aria-label="38"></a>    <span class="at">Value =</span> value,</span>
+<span id="cb8-39"><a aria-label="39"></a>    <span class="at">Theorem =</span> theorem,</span>
+<span id="cb8-40"><a aria-label="40"></a>    <span class="at">Posterior =</span> posterior</span>
+<span id="cb8-41"><a aria-label="41"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb8-42"><a aria-label="42"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="tbl-centering-correlation" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-centering-correlation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: The <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> between the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a> and the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a>, from <a href="#/thm-centering-correlation" class="quarto-xref">Theorem&nbsp;1</a> and from the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior" class="cross-site-xref">posterior</a> draws.
+</figcaption><div aria-describedby="tbl-centering-correlation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">Center</th>
+<th style="text-align: right;">Value</th>
+<th style="text-align: right;">Theorem</th>
+<th style="text-align: right;">Posterior</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">0 (raw dose)</td>
+<td style="text-align: right;">0.0000</td>
+<td style="text-align: right;">-0.9997</td>
+<td style="text-align: right;">-0.9997</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mean dose</td>
+<td style="text-align: right;">1.7934</td>
+<td style="text-align: right;">0.3166</td>
+<td style="text-align: right;">0.3170</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Weighted mean dose</td>
+<td style="text-align: right;">1.7784</td>
+<td style="text-align: right;">0.0000</td>
+<td style="text-align: right;">-0.0019</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p>With the raw dose, the correlation is almost <span class="math inline">\(-1\)</span>, because the doses are far from 0 compared with their spread. Centering at the mean dose leaves a correlation of about 0.32, and centering at the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average" class="cross-site-xref">weighted mean</a> leaves none, by <a href="#/thm-centering-correlation" class="quarto-xref">Theorem&nbsp;1</a>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does --><p>How much <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> remains after centering at the ordinary <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">mean</a> depends on the model:</p>
+<ul>
+<li>
+<strong><a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression" class="cross-site-xref">Linear regression</a>:</strong> the correlation is 0. Every weight is 1 divided by the <a href="https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance" class="cross-site-xref">residual variance</a>, by <a href="../chapters/linear-models-inference.html#thm-lm-fisher-info">the formula for the Fisher information</a>. Equal weights make the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average" class="cross-site-xref">weighted mean</a> in <a href="#/thm-centering-correlation" class="quarto-xref">Theorem&nbsp;1</a> the ordinary mean.</li>
+<li>
+<strong><a href="../chapters/logistic-regression.html#def-logistic-regression">Logistic regression</a>:</strong> some correlation can remain, as in <a href="#/exm-centering-correlation" class="quarto-xref">Example&nbsp;4</a>, because the weights can be unequal.</li>
+</ul>
+<p>In large <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">samples</a>, the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior" class="cross-site-xref">posterior</a> is close to a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian distribution</a> whose <a href="https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x" class="cross-site-xref">covariance matrix</a> is the <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse" class="cross-site-xref">inverse</a> of an <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf" class="cross-site-xref">observed information matrix</a> <span class="citation" data-cites="gelman2013bda"><a href="#/references" role="doc-biblioref" onclick="">[4, <span class="nocase">pp.&nbsp;83–84</span>]</a></span>. The correlation in the draws is then close to the one in <a href="#/thm-centering-correlation" class="quarto-xref">Theorem&nbsp;1</a>.</p>
 </section></section><section><section id="sec-mcmc-vs-mle" class="title-slide slide level1 center" data-number="4"><h1>
 <span class="header-section-number">4</span> Comparing MCMC estimates to maximum likelihood</h1>
 
@@ -713,53 +946,53 @@ Figure&nbsp;3: <a href="../chapters/mcmc.html#def-trace-plot">Trace plots</a> of
 <li>a chain that has not <a href="../chapters/mcmc.html#def-mcmc">converged</a>,</li>
 <li>a mistake in the code.</li>
 </ul></section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does --><div id="exm-mcmc-vs-mle" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Posterior and maximum likelihood estimates for the beetle data)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 5 (Posterior and maximum likelihood estimates for the beetle data)</strong></span> &nbsp;</p>
 <!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
 <p><a href="#/fig-mcmc-vs-mle" class="quarto-xref">Figure&nbsp;4</a> compares the draws of the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> in <a href="#/exm-centered-dose" class="quarto-xref">Example&nbsp;3</a> with the fit of <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> to the same model.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="co"># Uses `beetle` and `mean_dose`, made in _code-beetle-chains.qmd, and</span></span>
-<span id="cb8-2"><a aria-label="2"></a><span class="co"># `kept_draws`, made in _exm-psrf.qmd.</span></span>
-<span id="cb8-3"><a aria-label="3"></a><span class="co"># nolint start: object_usage_linter.</span></span>
-<span id="cb8-4"><a aria-label="4"></a>centred_beetle <span class="ot">&lt;-</span> beetle <span class="sc">|&gt;</span></span>
-<span id="cb8-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb8-6"><a aria-label="6"></a>    <span class="at">death_proportion =</span> died <span class="sc">/</span> exposed,</span>
-<span id="cb8-7"><a aria-label="7"></a>    <span class="at">centred_dose =</span> dose <span class="sc">-</span> mean_dose</span>
-<span id="cb8-8"><a aria-label="8"></a>  )</span>
-<span id="cb8-9"><a aria-label="9"></a>beetle_fit <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">glm</span>(</span>
-<span id="cb8-10"><a aria-label="10"></a>  <span class="at">formula =</span> death_proportion <span class="sc">~</span> centred_dose,</span>
-<span id="cb8-11"><a aria-label="11"></a>  <span class="at">family =</span> <span class="st">"binomial"</span>,</span>
-<span id="cb8-12"><a aria-label="12"></a>  <span class="at">weights =</span> exposed,</span>
-<span id="cb8-13"><a aria-label="13"></a>  <span class="at">data =</span> centred_beetle</span>
-<span id="cb8-14"><a aria-label="14"></a>)</span>
-<span id="cb8-15"><a aria-label="15"></a><span class="fu">stopifnot</span>(beetle_fit<span class="sc">$</span>converged)</span>
-<span id="cb8-16"><a aria-label="16"></a>fit_summary <span class="ot">&lt;-</span> <span class="fu">summary</span>(beetle_fit)</span>
-<span id="cb8-17"><a aria-label="17"></a>slope_estimate <span class="ot">&lt;-</span> fit_summary<span class="sc">$</span>coefficients[<span class="st">"centred_dose"</span>, <span class="st">"Estimate"</span>]</span>
-<span id="cb8-18"><a aria-label="18"></a>slope_se <span class="ot">&lt;-</span> fit_summary<span class="sc">$</span>coefficients[<span class="st">"centred_dose"</span>, <span class="st">"Std. Error"</span>]</span>
-<span id="cb8-19"><a aria-label="19"></a>centred_kept <span class="ot">&lt;-</span> kept_draws <span class="sc">|&gt;</span></span>
-<span id="cb8-20"><a aria-label="20"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(version <span class="sc">==</span> <span class="st">"Logit, centered dose"</span>)</span>
-<span id="cb8-21"><a aria-label="21"></a><span class="co"># nolint end</span></span>
-<span id="cb8-22"><a aria-label="22"></a>density_label <span class="ot">&lt;-</span> <span class="st">"Density"</span></span>
-<span id="cb8-23"><a aria-label="23"></a>curve_settings <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb8-24"><a aria-label="24"></a>  <span class="at">mean =</span> slope_estimate,</span>
-<span id="cb8-25"><a aria-label="25"></a>  <span class="at">sd =</span> slope_se</span>
-<span id="cb8-26"><a aria-label="26"></a>)</span>
-<span id="cb8-27"><a aria-label="27"></a>centred_kept <span class="sc">|&gt;</span></span>
-<span id="cb8-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb8-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> slope) <span class="sc">+</span></span>
-<span id="cb8-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_histogram</span>(</span>
-<span id="cb8-31"><a aria-label="31"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> ggplot2<span class="sc">::</span><span class="fu">after_stat</span>(density)),</span>
-<span id="cb8-32"><a aria-label="32"></a>    <span class="at">bins =</span> <span class="dv">40</span>,</span>
-<span id="cb8-33"><a aria-label="33"></a>    <span class="at">fill =</span> <span class="st">"grey80"</span>,</span>
-<span id="cb8-34"><a aria-label="34"></a>    <span class="at">colour =</span> <span class="st">"white"</span></span>
-<span id="cb8-35"><a aria-label="35"></a>  ) <span class="sc">+</span></span>
-<span id="cb8-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">stat_function</span>(</span>
-<span id="cb8-37"><a aria-label="37"></a>    <span class="at">fun =</span> stats<span class="sc">::</span>dnorm,</span>
-<span id="cb8-38"><a aria-label="38"></a>    <span class="at">args =</span> curve_settings,</span>
-<span id="cb8-39"><a aria-label="39"></a>    <span class="at">colour =</span> <span class="st">"#0072B2"</span></span>
-<span id="cb8-40"><a aria-label="40"></a>  ) <span class="sc">+</span></span>
-<span id="cb8-41"><a aria-label="41"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb8-42"><a aria-label="42"></a>    <span class="at">x =</span> slope_label,</span>
-<span id="cb8-43"><a aria-label="43"></a>    <span class="at">y =</span> density_label</span>
-<span id="cb8-44"><a aria-label="44"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="co"># Uses `beetle` and `mean_dose`, made in _code-beetle-chains.qmd, and</span></span>
+<span id="cb9-2"><a aria-label="2"></a><span class="co"># `kept_draws`, made in _exm-psrf.qmd.</span></span>
+<span id="cb9-3"><a aria-label="3"></a><span class="co"># nolint start: object_usage_linter.</span></span>
+<span id="cb9-4"><a aria-label="4"></a>centred_beetle <span class="ot">&lt;-</span> beetle <span class="sc">|&gt;</span></span>
+<span id="cb9-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb9-6"><a aria-label="6"></a>    <span class="at">death_proportion =</span> died <span class="sc">/</span> exposed,</span>
+<span id="cb9-7"><a aria-label="7"></a>    <span class="at">centred_dose =</span> dose <span class="sc">-</span> mean_dose</span>
+<span id="cb9-8"><a aria-label="8"></a>  )</span>
+<span id="cb9-9"><a aria-label="9"></a>beetle_fit <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">glm</span>(</span>
+<span id="cb9-10"><a aria-label="10"></a>  <span class="at">formula =</span> death_proportion <span class="sc">~</span> centred_dose,</span>
+<span id="cb9-11"><a aria-label="11"></a>  <span class="at">family =</span> <span class="st">"binomial"</span>,</span>
+<span id="cb9-12"><a aria-label="12"></a>  <span class="at">weights =</span> exposed,</span>
+<span id="cb9-13"><a aria-label="13"></a>  <span class="at">data =</span> centred_beetle</span>
+<span id="cb9-14"><a aria-label="14"></a>)</span>
+<span id="cb9-15"><a aria-label="15"></a><span class="fu">stopifnot</span>(beetle_fit<span class="sc">$</span>converged)</span>
+<span id="cb9-16"><a aria-label="16"></a>fit_summary <span class="ot">&lt;-</span> <span class="fu">summary</span>(beetle_fit)</span>
+<span id="cb9-17"><a aria-label="17"></a>slope_estimate <span class="ot">&lt;-</span> fit_summary<span class="sc">$</span>coefficients[<span class="st">"centred_dose"</span>, <span class="st">"Estimate"</span>]</span>
+<span id="cb9-18"><a aria-label="18"></a>slope_se <span class="ot">&lt;-</span> fit_summary<span class="sc">$</span>coefficients[<span class="st">"centred_dose"</span>, <span class="st">"Std. Error"</span>]</span>
+<span id="cb9-19"><a aria-label="19"></a>centred_kept <span class="ot">&lt;-</span> kept_draws <span class="sc">|&gt;</span></span>
+<span id="cb9-20"><a aria-label="20"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(version <span class="sc">==</span> <span class="st">"Logit, centered dose"</span>)</span>
+<span id="cb9-21"><a aria-label="21"></a><span class="co"># nolint end</span></span>
+<span id="cb9-22"><a aria-label="22"></a>density_label <span class="ot">&lt;-</span> <span class="st">"Density"</span></span>
+<span id="cb9-23"><a aria-label="23"></a>curve_settings <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb9-24"><a aria-label="24"></a>  <span class="at">mean =</span> slope_estimate,</span>
+<span id="cb9-25"><a aria-label="25"></a>  <span class="at">sd =</span> slope_se</span>
+<span id="cb9-26"><a aria-label="26"></a>)</span>
+<span id="cb9-27"><a aria-label="27"></a>centred_kept <span class="sc">|&gt;</span></span>
+<span id="cb9-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb9-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> slope) <span class="sc">+</span></span>
+<span id="cb9-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_histogram</span>(</span>
+<span id="cb9-31"><a aria-label="31"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> ggplot2<span class="sc">::</span><span class="fu">after_stat</span>(density)),</span>
+<span id="cb9-32"><a aria-label="32"></a>    <span class="at">bins =</span> <span class="dv">40</span>,</span>
+<span id="cb9-33"><a aria-label="33"></a>    <span class="at">fill =</span> <span class="st">"grey80"</span>,</span>
+<span id="cb9-34"><a aria-label="34"></a>    <span class="at">colour =</span> <span class="st">"white"</span></span>
+<span id="cb9-35"><a aria-label="35"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">stat_function</span>(</span>
+<span id="cb9-37"><a aria-label="37"></a>    <span class="at">fun =</span> stats<span class="sc">::</span>dnorm,</span>
+<span id="cb9-38"><a aria-label="38"></a>    <span class="at">args =</span> curve_settings,</span>
+<span id="cb9-39"><a aria-label="39"></a>    <span class="at">colour =</span> <span class="st">"#0072B2"</span></span>
+<span id="cb9-40"><a aria-label="40"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-41"><a aria-label="41"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb9-42"><a aria-label="42"></a>    <span class="at">x =</span> slope_label,</span>
+<span id="cb9-43"><a aria-label="43"></a>    <span class="at">y =</span> density_label</span>
+<span id="cb9-44"><a aria-label="44"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-mcmc-vs-mle" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-mcmc-vs-mle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: A <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram" class="cross-site-xref">histogram</a> of the draws of the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a>. It has 40 bars, rather than the default 30, so that each bar is narrow compared with the peak. The curve is the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian density</a> centered at the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimate</a>, with the <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> as its <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a>.
@@ -789,48 +1022,48 @@ Figure&nbsp;4: A <a href="https://morrison-lab.github.io/sds/exploratory-descrip
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does --><div id="def-bayes-deviance" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Bayesian deviance)</strong></span> &nbsp;</p>
 <!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
-<p>The <strong>Bayesian deviance</strong> of a value <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\)</span> of the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameters</a> is <span class="math inline">\(-2\)</span> times its <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> for the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> <span class="citation" data-cites="spiegelhalter2002bayesian"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>:</p>
+<p>The <strong>Bayesian deviance</strong> of a value <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\)</span> of the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameters</a> is <span class="math inline">\(-2\)</span> times its <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> for the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> <span class="citation" data-cites="spiegelhalter2002bayesian"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>:</p>
 <p><span id="eq-bayes-deviance"><span class="math display">\[
 {\operatorname{dev}_{\mathrm{DIC}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\right)\mathclose{}} \stackrel{\text{def}}{=}-2 {\operatorname{log}\mathopen{}\left\{\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})\right\}\mathclose{}}.
-\tag{4}\]</span></span></p>
+\tag{15}\]</span></span></p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does --><div id="exm-bayes-deviance" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (Bayesian deviance of the beetle model)</strong></span> <a href="#/fig-bayes-deviance" class="quarto-xref">Figure&nbsp;5</a> shows the <a href="#/def-bayes-deviance">Bayesian deviance</a> of the <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic model</a> of <a href="#/exm-centered-dose" class="quarto-xref">Example&nbsp;3</a> against its <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a>. The <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a> is held at its <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimate</a>.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="co"># Uses `centred_beetle` and `beetle_fit`, made in _exm-mcmc-vs-mle.qmd.</span></span>
-<span id="cb9-2"><a aria-label="2"></a>deviance_label <span class="ot">&lt;-</span> <span class="st">"Bayesian deviance"</span></span>
-<span id="cb9-3"><a aria-label="3"></a><span class="co"># nolint start: object_usage_linter.</span></span>
-<span id="cb9-4"><a aria-label="4"></a>fitted_intercept <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">coef</span>(beetle_fit)[[<span class="st">"(Intercept)"</span>]]</span>
-<span id="cb9-5"><a aria-label="5"></a>slope_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">24</span>, <span class="dv">46</span>, <span class="at">by =</span> <span class="fl">0.1</span>)</span>
-<span id="cb9-6"><a aria-label="6"></a>deviance_curve <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
-<span id="cb9-7"><a aria-label="7"></a>  <span class="at">slope =</span> slope_grid,</span>
-<span id="cb9-8"><a aria-label="8"></a>  centred_beetle</span>
-<span id="cb9-9"><a aria-label="9"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb9-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb9-11"><a aria-label="11"></a>    <span class="at">probability =</span> stats<span class="sc">::</span><span class="fu">plogis</span>(fitted_intercept <span class="sc">+</span> slope <span class="sc">*</span> centred_dose),</span>
-<span id="cb9-12"><a aria-label="12"></a>    <span class="at">log_mass =</span> stats<span class="sc">::</span><span class="fu">dbinom</span>(</span>
-<span id="cb9-13"><a aria-label="13"></a>      <span class="at">x =</span> died,</span>
-<span id="cb9-14"><a aria-label="14"></a>      <span class="at">size =</span> exposed,</span>
-<span id="cb9-15"><a aria-label="15"></a>      <span class="at">prob =</span> probability,</span>
-<span id="cb9-16"><a aria-label="16"></a>      <span class="at">log =</span> <span class="cn">TRUE</span></span>
-<span id="cb9-17"><a aria-label="17"></a>    )</span>
-<span id="cb9-18"><a aria-label="18"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb9-19"><a aria-label="19"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
-<span id="cb9-20"><a aria-label="20"></a>    <span class="at">deviance =</span> <span class="sc">-</span><span class="dv">2</span> <span class="sc">*</span> <span class="fu">sum</span>(log_mass),</span>
-<span id="cb9-21"><a aria-label="21"></a>    <span class="at">.by =</span> slope</span>
-<span id="cb9-22"><a aria-label="22"></a>  )</span>
-<span id="cb9-23"><a aria-label="23"></a>deviance_plot <span class="ot">&lt;-</span> deviance_curve <span class="sc">|&gt;</span></span>
-<span id="cb9-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb9-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb9-26"><a aria-label="26"></a>    <span class="at">x =</span> slope,</span>
-<span id="cb9-27"><a aria-label="27"></a>    <span class="at">y =</span> deviance</span>
-<span id="cb9-28"><a aria-label="28"></a>  ) <span class="sc">+</span></span>
-<span id="cb9-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb9-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb9-31"><a aria-label="31"></a>    <span class="at">x =</span> slope_label,</span>
-<span id="cb9-32"><a aria-label="32"></a>    <span class="at">y =</span> deviance_label</span>
-<span id="cb9-33"><a aria-label="33"></a>  )</span>
-<span id="cb9-34"><a aria-label="34"></a><span class="co"># nolint end</span></span>
-<span id="cb9-35"><a aria-label="35"></a>deviance_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span class="theorem-title"><strong>Example 6 (Bayesian deviance of the beetle model)</strong></span> <a href="#/fig-bayes-deviance" class="quarto-xref">Figure&nbsp;5</a> shows the <a href="#/def-bayes-deviance">Bayesian deviance</a> of the <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic model</a> of <a href="#/exm-centered-dose" class="quarto-xref">Example&nbsp;3</a> against its <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a>. The <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a> is held at its <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimate</a>.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="co"># Uses `centred_beetle` and `beetle_fit`, made in _exm-mcmc-vs-mle.qmd.</span></span>
+<span id="cb10-2"><a aria-label="2"></a>deviance_label <span class="ot">&lt;-</span> <span class="st">"Bayesian deviance"</span></span>
+<span id="cb10-3"><a aria-label="3"></a><span class="co"># nolint start: object_usage_linter.</span></span>
+<span id="cb10-4"><a aria-label="4"></a>fitted_intercept <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">coef</span>(beetle_fit)[[<span class="st">"(Intercept)"</span>]]</span>
+<span id="cb10-5"><a aria-label="5"></a>slope_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">24</span>, <span class="dv">46</span>, <span class="at">by =</span> <span class="fl">0.1</span>)</span>
+<span id="cb10-6"><a aria-label="6"></a>deviance_curve <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
+<span id="cb10-7"><a aria-label="7"></a>  <span class="at">slope =</span> slope_grid,</span>
+<span id="cb10-8"><a aria-label="8"></a>  centred_beetle</span>
+<span id="cb10-9"><a aria-label="9"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb10-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb10-11"><a aria-label="11"></a>    <span class="at">probability =</span> stats<span class="sc">::</span><span class="fu">plogis</span>(fitted_intercept <span class="sc">+</span> slope <span class="sc">*</span> centred_dose),</span>
+<span id="cb10-12"><a aria-label="12"></a>    <span class="at">log_mass =</span> stats<span class="sc">::</span><span class="fu">dbinom</span>(</span>
+<span id="cb10-13"><a aria-label="13"></a>      <span class="at">x =</span> died,</span>
+<span id="cb10-14"><a aria-label="14"></a>      <span class="at">size =</span> exposed,</span>
+<span id="cb10-15"><a aria-label="15"></a>      <span class="at">prob =</span> probability,</span>
+<span id="cb10-16"><a aria-label="16"></a>      <span class="at">log =</span> <span class="cn">TRUE</span></span>
+<span id="cb10-17"><a aria-label="17"></a>    )</span>
+<span id="cb10-18"><a aria-label="18"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb10-19"><a aria-label="19"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb10-20"><a aria-label="20"></a>    <span class="at">deviance =</span> <span class="sc">-</span><span class="dv">2</span> <span class="sc">*</span> <span class="fu">sum</span>(log_mass),</span>
+<span id="cb10-21"><a aria-label="21"></a>    <span class="at">.by =</span> slope</span>
+<span id="cb10-22"><a aria-label="22"></a>  )</span>
+<span id="cb10-23"><a aria-label="23"></a>deviance_plot <span class="ot">&lt;-</span> deviance_curve <span class="sc">|&gt;</span></span>
+<span id="cb10-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb10-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb10-26"><a aria-label="26"></a>    <span class="at">x =</span> slope,</span>
+<span id="cb10-27"><a aria-label="27"></a>    <span class="at">y =</span> deviance</span>
+<span id="cb10-28"><a aria-label="28"></a>  ) <span class="sc">+</span></span>
+<span id="cb10-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb10-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb10-31"><a aria-label="31"></a>    <span class="at">x =</span> slope_label,</span>
+<span id="cb10-32"><a aria-label="32"></a>    <span class="at">y =</span> deviance_label</span>
+<span id="cb10-33"><a aria-label="33"></a>  )</span>
+<span id="cb10-34"><a aria-label="34"></a><span class="co"># nolint end</span></span>
+<span id="cb10-35"><a aria-label="35"></a>deviance_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-bayes-deviance" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-bayes-deviance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5: The <a href="#/def-bayes-deviance">Bayesian deviance</a> of the <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic model</a> as the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> changes.
@@ -859,71 +1092,71 @@ Figure&nbsp;5: The <a href="#/def-bayes-deviance">Bayesian deviance</a> of the <
 <p>The <strong>posterior mean deviance</strong> <span class="math inline">\(\overline{\operatorname{dev}_{\mathrm{DIC}}}\)</span> is the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior" class="cross-site-xref">posterior</a> <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> of the <a href="#/def-bayes-deviance">Bayesian deviance</a> <span class="math inline">\({\operatorname{dev}_{\mathrm{DIC}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\right)\mathclose{}}\)</span>:</p>
 <p><span id="eq-mean-bayes-deviance"><span class="math display">\[
 \overline{\operatorname{dev}_{\mathrm{DIC}}}\stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[{\operatorname{dev}_{\mathrm{DIC}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\right)\mathclose{}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right]\mathclose{}}}.
-\tag{5}\]</span></span></p>
+\tag{16}\]</span></span></p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does --><div id="exm-mean-bayes-deviance" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Posterior mean deviance of the beetle model)</strong></span> The <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean" class="cross-site-xref">mean</a> <a href="#/def-bayes-deviance">deviance</a> of the kept draws is the <a href="../chapters/mcmc.html#def-monte-carlo-estimate">Monte Carlo estimate</a> of the <a href="#/def-mean-bayes-deviance">posterior mean deviance</a>. <a href="#/fig-mean-bayes-deviance" class="quarto-xref">Figure&nbsp;6</a> shows it for the <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic model</a> of <a href="#/exm-centered-dose" class="quarto-xref">Example&nbsp;3</a>.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="co"># Uses `centred_kept`, made in _exm-mcmc-vs-mle.qmd, `centred_beetle` and</span></span>
-<span id="cb10-2"><a aria-label="2"></a><span class="co"># `deviance_label`.</span></span>
-<span id="cb10-3"><a aria-label="3"></a>count_label <span class="ot">&lt;-</span> <span class="st">"Number of draws"</span></span>
-<span id="cb10-4"><a aria-label="4"></a><span class="co"># nolint start: object_usage_linter.</span></span>
-<span id="cb10-5"><a aria-label="5"></a>deviance_summary <span class="ot">&lt;-</span> kept_draws <span class="sc">|&gt;</span></span>
-<span id="cb10-6"><a aria-label="6"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(version <span class="sc">!=</span> <span class="st">"Logit, raw dose"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb10-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
-<span id="cb10-8"><a aria-label="8"></a>    <span class="at">mean_deviance =</span> <span class="fu">mean</span>(deviance),</span>
-<span id="cb10-9"><a aria-label="9"></a>    <span class="at">mean_intercept =</span> <span class="fu">mean</span>(intercept),</span>
-<span id="cb10-10"><a aria-label="10"></a>    <span class="at">mean_slope =</span> <span class="fu">mean</span>(slope),</span>
-<span id="cb10-11"><a aria-label="11"></a>    <span class="at">.by =</span> version</span>
-<span id="cb10-12"><a aria-label="12"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb10-13"><a aria-label="13"></a>  dplyr<span class="sc">::</span><span class="fu">left_join</span>(</span>
-<span id="cb10-14"><a aria-label="14"></a>    <span class="at">y =</span> model_runs,</span>
-<span id="cb10-15"><a aria-label="15"></a>    <span class="at">by =</span> <span class="st">"version"</span>,</span>
-<span id="cb10-16"><a aria-label="16"></a>    <span class="at">relationship =</span> <span class="st">"one-to-one"</span></span>
-<span id="cb10-17"><a aria-label="17"></a>  )</span>
-<span id="cb10-18"><a aria-label="18"></a>deviance_at_mean <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
-<span id="cb10-19"><a aria-label="19"></a>  deviance_summary,</span>
-<span id="cb10-20"><a aria-label="20"></a>  centred_beetle</span>
-<span id="cb10-21"><a aria-label="21"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb10-22"><a aria-label="22"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb10-23"><a aria-label="23"></a>    <span class="at">linear_predictor =</span> mean_intercept <span class="sc">+</span> mean_slope <span class="sc">*</span> centred_dose,</span>
-<span id="cb10-24"><a aria-label="24"></a>    <span class="at">probability =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(</span>
-<span id="cb10-25"><a aria-label="25"></a>      <span class="at">condition =</span> link <span class="sc">==</span> <span class="st">"logit"</span>,</span>
-<span id="cb10-26"><a aria-label="26"></a>      <span class="at">true =</span> stats<span class="sc">::</span><span class="fu">plogis</span>(linear_predictor),</span>
-<span id="cb10-27"><a aria-label="27"></a>      <span class="at">false =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fu">exp</span>(linear_predictor))</span>
-<span id="cb10-28"><a aria-label="28"></a>    ),</span>
-<span id="cb10-29"><a aria-label="29"></a>    <span class="at">log_mass =</span> stats<span class="sc">::</span><span class="fu">dbinom</span>(</span>
-<span id="cb10-30"><a aria-label="30"></a>      <span class="at">x =</span> died,</span>
-<span id="cb10-31"><a aria-label="31"></a>      <span class="at">size =</span> exposed,</span>
-<span id="cb10-32"><a aria-label="32"></a>      <span class="at">prob =</span> probability,</span>
-<span id="cb10-33"><a aria-label="33"></a>      <span class="at">log =</span> <span class="cn">TRUE</span></span>
-<span id="cb10-34"><a aria-label="34"></a>    )</span>
-<span id="cb10-35"><a aria-label="35"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb10-36"><a aria-label="36"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
-<span id="cb10-37"><a aria-label="37"></a>    <span class="at">deviance_at_mean =</span> <span class="sc">-</span><span class="dv">2</span> <span class="sc">*</span> <span class="fu">sum</span>(log_mass),</span>
-<span id="cb10-38"><a aria-label="38"></a>    <span class="at">.by =</span> <span class="fu">c</span>(version, mean_deviance)</span>
-<span id="cb10-39"><a aria-label="39"></a>  )</span>
-<span id="cb10-40"><a aria-label="40"></a>logit_summary <span class="ot">&lt;-</span> deviance_at_mean <span class="sc">|&gt;</span></span>
-<span id="cb10-41"><a aria-label="41"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(version <span class="sc">==</span> <span class="st">"Logit, centered dose"</span>)</span>
-<span id="cb10-42"><a aria-label="42"></a>deviance_histogram <span class="ot">&lt;-</span> centred_kept <span class="sc">|&gt;</span></span>
-<span id="cb10-43"><a aria-label="43"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb10-44"><a aria-label="44"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> deviance) <span class="sc">+</span></span>
-<span id="cb10-45"><a aria-label="45"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_histogram</span>(</span>
-<span id="cb10-46"><a aria-label="46"></a>    <span class="at">boundary =</span> <span class="dv">37</span>,</span>
-<span id="cb10-47"><a aria-label="47"></a>    <span class="at">binwidth =</span> <span class="fl">0.25</span>,</span>
-<span id="cb10-48"><a aria-label="48"></a>    <span class="at">fill =</span> <span class="st">"grey80"</span>,</span>
-<span id="cb10-49"><a aria-label="49"></a>    <span class="at">colour =</span> <span class="st">"white"</span></span>
-<span id="cb10-50"><a aria-label="50"></a>  ) <span class="sc">+</span></span>
-<span id="cb10-51"><a aria-label="51"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> logit_summary<span class="sc">$</span>deviance_at_mean) <span class="sc">+</span></span>
-<span id="cb10-52"><a aria-label="52"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(</span>
-<span id="cb10-53"><a aria-label="53"></a>    <span class="at">xintercept =</span> logit_summary<span class="sc">$</span>mean_deviance,</span>
-<span id="cb10-54"><a aria-label="54"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
-<span id="cb10-55"><a aria-label="55"></a>  ) <span class="sc">+</span></span>
-<span id="cb10-56"><a aria-label="56"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb10-57"><a aria-label="57"></a>    <span class="at">x =</span> deviance_label,</span>
-<span id="cb10-58"><a aria-label="58"></a>    <span class="at">y =</span> count_label</span>
-<span id="cb10-59"><a aria-label="59"></a>  )</span>
-<span id="cb10-60"><a aria-label="60"></a><span class="co"># nolint end</span></span>
-<span id="cb10-61"><a aria-label="61"></a>deviance_histogram</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span class="theorem-title"><strong>Example 7 (Posterior mean deviance of the beetle model)</strong></span> The <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean" class="cross-site-xref">mean</a> <a href="#/def-bayes-deviance">deviance</a> of the kept draws is the <a href="../chapters/mcmc.html#def-monte-carlo-estimate">Monte Carlo estimate</a> of the <a href="#/def-mean-bayes-deviance">posterior mean deviance</a>. <a href="#/fig-mean-bayes-deviance" class="quarto-xref">Figure&nbsp;6</a> shows it for the <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic model</a> of <a href="#/exm-centered-dose" class="quarto-xref">Example&nbsp;3</a>.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a><span class="co"># Uses `centred_kept`, made in _exm-mcmc-vs-mle.qmd, `centred_beetle` and</span></span>
+<span id="cb11-2"><a aria-label="2"></a><span class="co"># `deviance_label`.</span></span>
+<span id="cb11-3"><a aria-label="3"></a>count_label <span class="ot">&lt;-</span> <span class="st">"Number of draws"</span></span>
+<span id="cb11-4"><a aria-label="4"></a><span class="co"># nolint start: object_usage_linter.</span></span>
+<span id="cb11-5"><a aria-label="5"></a>deviance_summary <span class="ot">&lt;-</span> kept_draws <span class="sc">|&gt;</span></span>
+<span id="cb11-6"><a aria-label="6"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(version <span class="sc">!=</span> <span class="st">"Logit, raw dose"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb11-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb11-8"><a aria-label="8"></a>    <span class="at">mean_deviance =</span> <span class="fu">mean</span>(deviance),</span>
+<span id="cb11-9"><a aria-label="9"></a>    <span class="at">mean_intercept =</span> <span class="fu">mean</span>(intercept),</span>
+<span id="cb11-10"><a aria-label="10"></a>    <span class="at">mean_slope =</span> <span class="fu">mean</span>(slope),</span>
+<span id="cb11-11"><a aria-label="11"></a>    <span class="at">.by =</span> version</span>
+<span id="cb11-12"><a aria-label="12"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb11-13"><a aria-label="13"></a>  dplyr<span class="sc">::</span><span class="fu">left_join</span>(</span>
+<span id="cb11-14"><a aria-label="14"></a>    <span class="at">y =</span> model_runs,</span>
+<span id="cb11-15"><a aria-label="15"></a>    <span class="at">by =</span> <span class="st">"version"</span>,</span>
+<span id="cb11-16"><a aria-label="16"></a>    <span class="at">relationship =</span> <span class="st">"one-to-one"</span></span>
+<span id="cb11-17"><a aria-label="17"></a>  )</span>
+<span id="cb11-18"><a aria-label="18"></a>deviance_at_mean <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
+<span id="cb11-19"><a aria-label="19"></a>  deviance_summary,</span>
+<span id="cb11-20"><a aria-label="20"></a>  centred_beetle</span>
+<span id="cb11-21"><a aria-label="21"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb11-22"><a aria-label="22"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb11-23"><a aria-label="23"></a>    <span class="at">linear_predictor =</span> mean_intercept <span class="sc">+</span> mean_slope <span class="sc">*</span> centred_dose,</span>
+<span id="cb11-24"><a aria-label="24"></a>    <span class="at">probability =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(</span>
+<span id="cb11-25"><a aria-label="25"></a>      <span class="at">condition =</span> link <span class="sc">==</span> <span class="st">"logit"</span>,</span>
+<span id="cb11-26"><a aria-label="26"></a>      <span class="at">true =</span> stats<span class="sc">::</span><span class="fu">plogis</span>(linear_predictor),</span>
+<span id="cb11-27"><a aria-label="27"></a>      <span class="at">false =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fu">exp</span>(linear_predictor))</span>
+<span id="cb11-28"><a aria-label="28"></a>    ),</span>
+<span id="cb11-29"><a aria-label="29"></a>    <span class="at">log_mass =</span> stats<span class="sc">::</span><span class="fu">dbinom</span>(</span>
+<span id="cb11-30"><a aria-label="30"></a>      <span class="at">x =</span> died,</span>
+<span id="cb11-31"><a aria-label="31"></a>      <span class="at">size =</span> exposed,</span>
+<span id="cb11-32"><a aria-label="32"></a>      <span class="at">prob =</span> probability,</span>
+<span id="cb11-33"><a aria-label="33"></a>      <span class="at">log =</span> <span class="cn">TRUE</span></span>
+<span id="cb11-34"><a aria-label="34"></a>    )</span>
+<span id="cb11-35"><a aria-label="35"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb11-36"><a aria-label="36"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb11-37"><a aria-label="37"></a>    <span class="at">deviance_at_mean =</span> <span class="sc">-</span><span class="dv">2</span> <span class="sc">*</span> <span class="fu">sum</span>(log_mass),</span>
+<span id="cb11-38"><a aria-label="38"></a>    <span class="at">.by =</span> <span class="fu">c</span>(version, mean_deviance)</span>
+<span id="cb11-39"><a aria-label="39"></a>  )</span>
+<span id="cb11-40"><a aria-label="40"></a>logit_summary <span class="ot">&lt;-</span> deviance_at_mean <span class="sc">|&gt;</span></span>
+<span id="cb11-41"><a aria-label="41"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(version <span class="sc">==</span> <span class="st">"Logit, centered dose"</span>)</span>
+<span id="cb11-42"><a aria-label="42"></a>deviance_histogram <span class="ot">&lt;-</span> centred_kept <span class="sc">|&gt;</span></span>
+<span id="cb11-43"><a aria-label="43"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb11-44"><a aria-label="44"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> deviance) <span class="sc">+</span></span>
+<span id="cb11-45"><a aria-label="45"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_histogram</span>(</span>
+<span id="cb11-46"><a aria-label="46"></a>    <span class="at">boundary =</span> <span class="dv">37</span>,</span>
+<span id="cb11-47"><a aria-label="47"></a>    <span class="at">binwidth =</span> <span class="fl">0.25</span>,</span>
+<span id="cb11-48"><a aria-label="48"></a>    <span class="at">fill =</span> <span class="st">"grey80"</span>,</span>
+<span id="cb11-49"><a aria-label="49"></a>    <span class="at">colour =</span> <span class="st">"white"</span></span>
+<span id="cb11-50"><a aria-label="50"></a>  ) <span class="sc">+</span></span>
+<span id="cb11-51"><a aria-label="51"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> logit_summary<span class="sc">$</span>deviance_at_mean) <span class="sc">+</span></span>
+<span id="cb11-52"><a aria-label="52"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(</span>
+<span id="cb11-53"><a aria-label="53"></a>    <span class="at">xintercept =</span> logit_summary<span class="sc">$</span>mean_deviance,</span>
+<span id="cb11-54"><a aria-label="54"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb11-55"><a aria-label="55"></a>  ) <span class="sc">+</span></span>
+<span id="cb11-56"><a aria-label="56"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb11-57"><a aria-label="57"></a>    <span class="at">x =</span> deviance_label,</span>
+<span id="cb11-58"><a aria-label="58"></a>    <span class="at">y =</span> count_label</span>
+<span id="cb11-59"><a aria-label="59"></a>  )</span>
+<span id="cb11-60"><a aria-label="60"></a><span class="co"># nolint end</span></span>
+<span id="cb11-61"><a aria-label="61"></a>deviance_histogram</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-mean-bayes-deviance" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-mean-bayes-deviance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;6: A <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram" class="cross-site-xref">histogram</a> of the <a href="#/def-bayes-deviance">deviances</a> of the draws. Its bars are 0.25 wide, so that the steep left end shows. The solid line marks the deviance at the mean of the draws, and the dashed line marks the mean deviance.
@@ -944,45 +1177,45 @@ Figure&nbsp;6: A <a href="https://morrison-lab.github.io/sds/exploratory-descrip
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does --><div id="def-effective-parameters" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4 (Effective number of parameters)</strong></span> &nbsp;</p>
 <!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
-<p>Let <span class="math inline">\({\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}} \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right]\mathclose{}}}\)</span> be the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior" class="cross-site-xref">posterior</a> mean of the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameters</a>. <!-- def-equiv-ok: this row only names the symbol that the definition uses --> The <strong>effective number of parameters</strong> is the <a href="#/def-mean-bayes-deviance">posterior mean deviance</a> minus the <a href="#/def-bayes-deviance">Bayesian deviance</a> of the posterior mean <span class="citation" data-cites="spiegelhalter2002bayesian"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>:</p>
+<p>Let <span class="math inline">\({\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}} \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right]\mathclose{}}}\)</span> be the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior" class="cross-site-xref">posterior</a> mean of the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameters</a>. <!-- def-equiv-ok: this row only names the symbol that the definition uses --> The <strong>effective number of parameters</strong> is the <a href="#/def-mean-bayes-deviance">posterior mean deviance</a> minus the <a href="#/def-bayes-deviance">Bayesian deviance</a> of the posterior mean <span class="citation" data-cites="spiegelhalter2002bayesian"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>:</p>
 <p><span id="eq-effective-parameters"><span class="math display">\[
 p_{\mathrm{DIC}}\stackrel{\text{def}}{=}\overline{\operatorname{dev}_{\mathrm{DIC}}}- {\operatorname{dev}_{\mathrm{DIC}}\mathopen{}\left({\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}\right)\mathclose{}}.
-\tag{6}\]</span></span></p>
+\tag{17}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-effective-parameters" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (The beetle model has about two effective parameters)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 8 (The beetle model has about two effective parameters)</strong></span> &nbsp;</p>
 <!-- no-figure: the example subtracts two numbers that the figure just before it shows as lines -->
 <p>The two lines of <a href="#/fig-mean-bayes-deviance" class="quarto-xref">Figure&nbsp;6</a> are at 37.439 and 39.466. The <a href="#/def-effective-parameters">effective number of parameters</a> is the gap between them, 2.027. The model has two <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameters</a>: an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a> and a <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a>.</p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does --><div id="def-dic" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5 (Deviance information criterion)</strong></span> &nbsp;</p>
 <!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
-<p>The <strong>deviance information criterion</strong> of a model is the <a href="#/def-bayes-deviance">Bayesian deviance</a> of the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior" class="cross-site-xref">posterior</a> mean <span class="math inline">\({\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}\)</span> plus twice the <a href="#/def-effective-parameters">effective number of parameters</a> <span class="math inline">\(p_{\mathrm{DIC}}\)</span> <span class="citation" data-cites="spiegelhalter2002bayesian wikipedia_deviance_information_criterion"><a href="#/references" role="doc-biblioref" onclick="">[4]</a>, <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>:</p>
+<p>The <strong>deviance information criterion</strong> of a model is the <a href="#/def-bayes-deviance">Bayesian deviance</a> of the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior" class="cross-site-xref">posterior</a> mean <span class="math inline">\({\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}\)</span> plus twice the <a href="#/def-effective-parameters">effective number of parameters</a> <span class="math inline">\(p_{\mathrm{DIC}}\)</span> <span class="citation" data-cites="spiegelhalter2002bayesian wikipedia_deviance_information_criterion"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>:</p>
 <p><span id="eq-dic"><span class="math display">\[
 \operatorname{DIC}\stackrel{\text{def}}{=}{\operatorname{dev}_{\mathrm{DIC}}\mathopen{}\left({\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}\right)\mathclose{}} + 2 p_{\mathrm{DIC}}.
-\tag{7}\]</span></span></p>
+\tag{18}\]</span></span></p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does --><div id="exm-dic-beetles" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (The deviance information criterion of two link functions for the beetle data)</strong></span> The third version in the code of <a href="#/exm-beetle-chains" class="quarto-xref">Example&nbsp;1</a> replaces the <a href="../chapters/binary-outcome-associations.html#def-logit-fn">logit link</a> with the <a href="../chapters/Intro-to-GLMs.html#def-cloglog-link">complementary log-log link</a>. <a href="#/tbl-dic-beetles" class="quarto-xref">Table&nbsp;1</a> compares the two models, and <a href="#/fig-dic-beetles" class="quarto-xref">Figure&nbsp;7</a> shows their curves.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a><span class="co"># Uses `deviance_at_mean`, made in _exm-mean-bayes-deviance.qmd.</span></span>
-<span id="cb11-2"><a aria-label="2"></a><span class="co"># nolint start: object_usage_linter.</span></span>
-<span id="cb11-3"><a aria-label="3"></a>dic_table <span class="ot">&lt;-</span> deviance_at_mean <span class="sc">|&gt;</span></span>
-<span id="cb11-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb11-5"><a aria-label="5"></a>    <span class="at">effective_parameters =</span> mean_deviance <span class="sc">-</span> deviance_at_mean,</span>
-<span id="cb11-6"><a aria-label="6"></a>    <span class="at">dic =</span> deviance_at_mean <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> effective_parameters</span>
-<span id="cb11-7"><a aria-label="7"></a>  )</span>
-<span id="cb11-8"><a aria-label="8"></a><span class="co"># nolint end</span></span>
-<span id="cb11-9"><a aria-label="9"></a>dic_table <span class="sc">|&gt;</span></span>
-<span id="cb11-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(</span>
-<span id="cb11-11"><a aria-label="11"></a>    <span class="at">Model =</span> version,</span>
-<span id="cb11-12"><a aria-label="12"></a>    <span class="st">`</span><span class="at">Deviance at the posterior mean</span><span class="st">`</span> <span class="ot">=</span> deviance_at_mean,</span>
-<span id="cb11-13"><a aria-label="13"></a>    <span class="st">`</span><span class="at">Effective parameters</span><span class="st">`</span> <span class="ot">=</span> effective_parameters,</span>
-<span id="cb11-14"><a aria-label="14"></a>    <span class="at">DIC =</span> dic</span>
-<span id="cb11-15"><a aria-label="15"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb11-16"><a aria-label="16"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span class="theorem-title"><strong>Example 9 (The deviance information criterion of two link functions for the beetle data)</strong></span> The third version in the code of <a href="#/exm-beetle-chains" class="quarto-xref">Example&nbsp;1</a> replaces the <a href="../chapters/binary-outcome-associations.html#def-logit-fn">logit link</a> with the <a href="../chapters/Intro-to-GLMs.html#def-cloglog-link">complementary log-log link</a>. <a href="#/tbl-dic-beetles" class="quarto-xref">Table&nbsp;2</a> compares the two models, and <a href="#/fig-dic-beetles" class="quarto-xref">Figure&nbsp;7</a> shows their curves.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a><span class="co"># Uses `deviance_at_mean`, made in _exm-mean-bayes-deviance.qmd.</span></span>
+<span id="cb12-2"><a aria-label="2"></a><span class="co"># nolint start: object_usage_linter.</span></span>
+<span id="cb12-3"><a aria-label="3"></a>dic_table <span class="ot">&lt;-</span> deviance_at_mean <span class="sc">|&gt;</span></span>
+<span id="cb12-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb12-5"><a aria-label="5"></a>    <span class="at">effective_parameters =</span> mean_deviance <span class="sc">-</span> deviance_at_mean,</span>
+<span id="cb12-6"><a aria-label="6"></a>    <span class="at">dic =</span> deviance_at_mean <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> effective_parameters</span>
+<span id="cb12-7"><a aria-label="7"></a>  )</span>
+<span id="cb12-8"><a aria-label="8"></a><span class="co"># nolint end</span></span>
+<span id="cb12-9"><a aria-label="9"></a>dic_table <span class="sc">|&gt;</span></span>
+<span id="cb12-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(</span>
+<span id="cb12-11"><a aria-label="11"></a>    <span class="at">Model =</span> version,</span>
+<span id="cb12-12"><a aria-label="12"></a>    <span class="st">`</span><span class="at">Deviance at the posterior mean</span><span class="st">`</span> <span class="ot">=</span> deviance_at_mean,</span>
+<span id="cb12-13"><a aria-label="13"></a>    <span class="st">`</span><span class="at">Effective parameters</span><span class="st">`</span> <span class="ot">=</span> effective_parameters,</span>
+<span id="cb12-14"><a aria-label="14"></a>    <span class="at">DIC =</span> dic</span>
+<span id="cb12-15"><a aria-label="15"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb12-16"><a aria-label="16"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-dic-beetles" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dic-beetles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: The parts of the <a href="#/def-dic">deviance information criterion</a> for two models of the beetle <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>.
+Table&nbsp;2: The parts of the <a href="#/def-dic">deviance information criterion</a> for two models of the beetle <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>.
 </figcaption><div aria-describedby="tbl-dic-beetles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -1019,53 +1252,53 @@ Table&nbsp;1: The parts of the <a href="#/def-dic">deviance information criterio
 </div>
 </figure>
 </div>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>dose_label <span class="ot">&lt;-</span> <span class="st">"Log dose"</span></span>
-<span id="cb12-2"><a aria-label="2"></a>death_label <span class="ot">&lt;-</span> <span class="st">"Proportion that died"</span></span>
-<span id="cb12-3"><a aria-label="3"></a>link_label <span class="ot">&lt;-</span> <span class="st">"Link"</span></span>
-<span id="cb12-4"><a aria-label="4"></a><span class="co"># nolint start: object_usage_linter.</span></span>
-<span id="cb12-5"><a aria-label="5"></a>dose_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">1.68</span>, <span class="fl">1.9</span>, <span class="at">by =</span> <span class="fl">0.001</span>)</span>
-<span id="cb12-6"><a aria-label="6"></a>link_curves <span class="ot">&lt;-</span> deviance_summary <span class="sc">|&gt;</span></span>
-<span id="cb12-7"><a aria-label="7"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">dose =</span> dose_grid) <span class="sc">|&gt;</span></span>
-<span id="cb12-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb12-9"><a aria-label="9"></a>    <span class="at">linear_predictor =</span> mean_intercept <span class="sc">+</span> mean_slope <span class="sc">*</span> (dose <span class="sc">-</span> mean_dose),</span>
-<span id="cb12-10"><a aria-label="10"></a>    <span class="at">probability =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(</span>
-<span id="cb12-11"><a aria-label="11"></a>      <span class="at">condition =</span> link <span class="sc">==</span> <span class="st">"logit"</span>,</span>
-<span id="cb12-12"><a aria-label="12"></a>      <span class="at">true =</span> stats<span class="sc">::</span><span class="fu">plogis</span>(linear_predictor),</span>
-<span id="cb12-13"><a aria-label="13"></a>      <span class="at">false =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fu">exp</span>(linear_predictor))</span>
-<span id="cb12-14"><a aria-label="14"></a>    ),</span>
-<span id="cb12-15"><a aria-label="15"></a>    <span class="at">link_name =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(</span>
-<span id="cb12-16"><a aria-label="16"></a>      <span class="at">condition =</span> link <span class="sc">==</span> <span class="st">"logit"</span>,</span>
-<span id="cb12-17"><a aria-label="17"></a>      <span class="at">true =</span> <span class="st">"Logit"</span>,</span>
-<span id="cb12-18"><a aria-label="18"></a>      <span class="at">false =</span> <span class="st">"Complementary log-log"</span></span>
-<span id="cb12-19"><a aria-label="19"></a>    )</span>
-<span id="cb12-20"><a aria-label="20"></a>  )</span>
-<span id="cb12-21"><a aria-label="21"></a>observed_shares <span class="ot">&lt;-</span> beetle <span class="sc">|&gt;</span></span>
-<span id="cb12-22"><a aria-label="22"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">share =</span> died <span class="sc">/</span> exposed)</span>
-<span id="cb12-23"><a aria-label="23"></a><span class="co"># nolint end</span></span>
-<span id="cb12-24"><a aria-label="24"></a>link_curves <span class="sc">|&gt;</span></span>
-<span id="cb12-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb12-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb12-27"><a aria-label="27"></a>    <span class="at">x =</span> dose,</span>
-<span id="cb12-28"><a aria-label="28"></a>    <span class="at">y =</span> probability,</span>
-<span id="cb12-29"><a aria-label="29"></a>    <span class="at">colour =</span> link_name,</span>
-<span id="cb12-30"><a aria-label="30"></a>    <span class="at">linetype =</span> link_name</span>
-<span id="cb12-31"><a aria-label="31"></a>  ) <span class="sc">+</span></span>
-<span id="cb12-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb12-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
-<span id="cb12-34"><a aria-label="34"></a>    <span class="at">data =</span> observed_shares,</span>
-<span id="cb12-35"><a aria-label="35"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb12-36"><a aria-label="36"></a>      <span class="at">x =</span> dose,</span>
-<span id="cb12-37"><a aria-label="37"></a>      <span class="at">y =</span> share</span>
-<span id="cb12-38"><a aria-label="38"></a>    ),</span>
-<span id="cb12-39"><a aria-label="39"></a>    <span class="at">inherit.aes =</span> <span class="cn">FALSE</span></span>
-<span id="cb12-40"><a aria-label="40"></a>  ) <span class="sc">+</span></span>
-<span id="cb12-41"><a aria-label="41"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb12-42"><a aria-label="42"></a>    <span class="at">x =</span> dose_label,</span>
-<span id="cb12-43"><a aria-label="43"></a>    <span class="at">y =</span> death_label,</span>
-<span id="cb12-44"><a aria-label="44"></a>    <span class="at">colour =</span> link_label,</span>
-<span id="cb12-45"><a aria-label="45"></a>    <span class="at">linetype =</span> link_label</span>
-<span id="cb12-46"><a aria-label="46"></a>  ) <span class="sc">+</span></span>
-<span id="cb12-47"><a aria-label="47"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>dose_label <span class="ot">&lt;-</span> <span class="st">"Log dose"</span></span>
+<span id="cb13-2"><a aria-label="2"></a>death_label <span class="ot">&lt;-</span> <span class="st">"Proportion that died"</span></span>
+<span id="cb13-3"><a aria-label="3"></a>link_label <span class="ot">&lt;-</span> <span class="st">"Link"</span></span>
+<span id="cb13-4"><a aria-label="4"></a><span class="co"># nolint start: object_usage_linter.</span></span>
+<span id="cb13-5"><a aria-label="5"></a>dose_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">1.68</span>, <span class="fl">1.9</span>, <span class="at">by =</span> <span class="fl">0.001</span>)</span>
+<span id="cb13-6"><a aria-label="6"></a>link_curves <span class="ot">&lt;-</span> deviance_summary <span class="sc">|&gt;</span></span>
+<span id="cb13-7"><a aria-label="7"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">dose =</span> dose_grid) <span class="sc">|&gt;</span></span>
+<span id="cb13-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb13-9"><a aria-label="9"></a>    <span class="at">linear_predictor =</span> mean_intercept <span class="sc">+</span> mean_slope <span class="sc">*</span> (dose <span class="sc">-</span> mean_dose),</span>
+<span id="cb13-10"><a aria-label="10"></a>    <span class="at">probability =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(</span>
+<span id="cb13-11"><a aria-label="11"></a>      <span class="at">condition =</span> link <span class="sc">==</span> <span class="st">"logit"</span>,</span>
+<span id="cb13-12"><a aria-label="12"></a>      <span class="at">true =</span> stats<span class="sc">::</span><span class="fu">plogis</span>(linear_predictor),</span>
+<span id="cb13-13"><a aria-label="13"></a>      <span class="at">false =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fu">exp</span>(linear_predictor))</span>
+<span id="cb13-14"><a aria-label="14"></a>    ),</span>
+<span id="cb13-15"><a aria-label="15"></a>    <span class="at">link_name =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(</span>
+<span id="cb13-16"><a aria-label="16"></a>      <span class="at">condition =</span> link <span class="sc">==</span> <span class="st">"logit"</span>,</span>
+<span id="cb13-17"><a aria-label="17"></a>      <span class="at">true =</span> <span class="st">"Logit"</span>,</span>
+<span id="cb13-18"><a aria-label="18"></a>      <span class="at">false =</span> <span class="st">"Complementary log-log"</span></span>
+<span id="cb13-19"><a aria-label="19"></a>    )</span>
+<span id="cb13-20"><a aria-label="20"></a>  )</span>
+<span id="cb13-21"><a aria-label="21"></a>observed_shares <span class="ot">&lt;-</span> beetle <span class="sc">|&gt;</span></span>
+<span id="cb13-22"><a aria-label="22"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">share =</span> died <span class="sc">/</span> exposed)</span>
+<span id="cb13-23"><a aria-label="23"></a><span class="co"># nolint end</span></span>
+<span id="cb13-24"><a aria-label="24"></a>link_curves <span class="sc">|&gt;</span></span>
+<span id="cb13-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb13-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb13-27"><a aria-label="27"></a>    <span class="at">x =</span> dose,</span>
+<span id="cb13-28"><a aria-label="28"></a>    <span class="at">y =</span> probability,</span>
+<span id="cb13-29"><a aria-label="29"></a>    <span class="at">colour =</span> link_name,</span>
+<span id="cb13-30"><a aria-label="30"></a>    <span class="at">linetype =</span> link_name</span>
+<span id="cb13-31"><a aria-label="31"></a>  ) <span class="sc">+</span></span>
+<span id="cb13-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb13-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb13-34"><a aria-label="34"></a>    <span class="at">data =</span> observed_shares,</span>
+<span id="cb13-35"><a aria-label="35"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb13-36"><a aria-label="36"></a>      <span class="at">x =</span> dose,</span>
+<span id="cb13-37"><a aria-label="37"></a>      <span class="at">y =</span> share</span>
+<span id="cb13-38"><a aria-label="38"></a>    ),</span>
+<span id="cb13-39"><a aria-label="39"></a>    <span class="at">inherit.aes =</span> <span class="cn">FALSE</span></span>
+<span id="cb13-40"><a aria-label="40"></a>  ) <span class="sc">+</span></span>
+<span id="cb13-41"><a aria-label="41"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb13-42"><a aria-label="42"></a>    <span class="at">x =</span> dose_label,</span>
+<span id="cb13-43"><a aria-label="43"></a>    <span class="at">y =</span> death_label,</span>
+<span id="cb13-44"><a aria-label="44"></a>    <span class="at">colour =</span> link_label,</span>
+<span id="cb13-45"><a aria-label="45"></a>    <span class="at">linetype =</span> link_label</span>
+<span id="cb13-46"><a aria-label="46"></a>  ) <span class="sc">+</span></span>
+<span id="cb13-47"><a aria-label="47"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-dic-beetles" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-dic-beetles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;7: The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted curves</a> of the two models at their <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior" class="cross-site-xref">posterior</a> <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a>. The <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">points</a> are the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion" class="cross-site-xref">proportions</a> of beetles that died.
@@ -1087,7 +1320,7 @@ Figure&nbsp;7: The <a href="https://morrison-lab.github.io/sds/model-validation.
 <p><span class="theorem-title"><strong>Proposition 1 (The deviance information criterion is the posterior mean deviance plus the effective number of parameters)</strong></span> The <a href="#/def-dic">deviance information criterion</a> equals the <a href="#/def-mean-bayes-deviance">posterior mean deviance</a> <span class="math inline">\(\overline{\operatorname{dev}_{\mathrm{DIC}}}\)</span> plus the <a href="#/def-effective-parameters">effective number of parameters</a> <span class="math inline">\(p_{\mathrm{DIC}}\)</span>:</p>
 <p><span id="eq-dic-mean-deviance"><span class="math display">\[
 \operatorname{DIC}= \overline{\operatorname{dev}_{\mathrm{DIC}}}+ p_{\mathrm{DIC}}.
-\tag{8}\]</span></span></p>
+\tag{19}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Rearranging the <a href="#/def-effective-parameters">effective number of parameters</a> gives the <a href="#/def-bayes-deviance">deviance</a> of the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior" class="cross-site-xref">posterior</a> mean, <span class="math inline">\({\operatorname{dev}_{\mathrm{DIC}}\mathopen{}\left({\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}\right)\mathclose{}} = \overline{\operatorname{dev}_{\mathrm{DIC}}}- p_{\mathrm{DIC}}\)</span>. Put it into the <a href="#/def-dic">deviance information criterion</a>:</p>
@@ -1101,12 +1334,12 @@ Figure&nbsp;7: The <a href="https://morrison-lab.github.io/sds/model-validation.
 &amp;= \overline{\operatorname{dev}_{\mathrm{DIC}}}+ p_{\mathrm{DIC}}
 &amp;&amp; \text{(collect terms)}.
 \end{aligned}
-\tag{9}\]</span></span></p>
+\tag{20}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-dic-mean-deviance" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (The second form gives the same number for the beetle data)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 10 (The second form gives the same number for the beetle data)</strong></span> &nbsp;</p>
 <!-- no-figure: the example adds two numbers -->
-<p>For the <a href="../chapters/binary-outcome-associations.html#def-logit-fn">logit</a> model of <a href="#/exm-dic-beetles" class="quarto-xref">Example&nbsp;8</a>, <a href="#/prp-dic-mean-deviance" class="quarto-xref">Proposition&nbsp;1</a> adds the <a href="#/def-mean-bayes-deviance">posterior mean deviance</a>, 39.466, and the <a href="#/def-effective-parameters">effective number of parameters</a>, 2.027. The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> is 41.493. The <a href="#/def-dic">deviance information criterion</a> from its definition is 41.493 too.</p>
+<p>For the <a href="../chapters/binary-outcome-associations.html#def-logit-fn">logit</a> model of <a href="#/exm-dic-beetles" class="quarto-xref">Example&nbsp;9</a>, <a href="#/prp-dic-mean-deviance" class="quarto-xref">Proposition&nbsp;1</a> adds the <a href="#/def-mean-bayes-deviance">posterior mean deviance</a>, 39.466, and the <a href="#/def-effective-parameters">effective number of parameters</a>, 2.027. The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> is 41.493. The <a href="#/def-dic">deviance information criterion</a> from its definition is 41.493 too.</p>
 </div>
 </section><section class="slide level2"><p>The <a href="#/def-bayes-deviance">deviance</a> at the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior" class="cross-site-xref">posterior</a> mean describes the fit, and the <a href="#/def-effective-parameters">effective number of parameters</a> is a penalty for complexity. The model with the smaller criterion is preferred <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[1, in Chapter 13, p.&nbsp;306]</a></span>. Only a comparison between models of the same <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> has a meaning.</p>
 </section><section class="slide level2"><div id="rem-dic-caveats" class="proof remark">
@@ -1262,12 +1495,16 @@ Figure&nbsp;7: The <a href="https://morrison-lab.github.io/sds/model-validation.
 <div class="csl-left-margin">[3] </div>
 <div class="csl-right-inline">S. P. Brooks and A. Gelman, <span>“General methods for monitoring convergence of iterative simulations,”</span> <em>Journal of Computational and Graphical Statistics</em>, vol. 7, no. 4, pp. 434–455, 1998, doi: <a href="https://doi.org/10.1080/10618600.1998.10474787">10.1080/10618600.1998.10474787</a>.</div>
 </div>
-<div id="ref-spiegelhalter2002bayesian" class="csl-entry" role="listitem">
+<div id="ref-gelman2013bda" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">A. Gelman, J. B. Carlin, H. S. Stern, D. B. Dunson, A. Vehtari, and D. B. Rubin, <em>Bayesian data analysis</em>, 3rd ed. in Chapman &amp; hall/CRC texts in statistical science. Boca Raton, FL: CRC Press, 2013. doi: <a href="https://doi.org/10.1201/b16018">10.1201/b16018</a>.</div>
+</div>
+<div id="ref-spiegelhalter2002bayesian" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div>
 <div class="csl-right-inline">D. J. Spiegelhalter, N. G. Best, B. P. Carlin, and A. van der Linde, <span>“Bayesian measures of model complexity and fit,”</span> <em>Journal of the Royal Statistical Society: Series B (Statistical Methodology)</em>, vol. 64, no. 4, pp. 583–639, 2002, doi: <a href="https://doi.org/10.1111/1467-9868.00353">10.1111/1467-9868.00353</a>.</div>
 </div>
 <div id="ref-wikipedia_deviance_information_criterion" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div>
+<div class="csl-left-margin">[6] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Deviance information criterion — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Deviance_information_criterion">https://en.wikipedia.org/wiki/Deviance_information_criterion</a>
 </div>
 </div>
