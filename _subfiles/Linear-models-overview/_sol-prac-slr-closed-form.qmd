@@ -59,9 +59,17 @@ $$
 &= \sumtof{i}{\nobs}{\predvar_i\outvar_i - \predvar_i\outbar - \predbar\outvar_i + \predbar\outbar}
 \\ &\quad \text{(expand the product)}
 \\
+&= \sumto{i}{\nobs} \predvar_i\outvar_i - \sumto{i}{\nobs}\predvar_i\outbar
+   - \sumto{i}{\nobs}\predbar\outvar_i + \sumto{i}{\nobs}\predbar\outbar
+\\ &\quad \text{(split the sum)}
+\\
+&= \sumto{i}{\nobs} \predvar_i\outvar_i - \outbar\sumto{i}{\nobs}\predvar_i
+   - \predbar\sumto{i}{\nobs}\outvar_i + \sumto{i}{\nobs}\predbar\outbar
+\\ &\quad \text{(factor out the constants)}
+\\
 &= \sumto{i}{\nobs} \predvar_i\outvar_i - \outbar\sumto{i}{\nobs}\predvar_i
    - \predbar\sumto{i}{\nobs}\outvar_i + \nobs\predbar\outbar
-\\ &\quad \text{(split the sum)}
+\\ &\quad \text{(add } \nobs \text{ equal terms)}
 \\
 &= \sumto{i}{\nobs} \predvar_i\outvar_i - \nobs\predbar\outbar
    - \nobs\predbar\outbar + \nobs\predbar\outbar

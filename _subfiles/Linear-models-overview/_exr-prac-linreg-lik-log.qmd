@@ -37,9 +37,17 @@ $$
 &= \sumtof{i}{\nobs}{-\frac{1}{2}\logf{2\pi\sigma^2} - \frac{(\outvar_i-\mean_i)^2}{2\sigma^2}}
 \\ &\quad \text{(log of a power)}
 \\
+&= \sumtof{i}{\nobs}{-\frac{1}{2}\logf{2\pi\sigma^2}}
+   - \sumto{i}{\nobs} \frac{(\outvar_i-\mean_i)^2}{2\sigma^2}
+\\ &\quad \text{(split the sum)}
+\\
+&= -\frac{\nobs}{2}\logf{2\pi\sigma^2}
+   - \sumto{i}{\nobs} \frac{(\outvar_i-\mean_i)^2}{2\sigma^2}
+\\ &\quad \text{(add } \nobs \text{ equal terms)}
+\\
 &= -\frac{\nobs}{2}\logf{2\pi\sigma^2}
    - \frac{1}{2\sigma^2}\sumto{i}{\nobs} (\outvar_i - \mean_i)^2
-\\ &\quad \text{(split the sum)}
+\\ &\quad \text{(factor out the constant)}
 \\
 &= -\frac{\nobs}{2}\logf{2\pi\sigma^2}
    - \frac{1}{2\sigma^2}\RSS

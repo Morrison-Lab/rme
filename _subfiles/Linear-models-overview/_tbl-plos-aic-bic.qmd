@@ -9,15 +9,19 @@ plos_fits <- list(
   cubic = lm_PLOS_cub,
   logarithmic = lm_PLOS_log
 )
+plos_loglik <- purrr::map_dbl(plos_fits, stats::logLik)
 plos_aic <- purrr::map_dbl(plos_fits, stats::AIC)
 plos_bic <- purrr::map_dbl(plos_fits, stats::BIC)
 plos_models <- names(plos_fits)
 plos_criteria <- tibble::tibble(
-  model = plos_models, AIC = plos_aic, BIC = plos_bic
+  model = plos_models,
+  `log-likelihood` = plos_loglik,
+  AIC = plos_aic,
+  BIC = plos_bic
 )
 knitr::kable(plos_criteria, digits = 1)
 ```
 
-[AIC](@sds:def-aic) and [BIC](@sds:def-bic) of four models for title length in PLOS Medicine articles
+[Maximized](@mds:def-maximum) [log-likelihood](@sds:def-loglik), [AIC](@sds:def-aic), and [BIC](@sds:def-bic) of four models for title length in PLOS Medicine articles
 
 ::::

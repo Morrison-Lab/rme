@@ -89,10 +89,17 @@ coef(lm_PLOS_log)
 
 ---
 
+<!-- These empty anchors keep old links to this section working. -->
+[]{#aicbic}
+[]{#plos-aic}
+[]{#plos-bic}
+
 @tbl-plos-aic-bic compares all four fits.
 The [logarithmic](@mds:def-natural-log) fit has the smallest [AIC](@sds:def-aic) and the smallest [BIC](@sds:def-bic),
-so both criteria choose it,
-even though it has fewer [coefficients](#def-linear-predictor) than the [quadratic](@mds:def-quadratic-polynomial) and [cubic](@mds:def-cubic-polynomial) fits.
+so both criteria choose it.
+It has fewer [coefficients](#def-linear-predictor) than the [quadratic](@mds:def-quadratic-polynomial) and [cubic](@mds:def-cubic-polynomial) fits,
+so its [penalty](#tbl-aic-bic) is smaller,
+and its [maximized](@mds:def-maximum) [log-likelihood](@sds:def-loglik) is also larger than theirs.
 
 {{< include _subfiles/Linear-models-overview/_tbl-plos-aic-bic.qmd >}}
 
