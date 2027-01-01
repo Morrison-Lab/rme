@@ -78,20 +78,22 @@ stopifnot(
   "the text says that the best split has too many false positives" =
     best_row$`No association` > 3 * median_row$`No association`,
   "the text says that the median split misses more associations" =
-    line_row$Association > median_row$Association + 10
+    line_row$Association > median_row$Association + 10,
+  "the text says that the best split reports the most associations" =
+    best_row$Association > line_row$Association
 )
 ```
 
 @tbl-cutpoint-from-data shows two problems:
 
-- **Cost of splitting**:
+- **Splitting at the median misses associations**:
   when there is an association,
   the line finds it in `r round(line_row$Association)`% of the data sets,
   and the median split in only `r round(median_row$Association)`%.
-- **Cost of searching**:
+- **Searching for the best split adds [false positives](@sds:def-false-positive)**:
   when there is no association,
   the best split still reports one in `r round(best_row$"No association")`% of the data sets,
-  although each of its nine tests alone would report a [false positive](@sds:def-false-positive) in only 5%.
+  although each of its nine tests alone would report a false positive in only 5%.
   The best split also reports the most associations when there is one,
   but we cannot tell those reports from its false positives.
 
