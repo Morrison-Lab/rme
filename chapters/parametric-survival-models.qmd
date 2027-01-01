@@ -403,10 +403,29 @@ The [Weibull distribution](@pds:def-weibull) is the only [continuous distributio
 that is both a [proportional hazards model](#def-ph-model) and an [accelerated failure time model](#def-aft)
 [@klein2003survival, p. 49].
 The [exponential distribution](@pds:def-exponential) is the Weibull distribution with $p = 1$.
-Other parametric families commonly used for survival data
-(log-logistic, log-normal, and generalized gamma)
-are [AFT](#def-aft) families rather than PH families.
-The [log-logistic distribution](#def-loglogistic) is additionally a proportional-odds model.
+
+Three other [families](@mcs:def-indexed-family) of [distributions](@pds:def-distribution) are used in AFT models for [survival data](#def-time-to-event).
+An AFT model from a family with no Weibull member is not a proportional hazards model.
+This fact covers the first two families in the list, but not the third:
+
+- **The [log-logistic](#def-loglogistic) family**:
+  no member is a Weibull distribution.
+  @thm-loglogistic-aft-odds shows that an AFT model from this family
+  has an [odds ratio](#def-OR) that is constant over time.
+- **The [log-normal](#def-lognormal) family**:
+  no member is a Weibull distribution.
+- **The generalized gamma family**: <!-- check-term-links: allow: the generalized gamma family is a larger family than the gamma distribution -->
+  this family includes the Weibull, exponential, and log-normal families
+  [@klein2003survival, p. 406].
+  Its Weibull and exponential AFT models are also proportional hazards models.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_thm-loglogistic-aft-odds.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-loglogistic-aft-odds.qmd >}}
 
 ## Dataset: Leukemia treatments
 

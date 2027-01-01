@@ -1,0 +1,115 @@
+:::{#exm-loglogistic-aft-odds}
+#### A constant odds ratio of 4, and a hazard ratio that falls from 4 toward 1
+
+Suppose that time is in years,
+and the [baseline survival function](#def-baseline-surv) is [log-logistic](#def-loglogistic)
+with shape 2 and [median](#def-median-survival) 5, as in @exm-surv-dist-loglogistic.
+[Covariate pattern](@sds:def-covariate-pattern) $\vx$ has [acceleration factor](#def-acceleration-factor) $\accelfactorf{\vx} = 2$.
+@thm-loglogistic-aft-odds gives the [odds ratio](#def-OR) at every time:
+
+$$
+\ba
+\frac{\oddsf{1 - \condsurvf{t}{\vx}}}{\oddsf{1 - \basesurvf{t}}}
+&= 2^2
+&& \text{(acceleration factor to the power of the shape)}
+\\
+&= 4
+&& \text{(square)}
+\ea
+$$ {#eq-exm-loglogistic-aft-odds}
+
+The [baseline hazard](#def-base-hazard) is $\basehazf{t} = 2t / (25 + t^2)$.
+@thm-aft-hazard gives the [hazard](#def-hazard) for $\vx$:
+
+$$
+\ba
+\condhaz{t}{\vx}
+&= 2 \cd \basehazf{2t}
+&& \text{(AFT hazard)}
+\\
+&= 2 \cd \frac{2 \cd 2t}{25 + (2t)^2}
+&& \text{(baseline hazard at the rescaled time)}
+\\
+&= \frac{8t}{25 + (2t)^2}
+&& \text{(multiply)}
+\\
+&= \frac{8t}{25 + 4t^2}
+&& \text{(square)}
+\ea
+$$ {#eq-exm-loglogistic-aft-hazard}
+
+The [hazard ratio versus baseline](#def-hr-vs-baseline) is the [ratio](@mds:def-ratio) of the two hazards:
+
+$$
+\ba
+\hazfactorf{t \given \vx}
+&= \frac{8t}{25 + 4t^2} \div \frac{2t}{25 + t^2}
+&& \text{(ratio of the hazards)}
+\\
+&= \frac{8t}{25 + 4t^2} \cd \frac{25 + t^2}{2t}
+&& \text{(divide by a fraction)}
+\\
+&= \frac{8t (25 + t^2)}{2t (25 + 4t^2)}
+&& \text{(multiply the fractions)}
+\\
+&= \frac{4 (25 + t^2)}{25 + 4t^2}
+&& \text{(divide the top and bottom by } 2t \text{)}
+\ea
+$$ {#eq-exm-loglogistic-aft-hr}
+
+The [hazard ratio](#def-hazard-ratio) is close to 4 at the start,
+equals $4 \cd 50 / 125 = 1.6$ at 5 years,
+and keeps falling toward 1, as @fig-loglogistic-aft-odds shows.
+So the model is not a [proportional hazards model](#def-ph-model).
+
+:::: {#fig-loglogistic-aft-odds}
+
+```{r}
+#| label: loglogistic-aft-ratios
+#| code-fold: true
+#| fig-alt: >
+#|   Two lines against years from 0 to 20.
+#|   The odds ratio is a flat line at 4.
+#|   The hazard ratio starts at 4, is 1.6 at year 5,
+#|   and is about 1.05 at year 20.
+library(ggplot2)
+loglogistic_surv <- function(t) 25 / (25 + t^2)
+loglogistic_haz <- function(t) 2 * t / (25 + t^2)
+event_odds <- function(surv) (1 - surv) / surv
+years <- seq(0.1, 20, by = 0.1)
+
+tibble::tibble(year = years) |>
+  dplyr::mutate(
+    rescaled = 2 * year,
+    surv_base = loglogistic_surv(year),
+    surv_x = loglogistic_surv(rescaled),
+    odds_base = event_odds(surv_base),
+    odds_x = event_odds(surv_x),
+    haz_base = loglogistic_haz(year),
+    haz_x = 2 * loglogistic_haz(rescaled),
+    `Odds ratio` = odds_x / odds_base,
+    `Hazard ratio` = haz_x / haz_base
+  ) |>
+  tidyr::pivot_longer(
+    cols = tidyselect::ends_with(" ratio"),
+    names_to = "measure",
+    values_to = "ratio"
+  ) |>
+  ggplot() +
+  aes(x = year, y = ratio, col = measure, linetype = measure) +
+  geom_line() +
+  ylim(0, 5) +
+  labs(
+    x = "Time (years)",
+    y = "Ratio versus baseline",
+    col = NULL,
+    linetype = NULL
+  )
+```
+
+[Odds ratio](#def-OR) and [hazard ratio versus baseline](#def-hr-vs-baseline)
+for [acceleration factor](#def-acceleration-factor) 2 in @exm-loglogistic-aft-odds.
+
+::::
+
+:::

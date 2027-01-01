@@ -1,0 +1,73 @@
+:::{#thm-loglogistic-aft-odds}
+#### In a log-logistic AFT model, the odds ratio for the event does not depend on time
+
+Suppose that an [event time](#def-time-to-event) $T$ follows an [accelerated failure time model](#def-aft)
+whose [baseline survival function](#def-baseline-surv) is [log-logistic](#def-loglogistic)
+with shape $\shape > 0$ and [median](#def-median-survival) $m > 0$.
+Then at every time $t > 0$,
+the [odds](#def-odds) for [covariate pattern](@sds:def-covariate-pattern) $\vx$ that the event has occurred, <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event -->
+divided by the odds for the [baseline](#def-baseline-surv) pattern,
+equal the [acceleration factor](#def-acceleration-factor) raised to the [power](@mds:def-power) $\shape$
+[@klein2003survival, p. 404]:
+
+$$
+\frac{\oddsf{1 - \condsurvf{t}{\vx}}}{\oddsf{1 - \basesurvf{t}}} = \accelfactorf{\vx}^{\shape}
+$$ {#eq-loglogistic-aft-odds}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+The [odds](#def-odds) under the [baseline survival function](#def-baseline-surv) are:
+
+$$
+\ba
+\oddsf{1 - \basesurvf{t}}
+&= \frac{1 - \basesurvf{t}}{1 - \paren{1 - \basesurvf{t}}}
+&& \text{(definition of the odds function)}
+\\
+&= \frac{1 - \basesurvf{t}}{\basesurvf{t}}
+&& \text{(subtract)}
+\\
+&= \frac{1}{\basesurvf{t}} - \frac{\basesurvf{t}}{\basesurvf{t}}
+&& \text{(split the fraction)}
+\\
+&= \frac{1}{\basesurvf{t}} - 1
+&& \text{(divide } \basesurvf{t} \text{ by itself)}
+\\
+&= \sb{1 + (t/m)^{\shape}} - 1
+&& \text{(log-logistic survival function)}
+\\
+&= (t/m)^{\shape}
+&& \text{(subtract the equal terms)}
+\ea
+$$ {#eq-prf-loglogistic-base-odds}
+
+In an [AFT model](#def-aft),
+the [survival function](#def-surv-fn) for $\vx$ at time $t$ is the baseline survival function at time $t \cd \accelfactorf{\vx}$.
+Therefore, the odds for $\vx$ at time $t$ are the [baseline](#def-baseline-surv) odds at time $t \cd \accelfactorf{\vx}$:
+
+$$
+\ba
+\oddsf{1 - \condsurvf{t}{\vx}}
+&= \oddsf{1 - \basesurvf{t \cd \accelfactorf{\vx}}}
+\\ &\quad \text{(AFT model)}
+\\
+&= \paren{t \cd \accelfactorf{\vx} / m}^{\shape}
+\\ &\quad \text{(baseline odds at the rescaled time)}
+\\
+&= \accelfactorf{\vx}^{\shape} \cd (t/m)^{\shape}
+\\ &\quad \text{(power of a product)}
+\\
+&= \accelfactorf{\vx}^{\shape} \cd \oddsf{1 - \basesurvf{t}}
+\\ &\quad \text{(baseline odds)}
+\ea
+$$ {#eq-prf-loglogistic-aft-odds}
+
+The baseline odds are positive,
+because $t > 0$.
+Dividing both sides by them gives @eq-loglogistic-aft-odds.
+
+:::
