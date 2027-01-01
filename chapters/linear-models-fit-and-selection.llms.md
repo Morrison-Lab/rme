@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 12:11:02 (UTC)
+Last modified: 2027-01-01: 13:12:11 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2355,7 +2355,7 @@ lmtest::lrtest(bw_lm2, bw_lm1)
 
 ### 2.7.2 Partial F-test for nested linear models
 
-See Vittinghoff et al. [\[1, Sec. 4.3\]](#ref-vittinghoff2e) and Dobson and Barnett [\[8, Sec. 6.3\]](#ref-dobson4e) for further discussion.
+See Vittinghoff et al. [\[1, p. 81\]](#ref-vittinghoff2e) and Dobson and Barnett [\[8, pp. 99–100\]](#ref-dobson4e) for further discussion.
 
 #### Setup
 

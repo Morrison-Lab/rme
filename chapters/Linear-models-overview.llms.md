@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 12:11:02 (UTC)
+Last modified: 2027-01-01: 13:12:11 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -370,11 +370,11 @@ Let’s define some notation to represent this data:
 
 Female is the **[reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level)** for the [categorical variable](https://morrison-lab.github.io/sds/data.html#def-categorical-var) $S$ (chromosomal sex) and corresponding indicator variable $M$ . The choice of a reference level is arbitrary and does not limit what we can do with the resulting model; it only makes it more computationally convenient to make inferences about comparisons involving that reference group.
 
-$M$ and $F$ are called **[dummy variables](https://morrison-lab.github.io/sds/data.html#def-dummy-variable)**; together, they are a numeric representation of the categorical variable $S$. Dummy variables with values 0 and 1 are also called **indicator variables**. There are other ways to construct dummy variables, such as using the values -1 and 1 (see Dobson and Barnett [\[1\]](#ref-dobson4e) §2.4 for details).
+$M$ and $F$ are called **[dummy variables](https://morrison-lab.github.io/sds/data.html#def-dummy-variable)**. Together, they are a numeric representation of the categorical variable $S$. Dummy variables with values 0 and 1 are also called **indicator variables**. There are other ways to construct dummy variables, such as using the values -1 and 1 [\[1, p. 43\]](#ref-dobson4e).
 
 ## 2.4 Parallel lines regression
 
-c.f. Dunn and Smyth [\[2\]](#ref-dunn2018generalized) [§2.10.3](https://link.springer.com/chapter/10.1007/978-1-4419-0118-7_2#Sec31).
+Dunn and Smyth [\[2, p. 66\]](#ref-dunn2018generalized) also compare [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) lines that share one [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) with lines that each have their own slope.
 
 We don’t have enough data to model the distribution of birth weight separately for each combination of gestational age and sex, so let’s instead consider a (relatively) simple model for how that distribution varies with gestational age and sex:
 

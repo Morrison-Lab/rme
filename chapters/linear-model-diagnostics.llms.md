@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 12:11:02 (UTC)
+Last modified: 2027-01-01: 13:12:11 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -123,7 +123,7 @@ This chapter checks the assumptions of a [fitted](https://morrison-lab.github.io
 
 > **TIP:**
 >
-> Diagnostics for [linear regression models](../chapters/Linear-models-overview.llms.md#def-lm-general-form) are adapted from Dobson and Barnett [\[1, Secs. 6.2–6.3\]](#ref-dobson4e) and Dunn and Smyth [\[2\]](#ref-dunn2018generalized) [Chapter 3](https://link.springer.com/chapter/10.1007/978-1-4419-0118-7_3).
+> Diagnostics for [linear regression models](../chapters/Linear-models-overview.llms.md#def-lm-general-form) are adapted from Dobson and Barnett [\[1, pp. 101–103\]](#ref-dobson4e) and Dunn and Smyth [\[2, Ch. 3\]](#ref-dunn2018generalized).
 
 # 1 Assumptions and direct visualization
 
@@ -1572,7 +1572,7 @@ Systematic deviations from the line suggest departures from normality:
 
 Fig 2.4 panel (c) in Dobson and Barnett [\[1\]](#ref-dobson4e) is a little different; they didn’t specify how they produced it, but other statistical analysis systems do things differently from R.
 
-See also Dunn and Smyth [\[2\]](#ref-dunn2018generalized) [§3.5.4](https://link.springer.com/chapter/10.1007/978-1-4419-0118-7_3#Sec14:~:text=3.5.4%20Q%E2%80%93Q%20Plots%20and%20Normality).
+Dunn and Smyth [\[2, p. 105\]](#ref-dunn2018generalized) also explain these plots.
 
 [Figure 3.7](#fig-hers-qqplot) shows the same plot for the HERS [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model with an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept). The largest [standardized residuals](#def-stred) lie far above the reference line: the largest is 6.6, where a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) would give about 3.6. The smallest ones also lie above the line. So the right tail is longer than a [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) tail, and the left tail is shorter.
 
@@ -2416,7 +2416,7 @@ If the vertical spread changes with the fitted value, the [variance](https://mor
 
 #### Example: PLOS Medicine title length data
 
-(Adapted from Dobson and Barnett [\[1\]](#ref-dobson4e), §6.7.1)
+Adapted from Dobson and Barnett [\[1, p. 138\]](#ref-dobson4e).
 
 In [Figure 3.13](#fig-plos), articles with more authors tend to have longer titles, and the increase levels off as the number of authors grows. Title lengths vary widely among articles with the same number of authors.
 
@@ -3203,7 +3203,7 @@ The [`regressinator`](https://www.refsmmat.com/regressinator/) package makes lin
 
 > **TIP:**
 >
-> Our discussion of [Cook’s distance](#def-cooks-distance) is adapted from Dobson and Barnett [\[1, Sec. 6.2.7\]](#ref-dobson4e).
+> Our discussion of [Cook’s distance](#def-cooks-distance) is adapted from Dobson and Barnett [\[1, pp. 102–103\]](#ref-dobson4e).
 
 [Residuals](#def-resid-fitted) and [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) each capture one aspect of an observation’s influence on the model fit. [Cook’s distance](#def-cooks-distance) [\[22\]](#ref-cook1977detection) combines them into a single diagnostic.
 
