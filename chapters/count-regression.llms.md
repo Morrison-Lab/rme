@@ -16,7 +16,7 @@ Poisson regression and variations
 
 Published
 
-Last modified: 2027-01-01: 14:40:58 (UTC)
+Last modified: 2027-01-01: 15:38:02 (UTC)
 
 # Acknowledgements
 
@@ -324,9 +324,7 @@ So Poisson regression coefficients are naturally interpreted through rate ratios
 
 > **NOTE:**
 >
-> **Theorem 2.1 (Rate ratios in Poisson regression)**
->
-> In a Poisson regression model ([Definition 1.1](#def-poisson-reg)), suppose [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) $x_j$ enters the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ only through the single term $\beta_j x_j$ (no [interactions](../chapters/Intro-to-GLMs.llms.md#def-interaction) or transformations involving $x_j$). Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be two covariate patterns that differ only in that $x_j = a$ and $x^*_j = b$. Then
+> **Theorem 2.1 (Rate ratios in Poisson regression)** In a Poisson regression model ([Definition 1.1](#def-poisson-reg)), suppose [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) $x_j$ enters the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ only through the single term $\beta_j x_j$ (no [interactions](../chapters/Intro-to-GLMs.llms.md#def-interaction) or transformations involving $x_j$). Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be two covariate patterns that differ only in that $x_j = a$ and $x^*_j = b$. Then
 >
 > $$\text{ϙ}_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\beta_j (a - b)\right\}\mathclose{}} \tag{2.4}$$
 >

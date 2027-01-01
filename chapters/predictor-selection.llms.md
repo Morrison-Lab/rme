@@ -16,7 +16,7 @@ Choosing which variables to include in a regression model
 
 Published
 
-Last modified: 2027-01-01: 14:40:58 (UTC)
+Last modified: 2027-01-01: 15:38:02 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1087,9 +1087,9 @@ The [C-statistic](#def-c-statistic) is equal to the [area under the ROC curve](h
 
 > **NOTE:**
 >
-> **Theorem 3.3 (The estimated C-statistic is the area under the ROC curve)** Suppose that $n_1$ people in a [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) had the [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) and $n_0$ people did not. Let $t_1$ to $t_K$ be the different values of their [predicted probabilities](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability), from the largest to the smallest. For each value $t_k$, consider the rule that [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) an event for everyone whose predicted probability is at least $t_k$. Plot the [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity) of the rule against one minus its [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity). Start at the [point](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-scatterplot) $(0, 0)$, and join the points in order with straight lines to draw the [ROC curve](https://morrison-lab.github.io/lds/chapters/metrics.html#def-roc-curve). Then the [area under the ROC curve](https://morrison-lab.github.io/lds/chapters/metrics.html#def-roc-auc), $\text{AUC}$, is the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [C-statistic](#def-c-statistic) $\hat{C}$ from [Equation 3.14](#eq-c-statistic-estimate):
+> **Theorem 3.3 (The estimated C-statistic is the area under the ROC curve)** Suppose that $n_1$ people in a [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) had the [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) and $n_0$ people did not. Let $t_1$ to $t_K$ be the different values of their [predicted probabilities](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability), from the largest to the smallest. For each value $t_k$, consider the rule that [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) an event for everyone whose predicted probability is at least $t_k$. Plot the [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity) of the rule against one minus its [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity). Start at the [point](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-scatterplot) $(0, 0)$, and join the points in order with straight lines to draw the [ROC curve](https://morrison-lab.github.io/lds/chapters/metrics.html#def-roc-curve). Then the [area under the ROC curve](https://morrison-lab.github.io/lds/chapters/metrics.html#def-roc-auc), $\mathrm{AUC}$, is the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [C-statistic](#def-c-statistic) $\hat{C}$ from [Equation 3.14](#eq-c-statistic-estimate):
 >
-> $$\text{AUC} = \hat{C}
+> $$\mathrm{AUC}= \hat{C}
 > \tag{3.15}$$
 >
 > Kleinbaum and Klein [\[14, p. 358\]](#ref-kleinbaum2010logistic) state this [result](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) without a proof.

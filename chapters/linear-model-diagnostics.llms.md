@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 14:40:58 (UTC)
+Last modified: 2027-01-01: 15:38:02 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1531,7 +1531,7 @@ Another way to assess whether the [standardized residuals](#def-stred) follow a 
 A [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) compares the empirical distribution of a dataset to a theoretical reference distribution. Each point corresponds to one observation:
 
 - The **x-axis** (Theoretical Quantiles) shows the $N(0,1)$ quantile corresponding to the plotting position $p_i$ used for the $i$th ordered standardized residual. In R, [`qqnorm()`](https://rdrr.io/r/stats/qqnorm.html) obtains these plotting positions from `ppoints(n)`.
-- The **y-axis** (Standardized Residuals) shows the observed standardized residuals, plotted in increasing order, from the smallest, ${\hat{\varepsilon}'{}}_{(1)}$, to the largest, ${\hat{\varepsilon}'{}}_{(n)}$. In QQ-plot terminology, these ordered values are [sample quantiles](https://morrison-lab.github.io/sds/nonparametric-models.html#def-sample-quantile). The QQ plot uses points $$\mathopen{}\left(\Phi^{-1}(p_i),\, {\hat{\varepsilon}'{}}_{(i)}\right)\mathclose{}, \quad i = 1, \ldots, n, \tag{3.1}$$ where $p_i$ denotes the plotting positions returned by `ppoints(n)`. For the common midpoint choice $p_i=(i-0.5)/n$, the sample quantile at $p_i$ equals ${\hat{\varepsilon}'{}}_{(i)}$. More generally, [`qqnorm()`](https://rdrr.io/r/stats/qqnorm.html) pairs the $i$th ordered standardized residual with the corresponding theoretical quantile computed from its plotting position. So both labels are correct: [`qqnorm()`](https://rdrr.io/r/stats/qqnorm.html) emphasizes the quantile role (“Sample Quantiles”), while `autoplot.lm()` emphasizes the underlying ordered values (“Standardized residuals”).
+- The **y-axis** (Standardized Residuals) shows the observed standardized residuals, plotted in increasing order, from the smallest, ${\hat{\varepsilon}'{}}_{(1)}$, to the largest, ${\hat{\varepsilon}'{}}_{(n)}$. In QQ-plot terminology, these ordered values are [sample quantiles](https://morrison-lab.github.io/sds/nonparametric-models.html#def-sample-quantile). The QQ plot uses points $$\mathopen{}\left({\Phi^{-1}}(p_i),\, {\hat{\varepsilon}'{}}_{(i)}\right)\mathclose{}, \quad i = 1, \ldots, n, \tag{3.1}$$ where $p_i$ denotes the plotting positions returned by `ppoints(n)`. For the common midpoint choice $p_i=(i-0.5)/n$, the sample quantile at $p_i$ equals ${\hat{\varepsilon}'{}}_{(i)}$. More generally, [`qqnorm()`](https://rdrr.io/r/stats/qqnorm.html) pairs the $i$th ordered standardized residual with the corresponding theoretical quantile computed from its plotting position. So both labels are correct: [`qqnorm()`](https://rdrr.io/r/stats/qqnorm.html) emphasizes the quantile role (“Sample Quantiles”), while `autoplot.lm()` emphasizes the underlying ordered values (“Standardized residuals”).
 
 If the standardized residuals approximately follow $N(0,1)$, the points should fall approximately on a straight line.
 
@@ -1560,9 +1560,9 @@ If the standardized residuals approximately follow $N(0,1)$, the points should f
 >
 > Figure 3.6: [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) of the [standardized residuals](#def-stred) of the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model for the `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
 
-If the Gaussian model were correct, the points should fall approximately on the reference line.
+If the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) model were correct, the [points](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-scatterplot) should fall approximately on the reference line.
 
-The **reference line** passes through the pairs of theoretical and empirical quantiles at probabilities 0.25 and 0.75: it connects $(\Phi^{-1}(0.25),\, \hat{Q}_{0.25})$ and $(\Phi^{-1}(0.75),\, \hat{Q}_{0.75})$, where $\Phi^{-1}$ is the standard normal [quantile function](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) and $\hat{Q}_p$ is the $p$-th sample quantile of the standardized residuals. If the standardized residuals are approximately $N(0,1)$, this line should be close to the identity line $y = x$, and the points should fall roughly along a straight line.
+The **reference line** passes through the pairs of theoretical and empirical quantiles at probabilities 0.25 and 0.75: it connects $\mathopen{}\left({\Phi^{-1}}(0.25),\, \hat{Q}_{0.25}\right)\mathclose{}$ and $\mathopen{}\left({\Phi^{-1}}(0.75),\, \hat{Q}_{0.75}\right)\mathclose{}$. Here ${\Phi^{-1}}$ is the [quantile function](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) of the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal), and $\hat{Q}_p$ is the [sample quantile](https://morrison-lab.github.io/sds/nonparametric-models.html#def-sample-quantile) of the [standardized residuals](#def-stred) at [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p$. If the standardized residuals approximately follow the standard Gaussian distribution, this line should be close to the diagonal line through the origin with [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) 1, and the points should fall roughly along a straight line.
 
 Systematic deviations from the line suggest departures from normality:
 
@@ -1657,7 +1657,7 @@ Dunn and Smyth [\[2, p. 105\]](#ref-dunn2018generalized) also explain these plo
 To construct a QQ plot by hand:
 
 1.  Assign each standardized residual a **plotting position** $p_i$ based on its rank among the $n$ observations. R’s default formula for $n > 10$ is: $$p_i = \frac{\text{rank}_i - 0.5}{n}$$
-2.  Compute the **theoretical quantile**: $q_i = \Phi^{-1}(p_i)$, the value from $N(0,1)$ that corresponds to probability $p_i$.
+2.  Compute the theoretical [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) $q_i = {\Phi^{-1}}(p_i)$, from the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal), at [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_i$.
 3.  Plot $(q_i, {\hat{\varepsilon}'{}}_i)$ — theoretical quantile $q_i$ on the x-axis, observed standardized residual ${\hat{\varepsilon}'{}}_i$ (see [Definition 2.6](#def-stred)) on the y-axis.
 4.  Add the **reference line** through the pairs of theoretical and empirical quantiles at probabilities 0.25 and 0.75.
 
@@ -2394,7 +2394,7 @@ Whether or not the formula is right, the variance of the residuals might not be 
 
 #### Residuals versus fitted values
 
-To look for these issues, we can plot the residuals $\hat{\varepsilon}_i$ against the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) $\hat y_i$ ([Figure 3.12](#fig-bw_lm2-resid-vs-fitted)).
+To look for these issues, we can plot the [residuals](#def-resid-fitted) $\hat{\varepsilon}_i$ against the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) $\hat{y}_i$ ([Figure 3.12](#fig-bw_lm2-resid-vs-fitted)).
 
 > **NOTE:**
 >

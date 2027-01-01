@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 14:40:58 (UTC)
+Last modified: 2027-01-01: 15:38:02 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2960,7 +2960,7 @@ For more, see:
   - [EDU 236](https://catalog.ucdavis.edu/search/?q=EDU+236): “Application of Hierarchical Linear Models in Education Research”
   - [HDE 205](https://catalog.ucdavis.edu/search/?q=HDE+205): “Longitudinal Data Analysis”
 - Software for fitting multilevel models by [Bayesian inference](https://morrison-lab.github.io/sds/bayesian-inference.html#def-bayesian-paradigm):
-  - [Stan and JAGS compared](https://morrison-lab.github.io/rme/chapters/bayesian-examples.html#sec-bayes-examples-stan-jags), on the Bayesian examples page of the statistics notes
+  - [Stan and JAGS compared](../chapters/bayesian-examples.llms.md#sec-bayes-examples-stan-jags), in the chapter on fitting models with JAGS
   - [Stan](https://mc-stan.org/), the sampler behind the `rstanarm` package used in this chapter
   - [`rstanarm`](https://mc-stan.org/rstanarm/), which fits multilevel [regression models](../chapters/Intro-to-GLMs.llms.md#def-regression-model) with Stan using `lme4`-style formulas
   - [JAGS](https://mcmc-jags.sourceforge.io/), which the statistics notes use for their Bayesian examples

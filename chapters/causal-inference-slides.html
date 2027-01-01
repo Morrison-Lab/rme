@@ -1879,22 +1879,20 @@ Figure&nbsp;9: Mean <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome
 <p><span class="theorem-title"><strong>Definition 15 (Positivity)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: wrong-sense: positivity -->
 <!-- wiktionary-link: no-entry: positivity -->
-<!-- check-literal-math-letters: allow: L is this chapter's letter for the covariates -->
-<p>The <strong>positivity</strong> assumption says that at every value <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\)</span> in the <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-support" class="cross-site-xref">support</a> of the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\)</span>, some people receive the <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">treatment</a> and some do not <span class="citation" data-cites="hernan2020causal"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">Sec. 3.3</span>]</a></span>:</p>
+<p><strong>Positivity</strong> is the assumption that at every value <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\)</span> in the <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-support" class="cross-site-xref">support</a> of the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\)</span>, some people receive the <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">treatment</a> and some do not <span class="citation" data-cites="hernan2020causal"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">Sec. 3.3</span>]</a></span>:</p>
 <!-- def-lhs-ok: a condition on a probability -->
-<!-- check-literal-math-letters: allow: L is this chapter's letter for the covariates -->
-<p><span id="eq-positivity"><span class="math display">\[{{\Pr\mathopen{}\left(A= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}} \in \mathopen{}\left(0, 1\right)\mathclose{} \tag{32}\]</span></span></p>
+<p><span id="eq-positivity"><span class="math display">\[{{\Pr\mathopen{}\left(A= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}} \in \mathopen{}\left(0, 1\right)\mathclose{} \tag{32}\]</span></span></p>
 <p>So at every such value, a person can receive the treatment or go without it.</p>
 </div>
-</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates, and it has no macro --><div id="exm-positivity" class="theorem example">
+</section><section class="slide level2"><div id="exm-positivity" class="theorem example">
 <p><span class="theorem-title"><strong>Example 18 (Checking positivity)</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares two probabilities with 0 and 1, so there is no curve or data to plot -->
 <p><a href="#/tbl-exchangeability-strata" class="quarto-xref">Table&nbsp;6</a> gives the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">treatment</a> in each severity <a href="https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum" class="cross-site-xref">stratum</a>:</p>
 <p><span id="eq-positivity-strata"><span class="math display">\[
 \begin{aligned}
-{{\Pr\mathopen{}\left(A= 1 \mid L = 0\right)\mathclose{}}} &amp;= 0.2
+{{\Pr\mathopen{}\left(A= 1 \mid L= 0\right)\mathclose{}}} &amp;= 0.2
 \\
-{{\Pr\mathopen{}\left(A= 1 \mid L = 1\right)\mathclose{}}} &amp;= 0.7
+{{\Pr\mathopen{}\left(A= 1 \mid L= 1\right)\mathclose{}}} &amp;= 0.7
 \end{aligned}
 \tag{33}\]</span></span></p>
 <p>Neither probability is 0 or 1, so <a href="#/def-positivity">positivity</a> holds: each severity stratum contains both treated and untreated patients.</p>
@@ -1905,25 +1903,24 @@ Figure&nbsp;9: Mean <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome
 </section><section class="slide level2"><div id="def-positivity-violation" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 16 (Positivity violation)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: no-entry: positivity violation -->
-<p>A <strong>positivity violation</strong> is a failure of <a href="#/def-positivity">positivity</a>: <!-- check-literal-math-letters: allow: L is this chapter's letter for the covariates --> at some value <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\)</span> in the <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-support" class="cross-site-xref">support</a> of the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\)</span>, either nobody or everybody receives the <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">treatment</a>:</p>
+<p>A <strong>positivity violation</strong> is a failure of <a href="#/def-positivity">positivity</a>: at some value <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\)</span> in the <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-support" class="cross-site-xref">support</a> of the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\)</span>, either nobody or everybody receives the <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">treatment</a>:</p>
 <!-- def-lhs-ok: a condition on a probability -->
-<!-- check-literal-math-letters: allow: L is this chapter's letter for the covariates -->
-<p><span id="eq-positivity-violation"><span class="math display">\[{{\Pr\mathopen{}\left(A= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}} \in \mathopen{}\left\{0, 1\right\}\mathclose{} \tag{34}\]</span></span></p>
+<p><span id="eq-positivity-violation"><span class="math display">\[{{\Pr\mathopen{}\left(A= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}} \in \mathopen{}\left\{0, 1\right\}\mathclose{} \tag{34}\]</span></span></p>
 </div>
-</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates, and it has no macro --><div id="exm-positivity-violation" class="theorem example">
+</section><section class="slide level2"><div id="exm-positivity-violation" class="theorem example">
 <p><span class="theorem-title"><strong>Example 19 (Treating every severe patient)</strong></span> &nbsp;</p>
 <!-- no-figure: the example names one probability, so there is no curve or data to plot -->
 <p>Suppose that every severe patient in the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a> of <a href="#/exm-exchangeability-strata" class="quarto-xref">Example&nbsp;17</a> were <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">treated</a>:</p>
 <p><span id="eq-positivity-violation-severe"><span class="math display">\[
-{{\Pr\mathopen{}\left(A= 1 \mid L = 1\right)\mathclose{}}} = 1
+{{\Pr\mathopen{}\left(A= 1 \mid L= 1\right)\mathclose{}}} = 1
 \tag{35}\]</span></span></p>
-<p>This population has a <a href="#/def-positivity-violation">positivity violation</a>. It would contain no untreated severe patients, so its <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> could not tell us the <a href="../chapters/odds-ratio-alternatives.html#def-potential-mean">mean potential outcome</a> <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y(0) \mid L = 1\right]\mathclose{}}}\)</span>.</p>
+<p>This population has a <a href="#/def-positivity-violation">positivity violation</a>. It would contain no untreated severe patients, so its <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> could not tell us the <a href="../chapters/odds-ratio-alternatives.html#def-potential-mean">mean potential outcome</a> <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y(0) \mid L= 1\right]\mathclose{}}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-practical-positivity-violation" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 17 (Practical positivity violation)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: no-entry: practical positivity violation -->
 <!-- def-prose-ok: no fixed cutoff separates a small probability from the others -->
-<p>A <strong>practical positivity violation</strong> happens <!-- check-literal-math-letters: allow: L is this chapter's letter for the covariates --> when a small <a href="https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum" class="cross-site-xref">stratum</a> of the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\)</span> <!-- check-literal-math-letters: allow: L is this chapter's letter for the covariates --> has a <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\({{\Pr\mathopen{}\left(A= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}}\)</span> of <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">treatment</a> near 0 or near 1. The <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">sample</a> can then hold no treated people, or no untreated people, in that stratum, even though <a href="#/def-positivity">positivity</a> holds in the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a>.</p>
+<p>A <strong>practical positivity violation</strong> happens when a small <a href="https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum" class="cross-site-xref">stratum</a> of the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\)</span> has a <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\({{\Pr\mathopen{}\left(A= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}}\)</span> of <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">treatment</a> near 0 or near 1. The <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">sample</a> can then hold no treated people, or no untreated people, in that stratum, even though <a href="#/def-positivity">positivity</a> holds in the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-practical-positivity-violation" class="theorem example">
 <p><span class="theorem-title"><strong>Example 20 (A stratum that will probably hold no treated people)</strong></span> &nbsp;</p>
@@ -1952,7 +1949,7 @@ Figure&nbsp;9: Mean <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome
 <!-- def-prose-ok: the definition describes a relationship between units in words -->
 <p>There is <strong>interference</strong> between units when the treatment of one unit affects the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> of another unit <span class="citation" data-cites="hernan2020causal"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">Ch. 1</span>]</a></span>.</p>
 </div>
-<aside class="notes"><p>Writing a <a href="#/def-potential-outcomes">potential outcome</a> as <span class="math inline">\(Y_i(a)\)</span> already assumes that there is no <a href="#/def-interference">interference</a>, because <span class="math inline">\(Y_i(a)\)</span> mentions the treatment of unit <span class="math inline">\(i\)</span> only. The absence of interference is a further condition, beyond <a href="#/def-consistency">consistency</a>, <a href="#/def-exchangeability">exchangeability</a>, and <a href="#/def-positivity">positivity</a>.</p>
+<aside class="notes"><p>Writing a <a href="#/def-potential-outcomes">potential outcome</a> as <span class="math inline">\(Y_i(a)\)</span> already assumes that there is no <a href="#/def-interference">interference</a>, because <span class="math inline">\(Y_i(a)\)</span> mentions the <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">treatment</a> of unit <span class="math inline">\(i\)</span> only. The absence of interference is a further condition, beyond <a href="#/def-consistency">consistency</a>, <a href="#/def-exchangeability">exchangeability</a>, and <a href="#/def-positivity">positivity</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2055,7 +2052,7 @@ Figure&nbsp;10: Effects of vaccination on influenza for the two people in <a hre
 &amp;= {\mathbb{E}\mathopen{}\left[Y(1)\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y(0)\right]\mathclose{}}
 \\ &amp;\quad \text{(definition of ATE)} \\
 &amp;= {{\mathbb{E}\mathopen{}\left[Y \mid A= 1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid A= 0\right]\mathclose{}}}
-\\ &amp;\quad \text{(apply the first result with } a = 1 \text{ and } a = 0 \text{)}
+\\ &amp;\quad \text{(apply the first result with } a= 1 \text{ and } a= 0 \text{)}
 \end{aligned}
 \tag{41}\]</span></span></p>
 </div>
@@ -4878,7 +4875,7 @@ Figure&nbsp;20: Mean <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcom
 \end{aligned}
 \tag{61}\]</span></span></p>
 </div>
-</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates, and it has no macro --><div id="exm-g-computation-standardization" class="theorem example">
+</section><section class="slide level2"><div id="exm-g-computation-standardization" class="theorem example">
 <p><span class="theorem-title"><strong>Example 32 (Weighting the age groups by hand)</strong></span> &nbsp;</p>
 <!-- no-figure: the example checks that two ways of averaging give one number -->
 <p><a href="#/tbl-g-computation-standardization" class="quarto-xref">Table&nbsp;12</a> lists the <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted values</a> of the model in <a href="#/exm-g-computation-estimator" class="quarto-xref">Example&nbsp;31</a>, with the share of the men in each age group.</p>
@@ -4960,7 +4957,7 @@ Table&nbsp;12: <a href="../chapters/Linear-models-overview.html#def-fitted-value
 </div>
 <p>Both numbers agree with <a href="#/exm-g-computation-estimator" class="quarto-xref">Example&nbsp;31</a>.</p>
 </div>
-</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates, and it has no macro --><div id="rem-g-computation-standardization" class="proof remark">
+</section><section class="slide level2"><div id="rem-g-computation-standardization" class="proof remark">
 <p><span class="proof-title"><em>Remark 14</em> (G-computation estimates the standardized mean). </span><a href="#/eq-g-computation-standardization" class="quarto-xref">Equation&nbsp;60</a> has the same form as <a href="#/eq-standardization" class="quarto-xref">Equation&nbsp;52</a>, with <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> in place of the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a> quantities. The <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted values</a> replace the <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">conditional means</a>, and the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion" class="cross-site-xref">sample proportions</a> replace the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probabilities</a> of the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate</a> values.</p>
 </div>
 <aside class="notes"><p>G-computation is model-based: it relies on the regression model being correctly specified. A misspecified model can produce <a href="https://morrison-lab.github.io/sds/estimation.html#def-bias" class="cross-site-xref">biased</a> causal <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> even if it includes every <a href="#/def-confounder">confounder</a>, as <a href="#/exm-linear-adjustment-omitted" class="quarto-xref">Example&nbsp;35</a> shows. <!-- check-forward-crossrefs: allow: a later example on this page works through such a model --></p>
@@ -5137,7 +5134,7 @@ Figure&nbsp;22: Mean <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcom
 </figure>
 </div>
 </div>
-</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file --><!-- The chapter writes the confounders as L, which has no macro yet. --><div id="exm-linear-adjustment-omitted" class="theorem example">
+</section><section class="slide level2"><div id="exm-linear-adjustment-omitted" class="theorem example">
 <p><span class="theorem-title"><strong>Example 35 (Leaving out an interaction that the model needs)</strong></span> Suppose that we fit the model in <a href="#/eq-linear-adjustment" class="quarto-xref">Equation&nbsp;62</a> to the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a> of <a href="#/exm-linear-adjustment-interaction" class="quarto-xref">Example&nbsp;34</a>, where the treatment has an <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a> with severity. We compare its treatment <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> with the result of <a href="#/sec-causal-g-computation">G-computation</a>:</p>
 <!-- check-table-captions: allow: the sentence before this small table introduces it, inside a numbered example -->
 <div class="cell">
@@ -5650,17 +5647,17 @@ Figure&nbsp;30: HDL cholesterol at baseline and after one year in the HERS place
 <span class="header-section-number">6</span> Propensity Score Methods</h1>
 
 </section><section class="slide level2"><p><strong>Propensity score methods</strong> are an alternative approach to <a href="#/def-confounding-obs">confounding</a> adjustment in <a href="#/sec-causal-observational">observational studies</a>. They replace adjustment for a high-dimensional <a href="#/def-confounder">confounder</a> set <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\)</span> with adjustment for a single scalar summary: the propensity score.</p>
-</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates and e for the propensity score, and neither has a macro --><div id="def-propensity-score" class="theorem definition">
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: e is this chapter's letter for the propensity score, which has no macro --><div id="def-propensity-score" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 29 (Propensity score)</strong></span> The <strong>propensity score</strong> is the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob" class="cross-site-xref">conditional probability</a> <span class="math inline">\(e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\)</span> of <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">treatment</a>, given the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observed</a> <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> <span class="citation" data-cites="hernan2020causal wikipedia_propensity_score"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">p.&nbsp;103</span>]</a>, <a href="#/references" role="doc-biblioref" onclick="">[40]</a></span>:</p>
 <p><span id="eq-def-propensity-score"><span class="math display">\[e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}) \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(A= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}} \tag{85}\]</span></span></p>
 </div>
-</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates and e for the propensity score, and neither has a macro --><div id="exm-propensity-score" class="theorem example">
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: e is this chapter's letter for the propensity score, which has no macro --><div id="exm-propensity-score" class="theorem example">
 <p><span class="theorem-title"><strong>Example 43 (Propensity scores in the severity example)</strong></span> &nbsp;</p>
 <!-- no-figure: the example divides one number by another -->
 <p>In the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a> of <a href="#/exm-exchangeability-strata" class="quarto-xref">Example&nbsp;17</a>, the <a href="#/def-propensity-score">propensity score</a> takes two values. For non-severe patients it is:</p>
 <p><span id="eq-propensity-nonsevere"><span class="math display">\[
 \begin{aligned}
-e(0) &amp;= {{\Pr\mathopen{}\left(A= 1 \mid L = 0\right)\mathclose{}}}
+e(0) &amp;= {{\Pr\mathopen{}\left(A= 1 \mid L= 0\right)\mathclose{}}}
 &amp;&amp; \text{(definition of the propensity score)}
 \\ &amp;= \frac{120}{600}
 &amp;&amp; \text{(120 of the 600 patients are treated)}
@@ -5671,7 +5668,7 @@ e(0) &amp;= {{\Pr\mathopen{}\left(A= 1 \mid L = 0\right)\mathclose{}}}
 <p>For severe patients it is:</p>
 <p><span id="eq-propensity-severe"><span class="math display">\[
 \begin{aligned}
-e(1) &amp;= {{\Pr\mathopen{}\left(A= 1 \mid L = 1\right)\mathclose{}}}
+e(1) &amp;= {{\Pr\mathopen{}\left(A= 1 \mid L= 1\right)\mathclose{}}}
 &amp;&amp; \text{(definition of the propensity score)}
 \\ &amp;= \frac{280}{400}
 &amp;&amp; \text{(280 of the 400 patients are treated)}
@@ -5681,12 +5678,12 @@ e(1) &amp;= {{\Pr\mathopen{}\left(A= 1 \mid L = 1\right)\mathclose{}}}
 \tag{87}\]</span></span></p>
 <p>A severe patient is <span class="math inline">\(0.7 / 0.2 = 3.5\)</span> times as likely to be treated as a non-severe patient.</p>
 </div>
-</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file --><!-- The chapter writes the confounders as L and the propensity score as e, and neither has a macro yet. --><div id="def-balancing-score" class="theorem definition">
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: e is this chapter's letter for the propensity score, which has no macro --><div id="def-balancing-score" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 30 (Balancing score)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: wrong-sense: balancing, score -->
 <!-- wiktionary-link: no-entry: balancing, score -->
 <!-- def-prose-ok: the defining property is a conditional independence statement, which has no left-hand side -->
-<p>A <strong>balancing score</strong> is a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(b(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\)</span> of the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\)</span> such that, given that function, the treatment is <a href="https://morrison-lab.github.io/pds/independence.html#def-cind" class="cross-site-xref">conditionally independent</a> of the covariates <span class="citation" data-cites="rosenbaum1983central"><a href="#/references" role="doc-biblioref" onclick="">[41]</a></span>: <span class="math inline">\(A\perp\!\!\!\perp\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} \mid b(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\)</span>.</p>
+<p>A <strong>balancing score</strong> is a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(b(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\)</span> of the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\)</span> such that, given that function, the treatment is <a href="https://morrison-lab.github.io/pds/independence.html#def-cind" class="cross-site-xref">conditionally independent</a> of the covariates <span class="citation" data-cites="rosenbaum1983central"><a href="#/references" role="doc-biblioref" onclick="">[41]</a></span>: <span class="math inline">\(A\perp\!\!\!\perp\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\mid b(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-balancing-score" class="theorem example">
 <p><span class="theorem-title"><strong>Example 44 (Two covariate patterns with the same propensity score)</strong></span> Consider a hypothetical <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a> of 1000 patients with two binary <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a>, severity and age:</p>
@@ -5795,12 +5792,11 @@ Figure&nbsp;32: Age of the mild patients in <a href="#/exm-balancing-score" clas
 </figure>
 </div>
 </div>
-</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file --><!-- The chapter writes the confounders as L and the propensity score as e, and neither has a macro yet. --><!-- check-example-placement: allow: the two examples right before this theorem show the claim and what fails without it --><div id="thm-ps-balances" class="theorem">
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: e is this chapter's letter for the propensity score, which has no macro --><!-- check-example-placement: allow: the two examples right before this theorem show the claim and what fails without it --><div id="thm-ps-balances" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 15 (The propensity score is a balancing score)</strong></span> The <a href="#/def-propensity-score">propensity score</a> <span class="math inline">\(e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\)</span> is a <a href="#/def-balancing-score">balancing score</a> <span class="citation" data-cites="rosenbaum1983central"><a href="#/references" role="doc-biblioref" onclick="">[41]</a></span>:</p>
-<p><span id="eq-ps-balances"><span class="math display">\[A\perp\!\!\!\perp\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} \mid e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}) \tag{88}\]</span></span></p>
+<p><span id="eq-ps-balances"><span class="math display">\[A\perp\!\!\!\perp\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\mid e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}) \tag{88}\]</span></span></p>
 </div>
-<!-- check-literal-math-letters: ignore-file -->
-<!-- The chapter writes the confounders as L and the propensity score as e, and neither has a macro yet. -->
+<!-- check-literal-math-letters: ignore-file: e is this chapter's letter for the propensity score, which has no macro -->
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Treatment is binary, so it is enough to show that the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of treatment given both <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\)</span> and <span class="math inline">\(e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\)</span> is the same as the probability of treatment given <span class="math inline">\(e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\)</span> alone. The first of these probabilities is:</p>
 <p><span id="eq-ps-given-both"><span class="math display">\[
@@ -5826,12 +5822,11 @@ Figure&nbsp;32: Age of the mild patients in <a href="#/exm-balancing-score" clas
 \tag{90}\]</span></span></p>
 <p>The two are equal.</p>
 </div>
-</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file --><!-- The chapter writes the confounders as L and the propensity score as e, and neither has a macro yet. --><div id="thm-ps-exchangeability" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 16 (Exchangeability holds given the propensity score)</strong></span> If the treated and the untreated are <a href="#/def-exchangeability">exchangeable</a> given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\)</span>, then they are also exchangeable given the <a href="#/def-propensity-score">propensity score</a> <span class="math inline">\(e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\)</span> <span class="citation" data-cites="rosenbaum1983central"><a href="#/references" role="doc-biblioref" onclick="">[41]</a></span>:</p>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: e is this chapter's letter for the propensity score, which has no macro --><div id="thm-ps-exchangeability" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 16 (Exchangeability holds given the propensity score)</strong></span> If the <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">treated</a> and the untreated are <a href="#/def-exchangeability">exchangeable</a> given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\)</span>, then they are also exchangeable given the <a href="#/def-propensity-score">propensity score</a> <span class="math inline">\(e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\)</span> <span class="citation" data-cites="rosenbaum1983central"><a href="#/references" role="doc-biblioref" onclick="">[41]</a></span>:</p>
 <p><span id="eq-ps-exchangeability"><span class="math display">\[A\perp\!\!\!\perp(Y(0), Y(1)) \mid e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}) \tag{91}\]</span></span></p>
 </div>
-<!-- check-literal-math-letters: ignore-file -->
-<!-- The chapter writes the confounders as L and the propensity score as e, and neither has a macro yet. -->
+<!-- check-literal-math-letters: ignore-file: e is this chapter's letter for the propensity score, which has no macro -->
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>As in the proof of <a href="#/thm-ps-balances" class="quarto-xref">Theorem&nbsp;15</a>, it is enough to compare two <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probabilities</a> of treatment. Given the <a href="#/def-potential-outcomes">potential outcomes</a> and the score:</p>
 <p><span id="eq-ps-given-outcomes"><span class="math display">\[
@@ -5864,7 +5859,7 @@ Figure&nbsp;32: Age of the mild patients in <a href="#/exm-balancing-score" clas
 </section><section id="sec-ps-estimation" class="slide level2" data-number="6.1"><h2>
 <span class="header-section-number">6.1</span> Propensity score estimation</h2>
 <!-- No slidebreak here: the heading shares its slide with the def-estimated-propensity-score div. -->
-<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates and e for the propensity score, and neither has a macro -->
+<!-- check-literal-math-letters: ignore-file: e is this chapter's letter for the propensity score, which has no macro -->
 <div id="def-estimated-propensity-score" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 31 (Estimated propensity score)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: no-entry: estimated propensity score -->
@@ -5922,7 +5917,7 @@ Figure&nbsp;33: <a href="#/def-estimated-propensity-score">Estimated propensity 
 </div>
 </div>
 <p>The usual model for the <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">treatment</a> is <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression</a> with the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> as the terms:</p>
-<!-- check-literal-math-letters: allow: L is this chapter's letter for the covariates and e for the propensity score -->
+<!-- check-literal-math-letters: allow: e is this chapter's letter for the propensity score -->
 <p><span id="eq-ps-logistic"><span class="math display">\[{\operatorname{logit}\mathopen{}\left\{\hat{e}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i)\right\}\mathclose{}} = \hat{\beta}_0 + \hat{\beta}_1 L_{i1} + \cdots + \hat{\beta}_p L_{ip} \tag{94}\]</span></span></p>
 </section><section id="sec-ps-methods" class="slide level2 scrollable" data-number="6.2"><h2>
 <span class="header-section-number">6.2</span> Propensity score methods</h2>
@@ -5936,16 +5931,17 @@ Figure&nbsp;33: <a href="#/def-estimated-propensity-score">Estimated propensity 
 <strong>Inverse probability weighting (IPW)</strong>: Weight each individual by the inverse of their probability of receiving the treatment they actually received. See <a href="#/def-ipw" class="quarto-xref">Definition&nbsp;32</a>.</li>
 <li>
 <strong>Covariate adjustment using the propensity score</strong>: Include the estimated propensity score as a <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate</a> in a <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> for the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>.</li>
-</ol></section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates and e for the propensity score, and neither has a macro --><div id="def-ipw" class="theorem definition">
+</ol></section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: e is this chapter's letter for the propensity score, which has no macro --><div id="def-ipw" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 32 (Inverse probability weight)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: no-entry: inverse probability weight -->
+<!-- estimand-ok: the weight is computed from the estimated propensity score, as the text says -->
 <p>The <strong>inverse probability weight</strong> of individual <span class="math inline">\(i\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal" class="cross-site-xref">reciprocal</a> of the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(\widehat{\Pr}\mathopen{}\left(A= A_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i\right)\mathclose{}\)</span> of the <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">treatment</a> that the individual received, given the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> <span class="citation" data-cites="hernan2020causal"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">p.&nbsp;23</span>]</a></span>:</p>
 <p><span id="eq-def-ipw"><span class="math display">\[
 w_i \stackrel{\text{def}}{=}
 \frac{A_i}{\hat{e}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i)} +
 \frac{1 - A_i}{1 - \hat{e}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i)}
 \tag{95}\]</span></span></p>
-<p>Here <span class="math inline">\(\hat{e}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i)\)</span> is the <a href="#/def-estimated-propensity-score">estimated propensity score</a>. A treated individual gets the weight <span class="math inline">\(1/\hat{e}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i)\)</span>, and an untreated individual gets the weight <span class="math inline">\(1/\mathopen{}\left(1 - \hat{e}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i)\right)\mathclose{}\)</span>. <!-- check-macro-expansions: allow: one minus a value, not a deviation --></p>
+<p>Here <span class="math inline">\(\hat{e}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i)\)</span> is the <a href="#/def-estimated-propensity-score">estimated propensity score</a>. A <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">treated</a> individual gets the weight <span class="math inline">\(1/\hat{e}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i)\)</span>, and an untreated individual gets the weight <span class="math inline">\(1/\mathopen{}\left(1 - \hat{e}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i)\right)\mathclose{}\)</span>. <!-- check-macro-expansions: allow: one minus a value, not a deviation --></p>
 </div>
 </section><section class="slide level2"><div id="exm-ipw-weight" class="theorem example">
 <p><span class="theorem-title"><strong>Example 48 (Weights of two men of the same age)</strong></span> &nbsp;</p>
@@ -5960,7 +5956,7 @@ w_i \stackrel{\text{def}}{=}
 </ul>
 <p>Type A behavior is the less common type at that age, so the Type A man gets the larger weight.</p>
 </div>
-</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates and e for the propensity score, and neither has a macro --><div id="def-ipw-estimator" class="theorem definition">
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: e is this chapter's letter for the propensity score, which has no macro --><div id="def-ipw-estimator" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 33 (Inverse probability weighted estimator)</strong></span> &nbsp;</p>
 <!-- check-example-placement: allow: exm-ipw computes it for both treatment levels, after the pseudo-population that it also shows -->
 <!-- wiktionary-link: no-entry: inverse probability weighted estimator, IPW estimator -->
@@ -5986,37 +5982,37 @@ w_i \stackrel{\text{def}}{=}
 <!-- def-prose-ok: the term names a population, not a number -->
 <p>A <strong>pseudo-population</strong> is a hypothetical <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a> in which each individual of the original one appears <span class="math inline">\(w_i\)</span> times, where <span class="math inline">\(w_i\)</span> is that individual’s <a href="#/def-ipw">inverse probability weight</a> <span class="citation" data-cites="hernan2020causal"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">p.&nbsp;22</span>]</a></span>.</p>
 </div>
-</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates and e for the propensity score, and neither has a macro --><div id="prp-pseudo-population-balance" class="theorem proposition">
-<p><span class="theorem-title"><strong>Proposition 2 (Weighting by the true propensity score gives both treatment groups the covariate distribution of the population)</strong></span> Suppose that <a href="#/def-positivity">positivity</a> holds, that the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\)</span> are <a href="https://morrison-lab.github.io/sds/data.html#def-discrete-var" class="cross-site-xref">discrete</a>, and that the <a href="#/def-ipw">weights</a> use the true <a href="#/def-propensity-score">propensity score</a>. Then in the <a href="#/def-pseudo-population">pseudo-population</a>, each covariate value <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\)</span> has the same share of the <a href="../chapters/binary-outcome-associations.html#def-treatment-group">treatment group</a> with <span class="math inline">\(a = 1\)</span> as of the one with <span class="math inline">\(a = 0\)</span>. That share is the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\)</span> in the original <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a> <span class="citation" data-cites="hernan2020causal"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">p.&nbsp;22</span>]</a></span>:</p>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: e is this chapter's letter for the propensity score, which has no macro --><div id="prp-pseudo-population-balance" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 2 (Weighting by the true propensity score gives both treatment groups the covariate distribution of the population)</strong></span> Suppose that <a href="#/def-positivity">positivity</a> holds, that the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\)</span> are <a href="https://morrison-lab.github.io/sds/data.html#def-discrete-var" class="cross-site-xref">discrete</a>, and that the <a href="#/def-ipw">weights</a> use the true <a href="#/def-propensity-score">propensity score</a>. Then in the <a href="#/def-pseudo-population">pseudo-population</a>, each covariate value <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\)</span> has the same share of the <a href="../chapters/binary-outcome-associations.html#def-treatment-group">treatment group</a> with <span class="math inline">\(a= 1\)</span> as of the one with <span class="math inline">\(a= 0\)</span>. That share is the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\)</span> in the original <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a> <span class="citation" data-cites="hernan2020causal"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">p.&nbsp;22</span>]</a></span>:</p>
 <p><span id="eq-pseudo-population-balance"><span class="math display">\[
-{\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, {\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}} = {\Pr\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}
+{\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, {\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}} = {\Pr\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}
 \tag{98}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Start from the left side of <a href="#/eq-pseudo-population-balance" class="quarto-xref">Equation&nbsp;98</a>:</p>
 <p><span id="eq-prf-pseudo-population-balance"><span class="math display">\[
 \begin{aligned}
-&amp;{\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, {\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
+&amp;{\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, {\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
 \\
-&amp;= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, {\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}\right]\mathclose{}}
+&amp;= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, {\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}\right]\mathclose{}}
 \\ &amp;\quad \text{(law of total expectation)}
 \\
-&amp;= {\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}} \, {{\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
+&amp;= {\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}} \, {{\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
 \\ &amp;\quad \text{($\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ is known, given itself)}
 \\
-&amp;= {\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}} \, {{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
+&amp;= {\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}} \, {{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
 \\ &amp;\quad \text{(mean of an indicator)}
 \\
-&amp;= {\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}\right]\mathclose{}}
+&amp;= {\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}\right]\mathclose{}}
 \\ &amp;\quad \text{(a probability divided by itself is 1)}
 \\
-&amp;= {\Pr\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}
+&amp;= {\Pr\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}
 \\ &amp;\quad \text{(mean of an indicator)}
 \end{aligned}
 \tag{99}\]</span></span></p>
 <p><a href="#/def-positivity">Positivity</a> keeps every <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator" class="cross-site-xref">denominator</a> greater than 0.</p>
 </div>
-</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates and e for the propensity score, and neither has a macro --><div id="exm-pseudo-population-balance" class="theorem example">
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: e is this chapter's letter for the propensity score, which has no macro --><div id="exm-pseudo-population-balance" class="theorem example">
 <p><span class="theorem-title"><strong>Example 49 (Non-severe patients in the severity example)</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares two numbers, so there is no curve or data to plot -->
 <p>In the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a> of <a href="#/exm-exchangeability-strata" class="quarto-xref">Example&nbsp;17</a>, 600 of the 1000 patients are non-severe, a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion" class="cross-site-xref">proportion</a> of 0.6. Among the non-severe patients, 120 are treated and 480 are untreated. <!-- check-serial-comma: allow: two clauses, not a list --> Their <a href="#/def-propensity-score">propensity score</a> is 0.2 (<a href="#/exm-propensity-score" class="quarto-xref">Example&nbsp;43</a>). After weighting, both <a href="../chapters/binary-outcome-associations.html#def-treatment-group">treatment groups</a> have the same share of non-severe patients:</p>
@@ -6030,12 +6026,12 @@ w_i \stackrel{\text{def}}{=}
 </section><section class="slide level2"><div id="rem-pseudo-population" class="proof remark">
 <p><span class="proof-title"><em>Remark 16</em> (Weighting removes confounding by the covariates). </span><a href="#/prp-pseudo-population-balance" class="quarto-xref">Proposition&nbsp;2</a> makes the <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">treatment</a> <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> of the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> in the <a href="#/def-pseudo-population">pseudo-population</a>, so there is no <a href="#/def-confounding-obs">confounding</a> by them. With <a href="#/def-estimated-propensity-score">estimated propensity scores</a>, treatment can still depend on the covariates there.</p>
 </div>
-</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates and e for the propensity score, and neither has a macro --><div id="thm-ipw-identification" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 17 (Weighting by the inverse probability of treatment gives the mean potential outcome)</strong></span> Suppose that <a href="#/def-consistency">consistency</a>, <a href="#/def-exchangeability">exchangeability</a> given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\)</span>, and <a href="#/def-positivity">positivity</a> hold. Then for each <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">treatment</a> level <span class="math inline">\(a \in \mathopen{}\left\{0, 1\right\}\mathclose{}\)</span>, the <a href="../chapters/odds-ratio-alternatives.html#def-potential-mean">mean potential outcome</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}}\)</span> is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> of the <a href="#/def-observed-outcome">observed outcomes</a> of the people who received <span class="math inline">\(a\)</span>, with each <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> weighted by the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal" class="cross-site-xref">reciprocal</a> of the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob" class="cross-site-xref">conditional probability</a> of receiving <span class="math inline">\(a\)</span> <span class="citation" data-cites="hernan2020causal"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">p.&nbsp;23</span>]</a></span>:</p>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: e is this chapter's letter for the propensity score, which has no macro --><div id="thm-ipw-identification" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 17 (Weighting by the inverse probability of treatment gives the mean potential outcome)</strong></span> Suppose that <a href="#/def-consistency">consistency</a>, <a href="#/def-exchangeability">exchangeability</a> given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\)</span>, and <a href="#/def-positivity">positivity</a> hold. Then for each <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">treatment</a> <a href="https://morrison-lab.github.io/sds/data.html#def-categorical-var" class="cross-site-xref">level</a> <span class="math inline">\(a\in \mathopen{}\left\{0, 1\right\}\mathclose{}\)</span>, the <a href="../chapters/odds-ratio-alternatives.html#def-potential-mean">mean potential outcome</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}}\)</span> is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> of the <a href="#/def-observed-outcome">observed outcomes</a> of the people who received <span class="math inline">\(a\)</span>, with each <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> weighted by the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal" class="cross-site-xref">reciprocal</a> of the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob" class="cross-site-xref">conditional probability</a> of receiving <span class="math inline">\(a\)</span> <span class="citation" data-cites="hernan2020causal"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">p.&nbsp;23</span>]</a></span>:</p>
 <p><span id="eq-ipw-identification"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, Y}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
 \tag{100}\]</span></span></p>
-<p>The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator" class="cross-site-xref">denominator</a> is the <a href="#/def-propensity-score">propensity score</a> <span class="math inline">\(e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\)</span> for <span class="math inline">\(a = 1\)</span>, and <span class="math inline">\(1 - e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\)</span> for <span class="math inline">\(a = 0\)</span>.</p>
+<p>The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator" class="cross-site-xref">denominator</a> is the <a href="#/def-propensity-score">propensity score</a> <span class="math inline">\(e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\)</span> for <span class="math inline">\(a= 1\)</span>, and <span class="math inline">\(1 - e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\)</span> for <span class="math inline">\(a= 0\)</span>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Start from the right side of <a href="#/eq-ipw-identification" class="quarto-xref">Equation&nbsp;100</a>:</p>
@@ -6083,28 +6079,29 @@ Table&nbsp;13: <a href="#/def-ipw">Inverse probability weights</a> in the <a hre
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">treated, <span class="math inline">\(L = 0\)</span>
+<td style="text-align: left;">
+<a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">treated</a>, <span class="math inline">\(L= 0\)</span>
 </td>
 <td style="text-align: center;">120</td>
 <td style="text-align: center;"><span class="math inline">\(1/0.2 = 5\)</span></td>
 <td style="text-align: center;">600</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">treated, <span class="math inline">\(L = 1\)</span>
+<td style="text-align: left;">treated, <span class="math inline">\(L= 1\)</span>
 </td>
 <td style="text-align: center;">280</td>
 <td style="text-align: center;"><span class="math inline">\(1/0.7 \approx 1.43\)</span></td>
 <td style="text-align: center;">400</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">untreated, <span class="math inline">\(L = 0\)</span>
+<td style="text-align: left;">untreated, <span class="math inline">\(L= 0\)</span>
 </td>
 <td style="text-align: center;">480</td>
 <td style="text-align: center;"><span class="math inline">\(1/0.8 = 1.25\)</span></td>
 <td style="text-align: center;">600</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">untreated, <span class="math inline">\(L = 1\)</span>
+<td style="text-align: left;">untreated, <span class="math inline">\(L= 1\)</span>
 </td>
 <td style="text-align: center;">120</td>
 <td style="text-align: center;"><span class="math inline">\(1/0.3 \approx 3.33\)</span></td>
@@ -6115,7 +6112,7 @@ Table&nbsp;13: <a href="#/def-ipw">Inverse probability weights</a> in the <a hre
 </div>
 </figure>
 </div>
-<p>In the <a href="#/def-pseudo-population">pseudo-population</a>, each <a href="../chapters/binary-outcome-associations.html#def-treatment-group">treatment group</a> has 1000 members, 600 non-severe and 400 severe: the same severity mix as the whole population, so <span class="math inline">\(L\)</span> no longer predicts treatment. <a href="#/fig-ipw-pseudo-population" class="quarto-xref">Figure&nbsp;34</a> shows the change.</p>
+<p>In the <a href="#/def-pseudo-population">pseudo-population</a>, each <a href="../chapters/binary-outcome-associations.html#def-treatment-group">treatment group</a> has 1000 members, 600 non-severe and 400 severe: the same severity mix as the whole population, so <span class="math inline">\(L\)</span> no longer <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predicts</a> <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">treatment</a>. <a href="#/fig-ipw-pseudo-population" class="quarto-xref">Figure&nbsp;34</a> shows the change.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a aria-label="1"></a>weighting_levels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Population"</span>, <span class="st">"Pseudo-population"</span>)</span>
 <span id="cb62-2"><a aria-label="2"></a>severity_counts <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
 <span id="cb62-3"><a aria-label="3"></a>  <span class="sc">~</span>group,      <span class="sc">~</span>severity,    <span class="sc">~</span>patients, <span class="sc">~</span>propensity,</span>

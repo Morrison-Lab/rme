@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 14:40:58 (UTC)
+Last modified: 2027-01-01: 15:38:02 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1272,12 +1272,12 @@ The WCGS [predictive margin](#def-predictive-margins) computed in [Example 1.14
 > $$\begin{aligned}
 > \hat{\pi}_a(a)
 > &= \frac{1}{{n_{a}}} \sum_{i : A_i = a} {\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}}
-> && \text{[definition]}
+> \\ &\quad \text{[definition]}
 > \\
 > &= \frac{1}{{n_{a}}} \sum_{i : A_i = a} {{\color{teal}{{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}}
 > \\
 > &\quad + \frac{1}{{n_{a}}} \sum_{i : A_i = a} {\mathopen{}\left({\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}} - {{\color{teal}{{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}}\right)\mathclose{}}
-> && \text{[split each fitted risk]}
+> \\ &\quad \text{[split each fitted risk]}
 > \end{aligned}
 > \tag{1.52}$$
 >
@@ -1286,10 +1286,10 @@ The WCGS [predictive margin](#def-predictive-margins) computed in [Example 1.14
 > $$\begin{aligned}
 > \frac{1}{{n_{a}}}\sum_{i : A_i = a}\mathopen{}\left|{\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}} - {{\color{teal}{{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}}\right|\mathclose{}
 > &\le \tfrac{B}{4}\,\mathopen{}\left\lVert\hat{\beta}- \beta^*\right\rVert\mathclose{}
-> && \text{[Lipschitz bound]}
+> \\ &\quad \text{[Lipschitz bound]}
 > \\
 > &\overset{\scriptstyle p}{\longrightarrow}0
-> && \text{[consistency of } \hat{\beta}\text{]}
+> \\ &\quad \text{[consistency of } \hat{\beta}\text{]}
 > \end{aligned}
 > \tag{1.53}$$
 >

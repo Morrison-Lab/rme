@@ -1573,12 +1573,12 @@ Figure&nbsp;12: <a href="../chapters/binary-outcome-associations.html#def-risk-e
 \begin{aligned}
 \hat{\pi}_a(a)
 &amp;= \frac{1}{{n_{a}}} \sum_{i : A_i = a} {\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}}
-&amp;&amp; \text{[definition]}
+\\ &amp;\quad \text{[definition]}
 \\
 &amp;= \frac{1}{{n_{a}}} \sum_{i : A_i = a} {{\color{teal}{{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}}
 \\
 &amp;\quad + \frac{1}{{n_{a}}} \sum_{i : A_i = a} {\mathopen{}\left({\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}} - {{\color{teal}{{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}}\right)\mathclose{}}
-&amp;&amp; \text{[split each fitted risk]}
+\\ &amp;\quad \text{[split each fitted risk]}
 \end{aligned}
 \tag{52}\]</span></span></p>
 <p>The estimation-error term converges to zero in probability by the same bounded-predictor Lipschitz bound as in <a href="#/thm-g-computation-consistency" class="quarto-xref">Theorem&nbsp;5</a>:</p>
@@ -1586,10 +1586,10 @@ Figure&nbsp;12: <a href="../chapters/binary-outcome-associations.html#def-risk-e
 \begin{aligned}
 \frac{1}{{n_{a}}}\sum_{i : A_i = a}\mathopen{}\left|{\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}} - {{\color{teal}{{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}}\right|\mathclose{}
 &amp;\le \tfrac{B}{4}\,\mathopen{}\left\lVert\hat{\beta}- \beta^*\right\rVert\mathclose{}
-&amp;&amp; \text{[Lipschitz bound]}
+\\ &amp;\quad \text{[Lipschitz bound]}
 \\
 &amp;\overset{\scriptstyle p}{\longrightarrow}0
-&amp;&amp; \text{[consistency of } \hat{\beta}\text{]}
+\\ &amp;\quad \text{[consistency of } \hat{\beta}\text{]}
 \end{aligned}
 \tag{53}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> with <span class="math inline">\(A_i = a\)</span> are a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-random-sample" class="cross-site-xref">random sample</a> from the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution" class="cross-site-xref">conditional distribution</a> of <span class="math inline">\(Z\)</span> in the exposed subgroup. So the weak law of large numbers gives:</p>
