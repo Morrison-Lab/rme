@@ -7,11 +7,15 @@ using criteria that trade off fit against complexity:
 
 -   the [Akaike information criterion (AIC)](@sds:def-aic) [@akaike1974new]:
 
-    $$\text{AIC} = -2 \llikf{\evparam} + 2 \nparams$$ {#eq-logistic-gof-aic}
+    $$
+    \aic \eqdef -2 \llikf{\evparam} + 2 \nparams % <!-- check-informal-definitions: allow: this recalls the linked definition on sds -->
+    $$ {#eq-logistic-gof-aic}
 
 -   the [Bayesian information criterion (BIC)](@sds:def-bic) [@schwarz1978estimating]:
 
-    $$\text{BIC} = -2 \llikf{\evparam} + \nparams \logf{\nobs}$$ {#eq-logistic-gof-bic}
+    $$
+    \bic \eqdef -2 \llikf{\evparam} + \nparams \logf{\nobs} % <!-- check-informal-definitions: allow: this recalls the linked definition on sds -->
+    $$ {#eq-logistic-gof-bic}
 
 Here $\llikf{\evparam}$ is the [maximized](@mds:def-maximum) [log-likelihood](@sds:def-loglik),
 $\nparams$ is the number of [estimated](@sds:def-estimate) [parameters](@sds:def-population-parameter),

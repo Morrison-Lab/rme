@@ -55,9 +55,9 @@ For **[continuous outcomes](@sds:def-continuous-var)**:
 
   $$
   \ba
-  \text{AIC} &= -2 \llikf{\evparam} + 2 \nparams
+  \aic &\eqdef -2 \llikf{\evparam} + 2 \nparams % <!-- check-informal-definitions: allow: this recalls the linked definition on sds -->
   \\
-  \text{BIC} &= -2 \llikf{\evparam} + \nparams \logf{\nobs}
+  \bic &\eqdef -2 \llikf{\evparam} + \nparams \logf{\nobs} % <!-- check-informal-definitions: allow: this recalls the linked definition on sds -->
   \ea
   $$ {#eq-pred-sel-aic-bic}
 

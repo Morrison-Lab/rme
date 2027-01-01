@@ -12,7 +12,7 @@ The [AIC](@sds:def-aic) of model A is
 
 $$
 \ba
-\text{AIC}_A
+\aic_A
 &= -2 \paren{-120.0} + 2 \cd 3
 && \text{(AIC, with 3 parameters)}
 \\
@@ -28,7 +28,7 @@ and the AIC of model B is
 
 $$
 \ba
-\text{AIC}_B
+\aic_B
 &= -2 \paren{-118.5} + 2 \cd 5
 && \text{(AIC, with 5 parameters)}
 \\
@@ -46,7 +46,7 @@ The BIC of model A is
 
 $$
 \ba
-\text{BIC}_A
+\bic_A
 &= 240 + 3 \logf{100}
 && \text{(BIC, with 3 parameters)}
 \\
@@ -62,7 +62,7 @@ and the BIC of model B is
 
 $$
 \ba
-\text{BIC}_B
+\bic_B
 &= 237 + 5 \logf{100}
 && \text{(BIC, with 5 parameters)}
 \\

@@ -84,11 +84,15 @@ we can use information criteria:
 
 - **AIC** ([Akaike Information Criterion](@sds:def-aic)):
 
-  $$\text{AIC} = -2 \llikf{\evparam} + 2 \nparams$$ {#eq-auto-sel-aic}
+  $$
+  \aic \eqdef -2 \llikf{\evparam} + 2 \nparams % <!-- check-informal-definitions: allow: this recalls the linked definition on sds -->
+  $$ {#eq-auto-sel-aic}
 
 - **BIC** ([Bayesian Information Criterion](@sds:def-bic)):
 
-  $$\text{BIC} = -2 \llikf{\evparam} + \nparams \logf{\nobs}$$ {#eq-auto-sel-bic}
+  $$
+  \bic \eqdef -2 \llikf{\evparam} + \nparams \logf{\nobs} % <!-- check-informal-definitions: allow: this recalls the linked definition on sds -->
+  $$ {#eq-auto-sel-bic}
 
 Here $\llikf{\evparam}$ is the [maximized](@mds:def-maximum) [log-likelihood](@sds:def-loglik),
 $\nparams$ is the number of [estimated](@sds:def-estimate) [parameters](@sds:def-population-parameter),

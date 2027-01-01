@@ -8,7 +8,7 @@ Let $\lrstat$ be their [likelihood ratio test statistic](#def-lrt-statistic).
 Then $M_1$ has the smaller [AIC](@sds:def-aic)
 exactly when $\lrstat$ is greater than twice $k$:
 
-$$\paren{\text{AIC}_1 < \text{AIC}_0} \iff \paren{\lrstat > 2k}$$ {#eq-aic-lrt}
+$$\paren{\aic_1 < \aic_0} \iff \paren{\lrstat > 2k}$$ {#eq-aic-lrt}
 
 :::
 
@@ -20,7 +20,7 @@ and let $\est{\llik}_0$ and $\est{\llik}_1$ be the two maximized [log-likelihood
 
 $$
 \ba
-&\text{AIC}_0 - \text{AIC}_1
+&\aic_0 - \aic_1
 \\ &\eqdef \paren{-2 \est{\llik}_0 + 2p} - \paren{-2 \est{\llik}_1 + 2(p + k)}
 \\ &\quad \text{(definition of AIC)}
 \\ &= \paren{-2 \est{\llik}_0 + 2p} - \paren{-2 \est{\llik}_1 + 2p + 2k}
