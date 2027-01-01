@@ -6,13 +6,13 @@ with $p$ [coefficients](#def-linear-predictor) $\vb$
 and an $\nobs \times p$ [design matrix](@sds:def-design-matrix) $\mX$ of [full column rank](@lads:def-full-column-rank).
 Let $\Outvar^* = \tp{(\vxs)}\vb + \noise^*$ be a [new observation](@pds:def-new-observation) at [covariate pattern](@sds:def-covariate-pattern) $\vxs$,
 where the [noise](@sds:def-noise) $\noise^* \sim \ndist{0, \ss}$ is [independent](@pds:def-indpt) of the [training data](@sds:def-training-set).
-Let $\hat{\Outvar}^* = \tp{(\vxs)}\evb$ be its [predicted value](#def-predicted-value).
+Let $\eOutvar^* = \tp{(\vxs)}\evb$ be its [predicted value](#def-predicted-value).
 
 Then, given $\mX$,
-the [mean](@pds:def-expectation) $\condE{\Outvar^* - \hat{\Outvar}^*}{\mX}$ of the [prediction error](@pds:def-prediction-error) $\Outvar^* - \hat{\Outvar}^*$ is zero:
+the [mean](@pds:def-expectation) $\condE{\Outvar^* - \eOutvar^*}{\mX}$ of the [prediction error](@pds:def-prediction-error) $\Outvar^* - \eOutvar^*$ is zero:
 
 $$
-\condE{\Outvar^* - \hat{\Outvar}^*}{\mX} = 0
+\condE{\Outvar^* - \eOutvar^*}{\mX} = 0
 $$ {#eq-prediction-error-mean}
 :::
 
@@ -23,9 +23,9 @@ and the part that comes from the [estimated](@sds:def-estimate) [coefficients](#
 
 $$
 \ba
-\Outvar^* - \hat{\Outvar}^*
+\Outvar^* - \eOutvar^*
 &= \tp{(\vxs)}\vb + \noise^* - \tp{(\vxs)}\evb
-&& \text{(substitute } \Outvar^* \text{ and } \hat{\Outvar}^* \text{)}
+&& \text{(substitute } \Outvar^* \text{ and } \eOutvar^* \text{)}
 \\
 &= \noise^* - \tp{(\vxs)}\evb + \tp{(\vxs)}\vb
 && \text{(reorder the terms)}
@@ -39,7 +39,7 @@ $$ {#eq-prediction-error-split}
 
 $$
 \ba
-\condE{\Outvar^* - \hat{\Outvar}^*}{\mX}
+\condE{\Outvar^* - \eOutvar^*}{\mX}
 &= \condE{\noise^* - \tp{(\vxs)}\devof{\evb}{\vb}}{\mX}
 \\ &\quad \text{(split the prediction error)}
 \\

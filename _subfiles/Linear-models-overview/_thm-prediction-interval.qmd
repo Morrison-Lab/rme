@@ -6,7 +6,7 @@ and that the number $\nobs$ of [observations](@sds:def-observation) is larger th
 Choose a miss [probability](@pds:def-probability) $\alpha \in (0, 1)$.
 Let $\es^2 \eqdef \frac{\RSS}{\nobs - p}$ be the [estimate](@sds:def-estimate) of the [residual variance](@sds:def-irreducible-error) $\ss$,
 where $\RSS$ is the [residual sum of squares](@sds:def-rss) at $\evb$.
-Let $\HSE{\Outvar^* - \hat{\Outvar}^*}$ be the [estimated standard error](@sds:def-estimated-standard-error) in @eq-prediction-se.
+Let $\eSEf{\Outvar^* - \eOutvar^*}$ be the [estimated standard error](@sds:def-estimated-standard-error) in @eq-prediction-se.
 Let $t_{\nobs-p}\paren{1 - \frac{\alpha}{2}}$ be the $1 - \frac{\alpha}{2}$ [quantile](@pds:def-quantile-function) <!-- check-macro-expansions: allow: the argument of a quantile, not a deviation -->
 of the [$t$ distribution](@sds:def-t-dist) with $\nobs - p$ [degrees of freedom](@sds:def-t-dist).
 Then the following [interval](@mcs:def-interval) is a $100(1-\alpha)\%$ [prediction interval](@sds:def-prediction-interval) for the [new observation](@pds:def-new-observation) $\Outvar^*$
@@ -14,11 +14,11 @@ Then the following [interval](@mcs:def-interval) is a $100(1-\alpha)\%$ [predict
 
 $$
 \paren{
-\hat{\Outvar}^*
+\eOutvar^*
 \pm
 t_{\nobs-p}\paren{1 - \frac{\alpha}{2}} % <!-- check-macro-expansions: allow: the argument of a quantile, not a deviation -->
 \cdot
-\HSE{\Outvar^* - \hat{\Outvar}^*}
+\eSEf{\Outvar^* - \eOutvar^*}
 }
 $$ {#eq-prediction-interval}
 :::
@@ -31,13 +31,13 @@ and its [estimated standard error](@sds:def-estimated-standard-error) in @eq-pre
 *The [numerator](@mds:def-numerator).*
 Since $\noise^* \sim \ndist{0, \ss}$ and $\evb \sim \ndist{\vb, \ss\inv{\stprod{\mX}}}$
 are both [Gaussian](@pds:def-normal) and are [independent](@pds:def-indpt),
-the [prediction error](@pds:def-prediction-error) $\Outvar^* - \hat{\Outvar}^* = \noise^* - \tp{(\vxs)}\devof{\evb}{\vb}$
+the [prediction error](@pds:def-prediction-error) $\Outvar^* - \eOutvar^* = \noise^* - \tp{(\vxs)}\devof{\evb}{\vb}$
 is also Gaussian,
 with [mean](@pds:def-expectation) 0 and variance $\ss(1 + h^*)$.
 Dividing by its [standard deviation](@pds:def-sd) gives a [standard Gaussian](@pds:def-std-normal) [random variable](@pds:def-random-variable):
 
 $$
-Z \eqdef \frac{\Outvar^* - \hat{\Outvar}^*}{\s\sqrt{1 + h^*}} \sim \ndist{0, 1}
+Z \eqdef \frac{\Outvar^* - \eOutvar^*}{\s\sqrt{1 + h^*}} \sim \ndist{0, 1}
 $$ {#eq-prediction-z}
 
 *The [denominator](@mds:def-denominator).*
@@ -62,7 +62,7 @@ so $V$ is independent of $Z$.
 Dividing a [standard Gaussian](@pds:def-std-normal) variable by the [square root](@mds:def-square-root) of an [independent](@pds:def-indpt) [chi-square](@sds:def-chi-square-dist) variable over its [degrees of freedom](@sds:def-t-dist)
 gives a variable with a [$t$ distribution](@sds:def-t-dist),
 so $Z / \sqrt{V/(\nobs-p)} \sim t_{\nobs-p}$.
-The unknown $\s$ cancels from this [ratio](@mds:def-ratio):
+This [ratio](@mds:def-ratio) does not depend on the unknown $\s$:
 
 $$
 \ba
@@ -79,19 +79,19 @@ $$
 &= \frac{\s}{\es} Z
 && \text{(divide by a fraction)}
 \\
-&= \frac{\s}{\es} \cdot \frac{\Outvar^* - \hat{\Outvar}^*}{\s\sqrt{1 + h^*}}
+&= \frac{\s}{\es} \cdot \frac{\Outvar^* - \eOutvar^*}{\s\sqrt{1 + h^*}}
 && \text{(substitute } Z \text{)}
 \\
-&= \frac{\Outvar^* - \hat{\Outvar}^*}{\es\sqrt{1 + h^*}}
+&= \frac{\Outvar^* - \eOutvar^*}{\es\sqrt{1 + h^*}}
 && \text{(} \s/\s = 1 \text{)}
 \\
-&= \frac{\Outvar^* - \hat{\Outvar}^*}{\HSE{\Outvar^* - \hat{\Outvar}^*}}
+&= \frac{\Outvar^* - \eOutvar^*}{\eSEf{\Outvar^* - \eOutvar^*}}
 && \text{(estimated standard error)}
 \ea
 $$ {#eq-prediction-t}
 
 *Solving for the [new observation](@pds:def-new-observation).*
-[Denote](@mcs:def-denotes) $q \eqdef t_{\nobs-p}\paren{1 - \frac{\alpha}{2}}$ and $\hat{s} \eqdef \HSE{\Outvar^* - \hat{\Outvar}^*}$. <!-- check-macro-expansions: allow: the argument of a quantile, not a deviation -->
+[Denote](@mcs:def-denotes) $q \eqdef t_{\nobs-p}\paren{1 - \frac{\alpha}{2}}$ and $\est{s} \eqdef \eSEf{\Outvar^* - \eOutvar^*}$. <!-- check-macro-expansions: allow: the argument of a quantile, not a deviation -->
 Let $T$ be the [ratio](@mds:def-ratio) in @eq-prediction-t.
 It has a [$t$ distribution](@sds:def-t-dist),
 which is [continuous](@pds:def-continuous-rv) and has the same [density](@pds:def-pdf) at $-u$ as at $u$,
@@ -131,14 +131,14 @@ Then we solve for $\Outvar^*$ inside the probability:
 $$
 \ba
 1 - \alpha
-&= \Prf{\frac{\Outvar^* - \hat{\Outvar}^*}{\hat{s}} \in \sb{-q, q}}
+&= \Prf{\frac{\Outvar^* - \eOutvar^*}{\est{s}} \in \sb{-q, q}}
 && \text{(substitute } T \text{)}
 \\
-&= \Prf{\Outvar^* - \hat{\Outvar}^* \in \sb{-q\hat{s}, q\hat{s}}}
-&& \text{(multiply by } \hat{s} > 0 \text{)}
+&= \Prf{\Outvar^* - \eOutvar^* \in \sb{-q\est{s}, q\est{s}}}
+&& \text{(multiply by } \est{s} > 0 \text{)}
 \\
-&= \Prf{\Outvar^* \in \sb{\hat{\Outvar}^* - q\hat{s}, \hat{\Outvar}^* + q\hat{s}}}
-&& \text{(add } \hat{\Outvar}^* \text{)}
+&= \Prf{\Outvar^* \in \sb{\eOutvar^* - q\est{s}, \eOutvar^* + q\est{s}}}
+&& \text{(add } \eOutvar^* \text{)}
 \ea
 $$ {#eq-prediction-coverage}
 :::
