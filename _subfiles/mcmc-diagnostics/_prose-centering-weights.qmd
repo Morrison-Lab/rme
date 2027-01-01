@@ -1,0 +1,15 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+How much [correlation](@pds:def-correlation) remains after centering at the ordinary [mean](@sds:def-sample-mean) depends on the model:
+
+- **[Linear regression](@sds:def-linear-regression):**
+  the correlation is 0.
+  Every weight is 1 divided by the [residual variance](@lds:def-residual-variance), by [the formula for the Fisher information](#thm-lm-fisher-info).
+  Equal weights make the weighted mean in @thm-centering-correlation the ordinary mean.
+- **[Logistic regression](#def-logistic-regression):**
+  some correlation can remain, as in @exm-centering-correlation,
+  because the weights can be unequal.
+
+In large [samples](@sds:def-sample), the [posterior](@sds:def-posterior) is close to a [Gaussian distribution](@pds:def-normal)
+whose [covariance matrix](@pds:def-cov-vec-x) is the [inverse](@lads:def-matrix-inverse) of an [observed information matrix](@sds:def-oinf) [@gelman2013bda, pp. 83--84].
+The correlation in the draws is then close to the one in @thm-centering-correlation.

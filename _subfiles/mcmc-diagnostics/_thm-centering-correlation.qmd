@@ -1,0 +1,154 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+:::{#thm-centering-correlation}
+#### Centering at the weighted mean makes the two estimated coefficients uncorrelated
+
+Let a [generalized linear model](#def-glm) have one [covariate](@sds:def-covariate),
+with [linear predictor](#def-linear-predictor) $\beta_0^* + \b_1 \paren{\predvar_i - c}$ for [observation](@sds:def-observation) $i$,
+where the center $c$ is a number that we choose.
+Let the [observed information matrix](@sds:def-oinf) of the two [estimates](@sds:def-estimate) $\eb_0^*$ and $\eb_1$ be
+
+$$
+\underbrace{\matr{J}}_{2 \times 2}
+= \sumto{i}{\nobs} w_i
+\pmat{1 & \predvar_i - c \\ \predvar_i - c & \sqf{\predvar_i - c}}
+$$ {#eq-centering-information}
+
+with positive weights $w_i$.
+Let $\predbar_w$ be the weighted mean of the covariate,
+and let $v$ be its weighted [variance](@pds:def-variance):
+
+$$
+\ba
+\predbar_w &\eqdef \frac{\sumto{i}{\nobs} w_i \predvar_i}{\sumto{i}{\nobs} w_i}
+\\
+v &\eqdef \frac{\sumto{i}{\nobs} w_i \sqf{\predvar_i - \predbar_w}}{\sumto{i}{\nobs} w_i}
+\ea
+$$ {#eq-centering-weighted-moments}
+
+If the covariate takes at least two values,
+then the [correlation](@pds:def-correlation) $r$ that the [estimated](@sds:def-estimate) [covariance matrix](@pds:def-cov-vec-x) $\inv{\matr{J}}$ gives for the two estimates is:
+
+$$
+r = \frac{c - \predbar_w}{\sqrt{\sqf{c - \predbar_w} + v}}
+$$ {#eq-centering-correlation}
+
+This correlation is 0 if the center is the weighted mean.
+:::
+
+::: proof
+Let $A \eqdef \sumto{i}{\nobs} w_i$ be the [sum](@mds:def-summation) of the weights.
+By @eq-centering-weighted-moments, $\sumto{i}{\nobs} w_i \predvar_i = A \predbar_w$,
+and $\sumto{i}{\nobs} w_i \sqf{\predvar_i - \predbar_w} = A v$.
+
+**The off-diagonal entry of $\matr{J}$:**
+
+$$
+\ba
+\sumto{i}{\nobs} w_i \paren{\predvar_i - c}
+&= \sumto{i}{\nobs} w_i \predvar_i - c \sumto{i}{\nobs} w_i
+&& \text{(split the sum)}
+\\
+&= A \predbar_w - c A
+&& \text{(substitute the two sums)}
+\\
+&= A \paren{\predbar_w - c}
+&& \text{(factor out } A \text{)}
+\ea
+$$ {#eq-prf-centering-off-diagonal}
+
+With $c = \predbar_w$, this calculation gives:
+
+$$
+\sumto{i}{\nobs} w_i \paren{\predvar_i - \predbar_w} = 0
+$$ {#eq-prf-centering-deviations}
+
+**The lower-right entry of $\matr{J}$:**
+let $d \eqdef \predbar_w - c$.
+Then $\predvar_i - c$ equals $\paren{\predvar_i - \predbar_w} + d$, and:
+
+$$
+\ba
+\sumto{i}{\nobs} w_i \sqf{\predvar_i - c}
+&= \sumto{i}{\nobs} w_i \sqf{\paren{\predvar_i - \predbar_w} + d}
+\\
+&\quad \text{(substitute)}
+\\
+&= \sumto{i}{\nobs} w_i \sb{\sqf{\predvar_i - \predbar_w} + 2 d \paren{\predvar_i - \predbar_w} + d^2}
+\\
+&\quad \text{(expand the square)}
+\\
+&= \sumto{i}{\nobs} w_i \sqf{\predvar_i - \predbar_w}
+\\
+&\quad + 2 d \sumto{i}{\nobs} w_i \paren{\predvar_i - \predbar_w}
+\\
+&\quad + d^2 \sumto{i}{\nobs} w_i
+\\
+&\quad \text{(split the sum)}
+\\
+&= A v + 2 d \cdot 0 + d^2 A
+\\
+&\quad \text{(substitute the three sums)}
+\\
+&= A \paren{v + d^2}
+\\
+&\quad \text{(factor out } A \text{)}
+\ea
+$$ {#eq-prf-centering-lower-right}
+
+**The [inverse](@lads:def-matrix-inverse):**
+the three entries are $A$, $A d$, and $A \paren{v + d^2}$,
+so the [determinant](@lads:def-determinant) is
+
+$$
+\ba
+&A \cdot A \paren{v + d^2} - A d \cdot A d
+\\
+&\quad = A^2 v + A^2 d^2 - A^2 d^2
+&& \text{(distribute)}
+\\
+&\quad = A^2 v
+&& \text{(subtract the equal terms)}
+\ea
+$$ {#eq-prf-centering-determinant}
+
+It is positive, because the [covariate](@sds:def-covariate) takes at least two values and every weight is positive.
+The inverse is:
+
+$$
+\underbrace{\inv{\matr{J}}}_{2 \times 2}
+= \frac{1}{A^2 v}
+\pmat{A \paren{v + d^2} & -A d \\ -A d & A}
+$$ {#eq-prf-centering-inverse}
+
+**The [correlation](@pds:def-correlation):**
+
+$$
+\ba
+r
+&= \frac{-A d / \paren{A^2 v}}{\sqrt{\sb{A \paren{v + d^2} / \paren{A^2 v}} \cdot \sb{A / \paren{A^2 v}}}}
+\\
+&\quad \text{(covariance over the square root of the product of variances)}
+\\
+&= \frac{-A d / \paren{A^2 v}}{\sqrt{A^2 \paren{v + d^2}} / \paren{A^2 v}}
+\\
+&\quad \text{(take } A^2 v \text{ out of the square root)}
+\\
+&= \frac{-A d}{\sqrt{A^2 \paren{v + d^2}}}
+\\
+&\quad \text{(multiply the top and bottom by } A^2 v \text{)}
+\\
+&= \frac{-A d}{A \sqrt{v + d^2}}
+\\
+&\quad \text{(} A > 0 \text{)}
+\\
+&= \frac{-d}{\sqrt{v + d^2}}
+\\
+&\quad \text{(divide the top and bottom by } A \text{)}
+\\
+&= \frac{c - \predbar_w}{\sqrt{\sqf{c - \predbar_w} + v}}
+\\
+&\quad \text{(substitute } -d = c - \predbar_w \text{)}
+\ea
+$$ {#eq-prf-centering-correlation}
+:::

@@ -1,0 +1,91 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#exm-centering-correlation}
+#### Three centers for the beetle dose give three correlations
+
+<!-- no-figure: the example compares three numbers, which the table gives -->
+
+@tbl-centering-correlation compares three centers for the dose in the model of @exm-centered-dose.
+The model is a [logistic regression model](#def-logistic-regression) for groups of beetles.
+The weight of group $i$ in @thm-centering-correlation is the [estimated](@sds:def-estimate) [variance](@pds:def-variance) of its number of deaths,
+where $\nobs_i$ is the number of beetles in the group and $\eprob_i$ is its estimated [probability](@pds:def-probability) of death:
+
+$$
+w_i = \nobs_i \eprob_i \paren{1 - \eprob_i}
+$$ {#eq-centering-logistic-weight}
+
+The table also gives the [correlation](@pds:def-correlation) in the draws of the model with the centered dose.
+A draw that has [intercept term](@mds:def-intercept-term) $\beta_0^*$ and [slope](@mds:def-slope) $\b_1$ at the mean dose
+has intercept term $\beta_0^* + \b_1 \paren{c - \smean{x}}$ at the center $c$.
+
+::: {#tbl-centering-correlation}
+
+```{r}
+#| label: centering-correlation
+#| code-fold: show
+# Uses `beetle` and `mean_dose`, made in _code-beetle-chains.qmd, and
+# `kept_draws`, made in _exm-psrf.qmd.
+# nolint start: object_usage_linter.
+dose_fit <- beetle |>
+  dplyr::mutate(death_proportion = died / exposed) |>
+  glm(
+    formula = death_proportion ~ dose,
+    family = "binomial",
+    weights = exposed
+  )
+stopifnot("the fit converged" = dose_fit$converged)
+dose_weights <- weights(dose_fit, type = "working")
+weighted_mean <- weighted.mean(beetle$dose, dose_weights)
+squared_deviations <- (beetle$dose - weighted_mean)^2
+weighted_variance <- weighted.mean(squared_deviations, dose_weights)
+centered_draws <- kept_draws |>
+  dplyr::filter(version == "Logit, centered dose")
+posterior_correlation <- function(center) {
+  moved <- centered_draws$intercept +
+    centered_draws$slope * (center - mean_dose)
+  cor(moved, centered_draws$slope)
+}
+# nolint end
+centering_table <- tibble::tribble(
+  ~center, ~value,
+  "0 (raw dose)", 0,
+  "Mean dose", mean_dose,
+  "Weighted mean dose", weighted_mean
+) |>
+  dplyr::mutate(
+    gap = value - weighted_mean,
+    theorem = gap / sqrt(gap^2 + weighted_variance),
+    posterior = purrr::map_dbl(value, posterior_correlation)
+  )
+centering_table |>
+  dplyr::select(
+    Center = center,
+    Value = value,
+    Theorem = theorem,
+    Posterior = posterior
+  ) |>
+  knitr::kable(digits = 4)
+```
+
+The [correlation](@pds:def-correlation) between the [intercept term](@mds:def-intercept-term) and the [slope](@mds:def-slope),
+from @thm-centering-correlation and from the [posterior](@sds:def-posterior) draws.
+
+:::
+
+```{r}
+#| include: false
+theorem_correlation <- centering_table$theorem
+names(theorem_correlation) <- centering_table$center
+fit_correlation <- vcov(dose_fit) |>
+  cov2cor()
+stopifnot(
+  "the theorem matches glm()" =
+    abs(theorem_correlation[["0 (raw dose)"]] - fit_correlation[1, 2]) < 1e-6
+)
+```
+
+With the raw dose, the correlation is almost $-1$,
+because the doses are far from 0 compared with their spread.
+Centering at the mean dose leaves a correlation of about `r sprintf("%.2f", theorem_correlation[["Mean dose"]])`,
+and centering at the weighted mean leaves none, by @thm-centering-correlation.
+:::

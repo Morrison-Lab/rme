@@ -5,6 +5,9 @@ A strong [correlation](@pds:def-correlation) between two [parameters](@sds:def-p
 Its candidates then mostly miss the narrow band that holds most of the [posterior probability](@sds:def-posterior),
 as in the [Gibbs sampler](#def-gibbs-sampler) of @exm-gibbs-bivariate-normal with correlation 0.99.
 
-Subtracting the mean of a [covariate](@sds:def-covariate), called *centering*, often removes most of the correlation between its [slope](@mds:def-slope) and the [intercept term](@mds:def-intercept-term).
-It changes the interpretation of the intercept term.
+Subtracting the mean of a [covariate](@sds:def-covariate) is called *centering*.
+If the values of the covariate are far from 0 compared with their spread,
+then centering removes most of the correlation between its [slope](@mds:def-slope) and the [intercept term](@mds:def-intercept-term),
+as @thm-centering-correlation shows.
+Centering changes the interpretation of the intercept term.
 The slope and every [fitted](@sds:def-fitted-model) [probability](@pds:def-probability) stay the same.
