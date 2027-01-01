@@ -1,0 +1,66 @@
+:::{#exm-odds-multiplier}
+
+#### Odds multipliers for a change in beetle dose
+
+<!-- local-definition-ok: this example takes the id of the sds example that it replaces; the sds page then redirects here (Morrison-Lab/sds#711) -->
+
+The `beetles` model (@tbl-beetles-model-grouped) has one [predictor](#def-predictors), the dose.
+Its [covariate patterns](@sds:def-covariate-pattern) are $\vx = \tp{(1, \text{dose})}$,
+so an increase of 0.02 in the dose is $\diffvx = \tp{(0, 0.02)}$.
+
+```{r}
+#| include: false
+multiplier_dose_coef <- coef(beetles_glm_grouped)[["dose"]]
+dose_change <- seq(-0.05, 0.05, by = 0.001)
+multiplier_data <- tibble::tibble(dose_change) |>
+  dplyr::mutate(multiplier = exp(dose_change * multiplier_dose_coef))
+marked_changes <- c(-0.02, 0, 0.02)
+multiplier_points <- tibble::tibble(dose_change = marked_changes) |>
+  dplyr::mutate(multiplier = exp(dose_change * multiplier_dose_coef))
+multiplier_text <- multiplier_points$multiplier |>
+  formatC(format = "f", digits = 2)
+multiplier_alt <- paste0(
+  "An increasing curve that gets steeper to the right. ",
+  "It passes through three marked points: ",
+  multiplier_text[1], " at a change of -0.02, ",
+  "1 at no change, and ",
+  multiplier_text[3], " at a change of 0.02."
+)
+```
+
+@fig-odds-multiplier-beetles shows the [estimated](@sds:def-estimate) [odds multiplier](#def-odds-multiplier) for each change:
+
+- no change has odds multiplier 1;
+- an increase of 0.02 has odds multiplier `r multiplier_text[3]`;
+- a decrease of 0.02 has odds multiplier `r multiplier_text[1]`.
+
+:::{#fig-odds-multiplier-beetles}
+
+```{r}
+#| label: odds-multiplier-beetles-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: !expr multiplier_alt
+change_label <- "Change in log10 of the dose (mg/L)"
+multiplier_label <- "Odds multiplier"
+ggplot2::ggplot(multiplier_data) +
+  ggplot2::aes(
+    x = dose_change,
+    y = multiplier
+  ) +
+  ggplot2::geom_line(color = "#0072B2", linewidth = 1) +
+  ggplot2::geom_point(
+    data = multiplier_points,
+    size = 3
+  ) +
+  ggplot2::labs(
+    x = change_label,
+    y = multiplier_label
+  )
+```
+
+[Estimated](@sds:def-estimate) [odds multiplier](#def-odds-multiplier) of each change in dose, in the `beetles` model
+
+:::
+
+:::
