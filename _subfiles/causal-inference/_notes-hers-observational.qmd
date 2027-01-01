@@ -2,10 +2,18 @@
 
 The HERS result illustrates the gap between
 observational evidence and causal evidence:
-prior observational studies had suggested large benefits of HT,
-but these reflected confounding by
-the "healthy user" effect ---
-women who voluntarily used HT tended to be healthier overall.
+earlier observational studies had suggested large benefits of HT.
+[Confounding](#def-confounding-obs) is one possible reason.
+In the "healthy user" effect,
+women who choose to use HT tend to be healthier overall,
+which may have exaggerated the apparent benefit [@garbe2004hormone].
 Randomization in HERS removed this confounding.
+
+Confounding is not the only possible reason.
+@hernan2008observational reanalyzed a large observational study
+in the way that one would analyze a randomized trial,
+and their [estimates](@sds:def-estimate) were similar to those of a later trial, the Women's Health Initiative.
+They suggest that the time since menopause and the length of [follow-up](@mds:def-follow-up)
+could explain most of the remaining [difference between](@mds:def-signed-difference) the two studies.
 
 :::
