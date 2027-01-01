@@ -1,4 +1,3 @@
-<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates, and it has no macro -->
 :::{#def-g-computation-estimator}
 #### G-computation estimator, direct standardization estimator
 
@@ -7,17 +6,17 @@
 
 Let $\Outvar$ [denote](@mcs:def-denotes) the [outcome](#def-outcome),
 $\Trtvar$ the binary [treatment](@pds:def-exposure),
-and $\vec{L}$ the [covariates](#def-predictors).
-Fit a [regression model](#def-regression-model) for the [conditional mean](@pds:def-cond-expectation) $\condE{\Outvar}{\Trtvar = a, \vec{L} = \vec{l}}$,
-and denote its [fitted value](#def-fitted-value) $\emean(a, \vec{l})$.
+and $\vAdjcov$ the [covariates](#def-predictors).
+Fit a [regression model](#def-regression-model) for the [conditional mean](@pds:def-cond-expectation) $\condE{\Outvar}{\Trtvar = \trtvar, \vAdjcov = \vadjcov}$,
+and denote its [fitted value](#def-fitted-value) $\emean(\trtvar, \vadjcov)$.
 The **G-computation estimator**, also called the **direct standardization estimator**,
-of the [mean potential outcome](#def-potential-mean) $\E{\Outvar(a)}$
-is the [average](@sds:def-sample-mean) of the fitted values that all $\nobs$ individuals would have at treatment level $a$,
-each with their own covariates $\vec{L}_i$
+of the [mean potential outcome](#def-potential-mean) $\E{\Outvar(\trtvar)}$
+is the [average](@sds:def-sample-mean) of the fitted values that all $\nobs$ individuals would have at treatment [level](@sds:def-categorical-var) $\trtvar$,
+each with their own covariates $\vAdjcov_i$
 [@robins1986new; @hernan2020causal, Chapter 13]:
 
 $$
-\Est{\E{\Outvar(a)}} \eqdef \avgto{i}{\nobs} \emean(a, \vec{L}_i)
+\Est{\E{\Outvar(\trtvar)}} \eqdef \avgto{i}{\nobs} \emean(\trtvar, \vAdjcov_i)
 $$ {#eq-def-g-computation-estimator}
 
 :::

@@ -1,5 +1,4 @@
 <!-- check-literal-math-letters: ignore-file -->
-<!-- The chapter writes the confounders as L, which has no macro yet. -->
 
 :::{#exm-linear-adjustment-interaction}
 #### A treatment with a larger effect in severe patients
@@ -10,11 +9,11 @@ instead of 20.
 The treatment now adds 2 in mild patients and 12 in severe patients.
 The model needs an [interaction](#def-interaction) between treatment and severity:
 
-$$\condE{\Outvar}{\Trtvar = \trtvar, L = l} = 8 + 2 \trtvar + 10 l + 10 \trtvar l$$ {#eq-linear-adjustment-severe}
+$$\condE{\Outvar}{\Trtvar = \trtvar, \Adjcov = \adjcov} = 8 + 2 \trtvar + 10 \adjcov + 10 \trtvar \adjcov$$ {#eq-linear-adjustment-severe}
 
 The [coefficient](#def-linear-predictor) of the treatment, 2, is now the effect in mild patients only.
 A [proportion](@mds:def-proportion) 0.4 of the patients are severe,
-so $\E{L} = 0.4$.
+so $\E{\Adjcov} = 0.4$.
 By @thm-linear-adjustment-interaction:
 
 $$

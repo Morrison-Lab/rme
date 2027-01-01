@@ -1,24 +1,23 @@
 <!-- check-literal-math-letters: ignore-file -->
-<!-- The chapter writes the confounders as L, which has no macro yet. -->
 
 :::{#thm-linear-adjustment}
 #### Without interactions, the treatment coefficient is the average treatment effect
 
 Suppose that [consistency](#def-consistency),
-conditional [exchangeability](#def-exchangeability) given $\vec{L}$,
+[conditional exchangeability](#def-exchangeability) given $\vAdjcov$,
 and [positivity](#def-positivity) hold.
-Suppose also that the true [conditional mean](@pds:def-cond-expectation) $\condE{\Outvar}{\Trtvar, \vec{L}}$
+Suppose also that the true [conditional mean](@pds:def-cond-expectation) $\condE{\Outvar}{\Trtvar, \vAdjcov}$
 of the [outcome](#def-outcome) is linear
 and has no treatment-covariate [interactions](#def-interaction),
-for $\trtvar \in \{0, 1\}$ and every possible $\vec{l}$:
+for $\trtvar \in \set{0, 1}$ and every possible $\vadjcov$:
 
 $$
-\condE{\Outvar}{\Trtvar = \trtvar, \vec{L} = \vec{l}}
-= \regcoef_0 + \regcoef_A \trtvar + \underbrace{\tp{\vbeta_L}}_{1 \times p} \underbrace{\vec{l}}_{p \times 1}
+\condE{\Outvar}{\Trtvar = \trtvar, \vAdjcov = \vadjcov}
+= \regcoef_0 + \regcoef_\Trtvar \trtvar + \dims{\tp{\vbeta_\Adjcov}}{1 \times p} \dims{\vadjcov}{p \times 1}
 $$ {#eq-linear-adjustment}
 
-Then the [ATE](#def-ate) is the [coefficient](#def-linear-predictor) $\regcoef_A$ of the treatment:
+Then the [ATE](#def-ate) is the [coefficient](#def-linear-predictor) $\regcoef_\Trtvar$ of the [treatment](@pds:def-exposure):
 
-$$\ATE = \regcoef_A$$ {#eq-linear-adjustment-ate}
+$$\ATE = \regcoef_\Trtvar$$ {#eq-linear-adjustment-ate}
 
 :::

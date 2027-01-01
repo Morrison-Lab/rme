@@ -5,7 +5,7 @@
 Consider a hypothetical cohort of 1000 adults,
 with coffee drinking $\Trtvar$ ($\Trtvar = 1$ for daily coffee),
 lung cancer $\Outvar$ ($\Outvar = 1$ for diagnosis during [follow-up](@mds:def-follow-up)),
-and smoking $L$ ($L = 1$ for smokers).
+and smoking $\Adjcov$ ($\Adjcov = 1$ for smokers).
 Suppose coffee has **no** effect on lung cancer,
 so that $\Outvar_i(1) = \Outvar_i(0)$ for every individual $i$,
 but smokers are both more likely to drink coffee
@@ -14,7 +14,7 @@ and more likely to develop lung cancer.
 
 :::{#tbl-confounding-coffee}
 
-| $L$ | coffee | no coffee | $\condPr{\Outvar = 1}{\Trtvar = 1, L}$ | $\condPr{\Outvar = 1}{\Trtvar = 0, L}$ |
+| $\Adjcov$ | coffee | no coffee | $\condPr{\Outvar = 1}{\Trtvar = 1, \Adjcov}$ | $\condPr{\Outvar = 1}{\Trtvar = 0, \Adjcov}$ |
 |:---:|:---:|:---:|:---:|:---:|
 | 0 (nonsmokers) | 200 | 500 | 0.01 | 0.01 |
 | 1 (smokers) | 200 | 100 | 0.10 | 0.10 |
@@ -73,7 +73,7 @@ and $\condE{\Outvar(0)}{\Trtvar = 0} = 0.025$.
 So $\Trtvar \not\ind \Outvar(0)$,
 which is the dependence
 described in @rem-confounding-potential-outcomes.
-Smoking $L$ is a [confounder](#def-confounder):
+Smoking $\Adjcov$ is a [confounder](#def-confounder):
 it is a common cause of $\Trtvar$ and $\Outvar$.
 
 @fig-confounding-coffee shows the risks within each smoking group and for everyone together.

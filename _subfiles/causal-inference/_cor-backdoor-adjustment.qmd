@@ -1,28 +1,27 @@
-<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates, and it has no macro -->
 :::{#cor-backdoor-adjustment}
 #### The mean potential outcome is identified by adjusting for a set that satisfies the backdoor criterion
 
 []{#rem-backdoor-adjustment}
 Suppose that a [causal DAG](https://morrison-lab.github.io/cie/causal-diagrams.html#def-dag) correctly describes the [population](@sds:def-population),
-and that the [discrete variables](@pds:def-discrete-rv) $\vec{L}$ satisfy the [backdoor criterion](#def-backdoor-criterion)
+and that the [discrete variables](@pds:def-discrete-rv) $\vAdjcov$ satisfy the [backdoor criterion](#def-backdoor-criterion)
 for the effect of the [treatment](@pds:def-exposure) $\Trtvar$ on the [outcome](#def-outcome) $\Outvar$.
 Suppose also that [consistency](#def-consistency) and [positivity](#def-positivity) hold.
-Then for each treatment level $a \in \cb{0, 1}$,
-@thm-standardization gives the [mean potential outcome](#def-potential-mean) $\E{\Outvar(a)}$ as a [weighted average](@lads:def-weighted-average) over $\vec{L}$:
+Then for each treatment level $\trtvar \in \cb{0, 1}$,
+@thm-standardization gives the [mean potential outcome](#def-potential-mean) $\E{\Outvar(\trtvar)}$ as a [weighted average](@lads:def-weighted-average) over $\vAdjcov$:
 
 $$
-\E{\Outvar(a)} = \sumover{\vec{l}} \condE{\Outvar}{\Trtvar = a, \vec{L} = \vec{l}} \cd \Prf{\vec{L} = \vec{l}}
+\E{\Outvar(\trtvar)} = \sumover{\vadjcov} \condE{\Outvar}{\Trtvar = \trtvar, \vAdjcov = \vadjcov} \cd \Prf{\vAdjcov = \vadjcov}
 $$ {#eq-backdoor-adjustment}
 :::
 
 ::: proof
 According to @prp-backdoor-exchangeability,
-$\Trtvar$ is [conditionally independent](@pds:def-cind) of $\Outvar(a)$ given $\vec{L}$.
+$\Trtvar$ is [conditionally independent](@pds:def-cind) of $\Outvar(\trtvar)$ given $\vAdjcov$.
 @thm-standardization assumes [exchangeability](#def-exchangeability),
 but the steps in @eq-standardization-steps use it for only one [potential outcome](#def-potential-outcomes) at a time:
 
 $$
-\condE{\Outvar(a)}{\vec{L} = \vec{l}} = \condE{\Outvar(a)}{\Trtvar = a, \vec{L} = \vec{l}}
+\condE{\Outvar(\trtvar)}{\vAdjcov = \vadjcov} = \condE{\Outvar(\trtvar)}{\Trtvar = \trtvar, \vAdjcov = \vadjcov}
 $$ {#eq-backdoor-adjustment-step}
 
 @eq-backdoor-exchangeability is enough for @eq-backdoor-adjustment-step.

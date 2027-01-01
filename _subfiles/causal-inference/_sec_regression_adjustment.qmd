@@ -1,7 +1,7 @@
 Under the causal assumptions
 ([consistency](#def-consistency), conditional [exchangeability](#def-exchangeability), and [positivity](#def-positivity)),
 the causal effect can be estimated
-by adjusting for the [confounders](#def-confounder) $\vec{L}$
+by adjusting for the [confounders](#def-confounder) $\vAdjcov$
 in a [regression model](Intro-to-GLMs.qmd#def-regression-model).
 The identification result behind that adjustment is standardization:
 

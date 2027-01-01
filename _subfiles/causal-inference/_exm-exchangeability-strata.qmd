@@ -3,7 +3,7 @@
 #### A population where exchangeability holds only within strata
 
 Consider a large [population](@sds:def-population) of 1000 patients,
-with a [binary covariate](@sds:def-binary-var) $L$ (disease severity: $L = 1$ for severe)
+with a [binary covariate](@sds:def-binary-var) $\Adjcov$ (disease severity: $\Adjcov = 1$ for severe)
 and [treatment](@pds:def-exposure) $\Trtvar$.
 Severe patients are more likely to be treated,
 and both [potential outcomes](#def-potential-outcomes) are higher for severe patients.
@@ -11,20 +11,20 @@ and both [potential outcomes](#def-potential-outcomes) are higher for severe pat
 
 :::{#tbl-exchangeability-strata}
 
-| $L$ | patients | $\condPr{\Trtvar = 1}{L}$ | treated | untreated | $\condE{\Outvar(1)}{L}$ | $\condE{\Outvar(0)}{L}$ |
+| $\Adjcov$ | patients | $\condPr{\Trtvar = 1}{\Adjcov}$ | treated <!-- check-term-links: allow: a link splits the word in this narrow header, and the text before the table links treatment --> | untreated | $\condE{\Outvar(1)}{\Adjcov}$ | $\condE{\Outvar(0)}{\Adjcov}$ |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | 0 | 600 | 0.2 | 120 | 480 | 10 | 8 |
 | 1 | 400 | 0.7 | 280 | 120 | 20 | 18 |
 
 [Treatment](@pds:def-exposure) and [mean potential outcomes](#def-potential-mean) in a hypothetical [population](@sds:def-population) of 1000 patients,
-by disease severity ($L = 1$ for severe).
+by disease severity ($\Adjcov = 1$ for severe).
 
 :::
 
 Within each severity [stratum](@sds:def-stratum),
 suppose treatment was assigned as if at random,
-so that $\Trtvar \ind \paren{\Outvar(0), \Outvar(1)} \given L$:
-[conditional exchangeability](#def-exchangeability) holds with $\vec{L} = L$.
+so that $\Trtvar \ind \paren{\Outvar(0), \Outvar(1)} \given \Adjcov$:
+[conditional exchangeability](#def-exchangeability) holds with $\vAdjcov = \Adjcov$.
 
 [Unconditional exchangeability](#def-unconditional-exchangeability) fails, though.
 We average $\Outvar(0)$ over the strata in proportion to the members of each [treatment group](#def-treatment-group):
@@ -33,22 +33,22 @@ $$
 \ba
 \condE{\Outvar(0)}{\Trtvar = 1}
 &= \frac{120 \cdot 8 + 280 \cdot 18}{400}
-&& \text{(average over the 400 treated)} \\
+\\ &\quad \text{(average over the 400 treated)} \\
 &= \frac{960 + 5040}{400}
-&& \text{(multiply)} \\
+\\ &\quad \text{(multiply)} \\
 &= \frac{6000}{400}
-&& \text{(add)} \\
+\\ &\quad \text{(add)} \\
 &= 15
-&& \text{(divide)} \\
+\\ &\quad \text{(divide)} \\
 \condE{\Outvar(0)}{\Trtvar = 0}
 &= \frac{480 \cdot 8 + 120 \cdot 18}{600}
-&& \text{(average over the 600 untreated)} \\
+\\ &\quad \text{(average over the 600 untreated)} \\
 &= \frac{3840 + 2160}{600}
-&& \text{(multiply)} \\
+\\ &\quad \text{(multiply)} \\
 &= \frac{6000}{600}
-&& \text{(add)} \\
+\\ &\quad \text{(add)} \\
 &= 10
-&& \text{(divide)}
+\\ &\quad \text{(divide)}
 \ea
 $$ {#eq-exchangeability-strata}
 

@@ -5,7 +5,7 @@
 Consider a hypothetical [population](@sds:def-population) of 1000 adults,
 with a binary [treatment](@pds:def-exposure) $\Trtvar$ ($\Trtvar = 1$ for treated),
 a [binary outcome](@sds:def-binary-var) $\Outvar$ ($\Outvar = 1$ for death within a year),
-and a [binary covariate](@sds:def-binary-var) $L$ ($L = 1$ for age 65 or older).
+and a [binary covariate](@sds:def-binary-var) $\Adjcov$ ($\Adjcov = 1$ for age 65 or older).
 Older adults are more likely to be treated,
 and older adults are also more likely to die,
 whether or not they are treated.
@@ -13,7 +13,7 @@ whether or not they are treated.
 
 :::{#tbl-crude-vs-stratified-rd}
 
-| $L$ | treated | untreated | $\condPr{\Outvar = 1}{\Trtvar = 1, L}$ | $\condPr{\Outvar = 1}{\Trtvar = 0, L}$ |
+| $\Adjcov$ | treated <!-- check-term-links: allow: a link splits the word in this narrow header, and the text before the table links treatment --> | untreated | $\condPr{\Outvar = 1}{\Trtvar = 1, \Adjcov}$ | $\condPr{\Outvar = 1}{\Trtvar = 0, \Adjcov}$ |
 |:---:|:---:|:---:|:---:|:---:|
 | 0 (younger) | 100 | 500 | 0.05 | 0.10 |
 | 1 (older) | 300 | 100 | 0.30 | 0.40 |
@@ -29,20 +29,20 @@ as the age-specific [risk differences](#def-RD) show:
 
 $$
 \ba
-\RD_{L = 0}
-&\eqdef \condPr{\Outvar = 1}{\Trtvar = 1, L = 0} - \condPr{\Outvar = 1}{\Trtvar = 0, L = 0}
-&& \text{(define)} \\
+\RD_{\Adjcov = 0}
+&\eqdef \condPr{\Outvar = 1}{\Trtvar = 1, \Adjcov = 0} - \condPr{\Outvar = 1}{\Trtvar = 0, \Adjcov = 0}
+\\ &\quad \text{(define)} \\
 &= 0.05 - 0.10
-&& \text{(substitute)} \\
+\\ &\quad \text{(substitute)} \\
 &= -0.05
-&& \text{(subtract)} \\
-\RD_{L = 1}
-&\eqdef \condPr{\Outvar = 1}{\Trtvar = 1, L = 1} - \condPr{\Outvar = 1}{\Trtvar = 0, L = 1}
-&& \text{(define)} \\
+\\ &\quad \text{(subtract)} \\
+\RD_{\Adjcov = 1}
+&\eqdef \condPr{\Outvar = 1}{\Trtvar = 1, \Adjcov = 1} - \condPr{\Outvar = 1}{\Trtvar = 0, \Adjcov = 1}
+\\ &\quad \text{(define)} \\
 &= 0.30 - 0.40
-&& \text{(substitute)} \\
+\\ &\quad \text{(substitute)} \\
 &= -0.10
-&& \text{(subtract)}
+\\ &\quad \text{(subtract)}
 \ea
 $$ {#eq-crude-vs-stratified-strata}
 
@@ -54,29 +54,29 @@ $$
 \ba
 \condPr{\Outvar = 1}{\Trtvar = 1}
 &= \frac{100 \cdot 0.05 + 300 \cdot 0.30}{400}
-&& \text{(average)} \\
+\\ &\quad \text{(average)} \\
 &= \frac{5 + 90}{400}
-&& \text{(multiply)} \\
+\\ &\quad \text{(multiply)} \\
 &= \frac{95}{400}
-&& \text{(add)} \\
+\\ &\quad \text{(add)} \\
 &= 0.2375
-&& \text{(divide)} \\
+\\ &\quad \text{(divide)} \\
 \condPr{\Outvar = 1}{\Trtvar = 0}
 &= \frac{500 \cdot 0.10 + 100 \cdot 0.40}{600}
-&& \text{(average)} \\
+\\ &\quad \text{(average)} \\
 &= \frac{50 + 40}{600}
-&& \text{(multiply)} \\
+\\ &\quad \text{(multiply)} \\
 &= \frac{90}{600}
-&& \text{(add)} \\
+\\ &\quad \text{(add)} \\
 &= 0.15
-&& \text{(divide)} \\
+\\ &\quad \text{(divide)} \\
 \RD_{\text{crude}}
 &\eqdef \condPr{\Outvar = 1}{\Trtvar = 1} - \condPr{\Outvar = 1}{\Trtvar = 0}
-&& \text{(define)} \\
+\\ &\quad \text{(define)} \\
 &= 0.2375 - 0.15
-&& \text{(substitute)} \\
+\\ &\quad \text{(substitute)} \\
 &= 0.0875
-&& \text{(subtract)}
+\\ &\quad \text{(subtract)}
 \ea
 $$ {#eq-crude-vs-stratified-crude}
 

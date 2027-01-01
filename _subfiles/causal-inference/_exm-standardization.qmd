@@ -1,15 +1,14 @@
-<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates, and it has no macro -->
 :::{#exm-standardization}
 #### Standardizing over disease severity
 
 In the [population](@sds:def-population) of @exm-exchangeability-strata,
 600 of the 1000 patients are non-severe and 400 are severe,
-so the [probabilities](@pds:def-probability) are $\Prf{L = 0} = 0.6$ and $\Prf{L = 1} = 0.4$.
+so the [probabilities](@pds:def-probability) are $\Prf{\Adjcov = 0} = 0.6$ and $\Prf{\Adjcov = 1} = 0.4$.
 @tbl-exchangeability-strata lists the [mean potential outcomes](#def-potential-mean) in each group.
 [Exchangeability](#def-exchangeability) within each group and [consistency](#def-consistency) make them equal to the [observed](@pds:def-realization) group [means](@pds:def-expectation):
 
 $$
-\condE{\Outvar}{\Trtvar = a, L = l} = \condE{\Outvar(a)}{L = l}
+\condE{\Outvar}{\Trtvar = \trtvar, \Adjcov = \adjcov} = \condE{\Outvar(\trtvar)}{\Adjcov = \adjcov}
 $$ {#eq-standardization-severity-strata}
 
 According to @thm-standardization:
@@ -18,14 +17,14 @@ $$
 \ba
 \E{\Outvar(1)}
 &= 10 \cd 0.6 + 20 \cd 0.4
-&& \text{(standardization with } a = 1 \text{)} \\
+&& \text{(standardization with } \trtvar = 1 \text{)} \\
 &= 6 + 8
 && \text{(multiply)} \\
 &= 14
 && \text{(add)} \\
 \E{\Outvar(0)}
 &= 8 \cd 0.6 + 18 \cd 0.4
-&& \text{(standardization with } a = 0 \text{)} \\
+&& \text{(standardization with } \trtvar = 0 \text{)} \\
 &= 4.8 + 7.2
 && \text{(multiply)} \\
 &= 12
@@ -41,9 +40,9 @@ $$ {#eq-standardization-severity}
 Standardization recovers the true [ATE](#def-ate) of 2,
 whereas the naive contrast in @exm-rct-identification-fails gave 7.
 Standardization weights both treatment groups' stratum means
-by the same distribution of $L$,
+by the same [distribution](@pds:def-distribution) of $\Adjcov$,
 the whole population's,
-instead of each group's own distribution of $L$.
+instead of each group's own distribution of $\Adjcov$.
 @fig-standardization shows both contrasts.
 
 :::{#fig-standardization}

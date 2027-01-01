@@ -1,14 +1,13 @@
-<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates, and it has no macro -->
 :::{#exm-backdoor-adjustment}
 #### Adjusting for disease severity
 
 <!-- no-figure: the example compares two numbers, so there is no curve or data to plot -->
 
 In @exm-backdoor-severity,
-disease severity $L$ satisfies the [backdoor criterion](#def-backdoor-criterion),
+disease severity $\Adjcov$ satisfies the [backdoor criterion](#def-backdoor-criterion),
 and each severity [stratum](@sds:def-stratum) holds both treated and untreated patients.
 @cor-backdoor-adjustment therefore applies if [consistency](#def-consistency) holds.
-@eq-standardization-severity [averages](@lads:def-weighted-average) over $L$ and gives the [ATE](#def-ate),
+@eq-standardization-severity [averages](@lads:def-weighted-average) over $\Adjcov$ and gives the [ATE](#def-ate),
 which is 2.
 
 The [empty set](@mcs:def-empty-set) does not satisfy the criterion.

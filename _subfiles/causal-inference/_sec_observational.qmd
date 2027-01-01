@@ -24,7 +24,7 @@ In an observational study,
 none of these assumptions is guaranteed by design
 [@hernan2020causal, Chapter 3]:
 
-- exchangeability (@def-exchangeability) can hold at best conditionally on measured covariates $\vec{L}$,
+- [exchangeability](#def-exchangeability) can hold at best conditionally on measured covariates $\vAdjcov$,
   so we must measure and adjust for a sufficient set of confounders,
   and we cannot check from the data that no confounder is missing;
 - positivity (@def-positivity) can fail
@@ -36,7 +36,7 @@ none of these assumptions is guaranteed by design
 
 [Directed Acyclic Graphs (DAGs)](#sec-pred-sel-dag)
 help with the first of these difficulties,
-by showing which covariates must be in $\vec{L}$.
+by showing which covariates must be in $\vAdjcov$.
 More generally, DAGs provide a formal graphical tool
 for representing causal assumptions
 and identifying [confounders](#def-confounder), [mediators](#def-mediator), [colliders](#def-collider),

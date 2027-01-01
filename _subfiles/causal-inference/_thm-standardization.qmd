@@ -1,42 +1,41 @@
-<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates, and it has no macro -->
 :::{#thm-standardization}
 #### Averaging the stratum means over the population gives the mean potential outcome
 
-Suppose that the [covariates](#def-predictors) $\vec{L}$ are [discrete](@pds:def-discrete-rv),
+Suppose that the [covariates](#def-predictors) $\vAdjcov$ are [discrete](@pds:def-discrete-rv),
 and that [consistency](#def-consistency),
-[exchangeability](#def-exchangeability) given $\vec{L}$,
+[exchangeability](#def-exchangeability) given $\vAdjcov$,
 and [positivity](#def-positivity) hold.
-Then for each [treatment](@pds:def-exposure) level $a \in \cb{0, 1}$,
-the [mean potential outcome](#def-potential-mean) $\E{\Outvar(a)}$ is the [weighted average](@lads:def-weighted-average) of the [conditional means](@pds:def-cond-expectation) of the [observed outcome](#def-observed-outcome) among the people who received $a$,
-with the [distribution](@pds:def-distribution) of $\vec{L}$ in the whole [population](@sds:def-population) as the weights
+Then for each [treatment](@pds:def-exposure) [level](@sds:def-categorical-var) $\trtvar \in \cb{0, 1}$,
+the [mean potential outcome](#def-potential-mean) $\E{\Outvar(\trtvar)}$ is the [weighted average](@lads:def-weighted-average) of the [conditional means](@pds:def-cond-expectation) of the [observed outcome](#def-observed-outcome) among the people who received $\trtvar$,
+with the [distribution](@pds:def-distribution) of $\vAdjcov$ in the whole [population](@sds:def-population) as the weights
 [@hernan2020causal, p. 20]:
 
 $$
-\E{\Outvar(a)} = \sumover{\vec{l}} \condE{\Outvar}{\Trtvar = a, \vec{L} = \vec{l}} \cd \Prf{\vec{L} = \vec{l}}
+\E{\Outvar(\trtvar)} = \sumover{\vadjcov} \condE{\Outvar}{\Trtvar = \trtvar, \vAdjcov = \vadjcov} \cd \Prf{\vAdjcov = \vadjcov}
 $$ {#eq-standardization}
 
-The [sum](@mds:def-summation) runs over the [support](@mds:def-support) of $\vec{L}$.
+The [sum](@mds:def-summation) runs over the [support](@mds:def-support) of $\vAdjcov$.
 
 :::
 
 ::: proof
-For each [treatment](@pds:def-exposure) level $a$:
+For each [treatment](@pds:def-exposure) [level](@sds:def-categorical-var) $\trtvar$:
 
 $$
 \ba
-\E{\Outvar(a)}
-&= \sumover{\vec{l}} \condE{\Outvar(a)}{\vec{L} = \vec{l}} \cd \Prf{\vec{L} = \vec{l}}
+\E{\Outvar(\trtvar)}
+&= \sumover{\vadjcov} \condE{\Outvar(\trtvar)}{\vAdjcov = \vadjcov} \cd \Prf{\vAdjcov = \vadjcov}
 \\ &\quad \text{(law of total expectation)}
 \\
-&= \sumover{\vec{l}} \condE{\Outvar(a)}{\Trtvar = a, \vec{L} = \vec{l}} \cd \Prf{\vec{L} = \vec{l}}
-\\ &\quad \text{(exchangeability given $\vec{L}$)}
+&= \sumover{\vadjcov} \condE{\Outvar(\trtvar)}{\Trtvar = \trtvar, \vAdjcov = \vadjcov} \cd \Prf{\vAdjcov = \vadjcov}
+\\ &\quad \text{(exchangeability given $\vAdjcov$)}
 \\
-&= \sumover{\vec{l}} \condE{\Outvar}{\Trtvar = a, \vec{L} = \vec{l}} \cd \Prf{\vec{L} = \vec{l}}
-\\ &\quad \text{(consistency: $\Outvar = \Outvar(a)$ when $\Trtvar = a$)}
+&= \sumover{\vadjcov} \condE{\Outvar}{\Trtvar = \trtvar, \vAdjcov = \vadjcov} \cd \Prf{\vAdjcov = \vadjcov}
+\\ &\quad \text{(consistency: $\Outvar = \Outvar(\trtvar)$ when $\Trtvar = \trtvar$)}
 \ea
 $$ {#eq-standardization-steps}
 
-[Positivity](#def-positivity) guarantees that $\condPr{\Trtvar = a}{\vec{L} = \vec{l}} > 0$
-for every $\vec{l}$ in the [support](@mds:def-support),
+[Positivity](#def-positivity) guarantees that $\condPr{\Trtvar = \trtvar}{\vAdjcov = \vadjcov} > 0$
+[for every](@mcs:def-universal-quantifier) $\vadjcov$ in the [support](@mds:def-support),
 so every [conditional mean](@pds:def-cond-expectation) in the last two steps is defined.
 :::
