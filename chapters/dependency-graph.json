@@ -2832,6 +2832,16 @@
    "position": 5
   },
   {
+   "id": "rme/fitting-logistic-regression-models#cor-irls-fisher-scoring",
+   "site": "rme",
+   "page": "fitting-logistic-regression-models",
+   "div": "cor-irls-fisher-scoring",
+   "kind": "cor",
+   "title": "For logistic regression, iteratively reweighted least squares is Fisher scoring",
+   "external": false,
+   "position": 18
+  },
+  {
    "id": "rme/fitting-logistic-regression-models#cor-logistic-mean-fitted",
    "site": "rme",
    "page": "fitting-logistic-regression-models",
@@ -2860,6 +2870,26 @@
    "title": "Every solution of the logistic score equation is a global maximum",
    "external": false,
    "position": 14
+  },
+  {
+   "id": "rme/fitting-logistic-regression-models#cor-logistic-wald",
+   "site": "rme",
+   "page": "fitting-logistic-regression-models",
+   "div": "cor-logistic-wald",
+   "kind": "cor",
+   "title": "An approximate interval for a logistic regression coefficient is the estimate plus or minus 1.96 standard errors",
+   "external": false,
+   "position": 20
+  },
+  {
+   "id": "rme/fitting-logistic-regression-models#def-irls",
+   "site": "rme",
+   "page": "fitting-logistic-regression-models",
+   "div": "def-irls",
+   "kind": "def",
+   "title": "Iteratively reweighted least squares for logistic regression",
+   "external": false,
+   "position": 16
   },
   {
    "id": "rme/fitting-logistic-regression-models#lem-d_logodds-d_vb",
@@ -2909,7 +2939,7 @@
    "kind": "thm",
    "title": "Exponentiating an interval for the log odds ratio gives an interval for the odds ratio",
    "external": false,
-   "position": 21
+   "position": 26
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-ci-exp-coef",
@@ -2919,7 +2949,7 @@
    "kind": "thm",
    "title": "Exponentiating an interval for a coefficient keeps its coverage",
    "external": false,
-   "position": 16
+   "position": 21
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-ci-log-OR",
@@ -2929,7 +2959,7 @@
    "kind": "thm",
    "title": "An approximate interval for the log odds ratio is the estimate plus or minus 1.96 standard errors",
    "external": false,
-   "position": 22
+   "position": 27
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-ci-logodds",
@@ -2939,7 +2969,7 @@
    "kind": "thm",
    "title": "An approximate interval for the log-odds is the estimate plus or minus 1.96 standard errors",
    "external": false,
-   "position": 18
+   "position": 23
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-ci-prob",
@@ -2949,7 +2979,7 @@
    "kind": "thm",
    "title": "Applying expit to an interval for the log-odds gives an interval for the probability",
    "external": false,
-   "position": 17
+   "position": 22
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-d_odds_d_beta",
@@ -2979,7 +3009,7 @@
    "kind": "thm",
    "title": "The estimated standard error of a difference in log-odds is the square root of a quadratic form",
    "external": false,
-   "position": 24
+   "position": 29
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-est-se-logodds",
@@ -2989,7 +3019,17 @@
    "kind": "thm",
    "title": "The estimated standard error of log-odds is the square root of a quadratic form",
    "external": false,
-   "position": 20
+   "position": 25
+  },
+  {
+   "id": "rme/fitting-logistic-regression-models#thm-irls-newton",
+   "site": "rme",
+   "page": "fitting-logistic-regression-models",
+   "div": "thm-irls-newton",
+   "kind": "thm",
+   "title": "A step of iteratively reweighted least squares is a Newton-Raphson step",
+   "external": false,
+   "position": 17
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-logistic-hess",
@@ -3020,6 +3060,16 @@
    "title": "The logistic log-likelihood is concave",
    "external": false,
    "position": 13
+  },
+  {
+   "id": "rme/fitting-logistic-regression-models#thm-logistic-mle-distribution",
+   "site": "rme",
+   "page": "fitting-logistic-regression-models",
+   "div": "thm-logistic-mle-distribution",
+   "kind": "thm",
+   "title": "The estimated logistic regression coefficients are approximately Gaussian for large samples",
+   "external": false,
+   "position": 19
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-logistic-score-comp",
@@ -3059,7 +3109,7 @@
    "kind": "thm",
    "title": "The variance of an estimated difference in log-odds is a quadratic form",
    "external": false,
-   "position": 23
+   "position": 28
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-var-logodds",
@@ -3069,7 +3119,7 @@
    "kind": "thm",
    "title": "The variance of the estimated log-odds is a quadratic form in the covariate pattern",
    "external": false,
-   "position": 19
+   "position": 24
   },
   {
    "id": "rme/fitting-proportional-hazards-models#cor-breslow-nelson-aalen",
@@ -6579,7 +6629,7 @@
    "kind": "cor",
    "title": "The ratio of the deviance residual to the Pearson residual approaches 1 as the observed proportion approaches the predicted probability",
    "external": false,
-   "position": 26
+   "position": 29
   },
   {
    "id": "rme/multiple-logistic-regression#cor-ungrouped-pearson-null",
@@ -6589,7 +6639,7 @@
    "kind": "cor",
    "title": "The ungrouped Pearson statistic of an intercept-only model is the sample size",
    "external": false,
-   "position": 20
+   "position": 23
   },
   {
    "id": "rme/multiple-logistic-regression#cor-wcgs-age-or",
@@ -6639,7 +6689,7 @@
    "kind": "def",
    "title": "Binned residual",
    "external": false,
-   "position": 29
+   "position": 32
   },
   {
    "id": "rme/multiple-logistic-regression#def-cooks-distance-glm",
@@ -6649,7 +6699,7 @@
    "kind": "def",
    "title": "Cook's distance for a GLM",
    "external": false,
-   "position": 28
+   "position": 31
   },
   {
    "id": "rme/multiple-logistic-regression#def-deviance-residual-logistic",
@@ -6659,7 +6709,7 @@
    "kind": "def",
    "title": "Deviance residual",
    "external": false,
-   "position": 24
+   "position": 27
   },
   {
    "id": "rme/multiple-logistic-regression#def-deviance-test",
@@ -6679,7 +6729,7 @@
    "kind": "def",
    "title": "dfbeta",
    "external": false,
-   "position": 32
+   "position": 35
   },
   {
    "id": "rme/multiple-logistic-regression#def-dfbetas",
@@ -6689,7 +6739,7 @@
    "kind": "def",
    "title": "Standardized dfbeta, dfbetas",
    "external": false,
-   "position": 33
+   "position": 36
   },
   {
    "id": "rme/multiple-logistic-regression#def-hosmer-lemeshow",
@@ -6699,7 +6749,7 @@
    "kind": "def",
    "title": "Hosmer-Lemeshow test",
    "external": false,
-   "position": 12
+   "position": 14
   },
   {
    "id": "rme/multiple-logistic-regression#def-hosmer-lemeshow-stat",
@@ -6709,7 +6759,7 @@
    "kind": "def",
    "title": "Hosmer-Lemeshow statistic",
    "external": false,
-   "position": 11
+   "position": 13
   },
   {
    "id": "rme/multiple-logistic-regression#def-leverage-glm",
@@ -6719,7 +6769,7 @@
    "kind": "def",
    "title": "Leverage for a GLM",
    "external": false,
-   "position": 22
+   "position": 25
   },
   {
    "id": "rme/multiple-logistic-regression#def-lrt",
@@ -6729,7 +6779,7 @@
    "kind": "def",
    "title": "Likelihood ratio test (LRT)",
    "external": false,
-   "position": 15
+   "position": 17
   },
   {
    "id": "rme/multiple-logistic-regression#def-lrt-statistic",
@@ -6739,7 +6789,7 @@
    "kind": "def",
    "title": "Likelihood ratio test statistic",
    "external": false,
-   "position": 14
+   "position": 16
   },
   {
    "id": "rme/multiple-logistic-regression#def-nested-regression",
@@ -6749,7 +6799,7 @@
    "kind": "def",
    "title": "Nested regression models",
    "external": false,
-   "position": 13
+   "position": 15
   },
   {
    "id": "rme/multiple-logistic-regression#def-partial-residual",
@@ -6759,7 +6809,7 @@
    "kind": "def",
    "title": "Partial residual",
    "external": false,
-   "position": 31
+   "position": 34
   },
   {
    "id": "rme/multiple-logistic-regression#def-pearson-chisq-logistic",
@@ -6769,7 +6819,7 @@
    "kind": "def",
    "title": "Pearson chi-squared statistic for covariate patterns",
    "external": false,
-   "position": 19
+   "position": 22
   },
   {
    "id": "rme/multiple-logistic-regression#def-pearson-residual",
@@ -6779,7 +6829,7 @@
    "kind": "def",
    "title": "Pearson residual, chi-squared residual",
    "external": false,
-   "position": 17
+   "position": 20
   },
   {
    "id": "rme/multiple-logistic-regression#def-response-residual-logistic",
@@ -6789,7 +6839,7 @@
    "kind": "def",
    "title": "Response residual",
    "external": false,
-   "position": 16
+   "position": 19
   },
   {
    "id": "rme/multiple-logistic-regression#def-standardized-deviance-residual",
@@ -6799,7 +6849,7 @@
    "kind": "def",
    "title": "Standardized deviance residual",
    "external": false,
-   "position": 27
+   "position": 30
   },
   {
    "id": "rme/multiple-logistic-regression#def-standardized-pearson-residual",
@@ -6809,7 +6859,7 @@
    "kind": "def",
    "title": "Standardized Pearson residual",
    "external": false,
-   "position": 23
+   "position": 26
   },
   {
    "id": "rme/multiple-logistic-regression#def-weighted-hat-matrix-glm",
@@ -6819,7 +6869,7 @@
    "kind": "def",
    "title": "Weighted hat matrix for a GLM",
    "external": false,
-   "position": 21
+   "position": 24
   },
   {
    "id": "rme/multiple-logistic-regression#prp-ungrouped-pearson-resid",
@@ -6829,7 +6879,7 @@
    "kind": "prp",
    "title": "The Pearson residual of one binary outcome is determined by the outcome and the estimated odds",
    "external": false,
-   "position": 18
+   "position": 21
   },
   {
    "id": "rme/multiple-logistic-regression#thm-binned-residual-variance",
@@ -6839,7 +6889,17 @@
    "kind": "thm",
    "title": "The variance of a binned residual is the sum of the outcomes' variances over the squared bin size",
    "external": false,
-   "position": 30
+   "position": 33
+  },
+  {
+   "id": "rme/multiple-logistic-regression#thm-deviance-drop",
+   "site": "rme",
+   "page": "multiple-logistic-regression",
+   "div": "thm-deviance-drop",
+   "kind": "thm",
+   "title": "The likelihood ratio test statistic is the drop in deviance",
+   "external": false,
+   "position": 18
   },
   {
    "id": "rme/multiple-logistic-regression#thm-deviance-pearson-resid",
@@ -6849,7 +6909,27 @@
    "kind": "thm",
    "title": "The deviance residual is a Pearson residual with another probability in its standard error",
    "external": false,
-   "position": 25
+   "position": 28
+  },
+  {
+   "id": "rme/multiple-logistic-regression#thm-saturated-deviance",
+   "site": "rme",
+   "page": "multiple-logistic-regression",
+   "div": "thm-saturated-deviance",
+   "kind": "thm",
+   "title": "The deviance of a logistic regression model depends only on the observed and fitted counts",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "rme/multiple-logistic-regression#thm-saturated-mle",
+   "site": "rme",
+   "page": "multiple-logistic-regression",
+   "div": "thm-saturated-mle",
+   "kind": "thm",
+   "title": "The saturated model for binary outcomes fits each covariate pattern with its observed proportion",
+   "external": false,
+   "position": 10
   },
   {
    "id": "rme/multiple-logistic-regression#thm-ungrouped-deviance-fitted",
@@ -6859,7 +6939,7 @@
    "kind": "thm",
    "title": "The deviance of ungrouped binary data is determined by the fitted probabilities",
    "external": false,
-   "position": 10
+   "position": 12
   },
   {
    "id": "rme/multiple-logistic-regression#thm-wcgs-age-slope",
@@ -11824,6 +11904,26 @@
    "rme/logistic-regression#def-logistic-regression"
   ],
   [
+   "rme/fitting-logistic-regression-models#cor-irls-fisher-scoring",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#cor-irls-fisher-scoring",
+   "rme/fitting-logistic-regression-models#def-irls"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#cor-irls-fisher-scoring",
+   "rme/fitting-logistic-regression-models#thm-irls-newton"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#cor-irls-fisher-scoring",
+   "rme/fitting-logistic-regression-models#thm-logistic-hess"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#cor-irls-fisher-scoring",
+   "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
    "rme/fitting-logistic-regression-models#cor-logistic-mean-fitted",
    "rme/Intro-to-GLMs#def-outcome"
   ],
@@ -11861,6 +11961,26 @@
   ],
   [
    "rme/fitting-logistic-regression-models#cor-logistic-score-global-max",
+   "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#cor-logistic-wald",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#cor-logistic-wald",
+   "rme/Linear-models-overview#def-fitted-value"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#cor-logistic-wald",
+   "rme/fitting-logistic-regression-models#thm-logistic-mle-distribution"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#def-irls",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#def-irls",
    "rme/logistic-regression#def-logistic-regression"
   ],
   [
@@ -12024,6 +12144,22 @@
    "rme/logistic-regression#def-logistic-regression"
   ],
   [
+   "rme/fitting-logistic-regression-models#thm-irls-newton",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-irls-newton",
+   "rme/fitting-logistic-regression-models#def-irls"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-irls-newton",
+   "rme/fitting-logistic-regression-models#thm-logistic-hess"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-irls-newton",
+   "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
    "rme/fitting-logistic-regression-models#thm-logistic-hess",
    "rme/Intro-to-GLMs#def-outcome"
   ],
@@ -12069,6 +12205,26 @@
   ],
   [
    "rme/fitting-logistic-regression-models#thm-logistic-loglik-concave",
+   "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-logistic-mle-distribution",
+   "rme/Intro-to-GLMs#def-glm"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-logistic-mle-distribution",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-logistic-mle-distribution",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-logistic-mle-distribution",
+   "rme/fitting-logistic-regression-models#thm-logistic-hess"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-logistic-mle-distribution",
    "rme/logistic-regression#def-logistic-regression"
   ],
   [
@@ -15552,6 +15708,30 @@
    "rme/multiple-logistic-regression#def-binned-residual"
   ],
   [
+   "rme/multiple-logistic-regression#thm-deviance-drop",
+   "rme/linear-models-fit-and-selection#def-deviance"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-deviance-drop",
+   "rme/linear-models-fit-and-selection#def-full-model"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-deviance-drop",
+   "rme/linear-models-fit-and-selection#def-reduced-model"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-deviance-drop",
+   "rme/linear-models-fit-and-selection#def-saturated-model"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-deviance-drop",
+   "rme/multiple-logistic-regression#def-lrt-statistic"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-deviance-drop",
+   "rme/multiple-logistic-regression#def-nested-regression"
+  ],
+  [
    "rme/multiple-logistic-regression#thm-deviance-pearson-resid",
    "rme/Intro-to-GLMs#def-outcome-event"
   ],
@@ -15566,6 +15746,38 @@
   [
    "rme/multiple-logistic-regression#thm-deviance-pearson-resid",
    "rme/multiple-logistic-regression#def-deviance-residual-logistic"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-saturated-deviance",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-saturated-deviance",
+   "rme/Linear-models-overview#def-fitted-value"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-saturated-deviance",
+   "rme/linear-models-fit-and-selection#def-deviance"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-saturated-deviance",
+   "rme/linear-models-fit-and-selection#def-saturated-model"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-saturated-deviance",
+   "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-saturated-deviance",
+   "rme/multiple-logistic-regression#thm-saturated-mle"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-saturated-mle",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-saturated-mle",
+   "rme/linear-models-fit-and-selection#def-saturated-model"
   ],
   [
    "rme/multiple-logistic-regression#thm-ungrouped-deviance-fitted",

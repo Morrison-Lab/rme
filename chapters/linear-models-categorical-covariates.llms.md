@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 9:31:05 (UTC)
+Last modified: 2027-01-01: 10:45:53 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -376,7 +376,7 @@ In [Table 1.6](#tbl-hers-dm-factor), the [intercept term](https://morrison-lab.
 
 ### 1.0.4 Re-parametrize with no intercept
 
-If you don’t want the default and offset option, you can use “-1” like we’ve seen previously:
+If you don’t want to compare each group with a [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level), you can remove the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) with `- 1`, as in [the birthweight model with a separate line for each sex](../chapters/Linear-models-overview.llms.md#tbl-bw-model-coefs-strat):
 
 > **NOTE:**
 >

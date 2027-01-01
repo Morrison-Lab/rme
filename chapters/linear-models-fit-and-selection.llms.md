@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 9:31:05 (UTC)
+Last modified: 2027-01-01: 10:45:53 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -480,7 +480,7 @@ The term “full model” has a second use: in model selection, it often means t
 >
 > *Remark 1.1* (Bernoulli and Poisson saturated models also estimate each mean by a sample mean). [Theorem 1.1](#thm-saturated-gaussian-mle) is about the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) family, but the same [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) in two other families:
 >
-> - **[Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli):** the estimate for each [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) is its [observed proportion of events](https://morrison-lab.github.io/sds/logistic-inference.html#thm-saturated-mle), which is the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) that are 0 or 1.
+> - **[Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli):** the estimate for each [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) is its [observed proportion of events](../chapters/multiple-logistic-regression.llms.md#thm-saturated-mle), which is the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) that are 0 or 1.
 > - **[Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson):** the outcomes with one covariate pattern are a Poisson [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) with one mean, and the [estimate of that mean](https://morrison-lab.github.io/sds/intro-MLEs.html#exm-dist-mle-poisson) is the sample mean.
 >
 > So in all three families, the [saturated model](#def-saturated-model) reproduces every [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) pattern mean exactly.
@@ -1169,7 +1169,7 @@ $$D = 2\sum_{i=1}^n
 + (n_i - y_i){\operatorname{log}\mathopen{}\left\{\frac{n_i - y_i}{n_i - \hat{\mu}_i}\right\}\mathclose{}}\right]\mathclose{}
 \tag{1.34}$$
 
-This formula is [proved from grouped counts](https://morrison-lab.github.io/sds/logistic-inference.html#thm-saturated-deviance) for [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression).
+This formula is [proved from grouped counts](../chapters/multiple-logistic-regression.llms.md#thm-saturated-deviance) for [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression).
 
 > **NOTE:**
 >
@@ -1233,7 +1233,7 @@ This formula is [proved from grouped counts](https://morrison-lab.github.io/sds/
 > >
 > > Figure 1.8: The [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) curve follows the observed [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of beetles that died.
 
-For Poisson and Binomial models, the dispersion parameter $\phi = 1$ is **fixed** rather than estimated. Consequently, if the smaller of two [nested models](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models) is correct, the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between their [deviances](#def-deviance) [approximately follows](https://morrison-lab.github.io/sds/logistic-inference.html#cor-deviance-drop-distribution) a $\chi^2$ distribution:
+For Poisson and Binomial models, the dispersion parameter $\phi = 1$ is **fixed** rather than estimated. Consequently, if the smaller of two [nested models](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models) is correct, the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between their [deviances](#def-deviance) [approximately follows](../chapters/multiple-logistic-regression.llms.md#def-lrt) a [chi-squared distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist):
 
 $$D_1 - D_2 \ \dot{\sim} \ \chi^2_{p_2 - p_1} \tag{1.35}$$
 

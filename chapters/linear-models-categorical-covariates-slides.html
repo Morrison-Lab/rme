@@ -866,7 +866,7 @@ Table&nbsp;6: Model of fasting glucose (mg/dL) with diabetes treatment as a <a h
           overflow: hidden!important;
           display:block!important;
       }</style></aside><h3 id="re-parametrize-with-no-intercept">Re-parametrize with no intercept</h3>
-<p>If you don’t want the default and offset option, you can use “-1” like we’ve seen previously:</p>
+<p>If you don’t want to compare each group with a <a href="https://morrison-lab.github.io/sds/data.html#def-reference-level" class="cross-site-xref">reference level</a>, you can remove the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept" class="cross-site-xref">intercept term</a> with <code>- 1</code>, as in <a href="../chapters/Linear-models-overview.html#tbl-bw-model-coefs-strat">the birthweight model with a separate line for each sex</a>:</p>
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>hers_dm_lm2_no_int <span class="ot">&lt;-</span> <span class="fu">lm</span>(glucose <span class="sc">~</span> treatment <span class="sc">-</span> <span class="dv">1</span>, <span class="at">data =</span> hers_dm)</span>
 <span id="cb12-2"><a aria-label="2"></a>hers_dm_lm2_no_int <span class="sc">|&gt;</span></span>
 <span id="cb12-3"><a aria-label="3"></a>  <span class="fu">parameters</span>() <span class="sc">|&gt;</span></span>

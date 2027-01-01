@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 9:31:05 (UTC)
+Last modified: 2027-01-01: 10:45:53 (UTC)
 
 # 1 Introduction
 
@@ -2354,7 +2354,7 @@ When two analyses of the same data disagree, comparing them part by part shows w
 > - **Causal model**: the dose affects whether a beetle dies. Nothing about the beetles affects their dose, because the experimenter set it.
 > - **[Probability model](https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model)**: [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) [outcomes](#def-outcome), with a [logit](../chapters/binary-outcome-associations.llms.md#def-logit-fn) [link](#def-link-function) and a [linear predictor](#def-linear-predictor) in `dose`, the base-10 [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the dose.
 > - **[Estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimator) framework**: [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs).
-> - **Computation**: [iteratively reweighted least squares](https://morrison-lab.github.io/sds/logistic-inference.html#def-irls), which [`glm()`](https://rdrr.io/r/stats/glm.html) uses.
+> - **Computation**: [iteratively reweighted least squares](../chapters/fitting-logistic-regression-models.llms.md#def-irls), which [`glm()`](https://rdrr.io/r/stats/glm.html) uses.
 > - **Numerical implementation**: a [QR factorization](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#thm-qr) at each step, which [`glm()`](https://rdrr.io/r/stats/glm.html) stores in its result as `qr`.
 
 > **NOTE:**
