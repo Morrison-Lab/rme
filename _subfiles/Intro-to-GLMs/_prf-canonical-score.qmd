@@ -1,65 +1,79 @@
 ::: proof
-With the canonical link,
-the natural parameter of observation $i$ is its linear predictor:
+With the [canonical link](#def-canonical-link),
+the [natural parameter](#def-natural-parameter) of observation $i$ is its [linear predictor](#def-linear-predictor):
 
 $$
 \ba
-\theta_i &= g(\mu_i)
+\param_i &= \linkf{\mean_i}
 && \text{(definition of the canonical link)}
 \\ &= \eta(\vx_i)
 && \text{(definition of the link function)}
-\\ &= \tp{\vx_i}\vb
+\\ &= \vx_i \cdot \vb
 && \text{(definition of the linear predictor)}
 \ea
-$$
+$$ {#eq-canonical-score-natural-parameter}
 
-The log-likelihood contribution of observation $i$ is
-
-$$
-\llik_i(\vb)
-\eqdef \frac{y_i \theta_i - b(\theta_i)}{\phi} + c(y_i, \phi),
-$$
-
-and its derivative with respect to $\theta_i$ is
+Let $\llik_i(\vb)$ be the [log-likelihood](@sds:def-loglik) of observation $i$,
+which is the [logarithm](@mds:def-natural-log) of the [density](@pds:def-pdf) in @eq-edf-density:
 
 $$
 \ba
-\deriv{\theta_i} \llik_i
-&= \frac{y_i - b'(\theta_i)}{\phi}
-&& \text{(differentiate term by term)}
-\\ &= \frac{y_i - \mu_i}{\phi}
-&& \text{(the mean is } b'(\theta_i)\text{)}
+\llik_i(\vb)
+&\eqdef \logf{\pdf\paren{\outvari; \param_i, \phi}}
+\\ &= \frac{\outvari \param_i - b(\param_i)}{\phi} + c(\outvari, \phi)
+&& \text{(logarithm of an exponential)}
 \ea
+$$ {#eq-canonical-score-loglik}
+
+Its [derivative](@mds:def-derivative) with respect to $\param_i$ is:
+
 $$
+\ba
+\derivf{\llik_i}{\param_i}
+&= \frac{\outvari - b'(\param_i)}{\phi}
+&& \text{(differentiate term by term)}
+\\ &= \frac{\outvari - \mean_i}{\phi}
+&& \text{(the mean is } b'(\param_i)\text{)}
+\ea
+$$ {#eq-canonical-score-deriv-natural}
+
+@thm-edf-mean-variance shows that the mean $\mean_i$ is $b'(\param_i)$.
 
 {{< slidebreak >}}
 
-The derivative of $\theta_i = \tp{\vx_i}\vb$ with respect to $\vb$ is the vector
-$\ub{\vx_i}_{(p+1) \times 1}$.
-So, by the chain rule:
+The [derivative of](@vcods:def-vector-derivative) the natural parameter $\param_i = \vx_i \cdot \vb$ with respect to $\vb$ is the [vector](@lads:def-column-vector)
+$\ub{\vx_i}_{(p+1) \times 1}$
+([derivative of a linear combination](@vcods:thm-deriv-lincom)).
+So, by the [chain rule](@vcods:thm-chain-vec):
 
 $$
 \ba
-\ub{\deriv{\vb} \llik_i}_{(p+1) \times 1}
-&= \ub{\deriv{\vb} \theta_i}_{(p+1) \times 1} \ub{\deriv{\theta_i} \llik_i}_{1 \times 1}
+\ub{\derivf{\llik_i}{\vb}}_{(p+1) \times 1}
+&= \ub{\derivf{\param_i}{\vb}}_{(p+1) \times 1} \ub{\derivf{\llik_i}{\param_i}}_{1 \times 1}
 && \text{(chain rule)}
-\\ &= \vx_i \frac{y_i - \mu_i}{\phi}
+\\ &= \vx_i \frac{\outvari - \mean_i}{\phi}
 && \text{(substitute both derivatives)}
 \ea
-$$
+$$ {#eq-canonical-score-contribution}
 
-The outcomes are independent,
-so the log-likelihood is the sum $\llik(\vb) = \sumin \llik_i(\vb)$, and:
+The outcomes are [independent](@pds:def-indpt),
+so the log-likelihood is the [sum](@mds:def-summation) over the observations:
+
+$$
+\llik(\vb) = \sumin \llik_i(\vb)
+$$ {#eq-canonical-score-loglik-sum}
+
+Its derivative is the score:
 
 $$
 \ba
 \scorev(\vb)
-&= \sumin \deriv{\vb} \llik_i
+&= \sumin \derivf{\llik_i}{\vb}
 && \text{(derivative of a sum)}
-\\ &= \sumin \vx_i \frac{y_i - \mu_i}{\phi}
+\\ &= \sumin \vx_i \frac{\outvari - \mean_i}{\phi}
 && \text{(substitute each term)}
-\\ &= \frac{1}{\phi} \sumin \vx_i (y_i - \mu_i)
+\\ &= \frac{1}{\phi} \sumin \vx_i (\outvari - \mean_i)
 && \text{(factor out } 1/\phi\text{)}
 \ea
-$$
+$$ {#eq-canonical-score-sum}
 :::
