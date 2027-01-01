@@ -17,8 +17,9 @@ format:
 <!-- check-sources-record: allow: the sources of the Models for Count Outcomes page cover the overdispersion, zero-inflation and robust standard error sections, and the hurdle section cites its own sources, Mullahy (1986) and Zeileis, Kleiber and Jackman (2008) -->
 
 A [Poisson regression model](#def-poisson-reg) sets the [variance](@pds:def-variance) of a [count](@sds:def-count) equal to its [mean](@pds:def-expectation).
-Observed counts often vary more than that,
-and they often include more zeros than a [Poisson distribution](@pds:def-poisson) allows.
+[Observed](@pds:def-realization) counts often vary more than that [@dobson4e, p. 51].
+A large share of them can also be zero [@vittinghoff2e, p. 318],
+which can be more zeros than a [Poisson distribution](@pds:def-poisson) allows.
 The models on this page relax one or both of those assumptions.
 
 ::: {.callout-note collapse="true" title="Prerequisites"}
