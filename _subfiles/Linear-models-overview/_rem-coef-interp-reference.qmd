@@ -1,8 +1,13 @@
 :::{#rem-coef-interp-reference}
-#### The reference level need not be 0
+#### Only 0 leaves the coefficient alone
 
-Step 3 of the [general procedure](#def-coef-interp-procedure) substitutes 0 for a [covariate](#def-predictors)
-only if 0 is its [reference level](@sds:def-reference-level) as coded in the model.
-If the reference level is another value,
-substitute that value.
+[Step](@pds:def-step) 3 of the [general procedure](#def-coef-interp-procedure) substitutes 0 for each [covariate](#def-predictors),
+even when 0 is not a typical value.
+In the birthweight model with an [interaction](#def-interaction) (@eq-BW-lm-interact),
+step 2 for sex gives $\b_M + \b_{AM} a$.
+Only $a = 0$ leaves $\b_M$.
+At 36 weeks, the [difference](@mds:def-signed-difference) is $\b_M + 36 \b_{AM}$ instead.
+To make the [coefficient](#def-linear-predictor) of $m$ the difference at 36 weeks,
+subtract 36 from gestational age before fitting the model.
+Then 0 stands for 36 weeks.
 :::

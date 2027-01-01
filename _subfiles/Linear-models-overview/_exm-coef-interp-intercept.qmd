@@ -3,8 +3,8 @@
 <!-- no-figure: the example only substitutes 0 for both covariates -->
 
 In [Model @eq-lm-parallel],
-the [reference levels](@sds:def-reference-level) of sex and gestational age are both coded as 0.
-Set both [covariates](#def-predictors) to these levels in the [linear predictor](#def-linear-predictor):
+the sex [indicator](@sds:def-indicator-variable) is 0 for females, the [reference level](@sds:def-reference-level).
+Set both [covariates](#def-predictors) to 0 in the [linear predictor](#def-linear-predictor):
 
 $$
 \ba
