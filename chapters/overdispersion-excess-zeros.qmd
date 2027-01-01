@@ -156,6 +156,10 @@ The [Poisson regression model](#def-poisson-reg) and its predicted [counts](@sds
 
 {{< slidebreak >}}
 
+{{< include _subfiles/count-regression/_exm-needles-offset-check.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/count-regression/_rem-robust-small-samples.qmd >}}
 
 ## Sample size for comparing two mean counts
