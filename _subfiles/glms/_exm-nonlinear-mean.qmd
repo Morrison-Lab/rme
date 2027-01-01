@@ -1,0 +1,68 @@
+:::{#exm-nonlinear-mean}
+#### A mean that no link function makes linear
+
+Six people received an injection of the drug indomethacin,
+and its concentration in their blood plasma was measured eleven times over the next eight hours
+[@kwan1976indomethacin].
+R's `Indometh` [data](@sds:def-data-set) hold the measurements,
+and we use those of Subject 1.
+
+The concentration fell fast at first and slowly later.
+A common model for the [mean](@pds:def-expectation) concentration $\predvar$ hours after the injection is a [sum](@mds:def-summation) of two [exponential functions](@mds:def-exponential-function)
+[@vittinghoff2e, {Section 8.3.5}]:
+
+$$
+\mean(\predvar) = \regcoef_1 \expf{-\rate_1 \predvar} + \regcoef_2 \expf{-\rate_2 \predvar}
+$$ {#eq-two-exponentials}
+
+With only the first term, the [log link](#def-link-function) would give a [linear predictor](#def-linear-predictor):
+
+$$
+\logf{\regcoef_1 \expf{-\rate_1 \predvar}} = \logf{\regcoef_1} - \rate_1 \predvar
+$$ {#eq-one-exponential}
+
+The [logarithm](@mds:def-natural-log) of a sum of two terms does not split into two logarithms.
+A function that makes the mean in @eq-two-exponentials linear in $\predvar$ depends on the four unknown [parameters](@sds:def-population-parameter),
+and a [link function](#def-link-function) may not depend on them.
+So the model is not a [generalized linear model](#def-glm).
+
+R's `nls()` function [estimates](@sds:def-estimate) the parameters by [least squares](@sds:def-ols).
+It needs a starting guess for each one:
+
+```{r}
+#| label: indomethacin-fit
+#| code-fold: show
+first_subject <- datasets::Indometh |>
+  tibble::as_tibble() |>
+  dplyr::filter(Subject == 1)
+two_exponentials <- conc ~
+  fast_start * exp(-fast_rate * time) + slow_start * exp(-slow_rate * time)
+starting_guesses <- list(
+  fast_start = 2,
+  fast_rate = 2,
+  slow_start = 0.2,
+  slow_rate = 0.2
+)
+drug_model <- nls(
+  two_exponentials,
+  data = first_subject,
+  start = starting_guesses
+)
+coef(drug_model)
+```
+
+```{r}
+#| include: false
+drug_coefs <- coef(drug_model)
+half_lives <- log(2) / drug_coefs[c("fast_rate", "slow_rate")]
+```
+
+At these [rates](@mds:def-rate), the first term halves every `r sprintf("%.1f", half_lives["fast_rate"])` hours
+and the second every `r sprintf("%.1f", half_lives["slow_rate"])` hours.
+@fig-nonlinear-mean compares this model with a generalized linear model for the same data.
+With its [log link](#def-link-function), the generalized linear model is a straight line on a [log](@mds:def-natural-log) axis,
+so it cannot follow the bend in the measurements.
+
+{{< include _subfiles/glms/_fig-nonlinear-mean.qmd >}}
+
+:::
