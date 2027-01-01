@@ -1,0 +1,59 @@
+::::{#exm-spline-comparison-df}
+#### In the motorcycle data, a regression spline matches a smoothing spline only when `df` is large enough
+<!-- check-example-placement: allow: this example shows the comparison of the two kinds of spline that the text before it describes -->
+
+A study measured the acceleration of a dummy's head <!-- check-term-links: allow: "acceleration" is the physical quantity here, not the bootstrap constant -->
+in a simulated motorcycle crash [@wood2017generalized, p. 383].
+Its measurements are the `mcycle` [data](@sds:def-data-set) in the `MASS` package [@venables2002modern].
+We fit two [regression splines](@lds:def-regression-spline) by [least squares](@sds:def-ols),
+and one [smoothing spline](#def-smoothing-spline),
+and compute the largest gap between each regression spline and the smoothing spline:
+
+```{r}
+#| label: spline-comparison-gaps
+#| code-fold: show
+crash <- MASS::mcycle
+smoothing_fit <- smooth.spline(crash$times, crash$accel)
+crash_range <- range(crash$times)
+crash_times <- seq(crash_range[1], crash_range[2], length.out = 200)
+crash_grid <- tibble::tibble(times = crash_times)
+smoothing_curve <- predict(smoothing_fit, crash_times)$y
+
+regression_curve <- function(df) {
+  fit <- lm(accel ~ splines::ns(times, df = df), data = crash)
+  predict(fit, crash_grid)
+}
+gap_from_smoothing <- function(curve) {
+  gaps <- abs(curve - smoothing_curve)
+  max(gaps)
+}
+df_values <- c(4, 10)
+spline_gaps <- tibble::tibble(df = df_values) |>
+  dplyr::mutate(
+    curve = purrr::map(df, regression_curve),
+    gap = purrr::map_dbl(curve, gap_from_smoothing)
+  )
+spline_gaps |> dplyr::select(df, gap)
+```
+
+```{r}
+#| include: false
+gap_with_4 <- spline_gaps$gap[spline_gaps$df == 4]
+gap_with_10 <- spline_gaps$gap[spline_gaps$df == 10]
+stopifnot(
+  "the text says that only the curve with 10 degrees of freedom is close" =
+    gap_with_4 > 5 * gap_with_10
+)
+```
+
+The smoothing spline uses `r round(smoothing_fit$df, 1)` [effective degrees of freedom](#def-effective-degrees-of-freedom),
+which [generalized cross-validation](@lds:def-gcv) selected.
+
+- **`df = 4`:** the regression spline misses the lowest values (@fig-spline-comparison-df).
+  Its largest gap from the smoothing spline is `r round(gap_with_4)` g.
+- **`df = 10`:** the two curves are close.
+  The largest gap is `r round(gap_with_10)` g.
+
+{{< include _subfiles/generalized-additive-models/_fig-spline-comparison-df.qmd >}}
+
+::::

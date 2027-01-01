@@ -94,22 +94,22 @@ The standard replacement is the **effective degrees of freedom**
 
 ## Choosing $\l$ automatically
 
-We don't pick $\l$ by hand --- we pick it from the data using one
-of:
+We describe three methods that pick $\l$ from the [data](@sds:def-data-set):
 
-- **Cross-validation** (typically leave-one-out for smoothing splines,
-  which [needs only one fit per value of $\l$](#thm-penalized-leave-one-out)).
-- **Generalized cross-validation** (GCV), a fast computational
-  approximation to LOO-CV.
+- **[Leave-one-out cross-validation](@sds:def-loocv)**,
+  which [needs only one fit per value of $\l$](#thm-penalized-leave-one-out) [@james2021islr2e, p. 303].
+- **[Generalized cross-validation (GCV)](@lds:def-gcv)**,
+  which replaces the [leverage](@sds:def-leverage) of each [observation](@sds:def-observation) in the leave-one-out [formula](@mcs:def-expression)
+  with the average leverage [@wood2017generalized, p. 171].
 - **[Restricted maximum likelihood (REML)](@lds:def-reml)**, which treats the penalty as arising from a normal-prior [random effect](#def-random-effect) <!-- check-forward-crossrefs: allow: a remark for readers who already know random effects, which the page does not need -->
   and selects $\l$ by [likelihood](@sds:def-lik).
   REML is "more resistant to occasional severe over-fitting" than GCV [@wood2017generalized, p. 267].
   It is not the default in `mgcv::gam()`, which uses `method = "GCV.Cp"`,
   so pass `method = "REML"` to use it.
 
-The user typically specifies a maximum dimension for the basis
-(`k = ...` in `mgcv::s()`) and lets the software select the
-effective smoothness automatically.
+In `mgcv::s()`, we set only the dimension of the [basis](@lads:def-basis), `k`.
+That dimension caps the [effective degrees of freedom](#def-effective-degrees-of-freedom),
+and the selected $\l$ sets how many of them the smooth uses.
 
 ## Smoothing splines vs regression splines
 
@@ -117,13 +117,14 @@ effective smoothness automatically.
 
 {{< include _subfiles/generalized-additive-models/_tbl-spline-comparison.qmd >}}
 
-The "inference" row reflects the typical software pairings shown in the last row, not a fundamental property of the bases.
-Regression splines fit via `splines::ns()` + `lm()` / `glm()` use the usual linear-model machinery;
-smoothing splines fit via `mgcv::s()` + `mgcv::gam()` use Bayesian posterior intervals.
+What the table says about inference describes the software it names, not the [bases](@lads:def-basis) themselves.
+[Regression splines](@lds:def-regression-spline) fit via `splines::ns()` + `lm()` / `glm()` use the usual machinery of a [linear model](#def-lm-general-form).
+[Smoothing splines](#def-smoothing-spline) fit via `mgcv::s()` + `mgcv::gam()` use [Bayesian](@sds:def-bayesian-paradigm) [credible intervals](@sds:def-credible-interval).
 A regression spline fit through `mgcv::gam()` with a fixed penalty (`sp = 0`) gets the Bayesian intervals too --- the table is about software defaults, not the underlying bases.
 
-Both approaches fit [cubic splines](#def-spline),
-and they often produce very similar fitted curves. <!-- check-term-links: allow: "fitted" here says that both methods produce such curves, not the fitted values -->
+Both approaches fit [cubic splines](#def-spline).
+How close their curves are depends on the `df` of the regression spline,
+as @exm-spline-comparison-df shows.
 They choose from different sets of [functions](@mcs:def-function), though:
 a regression spline has knots at a few places,
 and a smoothing spline has a knot at every distinct $\predvari$.
@@ -133,6 +134,12 @@ The practical difference is who picks the smoothness:
   picks the best fit at that complexity.
 - **Smoothing splines**: the basis is intentionally over-large, and
   the smoothness parameter is data-adaptive.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generalized-additive-models/_exm-spline-comparison-df.qmd >}}
+
+{{< slidebreak >}}
 
 A smooth from `mgcv::s()` is a compromise between the two.
 It has the penalty of a smoothing spline,

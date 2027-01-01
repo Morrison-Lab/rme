@@ -115,8 +115,8 @@ Two GAMs can be compared in the usual ways:
 
 ## When to prefer a GLM over a GAM
 
-GAMs are strictly more flexible than GLMs, but that flexibility has
-drawbacks:
+A [GAM](#def-gam) with a smooth of a [predictor](#def-predictors) can fit every straight line that a [GLM](#def-glm) can fit, and curves too.
+That extra [flexibility](@sds:def-flexibility) has drawbacks:
 
 - **Communication.**
   A linear effect is easier to describe in a table of coefficients than a curve.
@@ -133,7 +133,7 @@ drawbacks:
 
 {{< slidebreak >}}
 
-A reasonable workflow:
+We recommend this workflow:
 
 1. Plot the data + a LOESS smoother for an initial scatterplot
    diagnostic.

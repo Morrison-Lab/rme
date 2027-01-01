@@ -1,0 +1,44 @@
+::: {#fig-spline-comparison-df}
+
+```{r}
+#| label: spline-comparison-curves
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: >
+#|   Scatterplot of head acceleration against time after impact, with three curves.
+#|   The smoothing spline and the regression spline with 10 degrees of freedom almost coincide:
+#|   they stay near 0 until about 13 milliseconds, fall to about -120 near 21 milliseconds,
+#|   and rise to between 35 and 40 near 32 milliseconds.
+#|   The regression spline with 4 degrees of freedom starts near 22,
+#|   falls only to about -67, and rises to about 31 near 41 milliseconds.
+smoothing_rows <- crash_grid |>
+  dplyr::mutate(accel = smoothing_curve, curve = "Smoothing spline")
+regression_rows <- spline_gaps |>
+  dplyr::transmute(
+    curve_name = paste("Regression spline, df =", df),
+    accel = curve,
+    times = purrr::map(df, \(any_df) crash_times)
+  ) |>
+  tidyr::unnest(cols = -curve_name) |>
+  dplyr::rename(curve = curve_name)
+curve_rows <- dplyr::bind_rows(smoothing_rows, regression_rows)
+ggplot(crash) +
+  aes(x = times, y = accel) +
+  geom_point(alpha = 0.4) +
+  geom_line(
+    aes(color = curve, linetype = curve),
+    data = curve_rows,
+    linewidth = 1
+  ) +
+  labs(
+    x = "Time after impact (milliseconds)",
+    y = "Head acceleration (g)",
+    color = NULL,
+    linetype = NULL
+  )
+```
+
+Head acceleration in the `mcycle` data, <!-- check-term-links: allow: "acceleration" is the physical quantity here, not the bootstrap constant -->
+with a [smoothing spline](#def-smoothing-spline) and two [regression splines](@lds:def-regression-spline) of time.
+
+:::
