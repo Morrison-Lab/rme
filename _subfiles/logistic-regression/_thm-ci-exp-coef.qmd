@@ -1,0 +1,35 @@
+:::{#thm-ci-exp-coef}
+
+#### Exponentiating an interval for a coefficient gives an interval for the exponentiated coefficient
+
+In a [logistic regression model](#def-logistic-regression),
+let $\sb{\cilo, \ciup}$ be a 95% [confidence interval](@sds:def-confidence-interval)
+for the [coefficient](#def-linear-predictor) $\coef{k}$.
+Then the [interval](@mcs:def-interval) between the [exponentials](@mds:def-exponential-function) of its [endpoints](@mcs:def-interval)
+is a 95% confidence interval for $\expf{\coef{k}}$:
+
+$$\Prf{\expf{\coef{k}} \in \sb{\expf{\cilo}, \expf{\ciup}}} \ge 0.95$$ {#eq-ci-exp-coef-coverage}
+
+:::
+
+::: proof
+
+The [exponential function](@mds:def-exponential-function) is strictly increasing, <!-- check-term-links: allow: strict monotonicity, not a strict inequality -->
+so $\expf{\coef{k}}$ is between $\expf{\cilo}$ and $\expf{\ciup}$
+[if and only if](@mcs:def-biconditional) $\coef{k}$ is between $\cilo$ and $\ciup$.
+Therefore:
+
+$$
+\ba
+\Prf{\expf{\coef{k}} \in \sb{\expf{\cilo}, \expf{\ciup}}}
+&= \Prf{\coef{k} \in \sb{\cilo, \ciup}}
+\\
+&\quad \text{(the two events are the same)}
+\\
+&\ge 0.95
+\\
+&\quad \text{(definition of a 95\% confidence interval)}
+\ea
+$$ {#eq-ci-exp-coef-proof}
+
+:::

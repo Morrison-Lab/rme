@@ -4,11 +4,11 @@
 #| label: beetles-wald-tests-OR
 #| code-fold: true
 beetles_glm_ungrouped |>
-  parameters(exponentiate = TRUE) |>
+  parameters(ci_method = "wald", exponentiate = TRUE) |>
   print_md()
 ```
 
-Exponentiated [coefficients](#def-linear-predictor) and their 95% [confidence intervals](@sds:def-confidence-interval),
+Exponentiated [coefficients](#def-linear-predictor) and their 95% [Wald confidence intervals](@sds:def-wald-ci),
 for the [logistic regression model](#def-logistic-regression)
 for beetle deaths by dose.
 
