@@ -1,0 +1,36 @@
+<!-- check-literal-math-letters: ignore-file: D is the deviance, as in its definition -->
+:::{#thm-deviance-drop}
+
+#### The likelihood ratio test statistic is the drop in deviance
+
+<!-- local-definition-ok: this result moves here from sds, whose logistic inference page then redirects here (Morrison-Lab/sds#711) -->
+
+Suppose a [reduced model](#def-reduced-model) is [nested](#def-nested-regression) in a [full model](#def-full-model),
+and both are fit to the same [data](@sds:def-data-set).
+Let $D_{\text{red}}$ and $D_{\text{full}}$ be their [deviances](#def-deviance),
+measured against one [saturated model](#def-saturated-model).
+The [likelihood ratio test statistic](#def-lrt-statistic) is the [deviance](#def-deviance) of the reduced model minus that of the full model:
+
+$$
+\lrstat = D_{\text{red}} - D_{\text{full}}
+$$ {#eq-deviance-drop}
+
+:::
+
+::: proof
+
+$$
+\ba
+&D_{\text{red}} - D_{\text{full}}
+\\ &\quad= 2\devof{\satllik}{\llik_{\text{red}}(\eth_{\text{red}})} - 2\devof{\satllik}{\llik_{\text{full}}(\eth_{\text{full}})}
+\\ &\quad \quad \text{(definition of the deviance)}
+\\ &\quad= 2\llik_{\text{full}}(\eth_{\text{full}}) - 2\llik_{\text{red}}(\eth_{\text{red}})
+\\ &\quad \quad \text{(} 2\satllik - 2\satllik = 0 \text{)}
+\\ &\quad= 2\devof{\llik_{\text{full}}(\eth_{\text{full}})}{\llik_{\text{red}}(\eth_{\text{red}})}
+\\ &\quad \quad \text{(factor out the 2)}
+\\ &\quad= \lrstat
+\\ &\quad \quad \text{(definition of the statistic)}
+\ea
+$$ {#eq-deviance-drop-steps}
+
+:::

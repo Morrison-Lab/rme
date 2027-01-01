@@ -1,0 +1,47 @@
+<!-- check-literal-math-letters: ignore-file: D, q and k are the deviance, the number of covariate patterns and their index, as in the definition of the deviance test -->
+:::{#thm-saturated-deviance}
+
+#### The deviance of a logistic regression model depends only on the observed and fitted counts
+
+<!-- local-definition-ok: this result moves here from sds, whose logistic inference page then redirects here (Morrison-Lab/sds#711) -->
+
+Suppose that a [logistic regression model](#def-logistic-regression) for [independent](@pds:def-indpt) [outcomes](#def-outcome) has the [fitted](#def-fitted-value) [probability](@pds:def-probability) $\eprob_k$ at [covariate pattern](@sds:def-covariate-pattern) $k$.
+The patterns are numbered $k = 1, \ldots, q$.
+Let $\nobs_k$ be the [number of observations](@sds:def-observation) with pattern $k$,
+and let $\outvar_k$ be the number of them with outcome 1.
+The [deviance](#def-deviance) is twice a [sum](@mds:def-summation) over the patterns
+of each [observed](@sds:def-observation) [count](@sds:def-count) times the [logarithm](@mds:def-natural-log) of its [ratio](@mds:def-ratio) to the fitted one:
+
+$$
+D = 2 \sumto{k}{q} \sb{\outvar_k \logf{\frac{\outvar_k}{\nobs_k \eprob_k}}
++ \paren{\nobs_k - \outvar_k} \logf{\frac{\nobs_k - \outvar_k}{\nobs_k \paren{1 - \eprob_k}}}}
+$$ {#eq-saturated-deviance}
+
+A count of 0 adds 0 to the sum.
+
+:::
+
+::: proof
+
+@thm-saturated-mle gives the [saturated model](#def-saturated-model) the [fitted](#def-fitted-value) [probability](@pds:def-probability) $\outvar_k / \nobs_k$.
+Its probability of [outcome](#def-outcome) 0 is then $\paren{\nobs_k - \outvar_k} / \nobs_k$.
+Both models have the [log-likelihood](@sds:def-loglik) in @eq-saturated-binary-loglik, at their own fitted probabilities:
+
+$$
+\ba
+D
+&= 2\devof{\satllik}{\llikf{\evb}}
+\\ &\quad \text{(definition of the deviance)}
+\\ &= 2 \sumto{k}{q} \sb{\outvar_k \logf{\frac{\outvar_k}{\nobs_k}} + \paren{\nobs_k - \outvar_k} \logf{\frac{\nobs_k - \outvar_k}{\nobs_k}}}
+\\ &\qquad - 2 \sumto{k}{q} \sb{\outvar_k \logf{\eprob_k} + \paren{\nobs_k - \outvar_k} \logf{1 - \eprob_k}}
+\\ &\quad \text{(log-likelihood of each model)}
+\\ &= 2 \sumto{k}{q} \outvar_k \sb{\logf{\frac{\outvar_k}{\nobs_k}} - \logf{\eprob_k}}
+\\ &\qquad + 2 \sumto{k}{q} \paren{\nobs_k - \outvar_k} \sb{\logf{\frac{\nobs_k - \outvar_k}{\nobs_k}} - \logf{1 - \eprob_k}} % <!-- check-macro-expansions: allow: the count is one factor of each term, not the whole term -->
+\\ &\quad \text{(collect the terms with each count)}
+\\ &= 2 \sumto{k}{q} \sb{\outvar_k \logf{\frac{\outvar_k}{\nobs_k \eprob_k}}
++ \paren{\nobs_k - \outvar_k} \logf{\frac{\nobs_k - \outvar_k}{\nobs_k \paren{1 - \eprob_k}}}}
+\\ &\quad \text{(a difference of logs is the log of the ratio)}
+\ea
+$$ {#eq-saturated-deviance-steps}
+
+:::

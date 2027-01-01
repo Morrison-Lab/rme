@@ -1,0 +1,46 @@
+<!-- check-literal-math-letters: ignore-file: k counts the covariate patterns, as in the theorem -->
+:::{#exm-saturated-mle-wcgs}
+
+#### The saturated model for coronary heart disease in the WCGS
+
+<!-- no-figure: fig-deviance-test-wcgs already draws these proportions, as its dots -->
+
+@exm-deviance-test-wcgs groups the men by personality type and age.
+This code fits the [saturated model](#def-saturated-model) to the same groups,
+with one [parameter](@sds:def-population-parameter) for each group:
+
+```{r}
+#| label: saturated-mle-wcgs
+wcgs_saturated_data <- wcgs_gof_grouped |>
+  dplyr::mutate(
+    age_group = factor(age),
+    observed = chd / n
+  )
+chd_glm_saturated <- glm(
+  formula = observed ~ dibpat * age_group,
+  data = wcgs_saturated_data,
+  family = logit_family,
+  weights = n
+)
+wcgs_saturated_data |>
+  dplyr::mutate(fitted = fitted(chd_glm_saturated)) |>
+  dplyr::filter(age %in% 50:52) |>
+  dplyr::arrange(dibpat, age) |>
+  dplyr::select(dibpat, age, n, chd, observed, fitted)
+```
+
+```{r}
+#| include: false
+saturated_gaps <- abs(
+  fitted(chd_glm_saturated) - wcgs_saturated_data$observed
+)
+largest_saturated_gap <- max(saturated_gaps)
+stopifnot(largest_saturated_gap < 1e-6)
+```
+
+According to @thm-saturated-mle,
+the last two [columns](@lads:def-matrix-column) must agree, and they do.
+@fig-deviance-test-wcgs shows these [proportions](@mds:def-proportion) as dots,
+one dot for each of the `r q_gof` groups.
+
+:::

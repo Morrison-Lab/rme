@@ -1,0 +1,57 @@
+<!-- check-literal-math-letters: ignore-file: q and k count the covariate patterns, as in the definition of the saturated model -->
+:::{#thm-saturated-mle}
+
+#### The saturated model for binary outcomes fits each covariate pattern with its observed proportion
+
+<!-- local-definition-ok: this result moves here from sds, whose logistic inference page then redirects here (Morrison-Lab/sds#711) -->
+
+Suppose that the [binary outcomes](@sds:def-binary-var) are [independent](@pds:def-indpt).
+The [covariate patterns](@sds:def-covariate-pattern) are numbered $k = 1, \ldots, q$.
+Let $\nobs_k$ be the [number of observations](@sds:def-observation) with pattern $k$,
+and let $\outvar_k$ be the number of them with [outcome](#def-outcome) 1.
+The [saturated model](#def-saturated-model) gives pattern $k$ its own [probability](@pds:def-probability) $\prob_k$ of outcome 1.
+The [maximum likelihood estimate](@sds:def-mle) of $\prob_k$ is the [observed proportion](@mds:def-proportion):
+
+$$
+\eprob_{\text{sat}, k} = \frac{\outvar_k}{\nobs_k}
+$$ {#eq-saturated-mle}
+
+:::
+
+::: proof
+
+The [log-likelihood](@sds:def-loglik) of the [saturated model](#def-saturated-model) adds one part for each [covariate pattern](@sds:def-covariate-pattern):
+
+$$
+\llik = \sumto{k}{q} \sb{\outvar_k \logf{\prob_k} + \paren{\nobs_k - \outvar_k} \logf{1 - \prob_k}}
+$$ {#eq-saturated-binary-loglik}
+
+Each [probability](@pds:def-probability) appears in one part only,
+so we can [maximize](@mds:def-maximum) each part on its own.
+
+- *Some [outcomes](#def-outcome) are 1 and some are 0.*
+  The [derivative of](@mds:def-derivative) part $k$ is
+
+  $$
+  \ba
+  \frac{\outvar_k}{\prob_k} - \frac{\nobs_k - \outvar_k}{1 - \prob_k}
+  &= \frac{\outvar_k \paren{1 - \prob_k} - \paren{\nobs_k - \outvar_k} \prob_k}{\prob_k \paren{1 - \prob_k}}
+  \\ &\quad \text{(common denominator)}
+  \\ &= \frac{\outvar_k - \nobs_k \prob_k}{\prob_k \paren{1 - \prob_k}}
+  \\ &\quad \text{(expand and collect)}
+  \ea
+  $$ {#eq-saturated-binary-derivative}
+
+  It is positive while $\prob_k$ is below $\outvar_k / \nobs_k$,
+  and negative above it.
+  So part $k$ is largest at $\outvar_k / \nobs_k$.
+- *No outcome is 1.*
+  Part $k$ is $\nobs_k \logf{1 - \prob_k}$,
+  which is largest at $\prob_k = 0$.
+- *Every outcome is 1.*
+  Part $k$ is $\nobs_k \logf{\prob_k}$,
+  which is largest at $\prob_k = 1$.
+
+Each time, the largest value is at $\outvar_k / \nobs_k$.
+
+:::

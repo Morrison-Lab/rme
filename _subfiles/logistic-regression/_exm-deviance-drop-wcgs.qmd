@@ -1,0 +1,51 @@
+:::{#exm-deviance-drop-wcgs}
+
+#### Grouping the men changes each deviance but not the drop
+
+<!-- no-figure: the drop of 0.18 is too small to see beside deviances of 45 and 1704 -->
+
+The two models in @exm-lrt-wcgs can be fit to single men or to the groups of @exm-deviance-test-wcgs.
+This code finds the [deviances](#def-deviance) both ways:
+
+```{r}
+#| label: deviance-drop-wcgs
+#| code-fold: show
+chd_glm_additive_grouped <- update(
+  chd_glm_gof_grouped,
+  formula = . ~ dibpat + age
+)
+reduced_deviance <- list(
+  single = chd_glm_additive,
+  grouped = chd_glm_additive_grouped
+) |>
+  purrr::map_dbl(deviance)
+full_deviance <- list(
+  single = chd_glm_contrasts,
+  grouped = chd_glm_gof_grouped
+) |>
+  purrr::map_dbl(deviance)
+deviance_drop <- reduced_deviance - full_deviance
+men_labels <- names(deviance_drop)
+tibble::tibble(
+  men = men_labels,
+  reduced = reduced_deviance,
+  full = full_deviance,
+  drop = deviance_drop
+)
+```
+
+```{r}
+#| include: false
+drop_gaps <- abs(deviance_drop - lambda_chd)
+largest_drop_gap <- max(drop_gaps)
+stopifnot(length(drop_gaps) == 2)
+stopifnot(largest_drop_gap < 1e-6)
+```
+
+The two [saturated models](#def-saturated-model) are not the same:
+one has a [parameter](@sds:def-population-parameter) for each man,
+and the other has one for each group.
+@thm-deviance-drop holds for either one,
+so both drops equal the [likelihood ratio test statistic](#def-lrt-statistic) in @eq-lrt-wcgs, `r round(lambda_chd, 2)`.
+
+:::
