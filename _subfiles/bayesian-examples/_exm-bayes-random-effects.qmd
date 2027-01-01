@@ -134,12 +134,13 @@ sd_summary |>
 
 :::
 
-The [credible interval](@sds:def-credible-interval) between batches is wide, because six batches say little about how much batches vary.
+The [credible interval](@sds:def-credible-interval) between batches is wide,
+because six batches say little about how much batches vary.
 Restricted maximum likelihood gives one number and hides this uncertainty.
 
 @fig-bayes-random-effects shows the mean of each batch.
 The [sample mean](@sds:def-sample-mean) of batch B is already near the overall mean.
-In every other batch, the [posterior](@sds:def-posterior) mean is between the sample mean and the overall mean.
+In every other batch, the [posterior mean](@sds:def-posterior-mean) is between the sample mean and the overall mean.
 This pull toward the overall mean is the [shrinkage](#def-shrinkage) of a [random-effects model](#def-one-way-re).
 
 ::: {#fig-bayes-random-effects}
@@ -226,7 +227,7 @@ stopifnot(
 
 [Estimates](@sds:def-estimate) of the mean yield of each of the six batches.
 Open dots are [sample means](@sds:def-sample-mean).
-Filled dots are [posterior](@sds:def-posterior) [means](@pds:def-expectation), with 95% [credible intervals](@sds:def-credible-interval).
+Filled dots are [posterior means](@sds:def-posterior-mean), with 95% [credible intervals](@sds:def-credible-interval).
 The dashed line is the posterior mean of $\mean$.
 
 :::

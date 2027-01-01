@@ -6,7 +6,8 @@
 <!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
 
 The `senility` [data set](@sds:def-data-set) records 54 elderly people [@dobson4e, {Section 7.8, Table 7.8}].
-For person $i$, $x_i$ is the score on part of the Wechsler Adult Intelligence Scale, <!-- check-term-links: allow: "Scale" is part of the name of the test -->
+For person $i$,
+$x_i$ is the score on part of the Wechsler Adult Intelligence Scale, <!-- check-term-links: allow: "Scale" is part of the name of the test -->
 and $\Outvar_i$ is 1 if a psychiatric examination found symptoms of senility and 0 otherwise.
 With $\bar{x}$ the [average](@lads:def-mean) score, the [logistic model](#def-logistic-regression) for the symptom [probability](@pds:def-probability) $\prob_i$ is
 
@@ -14,7 +15,8 @@ $$
 \logitf{\prob_i} = \b_0 + \b_1 \paren{x_i - \bar{x}}.
 $$ {#eq-senility-logistic}
 
-As in @exm-centered-dose, subtracting the average helps the sampler: its draws depend less on each other.
+As in @exm-centered-dose, subtracting the average helps the sampler:
+its draws depend less on each other.
 Each [coefficient](@lads:def-lincom-coefficient) has a [Gaussian prior](@pds:def-normal) with mean 0 and [standard deviation](@pds:def-sd) 10.
 JAGS takes the [precision](@pds:def-precision) $1/10^2 = 0.01$ in place of the standard deviation.
 The JAGS model also computes the [odds ratio](#def-OR) $\expf{\b_1}$ for a score higher by 1.
@@ -220,9 +222,10 @@ curve_summary |>
   ggplot2::theme(legend.position = "bottom")
 ```
 
-The [posterior](@sds:def-posterior) mean of the symptom [probability](@pds:def-probability), with 95% [credible intervals](@sds:def-credible-interval).
+The [posterior mean](@sds:def-posterior-mean) of the symptom [probability](@pds:def-probability), with 95% [credible intervals](@sds:def-credible-interval).
 Each dot is the share of the people with that score who had symptoms.
-The legend shows every other number of people, so that it stays short.
+The legend shows every other number of people,
+so that it stays short.
 
 :::
 
