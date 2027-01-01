@@ -2,14 +2,14 @@
 
 | Argument | What it controls | When to change from default |
 |:--|:--|:--|
-| `bs` | basis type (`"tp"`, `"cr"`, `"ps"`, ...) | rarely; `"tp"` is the default and the safe choice |
+| `bs` | [basis](@lds:def-basis-function) type; the default is `"tp"`, a thin plate [regression spline](@lds:def-regression-spline) | when the [data set](@sds:def-data-set) is large: `"cr"` is faster to set up; when the two ends of the curve must match, as for day of the year: `"cc"` |
 | `k` | basis dimension (max EDF + 1) | when `gam.check()` gives a small [p-value](@sds:def-p-value) and an EDF close to its [maximum](@mds:def-maximum) |
-| `by` | factor for per-level smooths | predictor-by-factor interactions |
+| `by` | a factor, for one smooth per [level](@sds:def-categorical-var), or a numeric variable that multiplies the smooth | when each group needs its own curve; when the [slope](@mds:def-slope) for one [predictor](#def-predictors) changes smoothly with another |
 | `id` | label for sharing smoothness across smooths | when two or more smooths should share a single $\l$, e.g. `s(x1, id = 1) + s(x2, id = 1)` |
-| `m` | order of the penalty derivative | rarely; default penalizes 2nd derivative |
+| `m` | which [derivative](@mds:def-derivative) the [penalty](@sds:def-penalty) uses; for one predictor, `"tp"` uses the [second](@mds:def-second-derivative) | when a large penalty should give a shape other than a straight line, such as a constant for `m = 1` |
 | `pc` | place where the smooth must equal 0 | when you need the smooth to pass through 0 at a chosen $\predvar$ |
 
 Arguments of the function `mgcv::s()`,
-which adds a smooth term to a [GAM](#def-gam).
+which adds a smooth term to a [GAM](#def-gam) [@wood2026mgcv].
 
 :::

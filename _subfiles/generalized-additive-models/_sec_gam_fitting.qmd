@@ -42,7 +42,8 @@ smooth terms contribute fitted curves with effective-degrees-of-freedom summarie
 
 ## Useful `s()` arguments
 
-@tbl-s-arguments lists the settings of `s()` that are most often changed.
+@tbl-s-arguments describes six settings of `s()`,
+and gives a reason to change each one.
 
 {{< include _subfiles/generalized-additive-models/_tbl-s-arguments.qmd >}}
 
