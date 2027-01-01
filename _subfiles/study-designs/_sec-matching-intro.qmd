@@ -6,6 +6,18 @@ covers this topic
 [@rocke2021epi204].
 :::
 
-Investigators often choose [controls](@sds:def-control) who resemble a particular case,
+Investigators can choose [controls](@sds:def-control) who match a particular [case](@sds:def-case),
 for example in age or in the hospital that treated them.
-The analysis has to take that choice into account.
+If the matching variables are [confounders](#def-confounder), <!-- check-forward-crossrefs: allow: points ahead to the page on causal inference -->
+comparing each case with its own controls removes their [confounding](#def-confounding-obs) [@vittinghoff2e, pp. 171--172]. <!-- check-forward-crossrefs: allow: points ahead to the page on causal inference -->
+
+Whether matching helps depends on the matching variables:
+
+- **Strong confounders:** matching can make the [estimates](@sds:def-estimate) more [precise](@pds:def-precision) [@vittinghoff2e, p. 172].
+- **Not confounders:** matching can make the estimates less precise,
+  and the study loses each case for which no control matches [@vittinghoff2e, pp. 172--173].
+
+The analysis has to take the matching into account.
+An ordinary [logistic regression model](#def-logistic-regression) <!-- check-forward-crossrefs: allow: points ahead to the page that defines the model -->
+would need an [intercept term](@sds:def-slr-intercept) for each matched case,
+and that is often too many [parameters](@sds:def-population-parameter) to estimate reliably [@vittinghoff2e, p. 172].

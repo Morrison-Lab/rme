@@ -1,6 +1,6 @@
 
-* If a cross-sectional study is a uniform probability sample of a population
-(which it rarely is),
+* If a cross-sectional study is a uniform [probability](@pds:def-probability) [sample](@sds:def-sample) of a [population](@sds:def-population),
+so that everyone has the same chance of being chosen,
 then we can estimate [prevalence](@sds:def-prevalence) 
 (sometimes called "prevalence risk" or just "risk")
 using standard methods [@LEEJAMES1994ORoR],
@@ -24,6 +24,8 @@ then we cannot validly estimate
 prevalence differences,
 or [prevalence ratios](#def-prevalence-ratio). <!-- check-forward-crossrefs: allow: this list only names them -->
 We can validly estimate the prevalence *[odds](#def-odds)* [ratio](@mds:def-ratio)
-if the chance of being sampled depends on the [outcome](#def-outcome) but not on the [exposure](@pds:def-exposure),
-as in a [case-control study](#sec-CC-studies).
-Otherwise, [the sampling can change the odds ratio too](#exm-or-sampled). <!-- check-forward-crossrefs: allow: the worked example is on a later page -->
+if the chance of being [sampled](@sds:def-sample) depends on only one of these variables:
+the [outcome](#def-outcome), as in a [case-control study](#sec-CC-studies),
+or the [exposure](@pds:def-exposure).
+If that chance depends on both variables,
+[the sampling can change the odds ratio too](#exm-or-sampled). <!-- check-forward-crossrefs: allow: the worked example is on a later page -->
