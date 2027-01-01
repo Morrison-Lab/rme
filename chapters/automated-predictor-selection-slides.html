@@ -1628,8 +1628,13 @@ Table&nbsp;7: <a href="https://morrison-lab.github.io/sds/model-validation.html#
 </ul></section></section><section><section id="sec-pred-sel-lasso" class="title-slide slide level1 center" data-number="4"><h1>
 <span class="header-section-number">4</span> Penalized regression</h1>
 
-</section><section class="slide level2"><aside class="notes"><p>When there are many candidate predictors, penalized regression methods simultaneously estimate model coefficients and perform variable selection by shrinking small coefficients toward zero.</p>
-<style type="text/css">
+</section><section class="slide level2"><aside class="notes"><p>Penalized <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> of a model while a <a href="https://morrison-lab.github.io/sds/constructing-estimators.html#def-penalty" class="cross-site-xref">penalty</a> on their size pulls all of them toward zero. Whether it also selects <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> depends on the penalty:</p>
+<ul>
+<li>
+<strong><a href="#/def-lasso">LASSO</a>:</strong> the penalty can set some coefficients to exactly zero, so the LASSO also selects predictors <span class="citation" data-cites="james2021islr2e"><a href="#/references" role="doc-biblioref" onclick="">[5, <span class="nocase">p.&nbsp;242</span>]</a></span>.</li>
+<li>
+<strong><a href="https://morrison-lab.github.io/lds/chapters/regularization.html#def-ridge-regression" class="cross-site-xref">Ridge regression</a>:</strong> the penalty shrinks every coefficient but sets none of them to exactly zero, so the model keeps every predictor <span class="citation" data-cites="james2021islr2e"><a href="#/references" role="doc-biblioref" onclick="">[5, <span class="nocase">p.&nbsp;241</span>]</a></span>.</li>
+</ul><style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
           clip: rect(1px, 1px, 1px, 1px);
@@ -1655,11 +1660,11 @@ Table&nbsp;7: <a href="https://morrison-lab.github.io/sds/model-validation.html#
 <ul>
 <li>
 <span class="math inline">\(\lambda = 0\)</span>: no penalty, so <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_0\)</span> is the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimate</a> (<a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">ordinary least squares</a> for a Gaussian linear model).</li>
+<li>Large <span class="math inline">\(\lambda\)</span>: every penalized <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> is exactly zero. For a model with no <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a>, <a href="#/thm-lasso-all-zero" class="quarto-xref">Theorem&nbsp;7</a> says how large <span class="math inline">\(\lambda\)</span> has to be.</li>
 <li>
-<span class="math inline">\(\lambda \to \infty\)</span>: all coefficients shrink to zero.</li>
+<span class="math inline">\(\lambda\)</span> between these two: some coefficients may be exactly zero, which drops their <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> from the model.</li>
 </ul>
-<p>For intermediate values of <span class="math inline">\(\lambda\)</span>, some coefficients are exactly zero (excluded), while others are shrunk but non-zero.</p>
-<p>The optimal <span class="math inline">\(\lambda\)</span> is usually chosen by <a href="../chapters/predictor-selection.html#def-kfold">cross-validation</a>.</p>
+<p><a href="../chapters/predictor-selection.html#def-kfold">Cross-validation</a> is one way to choose <span class="math inline">\(\lambda\)</span> <span class="citation" data-cites="james2021islr2e"><a href="#/references" role="doc-biblioref" onclick="">[5, <span class="nocase">p.&nbsp;250</span>]</a></span>.</p>
 </section><section class="slide level2"><div id="thm-lasso-soft-threshold" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 6 (The LASSO with one predictor soft-thresholds)</strong></span> Consider a <a href="../chapters/Linear-models-overview.html#def-lm-general-form">Gaussian linear model</a> with no <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a> and one <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <span class="math inline">\(x\)</span>. Suppose that <span class="math inline">\(x\)</span> is scaled, with <span class="math inline">\(\sum_{i=1}^n{\mathopen{}\left(x_i\right)\mathclose{}}^{2} = 1\)</span>, and that the <a href="https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance" class="cross-site-xref">error variance</a> is <span class="math inline">\(\sigma^2= 1\)</span>. The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> is then <span class="math inline">\({\ell\mathopen{}\left(\beta\right)\mathclose{}} = c - \frac{1}{2} \sum_{i=1}^n{\mathopen{}\left(y_{i}- x_i \beta\right)\mathclose{}}^{2}\)</span> for a constant <span class="math inline">\(c\)</span> that does not depend on <span class="math inline">\(\beta\)</span>. Let <span class="math inline">\(z \stackrel{\text{def}}{=}\sum_{i=1}^nx_i y_{i}\)</span>, the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">ordinary least squares estimate</a> of <span class="math inline">\(\beta\)</span> in this model. Then the <a href="#/def-lasso">LASSO estimate</a> <span class="math inline">\(\hat{\beta}_{\lambda}\)</span> is</p>
 <p><span id="eq-lasso-soft-threshold"><span class="math display">\[

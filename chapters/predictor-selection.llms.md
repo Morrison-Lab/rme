@@ -16,7 +16,7 @@ Choosing which variables to include in a regression model
 
 Published
 
-Last modified: 2027-01-01: 8:19:59 (UTC)
+Last modified: 2027-01-01: 9:31:05 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -613,7 +613,7 @@ The primary aim is to minimize [prediction error](https://morrison-lab.github.io
 >
 > **Example 2.5** *Example*: Walter et al. [\[8\]](#ref-Walter2001) developed a model to identify older adults at high risk of death following hospitalization, using backward selection on a development set and validating predictions in an independent hospital.
 
-For this goal, we use measures of **prediction error** (PE) to choose among candidate models. [Overfitting](#def-overfitting) — the tendency of flexible models to fit noise — is the central concern. Strategies such as [cross-validation](#def-kfold) and penalized regression (see [Chapter 3](#sec-pred-sel-prediction) and [the LASSO](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-lasso)) protect against overfitting.
+For this goal, we use measures of **prediction error** (PE) to choose among candidate models. [Overfitting](#def-overfitting) is the main concern: a model that fits the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) in one [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) can [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) new observations poorly [\[1, p. 397\]](#ref-vittinghoff2e). Strategies such as [cross-validation](#def-kfold) and penalized regression (see [Chapter 3](#sec-pred-sel-prediction) and [the LASSO](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-lasso)) protect against overfitting.
 
 ### 2.2.2 Goal 2: Evaluating a predictor of primary interest
 
@@ -623,7 +623,7 @@ The aim is to obtain a valid, minimally confounded estimate of the association b
 >
 > **Example 2.6** *Example*: Grodstein et al. [\[9\]](#ref-Grodstein2001) estimated the effect of hormone therapy on CHD risk in the Nurses’ Health Study (NHS), controlling for a wide range of known CHD risk factors to minimize confounding.
 
-In observational studies, [confounding](../chapters/causal-inference.llms.md#def-confounding-obs) is the primary concern. In randomized trials (like HERS), treatment is already unconfounded by design, but adjusting for strong prognostic covariates can improve precision. DAGs (see the [causal inference chapter](../chapters/causal-inference.llms.md#sec-pred-sel-dag)) are especially useful for this goal.
+In observational studies, [confounding](../chapters/causal-inference.llms.md#def-confounding-obs) is “a central problem” [\[1, p. 396\]](#ref-vittinghoff2e). In randomized trials (like HERS), we do not usually need to adjust for confounding of the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure). For a [continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), adjusting for strong prognostic [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) can still make the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) treatment effect more [precise](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) [\[1, pp. 416–417\]](#ref-vittinghoff2e). DAGs (see the [causal inference chapter](../chapters/causal-inference.llms.md#sec-pred-sel-dag)) are especially useful for this goal.
 
 ### 2.2.3 Goal 3: Identifying the important predictors of an outcome
 
@@ -633,7 +633,13 @@ The aim is to discover which predictors are independently associated with the ou
 >
 > **Example 2.7** *Example*: Orwoll et al. [\[10\]](#ref-Orwoll1996) examined independent predictors of bone mass in the Study of Osteoporotic Fractures (SOF), including all predictors [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) at $p < 0.05$ in age-adjusted models.
 
-Identifying important predictors is the most challenging goal because inferences about multiple predictors are of direct interest, making false-positive findings and unstable selections particular concerns. Inclusive models with cautious interpretation are preferred (see [Section 5.1](#sec-pred-sel-multiple)).
+Most or all of the associations in the model are of interest, so [false-positive findings](https://morrison-lab.github.io/sds/classification.html#def-false-positive) matter more than for the other goals [\[1, p. 418\]](#ref-vittinghoff2e). Vittinghoff et al. [\[1, p. 396\]](#ref-vittinghoff2e) calls this goal “the most difficult of the three”, and recommends:
+
+- inclusive models
+- a way of selecting [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) that protects against false-positive findings
+- cautious interpretation of weak associations
+
+[Section 5.1](#sec-pred-sel-multiple) gives the details.
 
 In practice, these goals often overlap. For example, an analysis can estimate the causal effect of treatment (Goal 2) while also selecting additional prognostic covariates to improve individualized risk prediction performance (Goal 1) in the same model-building workflow.
 

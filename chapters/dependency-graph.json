@@ -90,6 +90,10 @@
      "title": "Models for Count Outcomes"
     },
     {
+     "page": "poisson-regression-lab",
+     "title": "Lab: Poisson Regression on Bike Rentals"
+    },
+    {
      "page": "overdispersion-excess-zeros",
      "title": "Overdispersion and Excess Zeros"
     }

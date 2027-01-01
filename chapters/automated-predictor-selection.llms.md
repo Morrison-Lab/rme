@@ -16,7 +16,7 @@ Stepwise, criterion-based, and penalized methods
 
 Published
 
-Last modified: 2027-01-01: 8:19:59 (UTC)
+Last modified: 2027-01-01: 9:31:05 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1109,7 +1109,10 @@ model_comparison <- tibble::tibble(
 
 # 4 Penalized regression
 
-When there are many candidate predictors, penalized regression methods simultaneously estimate model coefficients and perform variable selection by shrinking small coefficients toward zero.
+Penalized [regression](../chapters/Intro-to-GLMs.llms.md#def-regression-model) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a model while a [penalty](https://morrison-lab.github.io/sds/constructing-estimators.html#def-penalty) on their size pulls all of them toward zero. Whether it also selects [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) depends on the penalty:
+
+- **[LASSO](#def-lasso):** the penalty can set some coefficients to exactly zero, so the LASSO also selects predictors [\[5, p. 242\]](#ref-james2021islr2e).
+- **[Ridge regression](https://morrison-lab.github.io/lds/chapters/regularization.html#def-ridge-regression):** the penalty shrinks every coefficient but sets none of them to exactly zero, so the model keeps every predictor [\[5, p. 241\]](#ref-james2021islr2e).
 
 ## 4.1 The LASSO
 
@@ -1127,11 +1130,10 @@ When there are many candidate predictors, penalized regression methods simultane
 The [tuning parameter](https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter) $\lambda$ controls the strength of the penalty:
 
 - $\lambda = 0$: no penalty, so $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_0$ is the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) ([ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) for a Gaussian linear model).
-- $\lambda \to \infty$: all coefficients shrink to zero.
+- Large $\lambda$: every penalized [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is exactly zero. For a model with no [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), [Theorem 4.2](#thm-lasso-all-zero) says how large $\lambda$ has to be.
+- $\lambda$ between these two: some coefficients may be exactly zero, which drops their [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) from the model.
 
-For intermediate values of $\lambda$, some coefficients are exactly zero (excluded), while others are shrunk but non-zero.
-
-The optimal $\lambda$ is usually chosen by [cross-validation](../chapters/predictor-selection.llms.md#def-kfold).
+[Cross-validation](../chapters/predictor-selection.llms.md#def-kfold) is one way to choose $\lambda$ [\[5, p. 250\]](#ref-james2021islr2e).
 
 > **NOTE:**
 >
