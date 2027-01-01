@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 3:33:32 (UTC)
+Last modified: 2027-01-01: 3:53:50 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -179,7 +179,7 @@ type_palette <- c(
 type_palette[[other_site]] <- "#666666"
 ```
 
-There are 881 labeled definitions and results in the notes. They use 10 prerequisites from other sites, and there are 2174 direct dependency links in all.
+There are 882 labeled definitions and results in the notes. They use 10 prerequisites from other sites, and there are 2174 direct dependency links in all.
 
 # 1 Dependency diagram
 

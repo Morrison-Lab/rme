@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 3:33:32 (UTC)
+Last modified: 2027-01-01: 3:53:50 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2964,7 +2964,7 @@ Later, the [Parametric Survival Models](../chapters/parametric-survival-models.l
 > age_death_summary <- age_deaths |>
 >   dplyr::summarize(
 >     mean = weighted.mean(age + 0.5, prob),
->     median = approx(surv_start, age, xout = 0.5)$y
+>     median = approx(1 - surv_start, age, xout = 0.5)$y
 >   )
 > age_death_summary
 > ```
