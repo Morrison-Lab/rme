@@ -47,7 +47,7 @@ The interpretation of $\expf{\coef{k}}$ depends on the [coefficient](#def-linear
 
 To get a 95% [confidence interval](@sds:def-confidence-interval) for $\expf{\coef{k}}$,
 we [exponentiate](@mds:def-exponential-function) the two ends of a 95% confidence interval for $\coef{k}$.
-@thm-ci-exp-coef shows that the new interval keeps the [coverage](@sds:def-coverage-probability) of the old one.
+@thm-ci-exp-coef shows that the new [interval](@mcs:def-interval) keeps the [coverage](@sds:def-coverage-probability) of the old one.
 
 {{< slidebreak >}}
 
