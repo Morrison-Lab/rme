@@ -19,7 +19,7 @@ regression_rows <- spline_gaps |>
     accel = curve,
     times = purrr::map(df, \(any_df) crash_times)
   ) |>
-  tidyr::unnest(c(accel, times)) |>
+  tidyr::unnest(cols = -curve_name) |>
   dplyr::rename(curve = curve_name)
 curve_rows <- dplyr::bind_rows(smoothing_rows, regression_rows)
 ggplot(crash) +
