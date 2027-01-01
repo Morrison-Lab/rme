@@ -14,7 +14,7 @@ If the first outcome goes up by 1,
 its fitted value goes up by $7/12$.
 By @thm-edf-sensitivity, the three partial derivatives add up to the [effective degrees of freedom](#def-effective-degrees-of-freedom):
 
-$$\text{EDF}(2) = \frac{7}{12} + \frac{1}{3} + \frac{7}{12}$$ {#eq-edf-sensitivity-example}
+$$\effdff{2} = \frac{7}{12} + \frac{1}{3} + \frac{7}{12}$$ {#eq-edf-sensitivity-example}
 
-So $\text{EDF}(2) = 1.5$, the value in @exm-effective-degrees-of-freedom.
+So $\effdff{2} = 1.5$, the value in @exm-effective-degrees-of-freedom.
 ::::

@@ -5,5 +5,5 @@ Let $\est{\voutvar} = \matr{S}_\l \voutvar$ be the [fitted values](#def-fitted-v
 with a value of $\l$ that does not depend on $\voutvar$.
 Then the [effective degrees of freedom](#def-effective-degrees-of-freedom) are
 
-$$\text{EDF}(\l) = \sumin \deriv{\outvari} \eoutvar_i$$ {#eq-edf-sensitivity}
+$$\effdff{\l} = \sumin \deriv{\outvari} \eoutvar_i$$ {#eq-edf-sensitivity}
 ::::
