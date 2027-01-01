@@ -1,0 +1,86 @@
+<!-- check-literal-math-letters: ignore-file: D is the deviance, as in the theorem -->
+:::{#exm-saturated-deviance-wcgs}
+
+#### One group of men gives the largest part of the WCGS model's deviance
+
+This code finds each group's part of the [deviance](#def-deviance) in @exm-deviance-test-wcgs, with @eq-saturated-deviance:
+
+```{r}
+#| label: saturated-deviance-wcgs
+#| code-fold: show
+count_part <- function(observed, fitted) {
+  dplyr::if_else(
+    observed == 0,
+    true = 0,
+    false = observed * log(observed / fitted)
+  )
+}
+deviance_parts <- wcgs_gof_grouped |>
+  dplyr::mutate(
+    fitted_chd = n * fitted(chd_glm_gof_grouped),
+    chd_part = count_part(chd, fitted_chd),
+    no_chd_part = count_part(no_chd, n - fitted_chd),
+    part = 2 * (chd_part + no_chd_part)
+  )
+deviance_by_hand <- sum(deviance_parts$part)
+c(
+  by_hand = deviance_by_hand,
+  from_glm = deviance_gof
+)
+```
+
+```{r}
+#| include: false
+stopifnot(abs(deviance_by_hand - deviance_gof) < 1e-6)
+worst_group <- deviance_parts |>
+  dplyr::slice_max(part, n = 1)
+worst_expected <- worst_group$fitted_chd |>
+  formatC(format = "f", digits = 1)
+worst_part <- worst_group$part |>
+  formatC(format = "f", digits = 1)
+worst_percent <- round(100 * worst_group$part / deviance_gof)
+stopifnot(nrow(worst_group) == 1)
+saturated_deviance_alt <- paste0(
+  "Two panels of bars, one panel for each personality type, ",
+  "showing each group's part of the deviance against age from 39 to 59. ",
+  "The bars do not follow a pattern with age. ",
+  "The highest bar is for the ", worst_group$dibpat, " men aged ",
+  worst_group$age, ", at about ", worst_part, "."
+)
+```
+
+@fig-saturated-deviance-wcgs shows the parts.
+
+:::{#fig-saturated-deviance-wcgs}
+
+```{r}
+#| label: saturated-deviance-wcgs-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: !expr saturated_deviance_alt
+age_label <- "Age (years)"
+part_label <- "Part of the deviance"
+ggplot(deviance_parts) +
+  aes(
+    x = age,
+    y = part
+  ) +
+  geom_col(fill = "#0072B2") +
+  facet_wrap("dibpat") +
+  labs(
+    x = age_label,
+    y = part_label
+  )
+```
+
+The part of the [deviance](#def-deviance) that comes from each group of men in the WCGS [data](@sds:def-data-set), by age and personality type.
+
+:::
+
+The largest part comes from the `r worst_group$dibpat` men aged `r worst_group$age`.
+The [fitted](#def-fitted-value) number with coronary heart disease among these `r worst_group$n` men is `r worst_expected`,
+and the [observed](@sds:def-observation) number is `r worst_group$chd`.
+That one group gives `r worst_part` of the `r round(deviance_gof, 1)`,
+or `r worst_percent`%.
+
+:::

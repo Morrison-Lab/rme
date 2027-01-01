@@ -120,7 +120,7 @@ D = 2\sumin
 + (\nobs_i - \outvar_i)\logf{\frac{\nobs_i - \outvar_i}{\nobs_i - \emean_i}}}
 $$ {#eq-binomial-deviance}
 
-This formula is [proved from grouped counts](@sds:thm-saturated-deviance) for [logistic regression](#def-logistic-regression). <!-- check-forward-crossrefs: allow: names the model that the linked proof covers -->
+This formula is [proved from grouped counts](#thm-saturated-deviance) for [logistic regression](#def-logistic-regression). <!-- check-forward-crossrefs: allow: names the model that the linked proof covers -->
 
 {{< slidebreak >}}
 
@@ -132,7 +132,7 @@ For Poisson and Binomial models, the dispersion parameter $\phi = 1$ is **fixed*
 rather than estimated.
 Consequently, if the smaller of two [nested models](@sds:def-nested-regression-models) is correct,
 the [difference](@mds:def-signed-difference) between their [deviances](#def-deviance)
-[approximately follows](@sds:cor-deviance-drop-distribution) a [$\chi^2$ distribution](@sds:def-chi-square-dist):
+[approximately follows](#def-lrt) a [chi-squared distribution](@sds:def-chi-square-dist): <!-- check-forward-crossrefs: allow: the likelihood ratio test is defined on the multiple logistic regression page -->
 
 $$D_1 - D_2 \dsim \chi^2_{p_2 - p_1}$$ {#eq-deviance-difference-chisq}
 

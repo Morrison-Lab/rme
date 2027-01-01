@@ -53,3 +53,11 @@ is larger than chance alone would produce:
 {{< slidebreak >}}
 
 {{< include _subfiles/logistic-regression/_exm-lrt-wcgs.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_thm-deviance-drop.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-deviance-drop-wcgs.qmd >}}
