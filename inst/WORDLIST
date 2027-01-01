@@ -24,6 +24,7 @@ Collapsibility
 Confounder
 DAGs
 De
+disulphide
 ECL
 EDA
 ENT
@@ -46,6 +47,8 @@ HSV
 Hua
 IPW
 IRR
+
+IRLS
 ISF
 Iverson
 JAGS
@@ -68,6 +71,7 @@ matplotlib
 McElreath's
 mds
 mercaptopurine
+minimizer
 MIRA
 MathJax
 McElreath
@@ -89,6 +93,7 @@ PBG
 pds
 Pois
 Positivity
+Raphson
 RCT
 RCTs
 Rethinking
@@ -97,6 +102,7 @@ Reweighting
 Riemann
 Rightarrow
 Rocke
+Rocke's
 Rosenbaum
 Rosenman
 Sackett
@@ -105,6 +111,7 @@ scorei
 sds
 SOF
 SQF
+Starmer's
 SUTVA
 Satterthwaite
 Schwarz
