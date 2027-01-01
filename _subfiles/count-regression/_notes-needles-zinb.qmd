@@ -9,6 +9,6 @@ the overdispersion parameter and the zero-inflation component
 both compete to explain the excess zeros.
 So adding several [covariates](@sds:def-covariate) to the submodel makes the [logistic](#def-logistic-regression) fit
 *separate*: its [coefficients](#def-linear-predictor) diverge and the exponentiated estimates
-([odds ratios](#def-OR)) run off to $\pm\infty$.
+([odds ratios](#def-OR)) run off to 0 or to $\infty$.
 Keeping the submodel small avoids that.
 :::

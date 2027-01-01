@@ -3,7 +3,7 @@
 #### White blood cells and leukemia relapse
 
 The `anderson` [data](@sds:def-data-set) come from the [6-MP leukemia trial](#exm-6mp-leukemia).
-They record two [covariates](@sds:def-covariate) for each patient:
+This example uses two of the [covariates](@sds:def-covariate) that they record for each patient:
 
 - `rx`: the [treatment](@pds:def-exposure), which is `standard` for placebo and `new` for 6-MP <!-- check-serial-comma: allow -->
 - `logwbc`: the [logarithm](@mds:def-natural-log) of the patient's white blood cell measurement
