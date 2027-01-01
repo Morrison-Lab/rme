@@ -1,38 +1,41 @@
-<!-- check-literal-math-letters: ignore-file: g is the indicator of the high-risk subgroup, as in the theorem that the example uses -->
 :::{#exm-fracture-interaction}
 #### Testing whether the drug's effect depends on fall risk
 
-<!-- no-figure: the example is one test statistic computed from four published rates -->
+<!-- no-figure: the example is one test statistic from one fitted model -->
 
-Let $g = 1$ for the high-risk women in @exm-fracture-rates.
-[The exponential of the interaction coefficient is the quotient of the two rate ratios](#thm-ratio-of-rate-ratios).
-So the [interaction coefficient](#def-interaction-coefficient) is the [difference of](@mds:def-signed-difference) the [logs](@mds:def-natural-log) of the two [rate ratios](#def-rate-ratio-patterns).
-The two subgroups hold different women,
-so the two [estimates](@sds:def-estimate) are [independent](@pds:def-indpt)
-and their [variances](@pds:def-variance) add:
+We [fit](@sds:def-fitted-model) the model in @eq-subgroup-interaction to the women in @exm-fracture-rates:
 
 ```{r}
 #| code-fold: show
-fracture_interaction <- tibble::tibble(
-  estimate = ratio_high$log_ratio - ratio_low$log_ratio,
-  variance = ratio_high$se_log_ratio^2 + ratio_low$se_log_ratio^2
-) |>
+fracture_interaction <- glm(
+  numnosp ~ trt01 * high_risk + offset(log(trialyrs)),
+  family = stats::poisson,
+  data = fracture_data
+)
+fracture_terms <- fracture_interaction |>
+  broom::tidy() |>
   dplyr::mutate(
-    se = sqrt(variance),
-    ratio_of_ratios = exp(estimate),
-    low = exp(estimate - z_crit * se),
-    high = exp(estimate + z_crit * se),
-    z = estimate / se,
-    p_value = 2 * pnorm(-abs(z))
+    ratio = exp(estimate),
+    low = exp(estimate - z_crit * std.error),
+    high = exp(estimate + z_crit * std.error)
   ) |>
-  dplyr::select(-variance)
-fracture_interaction
+  dplyr::select(term, ratio, low, high, p.value)
+fracture_terms
 ```
 
-The rate ratio at high fall [risk](#def-risk-epi) is [estimated](@sds:def-estimate) to be `r sprintf("%.2f", fracture_interaction$ratio_of_ratios)` times the one at low fall risk.
-The 95% [confidence interval](@sds:def-confidence-interval) runs from `r sprintf("%.2f", fracture_interaction$low)` to `r sprintf("%.2f", fracture_interaction$high)`,
-and the [p-value](@sds:def-p-value) is `r sprintf("%.2f", fracture_interaction$p_value)`.
-@vittinghoff2e [{Table 8.7}] report the same numbers from the [fitted model](@sds:def-fitted-model) with an [interaction](#def-interaction).
-So the trial gives little [evidence](@sds:sec-hypothesis-tests) that the drug's effect depends on the risk of falling.
+```{r}
+#| include: false
+interaction_row <- fracture_terms |> dplyr::filter(term == "trt01:high_risk")
+ratio_of_ratios <- ratio_high$ratio / ratio_low$ratio
+stopifnot(abs(interaction_row$ratio - ratio_of_ratios) < 1e-6)
+```
+
+The last row describes the [interaction coefficient](#def-interaction-coefficient).
+Its exponential is `r sprintf("%.2f", interaction_row$ratio)`,
+[the quotient of the two rate ratios](#thm-ratio-of-rate-ratios) in @exm-fracture-rates.
+The 95% [confidence interval](@sds:def-confidence-interval) runs from `r sprintf("%.2f", interaction_row$low)` to `r sprintf("%.2f", interaction_row$high)`,
+and the [p-value](@sds:def-p-value) is `r sprintf("%.2f", interaction_row$p.value)`.
+So the trial gives little [evidence](@sds:sec-hypothesis-tests) that the drug's effect depends on the [risk](#def-risk-epi) of falling.
+@vittinghoff2e [{Table 8.7}] reach the same conclusion with [standard errors](@sds:def-SE) that do not assume that the [variance](@pds:def-variance) of a [count](@sds:def-count) equals its mean.
 
 :::

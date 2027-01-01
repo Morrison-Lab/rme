@@ -3,32 +3,39 @@
 
 Postmenopausal women in the Fracture Intervention Trial were assigned to alendronate,
 a drug that increases bone density, or to a placebo. <!-- check-term-links: allow: "density" is the density of bone, not a probability density -->
-Vittinghoff and coauthors [count](@sds:def-count) the fractures outside the spine in 6,369 of these women.
-A timed walking task split the women into those with a low and those with a high [risk](#def-risk-epi) of falling.
-We copy the four fracture [rates](@pds:def-event-rate) per [person-year](@mds:def-person-years) and their [standard errors](@sds:def-SE)
-from the [fitted](@sds:def-fitted-model) [Poisson regression](#def-poisson-reg) in @vittinghoff2e [{Table 8.6}].
-These standard errors do not assume that the [variance](@pds:def-variance) of a count equals its mean.
+We [count](@sds:def-count) the fractures outside the spine in the 6,369 women whose fall [risk](#def-risk-epi) is recorded.
+The high-risk women were those who did poorly on a timed walking task
+[@vittinghoff2e, {Section 8.3.3}].
 
-@fig-fracture-rates shows fewer fractures per 100 person-years with the drug for the low-risk women
-and nearly equal rates for the high-risk women.
+```{r}
+#| code-fold: true
+fracture_data <-
+  here::here("inst/extdata/FITglm.dta") |>
+  haven::read_dta() |>
+  dplyr::filter(!is.na(riskcat4)) |>
+  dplyr::mutate(
+    high_risk = as.numeric(riskcat4),
+    fall_risk = factor(high_risk, labels = c("Low", "High")),
+    treatment = factor(trt01, labels = c("Placebo", "Alendronate"))
+  )
+```
 
 ```{r}
 #| code-fold: show
-z_crit <- qnorm(0.975)
-fracture_rates <- tibble::tribble(
-  ~fall_risk, ~treatment, ~rate, ~se,
-  "Low", "Placebo", 0.0418150, 0.0022419,
-  "Low", "Alendronate", 0.0340865, 0.0020225,
-  "High", "Placebo", 0.0509974, 0.0056819,
-  "High", "Alendronate", 0.0521462, 0.0055934
-) |>
-  dplyr::mutate(
-    fall_risk = factor(fall_risk, levels = c("Low", "High")),
-    treatment = factor(treatment, levels = c("Placebo", "Alendronate")),
-    se_log = se / rate
-  )
+fracture_rates <- fracture_data |>
+  dplyr::summarize(
+    .by = c(fall_risk, treatment),
+    women = dplyr::n(),
+    fractures = sum(numnosp),
+    person_years = sum(trialyrs)
+  ) |>
+  dplyr::arrange(fall_risk, treatment) |>
+  dplyr::mutate(rate = fractures / person_years)
 fracture_rates
 ```
+
+@fig-fracture-rates shows fewer fractures per 100 [person-years](@mds:def-person-years) with the drug for the low-risk women
+and nearly equal [rates](@pds:def-event-rate) for the high-risk women.
 
 ::: {#fig-fracture-rates}
 
@@ -38,12 +45,13 @@ fracture_rates
 #|   Estimated fractures per 100 person-years in four groups of women,
 #|   with 95% confidence intervals. At low fall risk, the rate is 4.2
 #|   with placebo and 3.4 with alendronate, and the two short intervals
-#|   overlap slightly. At high fall risk, the rates are 5.1 and 5.2,
-#|   and both intervals are more than twice as wide.
+#|   barely miss each other. At high fall risk, the rates are 5.1 and
+#|   5.2, and both intervals are more than twice as wide.
+z_crit <- qnorm(0.975)
 dodge <- position_dodge(width = 0.3)
 fracture_rates |>
   dplyr::mutate(
-    margin = z_crit * se_log,
+    margin = z_crit / sqrt(fractures),
     per_hundred = 100 * rate,
     low = per_hundred * exp(-margin),
     high = per_hundred * exp(margin)
@@ -69,9 +77,11 @@ fracture_rates |>
 
 [Estimated](@sds:def-estimate) fracture [rates](@pds:def-event-rate) outside the spine in the Fracture Intervention Trial,
 with 95% [confidence intervals](@sds:def-confidence-interval),
-by [risk](#def-risk-epi) of falling and [treatment](@pds:def-exposure) [@vittinghoff2e, {Table 8.6}]
+by [risk](#def-risk-epi) of falling and [treatment](@pds:def-exposure)
 
 :::
+
+Within each fall-risk group, we compare the two treatments with the [standard error](@sds:def-SE) from @thm-pois-two-group-se:
 
 ```{r}
 #| code-fold: show
@@ -79,13 +89,13 @@ fracture_ratios <- fracture_rates |>
   dplyr::summarize(
     .by = fall_risk,
     log_ratio = log(rate[2] / rate[1]),
-    se_log_ratio = sqrt(sum(se_log^2))
+    se = sqrt(sum(1 / fractures))
   ) |>
   dplyr::mutate(
     ratio = exp(log_ratio),
-    low = exp(log_ratio - z_crit * se_log_ratio),
-    high = exp(log_ratio + z_crit * se_log_ratio),
-    p_value = 2 * pnorm(-abs(log_ratio / se_log_ratio))
+    low = exp(log_ratio - z_crit * se),
+    high = exp(log_ratio + z_crit * se),
+    p_value = 2 * pnorm(-abs(log_ratio / se))
   )
 fracture_ratios
 ```

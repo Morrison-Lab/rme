@@ -1,6 +1,6 @@
 ```{r}
 #| include: false
-years_followed <- 3.8
+years_followed <- mean(fracture_data$trialyrs)
 ```
 
 :::{#exm-fracture-prevented}
@@ -8,21 +8,21 @@ years_followed <- 3.8
 
 <!-- no-figure: the example is two subtractions -->
 
-The women in @exm-fracture-rates were followed for `r years_followed` years on average [@vittinghoff2e, {Section 8.3.3}].
+The women in @exm-fracture-rates were followed for `r sprintf("%.1f", years_followed)` years on average.
 We multiply each [difference in](@mds:def-signed-difference) [rates](@pds:def-event-rate) by this time and by 100 women:
 
 ```{r}
 #| code-fold: show
-years_followed
+years_followed <- mean(fracture_data$trialyrs)
 fracture_differences <- fracture_rates |>
   dplyr::summarize(
     .by = fall_risk,
     difference = rate[2] - rate[1],
-    se_difference = sqrt(sum(se^2))
+    se = sqrt(sum(fractures / person_years^2))
   ) |>
   dplyr::mutate(
     per_hundred = 100 * years_followed * difference,
-    margin = 100 * years_followed * z_crit * se_difference,
+    margin = 100 * years_followed * z_crit * se,
     low = per_hundred - margin,
     high = per_hundred + margin
   ) |>
@@ -34,6 +34,10 @@ fracture_differences
 #| include: false
 difference_low <- fracture_differences |> dplyr::filter(fall_risk == "Low")
 difference_high <- fracture_differences |> dplyr::filter(fall_risk == "High")
+stopifnot(
+  difference_high$low < difference_low$per_hundred,
+  difference_high$high > difference_low$per_hundred
+)
 ```
 
 At low fall [risk](#def-risk-epi), the drug prevented about `r sprintf("%.1f", -difference_low$per_hundred)` fractures per 100 women.
