@@ -1,3 +1,3 @@
 :::{.callout-tip}
-Our discussion of [Cook's distance](#def-cooks-distance) is adapted from @dobson4e [§6.2.7].
+Our discussion of [Cook's distance](#def-cooks-distance) is adapted from @dobson4e [pp. 102--103].
 :::
