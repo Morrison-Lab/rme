@@ -42,6 +42,13 @@ main :not(pre) > code {
   color: var(--bs-body-color) !important;
 }
 
+/* 1.4.3 Contrast: the label of an unselected tab is a link in the theme's
+ * primary blue, 4.4:1 on the parchment page (Morrison-Lab/qwx#69).
+ * Use the page's text colour; the selected tab still has its box. */
+.panel-tabset > .nav-tabs .nav-link:not(.active) {
+  color: var(--bs-body-color);
+}
+
 /* 1.4.3 Contrast: axe measures the reference-list links (the DOI and URL
  * after each entry) at 4.46:1 on the light page. Give them the page's text
  * colour and an underline, as for links in running text. */

@@ -2,7 +2,8 @@
 """Self-test for build_dependency_graph.py.
 
 Builds a tiny site and pins: an `@id` edge, a `page.qmd#id` edge, a cross-site
-URL edge (with an external stub node), an edge from a subfile, a forward
+URL edge (with an external stub node), a link to a page in a folder of another
+site, a cross-site label and its cached anchor index, an edge from a subfile, a forward
 reference, a cycle, that a reference to an example div adds no edge, and that
 reference syntax inside a code block adds no edge and follows no include,
 that a proof right after its result counts toward that result,
@@ -14,9 +15,15 @@ Run it directly with ``python3`` (from the repository root, giving its path). Ne
 
 from __future__ import annotations
 
+import contextlib
+import http.client
+import io
+import json
 import sys
 import tempfile
+import urllib.error
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -186,6 +193,128 @@ Cites [one](a.qmd#def-one) in a brace-form proof.
 """
 
 
+# Links to other sites: folder pages by address, and labels, which name no page.
+LABEL_PAGE = """::: {#def-user}
+Uses [risk](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-risk),
+[an old preview](https://morrison-lab.github.io/lds/pr-preview/pr-9/chapters/big-ideas.html#def-preview),
+[a source file](https://github.com/Morrison-Lab/lds/blob/main/chapters/big-ideas.qmd#def-source),
+[its old page](https://morrison-lab.github.io/lds/chapters/old.html#def-moved), [no lab site](https://example.org/lds/copy.html#def-moved),
+[a formula title](@sds:def-sigma-algebra), [a bad page](@sds:def-number), [a bad entry](@sds:def-list),
+[its own page](https://morrison-lab.github.io/t/chapters/other.html#def-other),
+@sds:def-bias, [the variance](@sds:def-variance), [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss)
+with [loss](@lds:def-loss) again, [this site](@t:def-self), [moved](@sds:def-gone),
+[an example](@sds:exm-skipped), someone@sds:def-mail, and [nowhere](@nosite:def-x).
+:::
+"""
+OTHER_PAGE = "::: {#def-other}\nOther.\n:::\n\n::: {#def-self}\nSelf.\n:::\n"
+INDEXES = {
+    "sds": {"ids": {"def-bias": "estimation.html", "def-variance": "old.html", "def-mail": "c.html", "exm-skipped": "c.html",
+                    "def-number": 5},
+            "xrefs": {"def-variance": {"number": "3", "page": "chapters/spread.html", "title": "Variance of a sample"},
+                      "def-bias": "not an entry", "def-list": {"page": ["a"]},
+                      "def-sigma-algebra": {"page": "old.html", "title": "Borel \\(\\sigma\\)-algebra"}}},
+    "lds": {"ids": {"def-loss": "chapters/big-ideas.html", "def-moved": "chapters/new.html"},
+            "xrefs": {"def-moved": {"page": "chapters/new.html", "title": "A moved term"}}},
+}
+
+
+def label_results():
+    """{check name: whether it holds} for links and labels into other sites."""
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / "chapters").mkdir()
+        (root / "chapters" / "user.qmd").write_text(LABEL_PAGE)
+        (root / "chapters" / "other.qmd").write_text(OTHER_PAGE)
+        cache = root / ".quarto" / "cross-site-xrefs"
+        fetched = []
+
+        def fetch(site):
+            fetched.append(site)
+            return json.dumps(INDEXES[site]) if site in INDEXES else ""
+
+        def offline(site):
+            fetched.append(site)
+            raise urllib.error.URLError("no network")
+
+        def cut_short(site):
+            raise http.client.IncompleteRead(b"{")
+
+        def run(fetcher):
+            fetched.clear()
+            with mock.patch.object(bdg, "fetch_index", fetcher), contextlib.redirect_stderr(io.StringIO()) as err:
+                nodes, edges, _, _ = bdg.build(root, "t")
+            return nodes, {b for a, b in edges if a == "t/user#def-user"}, sorted(fetched), err.getvalue()
+
+        def age_cache():
+            for stamp in cache.glob("*.time"):
+                stamp.write_text("0")
+
+        nodes, used, asked, said = run(fetch)
+        _, cached_used, cached_asked, _ = run(offline)
+        age_cache()
+        _, old_used, old_asked, old_said = run(offline)
+        age_cache()
+        new_asked = run(fetch)[2]
+        for f in cache.iterdir():
+            f.unlink()
+        _, none_used, _, none_said = run(offline)
+        cut_used = run(cut_short)[1]
+        (cache / "sds.json").write_text("<html>")
+        (cache / "sds.time").write_text("99999999999")
+        broken_used = run(fetch)[1]
+    unmoved = {"lds/big-ideas#def-risk", "lds/big-ideas#def-loss", "lds/copy#def-moved", "t/other#def-other", "t/other#def-self"}
+    in_place = unmoved | {"lds/old#def-moved"}
+    by_address = unmoved | {"lds/new#def-moved"}
+    moved = nodes.get("lds/new#def-moved", {})
+    labels = {"sds/estimation#def-bias", "sds/spread#def-variance", "sds/old#def-sigma-algebra"}
+    variance = nodes.get("sds/spread#def-variance", {})
+    return {
+        "a page in a folder is keyed by its own name, a label by the page its site's index gives, and nothing else is an edge":
+            used == by_address | labels,
+        "an address whose id has moved takes the page, title, and address of the index": moved.get("title") == "A moved term"
+            and moved.get("url") == "https://morrison-lab.github.io/lds/chapters/new.html#def-moved",
+        "a label's node takes its title and address from the index": variance.get("title") == "Variance of a sample"
+            and variance.get("url") == "https://morrison-lab.github.io/sds/chapters/spread.html#def-variance",
+        "a label whose index has no title keeps the title made from its id": nodes["sds/estimation#def-bias"]["title"] == "bias",
+        "a title with TeX gives way to the words of the id": nodes["sds/old#def-sigma-algebra"]["title"] == "sigma algebra",
+        "each site's index is fetched once": asked == ["lds", "nosite", "sds"],
+        "a label that the index lacks is named": "@sds:def-gone adds no edge" in said,
+        "a prefix that is no site is named": "labels into nosite add no edge" in said,
+        "a fresh cached index is reused": cached_used == used and cached_asked == [],
+        "an old cached index is fetched again": new_asked == ["lds", "nosite", "sds"],
+        "with no network an old cached index still serves": old_used == used and old_asked == ["lds", "nosite", "sds"]
+            and "an old cached copy is used" in old_said,
+        "with no network and no cache the labels add no edge, and an address keeps its page": none_used == in_place
+            and "labels into sds add no edge" in none_said,
+        "a reply that is cut short adds no edge, and the build goes on": cut_used == in_place,
+        "an index that is not JSON adds no edge": broken_used == by_address,
+    }
+
+
+def http_results():
+    """{check name: whether it holds} for reading an index over HTTP."""
+    def fail(code):
+        return mock.patch.object(bdg.urllib.request, "urlopen",
+                                 side_effect=urllib.error.HTTPError("u", code, "m", None, None))
+
+    with fail(404):
+        missing = bdg.fetch_index("nosite")
+    with fail(503):
+        try:
+            bdg.fetch_index("sds")
+            raised = False
+        except OSError:
+            raised = True
+    with mock.patch.object(bdg.urllib.request, "urlopen", return_value=io.BytesIO(b"{}")) as opened:
+        text = bdg.fetch_index("sds")
+    return {
+        "a 404 means that the site publishes no index": missing == "",
+        "another HTTP error is not taken for a missing index": raised,
+        "the index is read at the site's address": text == "{}"
+            and opened.call_args[0][0] == "https://morrison-lab.github.io/sds/anchor-index.json",
+    }
+
+
 def main() -> int:
     failures = []
     with tempfile.TemporaryDirectory() as tmp:
@@ -196,7 +325,8 @@ def main() -> int:
         (root / "chapters" / "c.qmd").write_text(PAGE_C)
         (root / "chapters" / "_subfiles" / "a" / "_def-one.qmd").write_text(SUB)
         (root / "chapters" / "_include.qmd").write_text("::: {#def-hidden}\nHidden\n:::\n")
-        nodes, edges, forward, _ = bdg.build(root, "t")
+        with mock.patch.object(bdg, "fetch_index", return_value=""):
+            nodes, edges, forward, _ = bdg.build(root, "t")
         cycles = bdg.find_cycles(nodes, edges)
         (root / "_quarto-website.yml").write_text(SIDEBAR)
         mods = bdg.modules(root, "chapters")
@@ -253,6 +383,8 @@ def main() -> int:
         if not ok:
             failures.append(name)
 
+    for name, ok in {**label_results(), **http_results()}.items():
+        check(name, ok)
     check("modules follow the sidebar: a section of sections is not a module, a nested section stays in its module,"
           " a page listed twice stays in its first module, and a missing page is dropped",
           mods == [{"title": "M1", "pages": [{"page": "b", "title": "b"}, {"page": "a", "title": "A"}]},

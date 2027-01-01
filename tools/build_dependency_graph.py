@@ -5,8 +5,15 @@
 Parses every `#def-`, `#thm-`, `#lem-`, `#prp-` and `#cor-` div in
 `<root>/<pages>/*.qmd` (`chapters` by default; following `{{< include >}}` subfiles) and records the
 other such divs each one uses, through an `@id` cross-reference or a link to
-`page.qmd#id` / `page.html#id` / a cross-site URL.  An edge A -> B means
+`page.qmd#id` / `page.html#id` / a cross-site URL, or through a cross-site label
+(`@sds:def-x` or `[text](@sds:def-x)`).  An edge A -> B means
 "A uses B", so B is a prerequisite of A and A is a postrequisite of B.
+A label names no page, so the page comes from the `anchor-index.json` that the other site
+publishes.  A URL into another lab site is looked up there too, in case its id has moved.
+Each index is cached in `<root>/.quarto/cross-site-xrefs/`, in the files that
+`cross-site-xrefs.lua` reads and writes, so a render fetches a site once.  With no network and
+no cached copy, the URLs into that site keep their pages, and the labels add no edge, which a
+warning says.
 An `@id` or `#id` whose div is on another page of the site points at that page,
 as `cross-page-refs.lua` links it.
 
@@ -23,10 +30,14 @@ with no modules and with every page.
     python3 tools/build_dependency_graph.py [--root .] [--pages chapters] [--out FILE] [--site lds] [--fail]
 """
 import argparse
+import http.client
 import json
 import os
 import re
 import sys
+import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 KINDS = ("def", "thm", "lem", "prp", "cor")
@@ -36,7 +47,16 @@ INCLUDE = re.compile(r"\{\{<\s*include\s+(\S+?)\s*>\}\}")
 FENCE = re.compile(r"\s*(`{3,}|~{3,})(.*)$")
 AT_REF = re.compile(r"(?<![\w@/.])@((?:%s)-[A-Za-z0-9_-]+)" % "|".join(KINDS))
 LINK = re.compile(r"\]\(\s*<?([^)\s>]*?)#((?:%s)-[A-Za-z0-9_-]+)>?[^)]*\)" % "|".join(KINDS))
-URL_SITE = re.compile(r"https?://[^/]+/([^/]+)/([^/#?]+?)\.(?:html|qmd)$")
+# A label on another lab site, `@site:id`, alone or as a link's target.
+SITE_REF = re.compile(r"(?<![\w@/.])@([A-Za-z][\w-]*):((?:%s)-[A-Za-z0-9_-]+)" % "|".join(KINDS))
+# A page at the root of another site, or in a folder of a lab site, but not in a pull request's preview.
+# Elsewhere a folder says nothing about the site: github.com/<owner>/<repo>/blob/main/x.qmd is a source file.
+URL_SITE = re.compile(r"https?://(?:[^/]+/([^/]+)/|morrison-lab\.github\.io/([^/]+)/(?!pr-preview/)(?:[^/#?]+/)+)"
+                      r"([^/#?]+?)\.(?:html|qmd)$")
+SITE_URL = "https://morrison-lab.github.io/%s/"
+INDEX_MAX_AGE = 3600  # seconds that a cached index is reused, as in cross-site-xrefs.lua
+FETCH_TIMEOUT = 20  # seconds
+FETCH_ERRORS = (OSError, http.client.HTTPException)
 PROOF_OPEN = re.compile(r"^:{3,}\s*(?:proof|(\{[^}]*\}))\s*$")
 PROOF_CLASS = re.compile(r"[{\s]\.proof(?![\w-])")
 QUOTED = re.compile(r"\"[^\"]*\"|'[^']*'")
@@ -314,6 +334,85 @@ def key(site, page, id_):
     return f"{site}/{page}#{id_}"
 
 
+def cached_index(base):
+    """The cached text of a site's index ("" for a name that is no site) and its age in seconds.
+
+    `base` is the cache path without its suffix.  (None, None) when nothing usable is cached.
+    """
+    try:
+        text = base.with_suffix(".json").read_text(encoding="utf-8")
+        return text, time.time() - float(base.with_suffix(".time").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None, None
+
+
+def fetch_index(site):
+    """The text of a site's `anchor-index.json`, or "" when the site publishes none (a 404).
+
+    Any other failure, such as no network or a reply cut short, raises one of FETCH_ERRORS,
+    since it says nothing about the site.
+    """
+    try:
+        with urllib.request.urlopen(SITE_URL % site + "anchor-index.json", timeout=FETCH_TIMEOUT) as response:
+            return response.read().decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return ""
+        raise
+
+
+def index_text(site, cache_dir):
+    """The text of a site's index, from a fresh cached copy, the network, or an old cached copy."""
+    base = cache_dir / site
+    text, age = cached_index(base)
+    if text is not None and age <= INDEX_MAX_AGE:
+        return text
+    try:
+        text = fetch_index(site)
+    except FETCH_ERRORS as e:
+        print(f"warning: cannot fetch the anchor index of {site}{' (an old cached copy is used)' if text else ''}: {e}",
+              file=sys.stderr)
+        return text or ""
+    try:
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        base.with_suffix(".json").write_text(text, encoding="utf-8")
+        base.with_suffix(".time").write_text(str(int(time.time())), encoding="utf-8")
+    except OSError as e:
+        print(f"warning: cannot cache the anchor index of {site}: {e}", file=sys.stderr)
+    return text
+
+
+def site_index(site, cache_dir):
+    """{id: (page, title)} of another site, as in ("chapters/x.html", "Bias"), or {} when it has no index.
+
+    The title is "" when the index has none, and when it holds TeX, which the graph would print as is.
+    """
+    try:
+        index = json.loads(index_text(site, cache_dir) or "{}")
+    except ValueError:
+        index = {}
+    ids, xrefs = (index.get(k) if isinstance(index, dict) else None for k in ("ids", "xrefs"))
+    entries = [(i, p, "") for i, p in ids.items()] if isinstance(ids, dict) else []
+    if isinstance(xrefs, dict):
+        entries += [(i, x.get("page"), x.get("title")) for i, x in xrefs.items() if isinstance(x, dict)]
+    return {i: (page, title if isinstance(title, str) and "\\(" not in title else "")
+            for i, page, title in entries if isinstance(page, str) and page}
+
+
+def indexed_target(t_site, ref, indexes, cache_dir):
+    """The ((site, page, id), {"url", "title"}) of an id on another site, or None when its index lacks the id.
+
+    `indexes` keeps each site's index, so that a build reads it once.
+    """
+    if t_site not in indexes:
+        indexes[t_site] = site_index(t_site, cache_dir)
+    index = indexes[t_site]
+    if ref not in index:
+        return None
+    page, title = index[ref]
+    return (t_site, Path(page).stem, ref), {"url": f"{SITE_URL % t_site}{page}#{ref}", "title": title}
+
+
 def build(root, site, pages_dir="chapters"):
     # A `_`-prefixed file is an include, never a page: Quarto does not render it.
     # Nor does it render a page that the config excludes, so a link to one would be dead.
@@ -337,29 +436,46 @@ def build(root, site, pages_dir="chapters"):
     for page, divs in pages.items():
         for d in divs:
             home.setdefault(d["id"], page)
-    edges = set()
+    edges, indexes, unknown = set(), {}, set()
+    cache_dir = root / ".quarto" / "cross-site-xrefs"
     for page, divs in pages.items():
         here = {d["id"] for d in divs}
         for d in divs:
             src = key(site, page, d["id"])
             body = "\n".join(d["text"])
-            targets = {}  # (site, page, id) -> the link's own URL, for a cross-site one
-            for ref in AT_REF.findall(body):
-                targets[(site, page if ref in here else home.get(ref, page), ref)] = ""
+            targets = {}  # (site, page, id) -> the "url" and "title" known from the link, for a cross-site one
+            local_refs = AT_REF.findall(body)
+            for t_site, ref in SITE_REF.findall(body):
+                if t_site == site:  # a label on this site itself
+                    local_refs.append(ref)
+                    continue
+                found = indexed_target(t_site, ref, indexes, cache_dir)
+                if found:
+                    targets[found[0]] = found[1]
+                else:
+                    unknown.add((t_site, ref))
+            for ref in local_refs:
+                targets[(site, page if ref in here else home.get(ref, page), ref)] = {}
             for href, ref in LINK.findall(body):
                 href = href.strip()
                 um = URL_SITE.match(href)
                 url = ""
                 if um and not href.startswith("#"):
-                    t_site, t_page = um.group(1), um.group(2)
+                    t_site, t_page = um.group(1) or um.group(2), um.group(3)
                     url = re.sub(r"\.qmd$", ".html", href) + "#" + ref
+                    if t_site != site and href.startswith(SITE_URL % t_site):
+                        # The id can have moved since the address was written, so the site's index decides the page.
+                        found = indexed_target(t_site, ref, indexes, cache_dir)
+                        if found:
+                            targets.setdefault(*found)
+                            continue
                 elif href == "":
                     t_site, t_page = site, page if ref in here else home.get(ref, page)
                 else:
                     t_site = site
                     t_page = re.sub(r"\.(qmd|html)$", "", href.split("/")[-1])
-                targets[(t_site, t_page, ref)] = url
-            for (t_site, t_page, ref), url in targets.items():
+                targets.setdefault((t_site, t_page, ref), {"url": url})
+            for (t_site, t_page, ref), known in targets.items():
                 tk = key(t_site, t_page, ref)
                 if tk == src:
                     continue
@@ -367,9 +483,14 @@ def build(root, site, pages_dir="chapters"):
                     if t_site == site:
                         continue  # a dangling local reference is not a graph edge; the link checkers report it
                     nodes[tk] = {"id": tk, "site": t_site, "page": t_page, "div": ref, "kind": ref.split("-")[0],
-                                 "title": ref.split("-", 1)[1].replace("-", " "), "external": True,
-                                 "url": url}
+                                 "title": known.get("title") or ref.split("-", 1)[1].replace("-", " "),
+                                 "external": True, "url": known.get("url", "")}
                 edges.add((src, tk))
+    for t_site in sorted({t for t, _ in unknown if not indexes[t]}):
+        print(f"warning: labels into {t_site} add no edge, since no anchor index of it could be read", file=sys.stderr)
+    for t_site, ref in sorted(u for u in unknown if indexes[u[0]]):
+        print(f"warning: @{t_site}:{ref} adds no edge, since the anchor index of {t_site} lacks the id",
+              file=sys.stderr)
     forward = sorted((a, b) for a, b in edges
                      if a in order and b in order and nodes[a]["page"] == nodes[b]["page"] and order[b] > order[a])
     return nodes, sorted(edges), forward, order
