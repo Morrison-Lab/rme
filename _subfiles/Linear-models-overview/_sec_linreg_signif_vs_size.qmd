@@ -10,4 +10,8 @@ so even a tiny true slope becomes [statistically significant](@sds:def-statistic
 
 {{< slidebreak >}}
 
+{{< include _subfiles/Linear-models-overview/_exm-tiny-slope-smaller-sample.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/Linear-models-overview/_rem-signif-vs-size.qmd >}}

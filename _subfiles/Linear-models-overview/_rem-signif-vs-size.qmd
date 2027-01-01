@@ -8,7 +8,4 @@ we should report the estimate and its confidence interval,
 and judge whether the values in the interval are large enough to matter
 in the scientific setting,
 not only whether the interval excludes zero.
-With $\nobs = 10^4$ in place of $\nobs = 10^6$,
-the standard error of the same slope would be about 0.01,
-so the same true slope would usually not be significant at all.
 :::

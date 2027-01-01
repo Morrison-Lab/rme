@@ -1,0 +1,25 @@
+::: {#exm-tiny-slope-smaller-sample}
+#### The same slope is rarely significant in a smaller sample
+
+<!-- no-figure: the example computes one probability -->
+
+Suppose that we take only $\nobs = 10^4$ [observations](@sds:def-observation) from the model in @exm-tiny-slope.
+The [standard error](@sds:def-SE) of $\ecoef{1}$ is then about $1 / \sqrt{\nobs}$,
+because $\Predvar$ and the [noise](@sds:def-noise) both have [variance](@pds:def-variance) 1.
+This code approximates the [power](@sds:def-power) of a 5% [level](@sds:def-significance-level) [test](@sds:sec-hypothesis-tests) of $H_0: \coef{1} = 0$:
+
+```{r}
+#| label: tiny-slope-power
+#| code-fold: show
+n_small <- 1e4
+se_small <- 1 / sqrt(n_small)
+z_small <- beta1_true / se_small
+power_upper <- pnorm(1.96 - z_small, lower.tail = FALSE)
+power_lower <- pnorm(-1.96 - z_small)
+power_small <- power_upper + power_lower
+c(se = se_small, power = power_small)
+```
+
+The [standard error](@sds:def-SE) is as large as the true [slope](@sds:def-slr-slope).
+The slope is [statistically significant](@sds:def-statistically-significant) in only about `r round(100 * power_small)`% of [samples](@sds:def-sample) of this size.
+:::
