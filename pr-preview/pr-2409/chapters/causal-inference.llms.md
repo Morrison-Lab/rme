@@ -16,7 +16,7 @@ Estimating causal effects from regression models
 
 Published
 
-Last modified: 2027-01-01: 14:55:34 (UTC)
+Last modified: 2027-01-01: 15:26:46 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1286,9 +1286,9 @@ Three key assumptions are required to identify causal effects from observed data
 >
 > **Definition 2.4 (Positivity)**
 >
-> The **positivity** assumption says that at every value $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}$ in the [support](https://morrison-lab.github.io/mds/indicator-functions.html#def-support) of the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$, some people receive the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) and some do not [\[2, Sec. 3.3\]](#ref-hernan2020causal):
+> **Positivity** is the assumption that at every value $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}$ in the [support](https://morrison-lab.github.io/mds/indicator-functions.html#def-support) of the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$, some people receive the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) and some do not [\[2, Sec. 3.3\]](#ref-hernan2020causal):
 >
-> $${{\Pr\mathopen{}\left(A= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}} \in \mathopen{}\left(0, 1\right)\mathclose{} \tag{2.8}$$
+> $${{\Pr\mathopen{}\left(A= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}} \in \mathopen{}\left(0, 1\right)\mathclose{} \tag{2.8}$$
 >
 > So at every such value, a person can receive the treatment or go without it.
 
@@ -1299,9 +1299,9 @@ Three key assumptions are required to identify causal effects from observed data
 > [Table 2.1](#tbl-exchangeability-strata) gives the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) in each severity [stratum](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum):
 >
 > $$\begin{aligned}
-> {{\Pr\mathopen{}\left(A= 1 \mid L = 0\right)\mathclose{}}} &= 0.2
+> {{\Pr\mathopen{}\left(A= 1 \mid L= 0\right)\mathclose{}}} &= 0.2
 > \\
-> {{\Pr\mathopen{}\left(A= 1 \mid L = 1\right)\mathclose{}}} &= 0.7
+> {{\Pr\mathopen{}\left(A= 1 \mid L= 1\right)\mathclose{}}} &= 0.7
 > \end{aligned}
 > \tag{2.9}$$
 >
@@ -1317,7 +1317,7 @@ Three key assumptions are required to identify causal effects from observed data
 >
 > A **positivity violation** is a failure of [positivity](#def-positivity): at some value $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}$ in the [support](https://morrison-lab.github.io/mds/indicator-functions.html#def-support) of the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$, either nobody or everybody receives the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure):
 >
-> $${{\Pr\mathopen{}\left(A= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}} \in \mathopen{}\left\{0, 1\right\}\mathclose{} \tag{2.10}$$
+> $${{\Pr\mathopen{}\left(A= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}} \in \mathopen{}\left\{0, 1\right\}\mathclose{} \tag{2.10}$$
 
 > **NOTE:**
 >
@@ -1325,16 +1325,16 @@ Three key assumptions are required to identify causal effects from observed data
 >
 > Suppose that every severe patient in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of [Example 2.3](#exm-exchangeability-strata) were [treated](https://morrison-lab.github.io/pds/distributions.html#def-exposure):
 >
-> $${{\Pr\mathopen{}\left(A= 1 \mid L = 1\right)\mathclose{}}} = 1
+> $${{\Pr\mathopen{}\left(A= 1 \mid L= 1\right)\mathclose{}}} = 1
 > \tag{2.11}$$
 >
-> This population has a [positivity violation](#def-positivity-violation). It would contain no untreated severe patients, so its [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) could not tell us the [mean potential outcome](../chapters/odds-ratio-alternatives.llms.md#def-potential-mean) ${{\mathbb{E}\mathopen{}\left[Y(0) \mid L = 1\right]\mathclose{}}}$.
+> This population has a [positivity violation](#def-positivity-violation). It would contain no untreated severe patients, so its [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) could not tell us the [mean potential outcome](../chapters/odds-ratio-alternatives.llms.md#def-potential-mean) ${{\mathbb{E}\mathopen{}\left[Y(0) \mid L= 1\right]\mathclose{}}}$.
 
 > **NOTE:**
 >
 > **Definition 2.6 (Practical positivity violation)**
 >
-> A **practical positivity violation** happens when a small [stratum](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum) of the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ has a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${{\Pr\mathopen{}\left(A= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}}$ of [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) near 0 or near 1. The [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) can then hold no treated people, or no untreated people, in that stratum, even though [positivity](#def-positivity) holds in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population).
+> A **practical positivity violation** happens when a small [stratum](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum) of the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ has a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${{\Pr\mathopen{}\left(A= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}}$ of [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) near 0 or near 1. The [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) can then hold no treated people, or no untreated people, in that stratum, even though [positivity](#def-positivity) holds in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population).
 
 > **NOTE:**
 >
@@ -1363,7 +1363,7 @@ Three key assumptions are required to identify causal effects from observed data
 >
 > There is **interference** between units when the treatment of one unit affects the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) of another unit [\[2, Ch. 1\]](#ref-hernan2020causal).
 
-Writing a [potential outcome](#def-potential-outcomes) as $Y_i(a)$ already assumes that there is no [interference](#def-interference), because $Y_i(a)$ mentions the treatment of unit $i$ only. The absence of interference is a further condition, beyond [consistency](#def-consistency), [exchangeability](#def-exchangeability), and [positivity](#def-positivity).
+Writing a [potential outcome](#def-potential-outcomes) as $Y_i(a)$ already assumes that there is no [interference](#def-interference), because $Y_i(a)$ mentions the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) of unit $i$ only. The absence of interference is a further condition, beyond [consistency](#def-consistency), [exchangeability](#def-exchangeability), and [positivity](#def-positivity).
 
 > **NOTE:**
 >
@@ -1450,7 +1450,7 @@ As a result, in a perfectly randomized trial, the observed group means identify 
 > &= {\mathbb{E}\mathopen{}\left[Y(1)\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y(0)\right]\mathclose{}}
 > \\ &\quad \text{(definition of ATE)} \\
 > &= {{\mathbb{E}\mathopen{}\left[Y \mid A= 1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid A= 0\right]\mathclose{}}}
-> \\ &\quad \text{(apply the first result with } a = 1 \text{ and } a = 0 \text{)}
+> \\ &\quad \text{(apply the first result with } a= 1 \text{ and } a= 0 \text{)}
 > \end{aligned}
 > \tag{3.5}$$
 
@@ -3284,7 +3284,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > In the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of [Example 2.3](#exm-exchangeability-strata), the [propensity score](#def-propensity-score) takes two values. For non-severe patients it is:
 >
 > $$\begin{aligned}
-> e(0) &= {{\Pr\mathopen{}\left(A= 1 \mid L = 0\right)\mathclose{}}}
+> e(0) &= {{\Pr\mathopen{}\left(A= 1 \mid L= 0\right)\mathclose{}}}
 > && \text{(definition of the propensity score)}
 > \\ &= \frac{120}{600}
 > && \text{(120 of the 600 patients are treated)}
@@ -3296,7 +3296,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > For severe patients it is:
 >
 > $$\begin{aligned}
-> e(1) &= {{\Pr\mathopen{}\left(A= 1 \mid L = 1\right)\mathclose{}}}
+> e(1) &= {{\Pr\mathopen{}\left(A= 1 \mid L= 1\right)\mathclose{}}}
 > && \text{(definition of the propensity score)}
 > \\ &= \frac{280}{400}
 > && \text{(280 of the 400 patients are treated)}
@@ -3311,7 +3311,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >
 > **Definition 6.2 (Balancing score)**
 >
-> A **balancing score** is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $b(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ of the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ such that, given that function, the treatment is [conditionally independent](https://morrison-lab.github.io/pds/independence.html#def-cind) of the covariates [\[41\]](#ref-rosenbaum1983central): $A\perp\!\!\!\perp\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} \mid b(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$.
+> A **balancing score** is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $b(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ of the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ such that, given that function, the treatment is [conditionally independent](https://morrison-lab.github.io/pds/independence.html#def-cind) of the covariates [\[41\]](#ref-rosenbaum1983central): $A\perp\!\!\!\perp\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\mid b(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$.
 
 > **NOTE:**
 >
@@ -3382,7 +3382,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >
 > **Theorem 6.1 (The propensity score is a balancing score)** The [propensity score](#def-propensity-score) $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ is a [balancing score](#def-balancing-score) [\[41\]](#ref-rosenbaum1983central):
 >
-> $$A\perp\!\!\!\perp\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} \mid e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}) \tag{6.4}$$
+> $$A\perp\!\!\!\perp\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\mid e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}) \tag{6.4}$$
 
 > **NOTE:**
 >
@@ -3414,7 +3414,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 
 > **NOTE:**
 >
-> **Theorem 6.2 (Exchangeability holds given the propensity score)** If the treated and the untreated are [exchangeable](#def-exchangeability) given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$, then they are also exchangeable given the [propensity score](#def-propensity-score) $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ [\[41\]](#ref-rosenbaum1983central):
+> **Theorem 6.2 (Exchangeability holds given the propensity score)** If the [treated](https://morrison-lab.github.io/pds/distributions.html#def-exposure) and the untreated are [exchangeable](#def-exchangeability) given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$, then they are also exchangeable given the [propensity score](#def-propensity-score) $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ [\[41\]](#ref-rosenbaum1983central):
 >
 > $$A\perp\!\!\!\perp(Y(0), Y(1)) \mid e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}) \tag{6.7}$$
 
@@ -3529,7 +3529,7 @@ There are four main ways to use the propensity score:
 > \frac{1 - A_i}{1 - \hat{e}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i)}
 > \tag{6.11}$$
 >
-> Here $\hat{e}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i)$ is the [estimated propensity score](#def-estimated-propensity-score). A treated individual gets the weight $1/\hat{e}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i)$, and an untreated individual gets the weight $1/\mathopen{}\left(1 - \hat{e}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i)\right)\mathclose{}$.
+> Here $\hat{e}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i)$ is the [estimated propensity score](#def-estimated-propensity-score). A [treated](https://morrison-lab.github.io/pds/distributions.html#def-exposure) individual gets the weight $1/\hat{e}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i)$, and an untreated individual gets the weight $1/\mathopen{}\left(1 - \hat{e}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i)\right)\mathclose{}$.
 
 > **NOTE:**
 >
@@ -3570,9 +3570,9 @@ There are four main ways to use the propensity score:
 
 > **NOTE:**
 >
-> **Proposition 6.1 (Weighting by the true propensity score gives both treatment groups the covariate distribution of the population)** Suppose that [positivity](#def-positivity) holds, that the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ are [discrete](https://morrison-lab.github.io/sds/data.html#def-discrete-var), and that the [weights](#def-ipw) use the true [propensity score](#def-propensity-score). Then in the [pseudo-population](#def-pseudo-population), each covariate value $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}$ has the same share of the [treatment group](../chapters/binary-outcome-associations.llms.md#def-treatment-group) with $a = 1$ as of the one with $a = 0$. That share is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}$ in the original [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) [\[2, p. 22\]](#ref-hernan2020causal):
+> **Proposition 6.1 (Weighting by the true propensity score gives both treatment groups the covariate distribution of the population)** Suppose that [positivity](#def-positivity) holds, that the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ are [discrete](https://morrison-lab.github.io/sds/data.html#def-discrete-var), and that the [weights](#def-ipw) use the true [propensity score](#def-propensity-score). Then in the [pseudo-population](#def-pseudo-population), each covariate value $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}$ has the same share of the [treatment group](../chapters/binary-outcome-associations.llms.md#def-treatment-group) with $a= 1$ as of the one with $a= 0$. That share is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}$ in the original [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) [\[2, p. 22\]](#ref-hernan2020causal):
 >
-> $${\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, {\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}} = {\Pr\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}
+> $${\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, {\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}} = {\Pr\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}
 > \tag{6.14}$$
 
 > **NOTE:**
@@ -3580,21 +3580,21 @@ There are four main ways to use the propensity score:
 > *Proof*. Start from the left side of [Equation 6.14](#eq-pseudo-population-balance):
 >
 > $$\begin{aligned}
-> &{\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, {\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
+> &{\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, {\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
 > \\
-> &= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, {\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, {\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}\right]\mathclose{}}
 > \\ &\quad \text{(law of total expectation)}
 > \\
-> &= {\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}} \, {{\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}} \, {{\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
 > \\ &\quad \text{($\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ is known, given itself)}
 > \\
-> &= {\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}} \, {{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}} \, {{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
 > \\ &\quad \text{(mean of an indicator)}
 > \\
-> &= {\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}\right]\mathclose{}}
 > \\ &\quad \text{(a probability divided by itself is 1)}
 > \\
-> &= {\Pr\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}
+> &= {\Pr\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}
 > \\ &\quad \text{(mean of an indicator)}
 > \end{aligned}
 > \tag{6.15}$$
@@ -3616,12 +3616,12 @@ There are four main ways to use the propensity score:
 
 > **NOTE:**
 >
-> **Theorem 6.3 (Weighting by the inverse probability of treatment gives the mean potential outcome)** Suppose that [consistency](#def-consistency), [exchangeability](#def-exchangeability) given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$, and [positivity](#def-positivity) hold. Then for each [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) level $a \in \mathopen{}\left\{0, 1\right\}\mathclose{}$, the [mean potential outcome](../chapters/odds-ratio-alternatives.llms.md#def-potential-mean) ${\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}}$ is the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [observed outcomes](#def-observed-outcome) of the people who received $a$, with each [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) weighted by the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) of receiving $a$ [\[2, p. 23\]](#ref-hernan2020causal):
+> **Theorem 6.3 (Weighting by the inverse probability of treatment gives the mean potential outcome)** Suppose that [consistency](#def-consistency), [exchangeability](#def-exchangeability) given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$, and [positivity](#def-positivity) hold. Then for each [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) [level](https://morrison-lab.github.io/sds/data.html#def-categorical-var) $a\in \mathopen{}\left\{0, 1\right\}\mathclose{}$, the [mean potential outcome](../chapters/odds-ratio-alternatives.llms.md#def-potential-mean) ${\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}}$ is the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [observed outcomes](#def-observed-outcome) of the people who received $a$, with each [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) weighted by the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) of receiving $a$ [\[2, p. 23\]](#ref-hernan2020causal):
 >
 > $${\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, Y}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
 > \tag{6.16}$$
 >
-> The [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) is the [propensity score](#def-propensity-score) $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ for $a = 1$, and $1 - e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ for $a = 0$.
+> The [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) is the [propensity score](#def-propensity-score) $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ for $a= 1$, and $1 - e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ for $a= 0$.
 
 > **NOTE:**
 >
@@ -3661,16 +3661,16 @@ There are four main ways to use the propensity score:
 >
 > > **NOTE:**
 > >
-> > | Group              | patients |     weight $w_i$     | weighted count |
-> > |:-------------------|:--------:|:--------------------:|:--------------:|
-> > | treated, $L = 0$   |   120    |     $1/0.2 = 5$      |      600       |
-> > | treated, $L = 1$   |   280    | $1/0.7 \approx 1.43$ |      400       |
-> > | untreated, $L = 0$ |   480    |    $1/0.8 = 1.25$    |      600       |
-> > | untreated, $L = 1$ |   120    | $1/0.3 \approx 3.33$ |      400       |
+> > | Group | patients | weight $w_i$ | weighted count |
+> > |:---|:--:|:--:|:--:|
+> > | [treated](https://morrison-lab.github.io/pds/distributions.html#def-exposure), $L= 0$ | 120 | $1/0.2 = 5$ | 600 |
+> > | treated, $L= 1$ | 280 | $1/0.7 \approx 1.43$ | 400 |
+> > | untreated, $L= 0$ | 480 | $1/0.8 = 1.25$ | 600 |
+> > | untreated, $L= 1$ | 120 | $1/0.3 \approx 3.33$ | 400 |
 > >
 > > Table 6.1: [Inverse probability weights](#def-ipw) in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of [Example 2.3](#exm-exchangeability-strata). The weighted count is the number of patients times their weight.
 >
-> In the [pseudo-population](#def-pseudo-population), each [treatment group](../chapters/binary-outcome-associations.llms.md#def-treatment-group) has 1000 members, 600 non-severe and 400 severe: the same severity mix as the whole population, so $L$ no longer predicts treatment. [Figure 6.4](#fig-ipw-pseudo-population) shows the change.
+> In the [pseudo-population](#def-pseudo-population), each [treatment group](../chapters/binary-outcome-associations.llms.md#def-treatment-group) has 1000 members, 600 non-severe and 400 severe: the same severity mix as the whole population, so $L$ no longer [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure). [Figure 6.4](#fig-ipw-pseudo-population) shows the change.
 >
 > > **NOTE:**
 > >

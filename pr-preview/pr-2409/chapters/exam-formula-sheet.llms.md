@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 14:55:34 (UTC)
+Last modified: 2027-01-01: 15:26:46 (UTC)
 
 # 1 Epi 202: Probability
 
@@ -71,14 +71,19 @@ Under the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#de
 $$Z_k \ \dot{\sim} \ {\operatorname{N}\mathopen{}\left(0,1\right)\mathclose{}}
 \tag{2.3}$$
 
-Let $z_k$ be the [observed value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of $Z_k$.
+Let $z_k$ be the [observed value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of $Z_k$, and let $Z \sim {\operatorname{N}\mathopen{}\left(0,1\right)\mathclose{}}$. The two-sided [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is:
 
 $$\begin{aligned}
 p\text{-value}
-&= 2\Pr \mathopen{}\left(\mathopen{}\left|Z\right|\mathclose{}\ge \mathopen{}\left|z_k\right|\mathclose{}\right)\mathclose{},\quad Z\sim {\operatorname{N}\mathopen{}\left(0,1\right)\mathclose{}}
+&\stackrel{\text{def}}{=}{\Pr\mathopen{}\left(\mathopen{}\left|Z\right|\mathclose{} \ge \mathopen{}\left|z_k\right|\mathclose{}\right)\mathclose{}} % <!-- check-informal-definitions: allow: this recalls the p-value, which sds defines -->
+\\
+&= 2 \, {\Pr\mathopen{}\left(Z \ge \mathopen{}\left|z_k\right|\mathclose{}\right)\mathclose{}}
+\\ &\quad \text{(the distribution is symmetric around 0)}
 \\
 &= 2\mathopen{}\left(1-\Phi\mathopen{}\left(\mathopen{}\left|z_k\right|\mathclose{}\right)\mathclose{}\right)\mathclose{}
-\end{aligned}$$
+\\ &\quad \text{(complement of an event)}
+\end{aligned}
+\tag{2.4}$$
 
 # 3 Sta 108: Linear regression
 
