@@ -309,8 +309,8 @@
 <div class="quarto-title-authors">
 </div>
 
-</section><section class="slide level2"><!-- ::: {.content-hidden when-format="revealjs"} --></section><section class="slide level2"></section><section><section id="configuring-r" class="title-slide slide level1 unnumbered center"><h1>Configuring R</h1>
-
+</section><section><section id="configuring-r" class="title-slide slide level1 unnumbered center"><h1>Configuring R</h1>
+<!-- ::: {.content-hidden when-format="revealjs"} -->
 </section><section class="slide level2"><p>Functions from these packages will be used throughout this document:</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="fu">library</span>(conflicted) <span class="co"># check for conflicting function definitions</span></span>
@@ -790,14 +790,14 @@ Table&nbsp;1: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 </section><section class="slide level2"><div id="rem-slope-variance-ar1-sign" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (The usual standard error is often too small for data ordered by time). </span></p>
 <!-- one-point-remark-ok: the bullets are the cases of one point, how the sign of the autocorrelation decides the direction of the error -->
-<p>The size of the factor in <a href="#/thm-slope-variance-ar1" class="quarto-xref">Theorem&nbsp;2</a> depends on the signs of <span class="math inline">\(\rho_1\)</span> and of the <a href="#/def-covariate-autocorrelation">autocorrelations</a> <span class="math inline">\(a_k\)</span> of the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> at short lags:</p>
+<p>The size of the factor in <a href="#/thm-slope-variance-ar1" class="quarto-xref">Theorem&nbsp;2</a> depends on the signs of <span class="math inline">\(\rho_1\)</span> and of the <a href="#/def-covariate-autocorrelation">autocorrelations</a> <span class="math inline">\(a_k\)</span> of the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a>. The multiplier <span class="math inline">\(\rho_1^k\)</span> of <span class="math inline">\(a_k\)</span> shrinks as the lag grows, so the terms at short lags have the most effect:</p>
 <ul>
 <li>
-<strong>Both positive:</strong> the factor is usually greater than 1, and the usual <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> is too small. <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">Confidence intervals</a> are then too narrow, and <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-values</a> are too small <span class="citation" data-cites="james2021islr2e"><a href="#/references" role="doc-biblioref" onclick="">[6, <span class="nocase">p.&nbsp;94</span>]</a></span>. This case is common in <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> ordered by time, where the covariate often has a trend.</li>
+<strong>Both positive at short lags:</strong> the terms at short lags raise the factor. If they outweigh any negative terms at longer lags, then the factor is greater than 1, and the usual <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> is too small. <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">Confidence intervals</a> are then too narrow, and <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-values</a> are too small <span class="citation" data-cites="james2021islr2e"><a href="#/references" role="doc-biblioref" onclick="">[6, <span class="nocase">p.&nbsp;94</span>]</a></span>. <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">Data</a> ordered by time often have positively <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlated</a> <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean" class="cross-site-xref">errors</a> <span class="citation" data-cites="james2021islr2e"><a href="#/references" role="doc-biblioref" onclick="">[6, <span class="nocase">p.&nbsp;95</span>]</a></span>, and a covariate that rises steadily has positive autocorrelations at short lags, as in <a href="#/exm-covariate-autocorrelation-nile" class="quarto-xref">Example&nbsp;3</a>.</li>
 <li>
 <strong>No autocorrelation of the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean" class="cross-site-xref">errors</a>:</strong> <span class="math inline">\(\rho_1\)</span> is 0, so the factor is 1.</li>
 <li>
-<strong>Opposite signs:</strong> the factor can be less than 1.</li>
+<strong>Opposite signs at lag 1:</strong> the term at lag 1 is negative and reduces the factor. If the negative terms outweigh the positive ones, then the factor is less than 1, and the usual standard error is too large.</li>
 </ul>
 </div>
 </section></section><section><section id="sec-breusch-godfrey" class="title-slide slide level1 center" data-number="4"><h1>

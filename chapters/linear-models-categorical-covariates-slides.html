@@ -309,8 +309,8 @@
 <div class="quarto-title-authors">
 </div>
 
-</section><section class="slide level2"><!-- ::: {.content-hidden when-format="revealjs"} --></section><section class="slide level2"></section><section><section id="configuring-r" class="title-slide slide level1 unnumbered center"><h1>Configuring R</h1>
-
+</section><section><section id="configuring-r" class="title-slide slide level1 unnumbered center"><h1>Configuring R</h1>
+<!-- ::: {.content-hidden when-format="revealjs"} -->
 </section><section class="slide level2"><p>Functions from these packages will be used throughout this document:</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="fu">library</span>(conflicted) <span class="co"># check for conflicting function definitions</span></span>
@@ -1411,7 +1411,7 @@ Table&nbsp;10: Mean fasting glucose (mg/dL) by diabetes <a href="https://morriso
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><aside><ol class="aside-footnotes"><li id="fn1"><p>or equivalently, <code>factor(ordered = TRUE)</code></p></li></ol></aside></section><section class="slide level2"><div id="exm-ordinal-variable" class="theorem example">
+      }</style></aside><div id="exm-ordinal-variable" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (Physical activity in the HERS data)</strong></span> &nbsp;</p>
 <!-- no-figure: the figure of the level means is in the example that interprets the linear contrast -->
 <p>In the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">HERS data</a> <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>, the <code>physact</code> variable records each participant’s physical activity compared with other women of the same age, as the participant reported it. Its five <a href="https://morrison-lab.github.io/sds/data.html#def-categorical-var" class="cross-site-xref">levels</a> run from 1 (much less active) to 5 (much more active):</p>
@@ -1550,7 +1550,7 @@ Table&nbsp;12: <a href="../chapters/Linear-models-overview.html#def-lm-general-f
 </div>
 <p>The linear, <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial" class="cross-site-xref">quadratic</a>, <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial" class="cross-site-xref">cubic</a>, and fourth-degree <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> describe how the five <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a> vary with the level. The linear one describes a straight-line trend, and the others describe departures from that line.</p>
 </div>
-</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: K is the number of levels, j a level, d a degree, w a contrast weight, m the middle of the codes, s a scale factor, and b a slope --><div id="thm-linear-polynomial-contrast" class="theorem">
+<aside><ol class="aside-footnotes"><li id="fn1"><p>or equivalently, <code>factor(ordered = TRUE)</code></p></li></ol></aside></section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: K is the number of levels, j a level, d a degree, w a contrast weight, m the middle of the codes, s a scale factor, and b a slope --><div id="thm-linear-polynomial-contrast" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (The linear polynomial contrast is a multiple of the slope through the level means)</strong></span> Let an <a href="https://morrison-lab.github.io/sds/data.html#def-ordinal-var" class="cross-site-xref">ordinal covariate</a> have <span class="math inline">\(K \ge 2\)</span> <a href="https://morrison-lab.github.io/sds/data.html#def-categorical-var" class="cross-site-xref">levels</a>, coded <span class="math inline">\(1, \ldots, K\)</span>, and let <span class="math inline">\(\mu_j\)</span> be the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> at level <span class="math inline">\(j\)</span>. Suppose that a <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear model</a> has an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a> and <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial" class="cross-site-xref">polynomial</a> <a href="https://morrison-lab.github.io/sds/multiple-testing.html#def-contrast" class="cross-site-xref">contrasts</a> with weights <span class="math inline">\(w_{dj}\)</span>:</p>
 <p><span id="eq-polynomial-contrast-model"><span class="math display">\[
 \mu_j = \beta_0 + \sum_{d=1}^{K-1} \beta_d w_{dj}

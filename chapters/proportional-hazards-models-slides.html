@@ -308,8 +308,8 @@
 <div class="quarto-title-authors">
 </div>
 
-</section><section class="slide level2"><!-- ::: {.content-hidden when-format="revealjs"} --></section><section class="slide level2"></section><section><section id="configuring-r" class="title-slide slide level1 unnumbered center"><h1>Configuring R</h1>
-
+</section><section><section id="configuring-r" class="title-slide slide level1 unnumbered center"><h1>Configuring R</h1>
+<!-- ::: {.content-hidden when-format="revealjs"} -->
 </section><section class="slide level2"><p>Functions from these packages will be used throughout this document:</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="fu">library</span>(conflicted) <span class="co"># check for conflicting function definitions</span></span>
@@ -1024,7 +1024,7 @@ Figure&nbsp;5: <a href="#/def-diffloghaz">Difference in log-hazards</a> of death
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside></section><section class="slide level2"><div id="def-ph-model" class="theorem definition">
+      }</style></aside><div id="def-ph-model" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 11 (Cox proportional hazards model)</strong></span> The <strong>Cox proportional hazards model</strong> for a <a href="../chapters/intro-to-survival-analysis.html#def-time-to-event">time-to-event outcome</a> <span class="math inline">\(T\)</span> is a model where the <a href="#/def-difflog-hazard-from-baseline">difference in log-hazard from baseline</a> is a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">linear combination</a> of the <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> that does not depend on the time <span class="math inline">\(t\)</span> <span class="citation" data-cites="cox1972regression wikipedia_proportional_hazards"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>:</p>
 <p><span id="eq-ph-diffloghaz"><span class="math display">\[
 {\Delta\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}

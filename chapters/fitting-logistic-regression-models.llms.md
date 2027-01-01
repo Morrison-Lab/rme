@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 6:03:54 (UTC)
+Last modified: 2027-01-01: 7:13:17 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1759,38 +1759,81 @@ beetles_glm_ungrouped <-
 
 ### 2.1.1 Wald tests and confidence intervals
 
-By [the central limit theorem for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle), the [maximum likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\beta}_k$ are approximately Gaussian for large sample sizes; see also the [table of Gaussian vs. MLE-based tests](https://morrison-lab.github.io/sds/intro-MLEs.html#tbl-gaussian-vs-mle-tests).
+By [the central limit theorem for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle), the [maximum likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\beta}_{k}$ of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) are approximately [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) in large [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample). See also the [table of Gaussian vs. MLE-based tests](https://morrison-lab.github.io/sds/intro-MLEs.html#tbl-gaussian-vs-mle-tests).
 
 #### Wald test statistic
 
-To test $H_0: \beta_k = \beta_{k,0}$ (typically $\beta_{k,0} = 0$):
+To [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) $H_0: \beta_{k} = \beta_{k,0}$ (typically $\beta_{k,0} = 0$), we use the [Wald statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test):
 
-$$z_k = \frac{\hat{\beta}_k - \beta_{k,0}}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}}}$$
+$$z_k = \frac{\hat{\beta}_{k} - \beta_{k,0}}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_{k}\right)\mathclose{}}}
+\tag{2.1}$$
 
-Under $H_0$, $z_k \overset{\cdot}{\sim} N(0,1)$ for large $n$.
+Under $H_0$, this [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) has approximately a [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) in large [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample):
+
+$$z_k \; \dot\sim \; {\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}
+\tag{2.2}$$
 
 #### Confidence intervals for regression coefficients
 
-A 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for $\beta_k$ is:
+The ends of the approximate 95% [Wald confidence interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci) for $\beta_{k}$ are:
 
-$$\hat{\beta}_k \pm 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}}$$
+$$\hat{\beta}_{k} \pm 1.96 \cdot{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_{k}\right)\mathclose{}}
+\tag{2.3}$$
+
+[The sds result for a logistic coefficient](https://morrison-lab.github.io/sds/logistic-inference.html#cor-logistic-wald) gives the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_{k}\right)\mathclose{}}$ in terms of the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) and the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value).
 
 #### Confidence intervals for exponentiated coefficients
 
-By the invariance property of [MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), the MLE of $e^{\beta_k}$ is $e^{\hat{\beta}_k}$.
+By the invariance property of [maximum likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) [\[5, p. 14\]](#ref-dobson4e), the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of ${\operatorname{exp}\mathopen{}\left\{\beta_{k}\right\}\mathclose{}}$ is ${\operatorname{exp}\mathopen{}\left\{\hat{\beta}_{k}\right\}\mathclose{}}$.
 
-A 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for $e^{\beta_k}$ is obtained by exponentiating the endpoints of the CI for $\beta_k$:
+The interpretation of ${\operatorname{exp}\mathopen{}\left\{\beta_{k}\right\}\mathclose{}}$ depends on the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor):
 
-$$e^{\beta_k} \in \mathopen{}\left(
-  e^{\hat{\beta}_k - 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}}},\;
-  e^{\hat{\beta}_k + 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}}}
-\right)\mathclose{}$$
+- **Coefficient of a [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) (**$k \ne 0$): if $x_k$ is in no other term of the model, then ${\operatorname{exp}\mathopen{}\left\{\beta_{k}\right\}\mathclose{}}$ is an [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR). It is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) at two values of $x_k$ that are one unit apart, with the same values of every other covariate.
+- **[Intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) (**$k = 0$): ${\operatorname{exp}\mathopen{}\left\{\beta_{0}\right\}\mathclose{}}$ is the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) when every covariate equals zero. These baseline odds are not an odds ratio.
 
-For covariate coefficients ($k \neq 0$), $e^{\beta_k}$ is an [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) (the multiplicative change in [odds](../chapters/binary-outcome-associations.llms.md#def-odds) per 1-unit increase in $x_k$, holding all other covariates fixed). For the intercept ($k = 0$), $e^{\beta_0}$ is the baseline odds (the odds when all covariates equal zero), not an odds ratio.
+To get a 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for ${\operatorname{exp}\mathopen{}\left\{\beta_{k}\right\}\mathclose{}}$, we [exponentiate](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) the two ends of a 95% confidence interval for $\beta_{k}$. [Theorem 2.1](#thm-ci-exp-coef) shows that the new [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) keeps the [coverage](https://morrison-lab.github.io/sds/inference.html#def-coverage-probability) of the old one.
+
+> **NOTE:**
+>
+> **Theorem 2.1 (Exponentiating an interval for a coefficient keeps its coverage)** Let $\mathopen{}\left[L, U\right]\mathclose{}$ be a [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for $\beta_{k}$, where $\beta_{k}$ is a [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). [Exponentiating](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) this [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) keeps its [coverage](https://morrison-lab.github.io/sds/inference.html#def-coverage-probability): the interval between the [exponentials](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of its [endpoints](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) covers ${\operatorname{exp}\mathopen{}\left\{\beta_{k}\right\}\mathclose{}}$ as often as $\mathopen{}\left[L, U\right]\mathclose{}$ covers $\beta_{k}$:
+>
+> $${\Pr\mathopen{}\left({\operatorname{exp}\mathopen{}\left\{\beta_{k}\right\}\mathclose{}} \in \mathopen{}\left[{\operatorname{exp}\mathopen{}\left\{L\right\}\mathclose{}}, {\operatorname{exp}\mathopen{}\left\{U\right\}\mathclose{}}\right]\mathclose{}\right)\mathclose{}} = {\Pr\mathopen{}\left(\beta_{k} \in \mathopen{}\left[L, U\right]\mathclose{}\right)\mathclose{}} \tag{2.4}$$
+
+> **NOTE:**
+>
+> *Proof*. The [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) is strictly increasing, so ${\operatorname{exp}\mathopen{}\left\{\beta_{k}\right\}\mathclose{}}$ is between ${\operatorname{exp}\mathopen{}\left\{L\right\}\mathclose{}}$ and ${\operatorname{exp}\mathopen{}\left\{U\right\}\mathclose{}}$ [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-biconditional) $\beta_{k}$ is between $L$ and $U$. The two [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) in [Equation 2.4](#eq-ci-exp-coef-coverage) are therefore the same event, which has one [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+
+> **NOTE:**
+>
+> **Example 2.1 (Wald interval for the beetle dose coefficient, by hand)**
+>
+> For the `beetles` [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) (`beetles_glm_ungrouped`), this code computes the 95% [Wald confidence interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci) for the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of dose, and then [exponentiates](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) its [endpoints](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) as in [Theorem 2.1](#thm-ci-exp-coef):
+>
+> Show R code
+>
+> ``` downlit
+> dose_coef <- coef(beetles_glm_ungrouped)[["dose"]]
+> dose_se <- vcov(beetles_glm_ungrouped)["dose", "dose"] |> sqrt()
+> dose_lower <- dose_coef - 1.96 * dose_se
+> dose_upper <- dose_coef + 1.96 * dose_se
+> or_lower <- exp(dose_lower)
+> or_upper <- exp(dose_upper)
+> c(lower = dose_lower, upper = dose_upper)
+> #>   lower   upper 
+> #> 28.5626 39.9781
+> c(lower = or_lower, upper = or_upper)
+> #>       lower       upper 
+> #> 2.53847e+12 2.30280e+17
+> ```
+>
+> The exponentiated endpoints are very large. They compare the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of death at two doses that are one unit apart, but the doses in the experiment run only from 1.69 to 1.88. A comparison of two doses between these values, as in [Example 2.6](#exm-ci-OR), is more useful.
 
 ### 2.1.2 Wald tests and confidence intervals in R
 
-In R, [`parameters()`](https://easystats.github.io/parameters/reference/model_parameters.html) from the `parameters` package automatically computes [Wald tests](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), as in [Table 2.1](#tbl-beetles-wald-tests).
+In R, [`parameters()`](https://easystats.github.io/parameters/reference/model_parameters.html) from the `parameters` package computes [Wald tests](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) for the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression). Its `ci_method` setting chooses the kind of [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval):
+
+- **`ci_method = "wald"`** gives the [Wald confidence interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci) in [Equation 2.3](#eq-logistic-wald-ci), as in [Table 2.1](#tbl-beetles-wald-tests).
+- **`ci_method = "profile"`**, the default for a [`glm()`](https://rdrr.io/r/stats/glm.html) fit, finds the [interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) from the [profile log-likelihood](https://morrison-lab.github.io/sds/mle-models.html#def-profile-loglik) instead.
 
 > **NOTE:**
 >
@@ -1798,65 +1841,18 @@ In R, [`parameters()`](https://easystats.github.io/parameters/reference/model_pa
 >
 > ``` downlit
 > beetles_glm_ungrouped |>
->   parameters() |>
+>   parameters(ci_method = "wald") |>
 >   print_md()
-> #> Deviance = 372.714 Iterations - 1
-> #> Deviance = 372.714 Iterations - 2
-> #> Deviance = 373.417 Iterations - 1
-> #> Deviance = 373.417 Iterations - 2
-> #> Deviance = 374.544 Iterations - 1
-> #> Deviance = 374.544 Iterations - 2
-> #> Deviance = 376.063 Iterations - 1
-> #> Deviance = 376.063 Iterations - 2
-> #> Deviance = 377.943 Iterations - 1
-> #> Deviance = 377.943 Iterations - 2
-> #> Deviance = 380.156 Iterations - 1
-> #> Deviance = 380.156 Iterations - 2
-> #> Deviance = 372.727 Iterations - 1
-> #> Deviance = 372.727 Iterations - 2
-> #> Deviance = 373.526 Iterations - 1
-> #> Deviance = 373.526 Iterations - 2
-> #> Deviance = 374.912 Iterations - 1
-> #> Deviance = 374.912 Iterations - 2
-> #> Deviance = 376.937 Iterations - 1
-> #> Deviance = 376.937 Iterations - 2
-> #> Deviance = 376.937 Iterations - 3
-> #> Deviance = 379.654 Iterations - 1
-> #> Deviance = 379.654 Iterations - 2
-> #> Deviance = 379.654 Iterations - 3
-> #> Deviance = 372.727 Iterations - 1
-> #> Deviance = 372.727 Iterations - 2
-> #> Deviance = 373.526 Iterations - 1
-> #> Deviance = 373.526 Iterations - 2
-> #> Deviance = 374.913 Iterations - 1
-> #> Deviance = 374.913 Iterations - 2
-> #> Deviance = 376.94 Iterations - 1
-> #> Deviance = 376.94 Iterations - 2
-> #> Deviance = 379.66 Iterations - 1
-> #> Deviance = 379.66 Iterations - 2
-> #> Deviance = 379.66 Iterations - 3
-> #> Deviance = 372.714 Iterations - 1
-> #> Deviance = 372.714 Iterations - 2
-> #> Deviance = 373.417 Iterations - 1
-> #> Deviance = 373.417 Iterations - 2
-> #> Deviance = 374.543 Iterations - 1
-> #> Deviance = 374.543 Iterations - 2
-> #> Deviance = 376.061 Iterations - 1
-> #> Deviance = 376.061 Iterations - 2
-> #> Deviance = 377.939 Iterations - 1
-> #> Deviance = 377.939 Iterations - 2
-> #> Deviance = 380.151 Iterations - 1
-> #> Deviance = 380.151 Iterations - 2
 > ```
 >
 > | Parameter   | Log-Odds |  SE  |      95% CI      |   z    |    p    |
 > |:------------|:--------:|:----:|:----------------:|:------:|:-------:|
-> | (Intercept) |  -60.72  | 5.18 | (-71.44, -51.08) | -11.72 | \< .001 |
-> | dose        |  34.27   | 2.91 |  (28.85, 40.30)  | 11.77  | \< .001 |
+> | (Intercept) |  -60.72  | 5.18 | (-70.87, -50.56) | -11.72 | \< .001 |
+> | dose        |  34.27   | 2.91 |  (28.56, 39.98)  | 11.77  | \< .001 |
 >
-> Table 2.1: [Wald tests](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for beetle deaths by dose.
+> Table 2.1: [Wald tests](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and 95% [Wald confidence intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci) for the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for beetle deaths by dose.
 
-Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/parameters/reference/model_parameters.html) to report exponentiated coefficients. The intercept is then interpreted as baseline [odds](../chapters/binary-outcome-associations.llms.md#def-odds), while the non-intercept coefficients are [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) ([Table 2.2](#tbl-beetles-wald-tests-OR)).
+Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/parameters/reference/model_parameters.html) to report exponentiated [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), as in [Table 2.2](#tbl-beetles-wald-tests-OR).
 
 > **NOTE:**
 >
@@ -1864,63 +1860,16 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 >
 > ``` downlit
 > beetles_glm_ungrouped |>
->   parameters(exponentiate = TRUE) |>
+>   parameters(ci_method = "wald", exponentiate = TRUE) |>
 >   print_md()
-> #> Deviance = 372.714 Iterations - 1
-> #> Deviance = 372.714 Iterations - 2
-> #> Deviance = 373.417 Iterations - 1
-> #> Deviance = 373.417 Iterations - 2
-> #> Deviance = 374.544 Iterations - 1
-> #> Deviance = 374.544 Iterations - 2
-> #> Deviance = 376.063 Iterations - 1
-> #> Deviance = 376.063 Iterations - 2
-> #> Deviance = 377.943 Iterations - 1
-> #> Deviance = 377.943 Iterations - 2
-> #> Deviance = 380.156 Iterations - 1
-> #> Deviance = 380.156 Iterations - 2
-> #> Deviance = 372.727 Iterations - 1
-> #> Deviance = 372.727 Iterations - 2
-> #> Deviance = 373.526 Iterations - 1
-> #> Deviance = 373.526 Iterations - 2
-> #> Deviance = 374.912 Iterations - 1
-> #> Deviance = 374.912 Iterations - 2
-> #> Deviance = 376.937 Iterations - 1
-> #> Deviance = 376.937 Iterations - 2
-> #> Deviance = 376.937 Iterations - 3
-> #> Deviance = 379.654 Iterations - 1
-> #> Deviance = 379.654 Iterations - 2
-> #> Deviance = 379.654 Iterations - 3
-> #> Deviance = 372.727 Iterations - 1
-> #> Deviance = 372.727 Iterations - 2
-> #> Deviance = 373.526 Iterations - 1
-> #> Deviance = 373.526 Iterations - 2
-> #> Deviance = 374.913 Iterations - 1
-> #> Deviance = 374.913 Iterations - 2
-> #> Deviance = 376.94 Iterations - 1
-> #> Deviance = 376.94 Iterations - 2
-> #> Deviance = 379.66 Iterations - 1
-> #> Deviance = 379.66 Iterations - 2
-> #> Deviance = 379.66 Iterations - 3
-> #> Deviance = 372.714 Iterations - 1
-> #> Deviance = 372.714 Iterations - 2
-> #> Deviance = 373.417 Iterations - 1
-> #> Deviance = 373.417 Iterations - 2
-> #> Deviance = 374.543 Iterations - 1
-> #> Deviance = 374.543 Iterations - 2
-> #> Deviance = 376.061 Iterations - 1
-> #> Deviance = 376.061 Iterations - 2
-> #> Deviance = 377.939 Iterations - 1
-> #> Deviance = 377.939 Iterations - 2
-> #> Deviance = 380.151 Iterations - 1
-> #> Deviance = 380.151 Iterations - 2
 > ```
 >
 > | Parameter   | Odds Ratio |    SE    |        95% CI        |   z    |    p    |
 > |:------------|:----------:|:--------:|:--------------------:|:------:|:-------:|
-> | (Intercept) |  4.27e-27  | 2.21e-26 | (9.39e-32, 6.56e-23) | -11.72 | \< .001 |
-> | dose        |  7.65e+14  | 2.23e+15 | (3.40e+12, 3.18e+17) | 11.77  | \< .001 |
+> | (Intercept) |  4.27e-27  | 2.21e-26 | (1.66e-31, 1.10e-22) | -11.72 | \< .001 |
+> | dose        |  7.65e+14  | 2.23e+15 | (2.54e+12, 2.30e+17) | 11.77  | \< .001 |
 >
-> Table 2.2: Exponentiated [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and their 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval), for the [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for beetle deaths by dose.
+> Table 2.2: Exponentiated [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and their 95% [Wald confidence intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci), for the [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for beetle deaths by dose.
 
 ## 2.2 Inference for predicted probabilities
 
@@ -1939,7 +1888,7 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 > $$\mathopen{}\left({\eta\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \in \mathopen{}\left[L, U\right]\mathclose{}\right)\mathclose{}
 > \iff
 > \mathopen{}\left({\operatorname{expit}\mathopen{}\left\{{\eta\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}} \in \mathopen{}\left[{\operatorname{expit}\mathopen{}\left\{L\right\}\mathclose{}}, {\operatorname{expit}\mathopen{}\left\{U\right\}\mathclose{}}\right]\mathclose{}\right)\mathclose{}
-> \tag{2.1}$$
+> \tag{2.5}$$
 >
 > Therefore:
 >
@@ -1952,17 +1901,17 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 > \\ &\ge 0.95
 > \\ &\quad \text{(definition of a 95\% confidence interval)}
 > \end{aligned}
-> \tag{2.2}$$
+> \tag{2.6}$$
 >
 > A 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the probability is therefore:
 >
-> $${\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \in \mathopen{}\left[{\operatorname{expit}\mathopen{}\left\{L\right\}\mathclose{}}, {\operatorname{expit}\mathopen{}\left\{U\right\}\mathclose{}}\right]\mathclose{} \tag{2.3}$$
+> $${\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \in \mathopen{}\left[{\operatorname{expit}\mathopen{}\left\{L\right\}\mathclose{}}, {\operatorname{expit}\mathopen{}\left\{U\right\}\mathclose{}}\right]\mathclose{} \tag{2.7}$$
 
 > **NOTE:**
 >
-> **Theorem 2.1 (Applying expit to an interval for the log-odds gives an interval for the probability)** In a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), let $\mathopen{}\left[L, U\right]\mathclose{}$ be a 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) ${\eta\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$ at the [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$. Then the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) between the [expits](../chapters/binary-outcome-associations.llms.md#def-expit) of its [endpoints](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) is a 95% confidence interval for the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$:
+> **Theorem 2.2 (Applying expit to an interval for the log-odds gives an interval for the probability)** In a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), let $\mathopen{}\left[L, U\right]\mathclose{}$ be a 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) ${\eta\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$ at the [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$. Then the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) between the [expits](../chapters/binary-outcome-associations.llms.md#def-expit) of its [endpoints](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) is a 95% confidence interval for the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$:
 >
-> $${\Pr\mathopen{}\left({\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \in \mathopen{}\left[{\operatorname{expit}\mathopen{}\left\{L\right\}\mathclose{}}, {\operatorname{expit}\mathopen{}\left\{U\right\}\mathclose{}}\right]\mathclose{}\right)\mathclose{}} \ge 0.95 \tag{2.4}$$
+> $${\Pr\mathopen{}\left({\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \in \mathopen{}\left[{\operatorname{expit}\mathopen{}\left\{L\right\}\mathclose{}}, {\operatorname{expit}\mathopen{}\left\{U\right\}\mathclose{}}\right]\mathclose{}\right)\mathclose{}} \ge 0.95 \tag{2.8}$$
 
 > **NOTE:**
 >
@@ -1970,9 +1919,9 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 
 > **NOTE:**
 >
-> **Example 2.1 (Confidence interval for a beetle mortality probability)**
+> **Example 2.2 (Confidence interval for a beetle mortality probability)**
 >
-> For the `beetles` [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) (`beetles_glm_ungrouped`), this code first computes a 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) at dose 1.8. Then it applies the [expit function](../chapters/binary-outcome-associations.llms.md#def-expit) to the two [endpoints](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), according to [Theorem 2.1](#thm-ci-prob):
+> For the `beetles` [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) (`beetles_glm_ungrouped`), this code first computes a 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) at dose 1.8. Then it applies the [expit function](../chapters/binary-outcome-associations.llms.md#def-expit) to the two [endpoints](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), according to [Theorem 2.2](#thm-ci-prob):
 >
 > Show R code
 >
@@ -2019,19 +1968,19 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 > \\ &= {\Pr\mathopen{}\left({\eta\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \in \widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{} \pm 1.96 \, {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right)\mathclose{}}\right)\mathclose{}}
 > \\ &\quad \text{(add the estimated log-odds)}
 > \end{aligned}
-> \tag{2.5}$$
+> \tag{2.9}$$
 >
 > An approximate 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the log-odds is therefore:
 >
-> $$\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{} \pm 1.96 \, {{\color{teal}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right)\mathclose{}}}}} \tag{2.6}$$
+> $$\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{} \pm 1.96 \, {{\color{teal}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right)\mathclose{}}}}} \tag{2.10}$$
 
 > **NOTE:**
 >
-> **Theorem 2.2 (An approximate interval for the log-odds is the estimate plus or minus 1.96 standard errors)** In a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), let $\hat{\beta}$ be the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. Let $\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\beta}$ be the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) at the [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, with [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right)\mathclose{}}$.
+> **Theorem 2.3 (An approximate interval for the log-odds is the estimate plus or minus 1.96 standard errors)** In a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), let $\hat{\beta}$ be the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. Let $\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\beta}$ be the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) at the [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, with [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right)\mathclose{}}$.
 >
 > For large [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), an approximate 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the log-odds ${\eta\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$ is the estimated log-odds plus or minus 1.96 estimated standard errors:
 >
-> $$\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{} \pm 1.96 \, {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right)\mathclose{}} \tag{2.7}$$
+> $$\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{} \pm 1.96 \, {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right)\mathclose{}} \tag{2.11}$$
 
 > **NOTE:**
 >
@@ -2039,9 +1988,9 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 
 > **NOTE:**
 >
-> **Example 2.2 (Confidence interval for a beetle log-odds)**
+> **Example 2.3 (Confidence interval for a beetle log-odds)**
 >
-> For the `beetles` [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) (`beetles_glm_ungrouped`), this code applies [Theorem 2.2](#thm-ci-logodds) at dose 1.8. It uses the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) from [`predict()`](https://rdrr.io/r/stats/predict.html). As a check, it also computes the standard error from the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x):
+> For the `beetles` [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) (`beetles_glm_ungrouped`), this code applies [Theorem 2.3](#thm-ci-logodds) at dose 1.8. It uses the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) from [`predict()`](https://rdrr.io/r/stats/predict.html). As a check, it also computes the standard error from the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x):
 >
 > Show R code
 >
@@ -2078,7 +2027,7 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 >
 > $${{\color{green}{{\operatorname{SE}\mathopen{}\left(\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right)\mathclose{}}}}} =
 > \sqrt{{{\color{red}{{\operatorname{Var}\mathopen{}\left(\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right)\mathclose{}}}}}}
-> \tag{2.8}$$
+> \tag{2.12}$$
 >
 > Since $\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\beta}$ is a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the [estimated coefficients](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), the [variance of a linear combination](https://morrison-lab.github.io/pds/covariance-matrix.html#thm-var-lincom) result gives:
 >
@@ -2093,9 +2042,9 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 > &= {{\color{red}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \Sigma \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}}
 > && \text{(notation } \Sigma= {\operatorname{Cov}\mathopen{}\left(\hat{\beta}\right)\mathclose{}}\text{)}
 > \end{aligned}
-> \tag{2.9}$$
+> \tag{2.13}$$
 >
-> Expanding [Equation 2.9](#eq-var-logodds) out of matrix-vector notation, we have:
+> Expanding [Equation 2.13](#eq-var-logodds) out of matrix-vector notation, we have:
 >
 > $$\begin{aligned}
 > {{\color{red}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \Sigma \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}}
@@ -2105,15 +2054,15 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 > &= {{\color{red}{\sum_{j=1}^{p}\sum_{k=1}^{p} x_j {\operatorname{Cov}\mathopen{}\left(\hat{\beta}_j,\hat{\beta}_k\right)\mathclose{}} x_k}}}
 > && \text{(entries of } \Sigma\text{)}
 > \end{aligned}
-> \tag{2.10}$$
+> \tag{2.14}$$
 >
-> We do not know $\Sigma$. By the invariance property of [maximum likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), we replace it in [Equation 2.9](#eq-var-logodds) with its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\Sigma}$:
+> We do not know $\Sigma$. By the invariance property of [maximum likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), we replace it in [Equation 2.13](#eq-var-logodds) with its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\Sigma}$:
 >
 > $${{\color{orange}{{\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right)\mathclose{}}}}}
 > = {{\color{orange}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\Sigma} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}}
-> \tag{2.11}$$
+> \tag{2.15}$$
 >
-> Then [Equation 2.8](#eq-se-sqrt-var-logodds) gives the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error):
+> Then [Equation 2.12](#eq-se-sqrt-var-logodds) gives the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error):
 >
 > $$\begin{aligned}
 > {{\color{teal}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right)\mathclose{}}}}}
@@ -2123,23 +2072,23 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 > &= {{\color{teal}{\sqrt{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\Sigma} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}}}
 > && \text{(substitute the estimated variance)}
 > \end{aligned}
-> \tag{2.12}$$
+> \tag{2.16}$$
 
 > **NOTE:**
 >
-> **Theorem 2.3 (The variance of the estimated log-odds is a quadratic form in the covariate pattern)** In a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), let $\Sigma$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) ${\operatorname{Cov}\mathopen{}\left(\hat{\beta}\right)\mathclose{}}$ of the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\beta}$. Let $\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\beta}$ be the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) at the [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$. The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}$ is a [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
+> **Theorem 2.4 (The variance of the estimated log-odds is a quadratic form in the covariate pattern)** In a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), let $\Sigma$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) ${\operatorname{Cov}\mathopen{}\left(\hat{\beta}\right)\mathclose{}}$ of the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\beta}$. Let $\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\beta}$ be the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) at the [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$. The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}$ is a [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
 >
-> $${\operatorname{Var}\mathopen{}\left(\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right)\mathclose{}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \Sigma \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \tag{2.13}$$
+> $${\operatorname{Var}\mathopen{}\left(\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right)\mathclose{}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \Sigma \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \tag{2.17}$$
 
 > **NOTE:**
 >
-> *Proof*. [Equation 2.9](#eq-var-logodds) in the solution to [Exercise 2.3](#exr-se-logodds) proves this result.
+> *Proof*. [Equation 2.13](#eq-var-logodds) in the solution to [Exercise 2.3](#exr-se-logodds) proves this result.
 
 > **NOTE:**
 >
-> **Example 2.3 (Variance of an estimated beetle log-odds)**
+> **Example 2.4 (Variance of an estimated beetle log-odds)**
 >
-> For the `beetles` [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) (`beetles_glm_ungrouped`), this code applies [Theorem 2.3](#thm-var-logodds) at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1.8)}^{\top}$, with the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) $\hat{\Sigma}$ in place of $\Sigma$. As a check, it also [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) from [`predict()`](https://rdrr.io/r/stats/predict.html):
+> For the `beetles` [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) (`beetles_glm_ungrouped`), this code applies [Theorem 2.4](#thm-var-logodds) at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1.8)}^{\top}$, with the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) $\hat{\Sigma}$ in place of $\Sigma$. As a check, it also [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) from [`predict()`](https://rdrr.io/r/stats/predict.html):
 >
 > Show R code
 >
@@ -2163,11 +2112,11 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 
 > **NOTE:**
 >
-> **Theorem 2.4 (The estimated standard error of log-odds is the square root of a quadratic form)** In a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), let $\hat{\Sigma}$ be the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) of the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\beta}$. Let $\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\beta}$ be the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) at the [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$. The [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right)\mathclose{}}$ is the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of a [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
+> **Theorem 2.5 (The estimated standard error of log-odds is the square root of a quadratic form)** In a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), let $\hat{\Sigma}$ be the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) of the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\beta}$. Let $\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\beta}$ be the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) at the [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$. The [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right)\mathclose{}}$ is the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of a [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
 >
 > $${{\color{teal}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right)\mathclose{}}}}} =
 > {{\color{teal}{\sqrt{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\Sigma} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}}}
-> \tag{2.14}$$
+> \tag{2.18}$$
 
 > **NOTE:**
 >
@@ -2175,9 +2124,9 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 
 > **NOTE:**
 >
-> **Example 2.4 (Standard error and confidence interval for a beetle log-odds)**
+> **Example 2.5 (Standard error and confidence interval for a beetle log-odds)**
 >
-> This example applies [Theorem 2.4](#thm-est-se-logodds) to the `beetles` [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) ([fitted here](../chapters/logistic-regression.llms.md#tbl-beetles-model-ungrouped)). Consider the [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1.8)}^{\top}$, for the [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) and a dose of 1.8:
+> This example applies [Theorem 2.5](#thm-est-se-logodds) to the `beetles` [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) ([fitted here](../chapters/logistic-regression.llms.md#tbl-beetles-model-ungrouped)). Consider the [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1.8)}^{\top}$, for the [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) and a dose of 1.8:
 >
 > Show R code
 >
@@ -2201,7 +2150,7 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 > - The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) is $\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\beta} \approx 0.969$.
 > - Its [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) is ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right)\mathclose{}} = \sqrt{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\Sigma} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} \approx 0.145$.
 > - The 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the log-odds is $\mathopen{}\left[0.685, 1.253\right]\mathclose{}$.
-> - According to [Theorem 2.1](#thm-ci-prob), the [expits](../chapters/binary-outcome-associations.llms.md#def-expit) of its [endpoints](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) give a 95% confidence interval for the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$: $\mathopen{}\left[0.665, 0.778\right]\mathclose{}$.
+> - According to [Theorem 2.2](#thm-ci-prob), the [expits](../chapters/binary-outcome-associations.llms.md#def-expit) of its [endpoints](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) give a 95% confidence interval for the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$: $\mathopen{}\left[0.665, 0.778\right]\mathclose{}$.
 >
 > These values match the dose of 1.8 in [Table 2.3](#tbl-beetles-pred-logodds). That table uses [`predict()`](https://rdrr.io/r/stats/predict.html) with `type = "link"` and `se.fit = TRUE`. It has the estimated log-odds and its estimated standard error for each covariate pattern.
 >
@@ -2255,7 +2204,7 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 >
 > *Solution 2.4*. One approach is the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) plus or minus 1.96 [estimated standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error), which the [central limit theorem for maximum likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle) justifies in large [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample):
 >
-> $$\hat{\text{ϙ}}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \pm 1.96 \, {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\text{ϙ}}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right)\mathclose{}} \tag{2.15}$$
+> $$\hat{\text{ϙ}}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \pm 1.96 \, {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\text{ϙ}}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right)\mathclose{}} \tag{2.19}$$
 >
 > That approach needs the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the estimated odds ratio, which the [delta method](https://en.wikipedia.org/wiki/Delta_method) approximates, and its [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) can extend below 0.
 >
@@ -2264,7 +2213,7 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 > $$\mathopen{}\left({\operatorname{log}\mathopen{}\left\{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}} \in \mathopen{}\left[L, U\right]\mathclose{}\right)\mathclose{}
 > \iff
 > \mathopen{}\left({\operatorname{exp}\mathopen{}\left\{{\operatorname{log}\mathopen{}\left\{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}}\right\}\mathclose{}} \in \mathopen{}\left[{\operatorname{exp}\mathopen{}\left\{L\right\}\mathclose{}}, {\operatorname{exp}\mathopen{}\left\{U\right\}\mathclose{}}\right]\mathclose{}\right)\mathclose{}
-> \tag{2.16}$$
+> \tag{2.20}$$
 >
 > Therefore:
 >
@@ -2277,17 +2226,17 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 > \\ &\ge 0.95
 > \\ &\quad \text{(definition of a 95\% confidence interval)}
 > \end{aligned}
-> \tag{2.17}$$
+> \tag{2.21}$$
 >
 > A 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the odds ratio is therefore:
 >
-> $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \in \mathopen{}\left[{\operatorname{exp}\mathopen{}\left\{L\right\}\mathclose{}}, {\operatorname{exp}\mathopen{}\left\{U\right\}\mathclose{}}\right]\mathclose{} \tag{2.18}$$
+> $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \in \mathopen{}\left[{\operatorname{exp}\mathopen{}\left\{L\right\}\mathclose{}}, {\operatorname{exp}\mathopen{}\left\{U\right\}\mathclose{}}\right]\mathclose{} \tag{2.22}$$
 
 > **NOTE:**
 >
-> **Theorem 2.5 (Exponentiating an interval for the log odds ratio gives an interval for the odds ratio)** In a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), let $\mathopen{}\left[L, U\right]\mathclose{}$ be a 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) ${\operatorname{log}\mathopen{}\left\{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}}$ of the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) comparing the [covariate patterns](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$. Then the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) between the [exponentials](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of its [endpoints](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) is a 95% confidence interval for the odds ratio $\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$:
+> **Theorem 2.6 (Exponentiating an interval for the log odds ratio gives an interval for the odds ratio)** In a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), let $\mathopen{}\left[L, U\right]\mathclose{}$ be a 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) ${\operatorname{log}\mathopen{}\left\{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}}$ of the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) comparing the [covariate patterns](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$. Then the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) between the [exponentials](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of its [endpoints](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) is a 95% confidence interval for the odds ratio $\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$:
 >
-> $${\Pr\mathopen{}\left(\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \in \mathopen{}\left[{\operatorname{exp}\mathopen{}\left\{L\right\}\mathclose{}}, {\operatorname{exp}\mathopen{}\left\{U\right\}\mathclose{}}\right]\mathclose{}\right)\mathclose{}} \ge 0.95 \tag{2.19}$$
+> $${\Pr\mathopen{}\left(\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \in \mathopen{}\left[{\operatorname{exp}\mathopen{}\left\{L\right\}\mathclose{}}, {\operatorname{exp}\mathopen{}\left\{U\right\}\mathclose{}}\right]\mathclose{}\right)\mathclose{}} \ge 0.95 \tag{2.23}$$
 
 > **NOTE:**
 >
@@ -2295,9 +2244,9 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 
 > **NOTE:**
 >
-> **Example 2.5 (Confidence interval for a beetle odds ratio)**
+> **Example 2.6 (Confidence interval for a beetle odds ratio)**
 >
-> For the `beetles` [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) (`beetles_glm_ungrouped`), compare a dose of 1.8 with a dose of 1.7: $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1.8)}^{\top}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}= {(1, 1.7)}^{\top}$, so $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(0, 0.1)}^{\top}$. This code computes a 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for ${\operatorname{log}\mathopen{}\left\{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}}$, then exponentiates its [endpoints](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) as in [Theorem 2.5](#thm-ci-OR):
+> For the `beetles` [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) (`beetles_glm_ungrouped`), compare a dose of 1.8 with a dose of 1.7: $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1.8)}^{\top}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}= {(1, 1.7)}^{\top}$, so $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(0, 0.1)}^{\top}$. This code computes a 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for ${\operatorname{log}\mathopen{}\left\{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}}$, then exponentiates its [endpoints](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) as in [Theorem 2.6](#thm-ci-OR):
 >
 > Show R code
 >
@@ -2325,7 +2274,7 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 >
 > *Solution 2.5*. According to [Corollary: Log odds ratio equals the difference in log-odds](../chapters/logistic-regression.llms.md#cor-log-or), the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is the [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds):
 >
-> $${\operatorname{log}\mathopen{}\left\{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}} = \Delta\eta \tag{2.20}$$
+> $${\operatorname{log}\mathopen{}\left\{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}} = \Delta\eta \tag{2.24}$$
 >
 > So we need an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) for $\Delta\eta$.
 >
@@ -2346,19 +2295,19 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 > \\ &= {\Pr\mathopen{}\left({\operatorname{log}\mathopen{}\left\{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}} \in \widehat{\Delta\eta}\pm 1.96 \, {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}\right)\mathclose{}}
 > \\ &\quad \text{(the log odds ratio is the difference in log-odds)}
 > \end{aligned}
-> \tag{2.21}$$
+> \tag{2.25}$$
 >
 > An approximate 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the odds ratio is therefore:
 >
-> $$\widehat{\Delta\eta}\pm 1.96 \, {{\color{teal}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}}}} \tag{2.22}$$
+> $$\widehat{\Delta\eta}\pm 1.96 \, {{\color{teal}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}}}} \tag{2.26}$$
 
 > **NOTE:**
 >
-> **Theorem 2.6 (An approximate interval for the log odds ratio is the estimate plus or minus 1.96 standard errors)** In a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), let $\hat{\beta}$ be the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. Let $\widehat{\Delta\eta}= \Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\beta}$ be the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) between the [covariate patterns](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$, where $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$, with [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}$.
+> **Theorem 2.7 (An approximate interval for the log odds ratio is the estimate plus or minus 1.96 standard errors)** In a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), let $\hat{\beta}$ be the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. Let $\widehat{\Delta\eta}= \Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\beta}$ be the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) between the [covariate patterns](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$, where $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$, with [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}$.
 >
 > For large [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), an approximate 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR), ${\operatorname{log}\mathopen{}\left\{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}}$, is the estimated difference in log-odds plus or minus 1.96 estimated standard errors:
 >
-> $$\widehat{\Delta\eta}\pm 1.96 \, {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}} \tag{2.23}$$
+> $$\widehat{\Delta\eta}\pm 1.96 \, {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}} \tag{2.27}$$
 
 > **NOTE:**
 >
@@ -2366,9 +2315,9 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 
 > **NOTE:**
 >
-> **Example 2.6 (Confidence interval for a beetle log odds ratio)**
+> **Example 2.7 (Confidence interval for a beetle log odds ratio)**
 >
-> For the `beetles` [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) (`beetles_glm_ungrouped`), compare a dose of 1.8 with a dose of 1.7: $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1.8)}^{\top}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}= {(1, 1.7)}^{\top}$, so $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(0, 0.1)}^{\top}$. This code applies [Theorem 2.6](#thm-ci-log-OR). Only the dose [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) enters $\widehat{\Delta\eta}$, so the same [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) should equal 0.1 times the [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for that coefficient:
+> For the `beetles` [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) (`beetles_glm_ungrouped`), compare a dose of 1.8 with a dose of 1.7: $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1.8)}^{\top}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}= {(1, 1.7)}^{\top}$, so $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(0, 0.1)}^{\top}$. This code applies [Theorem 2.7](#thm-ci-log-OR). Only the dose [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) enters $\widehat{\Delta\eta}$, so the same [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) should equal 0.1 times the [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for that coefficient:
 >
 > Show R code
 >
@@ -2400,7 +2349,7 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 >
 > $${{\color{green}{{\operatorname{SE}\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}}}} =
 > \sqrt{{{\color{red}{{\operatorname{Var}\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}}}}}
-> \tag{2.24}$$
+> \tag{2.28}$$
 >
 > The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) $\widehat{\Delta\eta}= \Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\beta}$ puts $\hat{\beta}$ in place of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ in [Lemma: The difference in log-odds is linear in the covariates](../chapters/logistic-regression.llms.md#lem-diff-logodds). It is a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the [estimated coefficients](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle). Therefore, the [variance of a linear combination](https://morrison-lab.github.io/pds/covariance-matrix.html#thm-var-lincom) result gives:
 >
@@ -2415,9 +2364,9 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 > &= {{\color{red}{{\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top} \Sigma \mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}
 > && \text{(notation } \Sigma= {\operatorname{Cov}\mathopen{}\left(\hat{\beta}\right)\mathclose{}}\text{)}
 > \end{aligned}
-> \tag{2.25}$$
+> \tag{2.29}$$
 >
-> Expanding [Equation 2.25](#eq-var-diff-logodds) out of matrix-vector notation, we have:
+> Expanding [Equation 2.29](#eq-var-diff-logodds) out of matrix-vector notation, we have:
 >
 > $$\begin{aligned}
 > {{\color{red}{{\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top} \Sigma \mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}
@@ -2427,15 +2376,15 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 > &= {{\color{red}{\sum_{j=1}^{p}\sum_{k=1}^{p} {\mathopen{}\left(x_j - x^*_j\right)\mathclose{}} {\operatorname{Cov}\mathopen{}\left(\hat{\beta}_j,\hat{\beta}_k\right)\mathclose{}} {\mathopen{}\left(x_k - x^*_k\right)\mathclose{}}}}}
 > \\ &\quad \text{(entries of } \Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\text{ and } \Sigma\text{)}
 > \end{aligned}
-> \tag{2.26}$$
+> \tag{2.30}$$
 >
-> We do not know $\Sigma$. By the invariance property of [maximum likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), we replace it in [Equation 2.25](#eq-var-diff-logodds) with its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\Sigma}$:
+> We do not know $\Sigma$. By the invariance property of [maximum likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), we replace it in [Equation 2.29](#eq-var-diff-logodds) with its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\Sigma}$:
 >
 > $${{\color{orange}{{\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}}}}
 > = {{\color{orange}{{\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top} \hat{\Sigma} \mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}
-> \tag{2.27}$$
+> \tag{2.31}$$
 >
-> Then [Equation 2.24](#eq-se-sqrt-var) gives the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error):
+> Then [Equation 2.28](#eq-se-sqrt-var) gives the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error):
 >
 > $$\begin{aligned}
 > {{\color{teal}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}}}}
@@ -2445,23 +2394,23 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 > &= {{\color{teal}{\sqrt{{\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top} \hat{\Sigma} \mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}}
 > && \text{(substitute the estimated variance)}
 > \end{aligned}
-> \tag{2.28}$$
+> \tag{2.32}$$
 
 > **NOTE:**
 >
-> **Theorem 2.7 (The variance of an estimated difference in log-odds is a quadratic form)** In a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), let $\Sigma$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) ${\operatorname{Cov}\mathopen{}\left(\hat{\beta}\right)\mathclose{}}$ of the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\beta}$. Let $\widehat{\Delta\eta}= \Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\beta}$ be the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) between the [covariate patterns](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$, where $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$. The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $\widehat{\Delta\eta}$ is a [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) in $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
+> **Theorem 2.8 (The variance of an estimated difference in log-odds is a quadratic form)** In a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), let $\Sigma$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) ${\operatorname{Cov}\mathopen{}\left(\hat{\beta}\right)\mathclose{}}$ of the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\beta}$. Let $\widehat{\Delta\eta}= \Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\beta}$ be the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) between the [covariate patterns](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$, where $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$. The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $\widehat{\Delta\eta}$ is a [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) in $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
 >
-> $${\operatorname{Var}\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}} = {\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top} \Sigma \mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{} \tag{2.29}$$
+> $${\operatorname{Var}\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}} = {\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top} \Sigma \mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{} \tag{2.33}$$
 
 > **NOTE:**
 >
-> *Proof*. [Equation 2.25](#eq-var-diff-logodds) in the solution to [Exercise 2.6](#exr-se-diff-logodds) proves this result.
+> *Proof*. [Equation 2.29](#eq-var-diff-logodds) in the solution to [Exercise 2.6](#exr-se-diff-logodds) proves this result.
 
 > **NOTE:**
 >
-> **Example 2.7 (Variance of an estimated difference in beetle log-odds)**
+> **Example 2.8 (Variance of an estimated difference in beetle log-odds)**
 >
-> For the `beetles` [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) (`beetles_glm_ungrouped`), compare a dose of 1.8 with a dose of 1.7: $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1.8)}^{\top}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}= {(1, 1.7)}^{\top}$, so $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(0, 0.1)}^{\top}$. This code applies [Theorem 2.7](#thm-var-diff-logodds), using the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) $\hat{\Sigma}$ in place of $\Sigma$:
+> For the `beetles` [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) (`beetles_glm_ungrouped`), compare a dose of 1.8 with a dose of 1.7: $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1.8)}^{\top}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}= {(1, 1.7)}^{\top}$, so $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(0, 0.1)}^{\top}$. This code applies [Theorem 2.8](#thm-var-diff-logodds), using the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) $\hat{\Sigma}$ in place of $\Sigma$:
 >
 > Show R code
 >
@@ -2479,23 +2428,23 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 
 > **NOTE:**
 >
-> **Theorem 2.8 (The estimated standard error of a difference in log-odds is the square root of a quadratic form)** In a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), let $\hat{\Sigma}$ be the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) of the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\beta}$. Let $\widehat{\Delta\eta}= \Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\beta}$ be the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) between the [covariate patterns](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$, where $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$. The [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}$ is the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of a [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) in $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
+> **Theorem 2.9 (The estimated standard error of a difference in log-odds is the square root of a quadratic form)** In a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), let $\hat{\Sigma}$ be the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) of the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\beta}$. Let $\widehat{\Delta\eta}= \Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\beta}$ be the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) between the [covariate patterns](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$, where $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$. The [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}$ is the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of a [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) in $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
 >
 > $${{\color{teal}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}}}} =
 > {{\color{teal}{\sqrt{{\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top} \hat{\Sigma} \mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}}
-> \tag{2.30}$$
+> \tag{2.34}$$
 
 > **NOTE:**
 >
 > *Proof*. This proof is the solution to [Exercise 2.6](#exr-se-diff-logodds), worked in [Solution 2.6](#sol-se-diff-logodds).
 
-Compare [Theorem 2.8](#thm-est-se-diff-logodds) with [confidence intervals](../chapters/linear-models-inference.llms.md#sec-se-fitted).
+Compare [Theorem 2.9](#thm-est-se-diff-logodds) with [confidence intervals](../chapters/linear-models-inference.llms.md#sec-se-fitted).
 
 > **NOTE:**
 >
-> **Example 2.8 (Standard error of an estimated difference in beetle log-odds)**
+> **Example 2.9 (Standard error of an estimated difference in beetle log-odds)**
 >
-> For the `beetles` [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) (`beetles_glm_ungrouped`), compare a dose of 1.8 with a dose of 1.7: $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1.8)}^{\top}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}= {(1, 1.7)}^{\top}$, so $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(0, 0.1)}^{\top}$. This code applies [Theorem 2.8](#thm-est-se-diff-logodds):
+> For the `beetles` [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) (`beetles_glm_ungrouped`), compare a dose of 1.8 with a dose of 1.7: $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1.8)}^{\top}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}= {(1, 1.7)}^{\top}$, so $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(0, 0.1)}^{\top}$. This code applies [Theorem 2.9](#thm-est-se-diff-logodds):
 >
 > Show R code
 >
@@ -2513,13 +2462,13 @@ Compare [Theorem 2.8](#thm-est-se-diff-logodds) with [confidence intervals](../
 >
 > The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) is
 >
-> $$\widehat{\Delta\eta}= \Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\beta} \approx 3.427 \tag{2.31}$$
+> $$\widehat{\Delta\eta}= \Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\beta} \approx 3.427 \tag{2.35}$$
 >
 > and its [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) is
 >
-> $${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}} = \sqrt{{\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top} \hat{\Sigma} \mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \approx 0.291 \tag{2.32}$$
+> $${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}} = \sqrt{{\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top} \hat{\Sigma} \mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \approx 0.291 \tag{2.36}$$
 >
-> Because $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ has a zero in the [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) position, this [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) is also 0.1 times the estimated standard error of the dose [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). [Example 2.5](#exm-ci-OR) and [Example 2.6](#exm-ci-log-OR) use the same two numbers to compute 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) and its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
+> Because $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ has a zero in the [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) position, this [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) is also 0.1 times the estimated standard error of the dose [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). [Example 2.6](#exm-ci-OR) and [Example 2.7](#exm-ci-log-OR) use the same two numbers to compute 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) and its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
 
 # Summary of definitions and results
 
@@ -2533,7 +2482,7 @@ Throughout this summary:
 
 [Log-likelihood component of one observation](#lem-logistic-loglik-component)
 
-$$\ell_i(\pi_i) = y_i \eta_i - {\operatorname{log}\mathopen{}\left\{1 + \omega_i\right\}\mathclose{}} \tag{2.33}$$
+$$\ell_i(\pi_i) = y_i \eta_i - {\operatorname{log}\mathopen{}\left\{1 + \omega_i\right\}\mathclose{}} \tag{2.37}$$
 
 [Score function as a sum over observations](#lem-score-logistic), and [the score component of one observation](#thm-logistic-score-comp)
 
@@ -2542,7 +2491,7 @@ $$\begin{aligned}
 \\
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell_i'}}\vphantom{\ell_i'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \varepsilon_i
 \end{aligned}
-\tag{2.34}$$
+\tag{2.38}$$
 
 **[Score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score)** ([thm](#thm-logistic-score-fn))
 
@@ -2552,7 +2501,7 @@ $$\begin{aligned}
 \\
 &= \underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}}_{n\times 1}
 \end{aligned}
-\tag{2.35}$$
+\tag{2.39}$$
 
 ## Maximum likelihood estimation
 
@@ -2562,7 +2511,7 @@ The [MLE](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\mat
 
 $$\sum_{i=1}^n\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{(p+1) \times 1} \underbrace{{\mathopen{}\left(y_i - {\operatorname{expit}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right\}\mathclose{}}\right)\mathclose{}}}_{1 \times 1}
 = \mathbf{0}_{(p+1) \times 1}
-\tag{2.36}$$
+\tag{2.40}$$
 
 This estimating equation has no closed-form solution in general, so software computes $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ by numerical iteration.
 
@@ -2577,7 +2526,7 @@ $$\begin{aligned}
 \\
 &= {\operatorname{diag}\mathopen{}\left(\pi_i \cdot \mathopen{}\left(1 - \pi_i\right)\mathclose{}\right)\mathclose{}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 \end{aligned}
-\tag{2.37}$$
+\tag{2.41}$$
 
 **[Concavity](#thm-logistic-loglik-concave)**: the Hessian is negative semi-definite for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ (negative definite when $\mathbf{X}$ has full column rank), so the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex) and every solution of the score equation is a [global maximum](#cor-logistic-score-global-max). When $\mathbf{X}$ has full column rank, there is [at most one](#cor-logistic-mle-unique) solution.
 
@@ -2586,19 +2535,19 @@ $$\begin{aligned}
 $$\underbrace{{\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}^*}_{(p+1) \times 1}
 \leftarrow \underbrace{{\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}^*}_{(p+1) \times 1}
 - \underbrace{{\mathopen{}\left(\ell''({\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}^*)\right)\mathclose{}}^{-1}}_{(p+1) \times (p+1)} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}({\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}^*)}_{(p+1) \times 1}
-\tag{2.38}$$
+\tag{2.42}$$
 
-**One-sample MLE for odds** ([thm](../chapters/binary-outcome-associations.llms.md#thm-est-odds)) $$\hat{\omega}= \frac{s}{n- s} \tag{2.39}$$
+**One-sample MLE for odds** ([thm](../chapters/binary-outcome-associations.llms.md#thm-est-odds)) $$\hat{\omega}= \frac{s}{n- s} \tag{2.43}$$
 
 ## Wald tests and confidence intervals for coefficients
 
-**Wald test statistic** for $H_0: \beta_k = \beta_{k,0}$ ([CLT for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle)) $$z_k = \frac{\hat{\beta}_k - \beta_{k,0}}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}}} \tag{2.40}$$
+**Wald test statistic** for $H_0: \beta_k = \beta_{k,0}$ ([CLT for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle)) $$z_k = \frac{\hat{\beta}_k - \beta_{k,0}}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}}} \tag{2.44}$$
 
-$$z_k \ \dot{\sim} \ N(0,1) \text{ under } H_0 \tag{2.41}$$
+$$z_k \ \dot{\sim} \ N(0,1) \text{ under } H_0 \tag{2.45}$$
 
-**95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for** $\beta_k$ $$\hat{\beta}_k \pm 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}} \tag{2.42}$$
+**95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for** $\beta_k$ $$\hat{\beta}_k \pm 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}} \tag{2.46}$$
 
-**95% confidence interval for** $\text{e}^{\beta_k}$ ([MLE](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) invariance) $$\text{e}^{\hat{\beta}_k \pm 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}}} \tag{2.43}$$
+**95% confidence interval for** $\text{e}^{\beta_k}$ ([MLE](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) invariance) $$\text{e}^{\hat{\beta}_k \pm 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}}} \tag{2.47}$$
 
 For $k \neq 0$, $e^{\beta_k}$ is an [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR); for $k = 0$, $e^{\beta_0}$ is the baseline [odds](../chapters/binary-outcome-associations.llms.md#def-odds).
 
@@ -2613,7 +2562,7 @@ $$\begin{aligned}
 {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right)\mathclose{}}
 &= \sqrt{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\Sigma} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}
 \end{aligned}
-\tag{2.44}$$
+\tag{2.48}$$
 
 [Estimated standard error of a difference in log-odds](#thm-est-se-diff-logodds)
 
@@ -2624,7 +2573,7 @@ $$\begin{aligned}
 {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}
 &= \sqrt{{\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top} \hat{\Sigma} \mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
 \end{aligned}
-\tag{2.45}$$
+\tag{2.49}$$
 
 **95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for an [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR)** ([eq](#eq-ci-OR-exp); details in [sec](#sec-or-inference))
 
@@ -2637,7 +2586,7 @@ U&= \widehat{\Delta\eta}+ 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolim
 \\
 \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) &\in \mathopen{}\left[{\operatorname{exp}\mathopen{}\left\{L\right\}\mathclose{}}, {\operatorname{exp}\mathopen{}\left\{U\right\}\mathclose{}}\right]\mathclose{}
 \end{aligned}
-\tag{2.46}$$
+\tag{2.50}$$
 
 # References
 
@@ -2656,5 +2605,9 @@ C. I. Bliss, “The calculation of the dosage-mortality curve,” *Annals of App
 \[4\]
 
 S. Boyd and L. Vandenberghe, *Convex optimization*. Cambridge, UK: Cambridge University Press, 2004. Available: <https://web.stanford.edu/~boyd/cvxbook/>
+
+\[5\]
+
+A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. Available: <https://doi.org/10.1201/9781315182780>
 
 Back to top

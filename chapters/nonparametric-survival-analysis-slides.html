@@ -308,8 +308,8 @@
 <div class="quarto-title-authors">
 </div>
 
-</section><section class="slide level2"><!-- ::: {.content-hidden when-format="revealjs"} --></section><section class="slide level2"></section><section><section id="configuring-r" class="title-slide slide level1 unnumbered center"><h1>Configuring R</h1>
-
+</section><section><section id="configuring-r" class="title-slide slide level1 unnumbered center"><h1>Configuring R</h1>
+<!-- ::: {.content-hidden when-format="revealjs"} -->
 </section><section class="slide level2"><p>Functions from these packages will be used throughout this document:</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="fu">library</span>(conflicted) <span class="co"># check for conflicting function definitions</span></span>
@@ -629,7 +629,7 @@ Table&nbsp;3: Summary <a href="https://morrison-lab.github.io/sds/sufficiency.ht
 <li>The estimated hazard in the placebo group is 4.6 times as large as in the 6-MP group (assuming the hazard is constant over time).</li>
 </ul>
 </div>
-</section><section class="slide level2"></section></section><section><section id="sec-km" class="title-slide slide level1 center" data-number="1"><h1>
+</section></section><section><section id="sec-km" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> The Kaplan-Meier Product Limit Estimator</h1>
 
 </section><section class="slide level2"><aside class="notes"><p>Before deriving the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator" class="cross-site-xref">estimator</a>, we prove <a href="#/lem-cond-surv-ratio">a lemma</a> that its <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-derivation" class="cross-site-xref">derivation</a> relies on. The lemma writes the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob" class="cross-site-xref">conditional probability</a> of surviving past one time, given <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival</a> past an earlier one, as a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> values.</p>
@@ -2920,7 +2920,7 @@ Figure&nbsp;10: <a href="#/def-KM-estimator">Kaplan-Meier curve</a> for the 6-MP
 </li>
 </ul>
 <p>The <a href="https://cran.r-project.org/web/views/Survival.html">CRAN Survival Analysis Task View</a> provides the most comprehensive and up-to-date list of available packages.</p>
-</section><section class="slide level2"></section></section><section><section id="the-log-rank-test" class="title-slide slide level1 center" data-number="3"><h1>
+</section></section><section><section id="the-log-rank-test" class="title-slide slide level1 center" data-number="3"><h1>
 <span class="header-section-number">3</span> The log-rank test</h1>
 
 </section><section class="slide level2"><p>(a.k.a. the Mantel-Cox test)</p>
@@ -3844,7 +3844,7 @@ Figure&nbsp;14: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 </figure>
 </div>
 </div>
-</section><section class="slide level2"></section></section><section><section id="sec-nelson-aalen" class="title-slide slide level1 center" data-number="4"><h1>
+</section></section><section><section id="sec-nelson-aalen" class="title-slide slide level1 center" data-number="4"><h1>
 <span class="header-section-number">4</span> Nelson-Aalen Estimates of Cumulative Hazard and Survival</h1>
 
 </section><section class="slide level2"><div class="callout callout-tip callout-titled callout-style-default">
@@ -4822,7 +4822,7 @@ Figure&nbsp;21: Empirical inverse survival function <span class="math inline">\(
 </div>
 <p>Both the KM and Nelson-Aalen estimators give an estimated median time in remission of <strong>23 weeks</strong> for the 6-MP patients.</p>
 </div>
-</section><section class="slide level2"></section></section><section><section id="interval-censoring" class="title-slide slide level1 center" data-number="6"><h1>
+</section></section><section><section id="interval-censoring" class="title-slide slide level1 center" data-number="6"><h1>
 <span class="header-section-number">6</span> Interval Censoring</h1>
 
 </section><section class="slide level2"><p>This section is adapted from <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[12, <span class="nocase">Ch. 6</span>]</a></span>.</p>

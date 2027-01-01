@@ -2905,7 +2905,17 @@
    "kind": "thm",
    "title": "Exponentiating an interval for the log odds ratio gives an interval for the odds ratio",
    "external": false,
-   "position": 20
+   "position": 21
+  },
+  {
+   "id": "rme/fitting-logistic-regression-models#thm-ci-exp-coef",
+   "site": "rme",
+   "page": "fitting-logistic-regression-models",
+   "div": "thm-ci-exp-coef",
+   "kind": "thm",
+   "title": "Exponentiating an interval for a coefficient keeps its coverage",
+   "external": false,
+   "position": 16
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-ci-log-OR",
@@ -2915,7 +2925,7 @@
    "kind": "thm",
    "title": "An approximate interval for the log odds ratio is the estimate plus or minus 1.96 standard errors",
    "external": false,
-   "position": 21
+   "position": 22
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-ci-logodds",
@@ -2925,7 +2935,7 @@
    "kind": "thm",
    "title": "An approximate interval for the log-odds is the estimate plus or minus 1.96 standard errors",
    "external": false,
-   "position": 17
+   "position": 18
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-ci-prob",
@@ -2935,7 +2945,7 @@
    "kind": "thm",
    "title": "Applying expit to an interval for the log-odds gives an interval for the probability",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-d_odds_d_beta",
@@ -2965,7 +2975,7 @@
    "kind": "thm",
    "title": "The estimated standard error of a difference in log-odds is the square root of a quadratic form",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-est-se-logodds",
@@ -2975,7 +2985,7 @@
    "kind": "thm",
    "title": "The estimated standard error of log-odds is the square root of a quadratic form",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-logistic-hess",
@@ -3045,7 +3055,7 @@
    "kind": "thm",
    "title": "The variance of an estimated difference in log-odds is a quadratic form",
    "external": false,
-   "position": 22
+   "position": 23
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-var-logodds",
@@ -3055,7 +3065,7 @@
    "kind": "thm",
    "title": "The variance of the estimated log-odds is a quadratic form in the covariate pattern",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "rme/fitting-proportional-hazards-models#cor-breslow-nelson-aalen",
@@ -11868,6 +11878,10 @@
   [
    "rme/fitting-logistic-regression-models#thm-ci-OR",
    "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-ci-exp-coef",
+   "rme/Intro-to-GLMs#def-linear-predictor"
   ],
   [
    "rme/fitting-logistic-regression-models#thm-ci-log-OR",

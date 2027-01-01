@@ -308,8 +308,8 @@
 <div class="quarto-title-authors">
 </div>
 
-</section><section class="slide level2"><!-- ::: {.content-hidden when-format="revealjs"} --></section><section class="slide level2"></section><section><section id="configuring-r" class="title-slide slide level1 unnumbered center"><h1>Configuring R</h1>
-
+</section><section><section id="configuring-r" class="title-slide slide level1 unnumbered center"><h1>Configuring R</h1>
+<!-- ::: {.content-hidden when-format="revealjs"} -->
 </section><section class="slide level2"><p>Functions from these packages will be used throughout this document:</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="fu">library</span>(conflicted) <span class="co"># check for conflicting function definitions</span></span>
@@ -1504,7 +1504,7 @@ Figure&nbsp;11: <a href="#/def-surv-fn">Survival function</a> and <a href="https
 </figure>
 </div>
 </div>
-</section><section class="slide level2"></section><section id="the-hazard-function" class="slide level2 scrollable" data-number="4.5"><h2>
+</section><section id="the-hazard-function" class="slide level2 scrollable" data-number="4.5"><h2>
 <span class="header-section-number">4.5</span> The Hazard Function</h2>
 <p>For a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous</a> time <span class="math inline">\(T\)</span>, <span class="math inline">\({\mathbb{p}\mathopen{}\left(T = t\right)\mathclose{}}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denotes</a> the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> of <span class="math inline">\(T\)</span> at <span class="math inline">\(t\)</span>. It is not the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\({\Pr\mathopen{}\left(T = t\right)\mathclose{}}\)</span>, which is 0.</p>
 <p>Another important quantity is the <strong>hazard function</strong>:</p>
@@ -1729,7 +1729,7 @@ Figure&nbsp;13: <a href="#/def-hazard">Hazard rates</a> of three individuals (so
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside></section><section class="slide level2"><div id="lem-joint-prob-same-var" class="theorem lemma">
+      }</style></aside><div id="lem-joint-prob-same-var" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 1 (Adding <span class="math inline">\(T \ge t\)</span> to <span class="math inline">\(T = t\)</span> does not change the density)</strong></span> Let <span class="math inline">\(T\)</span> be a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous</a> <a href="#/def-time-to-event">event time</a>. Its <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> at <span class="math inline">\(t\)</span>, <span class="math inline">\({\mathbb{p}\mathopen{}\left(T = t\right)\mathclose{}}\)</span>, does not change when we add the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> that <span class="math inline">\(T\)</span> is at least <span class="math inline">\(t\)</span>:</p>
 <p><span id="eq-joint-prob-same-var"><span class="math display">\[
 {\mathbb{p}\mathopen{}\left(T = t,\ T \ge t\right)\mathclose{}} = {\mathbb{p}\mathopen{}\left(T = t\right)\mathclose{}}
