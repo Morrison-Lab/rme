@@ -1,9 +1,11 @@
 ::: notes
 Now, let's define ***how*** the hazard function depends on covariates.
-We typically use a log link to model the relationship between
+We use a [log link](#def-link-function) to model the relationship between
 the hazard function, $\condhaz{t}{\vx}$, and
 the [linear component](#def-linear-predictor), $\condloghaz{t}{\vx}$,
-as in Poisson models ([models for count outcomes](count-regression.qmd));
-specifically:
+as in [Poisson models](#def-poisson-reg) for [count](@sds:def-count) [outcomes](#def-outcome).
+The [inverse link function](#def-inverse-link) is the [exponential function](@mds:def-exponential-function),
+so the model never gives a negative [hazard](#def-hazard) [@kleinbaum2012survival, p. 111].
+We start with the [logarithm](@mds:def-natural-log) of the hazard:
 
 :::

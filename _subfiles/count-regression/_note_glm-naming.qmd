@@ -1,15 +1,19 @@
 ::: callout-note
 
-[Logistic regression](#def-logistic-regression) is named after the (inverse) [link function](Intro-to-GLMs.qmd#sec-why-link).
-Poisson regression is named after the outcome distribution.
-This naming convention reflects the strongest
-(and often most questionable) assumption in each model.
-In binary data regression, 
-the outcome distribution essentially *must* be [Bernoulli](@pds:def-bernoulli) (or [binomial](@pds:def-binomial)),
-but the link function could be [logit](#def-logit-fn), log, identity, probit,
-or something more unusual.
-In count data regression,
-the outcome distribution could have many different shapes,
-but the link function will probably end up being log,
-so that covariates have multiplicative effects on the rate.
+[Logistic regression](#def-logistic-regression) is named after the (inverse) [link function](#def-link-function).
+[Poisson regression](#def-poisson-reg) is named after the [outcome distribution](#def-outcome-distribution).
+Each name identifies a part of the model that the analyst has to choose.
+
+- **Binary outcomes:** <!-- check-term-links: allow: the next line links "binary outcome" -->
+  for a [binary outcome](@sds:def-binary-var),
+  the outcome distribution must be [Bernoulli](@pds:def-bernoulli) (or [binomial](@pds:def-binomial)).
+  The link function can be the [logit function](#def-logit-fn), the [log](@mds:def-natural-log) function, the [identity function](https://en.wikipedia.org/wiki/Identity_function),
+  the probit function, or something more unusual.
+- **Counts:** <!-- check-term-links: allow: the next line links "count" -->
+  for a [count](@sds:def-count),
+  the outcome distribution can be [Poisson](@pds:def-poisson), [negative binomial](@pds:def-nb),
+  or something else.
+  The link function is usually the log for [Poisson models](#def-poisson-reg) [@dunn2018generalized, p. 411],
+  and almost always the log for [negative binomial models](#def-nb-reg) [@dunn2018generalized, p. 401].
+  With the [log link](#def-link-function), [covariates](#def-predictors) have multiplicative effects on the [rate](@pds:def-event-rate).
 :::
