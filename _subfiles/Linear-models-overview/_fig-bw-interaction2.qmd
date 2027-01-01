@@ -3,7 +3,13 @@
 ```{r}
 #| label: bw-interaction2-plot
 #| code-fold: true
-#| fig-alt: "Scatter plot of birthweight against gestational age, with one rising line for each sex. The line for boys lies above the line for girls, and the gap between them narrows as age increases."
+#| fig-alt: >-
+#|   Scatter plot of birthweight against gestational age,
+#|   with one rising line and a shaded band for each sex.
+#|   The line for boys lies above the line for girls,
+#|   and the gap between them narrows as age increases.
+#|   Each band is narrowest near the middle of the ages
+#|   and widest at the youngest and oldest ages, and the two bands overlap.
 bw <-
   bw |>
   mutate(
@@ -15,9 +21,28 @@ plot1_interact <-
   plot1 %+% bw +
   geom_line(aes(y = predlm2))
 
-print(plot1_interact)
+bw_bands <- bw_lm2 |>
+  predict(
+    newdata = bw,
+    interval = "confidence"
+  ) |>
+  tibble::as_tibble() |>
+  dplyr::bind_cols(bw)
+bw_band_aes <- aes(
+  ymin = lwr,
+  ymax = upr,
+  fill = sex
+)
+plot1_interact +
+  geom_ribbon(
+    mapping = bw_band_aes,
+    data = bw_bands,
+    alpha = 0.2,
+    colour = NA
+  )
 ```
 
-Birthweights and [fitted lines](@sds:def-fitted-model) by sex, from the [interaction](#def-interaction) model
+Birthweights and [fitted lines](@sds:def-fitted-model) by sex, from the [interaction](#def-interaction) model,
+with pointwise 95% [confidence bands](@sds:def-confidence-interval)
 
 :::
