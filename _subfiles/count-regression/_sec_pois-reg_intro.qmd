@@ -7,7 +7,7 @@ $$
 \vPredvar = \tp{(\Predvar_1, \dots, \Predvar_p)} \in \reals^p
 $$ {#eq-count-covariate-vector}
 
-Count models typically use the [log link](#def-link-function).
+Count models often use the [log link](#def-link-function).
 Their [inverse link function](#def-inverse-link) is the [exponential function](@mds:def-exponential-function),
 so every value of the [linear predictor](#def-linear-predictor) gives a positive mean
 [@dunn2018generalized, p. 229].

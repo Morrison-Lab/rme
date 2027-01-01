@@ -13,7 +13,7 @@ Each name identifies a part of the model that the analyst has to choose.
   for a [count](@sds:def-count),
   the outcome distribution can be [Poisson](@pds:def-poisson), [negative binomial](@pds:def-nb),
   or something else.
-  The link function is usually the log for [Poisson models](#def-poisson-reg) [@dunn2018generalized, p. 411],
+  The link function is often the log for [Poisson models](#def-poisson-reg) [@dunn2018generalized, p. 411],
   and almost always the log for [negative binomial models](#def-nb-reg) [@dunn2018generalized, p. 401].
   With the [log link](#def-link-function), [covariates](#def-predictors) have multiplicative effects on the [rate](@pds:def-event-rate).
 :::
