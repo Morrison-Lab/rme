@@ -16,7 +16,7 @@ Count models beyond Poisson regression
 
 Published
 
-Last modified: 2027-01-01: 3:51:11 (UTC)
+Last modified: 2027-01-01: 4:16:27 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -148,7 +148,10 @@ c.f. Dobson and Barnett [\[1\]](#ref-dobson4e) §3.2.1, 7.7, 9.8; Vittinghoff et
 
 > **NOTE:**
 >
-> [Logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) is named after the (inverse) [link function](../chapters/Intro-to-GLMs.llms.md#sec-why-link). Poisson regression is named after the outcome distribution. This naming convention reflects the strongest (and often most questionable) assumption in each model. In binary data regression, the outcome distribution essentially *must* be [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) (or [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial)), but the link function could be [logit](../chapters/binary-outcome-associations.llms.md#def-logit-fn), log, identity, probit, or something more unusual. In count data regression, the outcome distribution could have many different shapes, but the link function will probably end up being log, so that covariates have multiplicative effects on the rate.
+> [Logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) is named after the (inverse) [link function](../chapters/Intro-to-GLMs.llms.md#def-link-function). [Poisson regression](../chapters/count-regression.llms.md#def-poisson-reg) is named after the [outcome distribution](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution). Each name identifies a part of the model that the analyst has to choose.
+>
+> - **Binary outcomes:** for a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var), the outcome distribution must be [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) (or [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial)). The link function can be the [logit function](../chapters/binary-outcome-associations.llms.md#def-logit-fn), the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) function, the [identity function](https://en.wikipedia.org/wiki/Identity_function), the probit function, or something more unusual.
+> - **Counts:** for a [count](https://morrison-lab.github.io/sds/data.html#def-count), the outcome distribution can be [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson), [negative binomial](https://morrison-lab.github.io/pds/mixture-distributions.html#def-nb), or something else. The link function is often the log for [Poisson models](../chapters/count-regression.llms.md#def-poisson-reg) [\[3, p. 411\]](#ref-dunn2018generalized), and almost always the log for [negative binomial models](#def-nb-reg) [\[3, p. 401\]](#ref-dunn2018generalized). With the [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function), [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) have multiplicative effects on the [rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate).
 
 ## 1.1 Negative binomial models
 

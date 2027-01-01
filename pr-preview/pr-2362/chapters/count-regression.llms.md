@@ -16,7 +16,7 @@ Poisson regression and variations
 
 Published
 
-Last modified: 2027-01-01: 3:51:11 (UTC)
+Last modified: 2027-01-01: 4:16:27 (UTC)
 
 # Acknowledgements
 
@@ -133,13 +133,13 @@ These [regression models](../chapters/Intro-to-GLMs.llms.md#def-regression-model
 $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, \dots, X_p)}^{\top} \in \mathbb{R}^p
 \tag{1.1}$$
 
-Count models typically use the [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function). Their [inverse link function](../chapters/Intro-to-GLMs.llms.md#def-inverse-link) is the [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function).
+Count models often use the [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function). Their [inverse link function](../chapters/Intro-to-GLMs.llms.md#def-inverse-link) is the [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function), so every value of the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) gives a positive mean [\[6, p. 229\]](#ref-dunn2018generalized).
 
 > **NOTE:**
 >
 > **Definition 1.1 (Poisson regression model)**
 >
-> Let $Y$ be a [count](https://morrison-lab.github.io/sds/data.html#def-count) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ a covariate vector, and $T$ the [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) (such as [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) or observation time) over which the [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) in $Y$ are counted. A **[Poisson regression model](https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression)** assumes that, given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $T = t$, $Y$ has a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) whose mean is the [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) ${\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ multiplied by the exposure magnitude $t$, where the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the event rate is a [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [\[6\]](#ref-wikipedia_poisson_regression), [\[7\]](#ref-wiktionary_model):
+> Let $Y$ be a [count](https://morrison-lab.github.io/sds/data.html#def-count) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ a covariate vector, and $T$ the [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) (such as [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) or observation time) over which the [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) in $Y$ are counted. A **[Poisson regression model](https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression)** assumes that, given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $T = t$, $Y$ has a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) whose mean is the [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) ${\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ multiplied by the exposure magnitude $t$, where the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the event rate is a [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [\[7\]](#ref-wikipedia_poisson_regression), [\[8\]](#ref-wiktionary_model):
 >
 > $${\operatorname{log}\mathopen{}\left\{{\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} = \beta_0 + \beta_1 x_1 + \dots + \beta_p x_p
 > \tag{1.2}$$
@@ -462,7 +462,7 @@ needles <-
 
 This example, from Vittinghoff et al. [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e), models *risky drug-use behavior* — needle sharing — among injection drug users (IDUs), a behavior of public-health interest because shared syringes can transmit blood-borne infections. We examine how needle-sharing frequency relates to participants’ age, sex, ethnicity, housing status (homelessness), drug-use patterns, HIV serostatus, sexual-abuse history, and hopelessness score; injection frequency reflects how often each participant has the opportunity to share a syringe.
 
-These data are a sample of injection drug users distributed with Vittinghoff et al. [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e) via the [UCSF companion website](https://regression.ucsf.edu/second-edition/data-examples-and-problems); the original study is not documented in the textbook or the companion materials. One possible (though unconfirmed) source is Tsui et al. [\[8\]](#ref-tsui2009hcv), a study of injection-drug-using participants in San Francisco co-authored by one of the textbook’s authors (E. Vittinghoff). There are $n = 128$ participants and 17 variables. Our outcome is `shared_syr`, the number of times a participant shared a syringe in the past 30 days.
+These data are a sample of injection drug users distributed with Vittinghoff et al. [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e) via the [UCSF companion website](https://regression.ucsf.edu/second-edition/data-examples-and-problems); the original study is not documented in the textbook or the companion materials. One possible (though unconfirmed) source is Tsui et al. [\[9\]](#ref-tsui2009hcv), a study of injection-drug-using participants in San Francisco co-authored by one of the textbook’s authors (E. Vittinghoff). There are $n = 128$ participants and 17 variables. Our outcome is `shared_syr`, the number of times a participant shared a syringe in the past 30 days.
 
 > **NOTE:**
 >
@@ -1324,7 +1324,7 @@ The other [estimated ratios](https://morrison-lab.github.io/sds/estimation.html#
 >
 > **Example 4.2 (Fitted totals for automobile insurance claims)**
 >
-> The `Insurance` data distributed with the `MASS` R package [\[9\]](#ref-venables2002modern) count the automobile insurance claims (`Claims`) among the policyholders (`Holders`) in each combination of `District` (4 levels), car `Group`, and driver `Age` (4 levels). We fit a Poisson regression model for the claim rate per policyholder, with district and age as categorical covariates and ${\operatorname{log}\mathopen{}\left\{\text{Holders}\right\}\mathclose{}}$ as the offset:
+> The `Insurance` data distributed with the `MASS` R package [\[10\]](#ref-venables2002modern) count the automobile insurance claims (`Claims`) among the policyholders (`Holders`) in each combination of `District` (4 levels), car `Group`, and driver `Age` (4 levels). We fit a Poisson regression model for the claim rate per policyholder, with district and age as categorical covariates and ${\operatorname{log}\mathopen{}\left\{\text{Holders}\right\}\mathclose{}}$ as the offset:
 >
 > Show R code
 >
@@ -2132,7 +2132,7 @@ $$\begin{aligned}
 >
 > **Definition 5.1 (Exact test for two rates)**
 >
-> Let $d_0$ and $d_1$ be the [observed values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of the [counts](https://morrison-lab.github.io/sds/data.html#def-count) $D_0$ and $D_1$ in [Theorem 5.2](#thm-pois-conditional-binomial), and let $m$ be their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $d_0 + d_1$. Let $q(d)$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of $d$ successes in a [binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-binomial) with $m$ trials and success probability $T_1 / (T_0 + T_1)$. The **exact test for two rates** is the [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) of the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) $\text{ϙ}_{{\lambda}}= 1$ with this [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) $p$, the sum of the probabilities of all counts that are no more probable than $d_1$ [\[10\]](#ref-wikipedia_binomial_test):
+> Let $d_0$ and $d_1$ be the [observed values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of the [counts](https://morrison-lab.github.io/sds/data.html#def-count) $D_0$ and $D_1$ in [Theorem 5.2](#thm-pois-conditional-binomial), and let $m$ be their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $d_0 + d_1$. Let $q(d)$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of $d$ successes in a [binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-binomial) with $m$ trials and success probability $T_1 / (T_0 + T_1)$. The **exact test for two rates** is the [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) of the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) $\text{ϙ}_{{\lambda}}= 1$ with this [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) $p$, the sum of the probabilities of all counts that are no more probable than $d_1$ [\[11\]](#ref-wikipedia_binomial_test):
 >
 > $$p \stackrel{\text{def}}{=}\sum_{d \in \mathopen{}\left\{0, \ldots, m\right\}\mathclose{} \,:\, q(d) \le q(d_1)} q(d)
 > \tag{5.10}$$
@@ -2276,7 +2276,7 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 > $$r_i \stackrel{\text{def}}{=}\frac{y_i - \hat{\mu}_i}{\sqrt{\hat{\mu}_i}}
 > \tag{6.2}$$
 >
-> where $\hat{\mu}_i$ is the [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) of observation $i$, which this page also calls $\hat{y}_i$ [\[11, Sec. 8.3.2\]](#ref-dunn2018generalized).
+> where $\hat{\mu}_i$ is the [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) of observation $i$, which this page also calls $\hat{y}_i$ [\[6, Sec. 8.3.2\]](#ref-dunn2018generalized).
 
 > **NOTE:**
 >
@@ -2721,7 +2721,7 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 > needles_small <- sum(fitted(glm1) < 1)
 > ```
 >
-> The [chi-squared distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) of the two [statistics](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) in [Table 6.1](#tbl-doctors-gof) is an approximation, so their [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) are approximate too. The approximation is likely to be poor if [fitted](../chapters/Linear-models-overview.llms.md#def-fitted-value) [counts](https://morrison-lab.github.io/sds/data.html#def-count) are less than 1 [\[1, Sec. 7.5\]](#ref-dobson4e). In the British doctors [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), the smallest fitted count is 6.8 deaths in the model with one [rate ratio](#def-rate-ratio-patterns), and 3.4 in the other. Both are well over 1. A stricter guideline asks for observed counts of at least 3 in every group [\[11, Sec. 7.5\]](#ref-dunn2018generalized), and one group has only 2 deaths, so we read these p-values as rough ones. In the needle-sharing model, 46 of the 109 participants have a fitted count under 1, because each [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) there is one person and not a group. So we do not read a p-value from the [deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) of that model. Its [Pearson residuals](../chapters/Intro-to-GLMs.llms.md#def-pearson-residual-glm) in [Example 6.4](#exm-needle-sharing-dx) still show that it fits badly.
+> The [chi-squared distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) of the two [statistics](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) in [Table 6.1](#tbl-doctors-gof) is an approximation, so their [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) are approximate too. The approximation is likely to be poor if [fitted](../chapters/Linear-models-overview.llms.md#def-fitted-value) [counts](https://morrison-lab.github.io/sds/data.html#def-count) are less than 1 [\[1, Sec. 7.5\]](#ref-dobson4e). In the British doctors [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), the smallest fitted count is 6.8 deaths in the model with one [rate ratio](#def-rate-ratio-patterns), and 3.4 in the other. Both are well over 1. A stricter guideline asks for observed counts of at least 3 in every group [\[6, Sec. 7.5\]](#ref-dunn2018generalized), and one group has only 2 deaths, so we read these p-values as rough ones. In the needle-sharing model, 46 of the 109 participants have a fitted count under 1, because each [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) there is one person and not a group. So we do not read a p-value from the [deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) of that model. Its [Pearson residuals](../chapters/Intro-to-GLMs.llms.md#def-pearson-residual-glm) in [Example 6.4](#exm-needle-sharing-dx) still show that it fits badly.
 
 # 7 More on count regression
 
@@ -2731,7 +2731,7 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 
 > **NOTE:**
 >
-> **Exercise 7.1 (Interpreting Poisson regression coefficients)** (adapted from Dunn and Smyth [\[11\]](#ref-dunn2018generalized), Chapter 5, and Dobson and Barnett [\[1\]](#ref-dobson4e), Chapter 9)
+> **Exercise 7.1 (Interpreting Poisson regression coefficients)** (adapted from Dunn and Smyth [\[6\]](#ref-dunn2018generalized), Chapter 5, and Dobson and Barnett [\[1\]](#ref-dobson4e), Chapter 9)
 >
 > Consider a [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) log-linear model for the expected number of events $\mu_i$:
 >
@@ -2860,7 +2860,7 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 
 > **NOTE:**
 >
-> **Exercise 7.5 (Score equations for a Poisson GLM)** (adapted from Dobson and Barnett [\[1\]](#ref-dobson4e), Chapter 4, and Dunn and Smyth [\[11\]](#ref-dunn2018generalized), Chapter 4)
+> **Exercise 7.5 (Score equations for a Poisson GLM)** (adapted from Dobson and Barnett [\[1\]](#ref-dobson4e), Chapter 4, and Dunn and Smyth [\[6\]](#ref-dunn2018generalized), Chapter 4)
 >
 > Consider the Poisson log-linear model ${\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} = \beta_0 + \beta_1 x_i$, with $Y_i \mid x_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i)$.
 >
@@ -2989,27 +2989,27 @@ R. McElreath, “Statistical rethinking 2026.” Lecture videos, YouTube, 2026. 
 
 \[6\]
 
-Wikipedia contributors, “Poisson regression — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Poisson_regression>
+P. K. Dunn and G. K. Smyth, *Generalized linear models with examples in R*, vol. 53. Springer, 2018. Available: <https://link.springer.com/book/10.1007/978-1-4419-0118-7>
 
 \[7\]
 
-Wiktionary contributors, “Model — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/model>
+Wikipedia contributors, “Poisson regression — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Poisson_regression>
 
 \[8\]
 
-J. I. Tsui, E. Vittinghoff, J. A. Hahn, J. L. Evans, P. J. Davidson, and K. Page, “Risk behaviors after hepatitis C virus seroconversion in young injection drug users in San Francisco,” *Drug and Alcohol Dependence*, vol. 105, no. 1–2, pp. 160–163, 2009, doi: [10.1016/j.drugalcdep.2009.05.022](https://doi.org/10.1016/j.drugalcdep.2009.05.022).
+Wiktionary contributors, “Model — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/model>
 
 \[9\]
 
-W. N. Venables and B. D. Ripley, *Modern applied statistics with S*, 4th ed. New York: Springer, 2002. doi: [10.1007/978-0-387-21706-2](https://doi.org/10.1007/978-0-387-21706-2).
+J. I. Tsui, E. Vittinghoff, J. A. Hahn, J. L. Evans, P. J. Davidson, and K. Page, “Risk behaviors after hepatitis C virus seroconversion in young injection drug users in San Francisco,” *Drug and Alcohol Dependence*, vol. 105, no. 1–2, pp. 160–163, 2009, doi: [10.1016/j.drugalcdep.2009.05.022](https://doi.org/10.1016/j.drugalcdep.2009.05.022).
 
 \[10\]
 
-Wikipedia contributors, “Binomial test — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Binomial_test>
+W. N. Venables and B. D. Ripley, *Modern applied statistics with S*, 4th ed. New York: Springer, 2002. doi: [10.1007/978-0-387-21706-2](https://doi.org/10.1007/978-0-387-21706-2).
 
 \[11\]
 
-P. K. Dunn and G. K. Smyth, *Generalized linear models with examples in R*, vol. 53. Springer, 2018. Available: <https://link.springer.com/book/10.1007/978-1-4419-0118-7>
+Wikipedia contributors, “Binomial test — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Binomial_test>
 
 \[12\]
 

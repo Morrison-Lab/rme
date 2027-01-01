@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 3:51:11 (UTC)
+Last modified: 2027-01-01: 4:16:27 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -547,7 +547,19 @@ Subtracting the mean of a [covariate](https://morrison-lab.github.io/sds/model-v
 > $$w_i = n_i \hat{\pi}_i \mathopen{}\left(1 - \hat{\pi}_i\right)\mathclose{}
 > \tag{3.11}$$
 >
-> The table also gives the [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) in the draws of the model with the centered dose. A draw that has [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) $\beta_0^*$ and [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\beta_1$ at the mean dose has intercept term $\beta_0^* + \beta_1 \mathopen{}\left(c - {\bar{x}}\right)\mathclose{}$ at the center $c$.
+> The table also gives the [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) in the draws of the model with the centered dose. A draw has an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) $\beta_0^*$ and a [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\beta_1$ for the dose centered at its mean ${\bar{x}}$. Its [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) at dose $x$ can also be centered at $c$:
+>
+> $$\begin{aligned}
+> \beta_0^* + \beta_1 \mathopen{}\left(x- {\bar{x}}\right)\mathclose{}
+> &= \beta_0^* + \beta_1 \mathopen{}\left(\mathopen{}\left(c - {\bar{x}}\right)\mathclose{} + \mathopen{}\left(x- c\right)\mathclose{}\right)\mathclose{}
+> \\ &\quad \text{(add } c - c = 0 \text{ inside the parentheses)}
+> \\
+> &= {{\color{teal}{\beta_0^* + \beta_1 \mathopen{}\left(c - {\bar{x}}\right)\mathclose{}}}} + \beta_1 \mathopen{}\left(x- c\right)\mathclose{}
+> \\ &\quad \text{(distribute } \beta_1 \text{)}
+> \end{aligned}
+> \tag{3.12}$$
+>
+> So the draw has the same slope at the center $c$, and its intercept term there is ${{\color{teal}{\beta_0^* + \beta_1 \mathopen{}\left(c - {\bar{x}}\right)\mathclose{}}}}$.
 >
 > > **NOTE:**
 > >

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 3:51:11 (UTC)
+Last modified: 2027-01-01: 4:16:27 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -386,7 +386,7 @@ The baseline hazard is *somewhat* analogous to the intercept term in [linear reg
 >
 > The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a woman survives to age 80 is ${{\mathbb{S}_0}\mathopen{}\left(80\right)\mathclose{}} = 0.6$.
 
-Now, let’s define ***how*** the hazard function depends on covariates. We typically use a log link to model the relationship between the hazard function, ${{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$, and the [linear component](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), ${\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$, as in Poisson models ([models for count outcomes](../chapters/count-regression.llms.md)); specifically:
+Now, let’s define ***how*** the hazard function depends on covariates. We use a [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function) to model the relationship between the hazard function, ${{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$, and the [linear component](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), ${\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$, as in [Poisson models](../chapters/count-regression.llms.md#def-poisson-reg) for [count](https://morrison-lab.github.io/sds/data.html#def-count) [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome). The [inverse link function](../chapters/Intro-to-GLMs.llms.md#def-inverse-link) is the [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function), so the model never gives a negative [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) [\[4, p. 111\]](#ref-kleinbaum2012survival). We start with the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the hazard:
 
 > **NOTE:**
 >
@@ -705,7 +705,7 @@ As the second generalization, we let the base hazard, cumulative hazard, and sur
 
 > **NOTE:**
 >
-> **Definition 2.11 (Cox proportional hazards model)** The **Cox proportional hazards model** for a [time-to-event outcome](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) $T$ is a model where the [difference in log-hazard from baseline](#def-difflog-hazard-from-baseline) is a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) that does not depend on the time $t$ [\[4\]](#ref-cox1972regression), [\[5\]](#ref-wikipedia_proportional_hazards):
+> **Definition 2.11 (Cox proportional hazards model)** The **Cox proportional hazards model** for a [time-to-event outcome](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) $T$ is a model where the [difference in log-hazard from baseline](#def-difflog-hazard-from-baseline) is a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) that does not depend on the time $t$ [\[5\]](#ref-cox1972regression), [\[6\]](#ref-wikipedia_proportional_hazards):
 >
 > $${\Delta\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 > \tag{2.27}$$
@@ -925,7 +925,7 @@ $${\text{ϙ}_{{\mathbb{h}}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\
 >
 > **Definition 2.12 (Risk score, hazard multiplier, partial hazard)**
 >
-> Suppose that a [proportional hazards model](#def-ph-model) holds, and that its [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. The **risk score** of a subject, also called the **hazard multiplier** or the **partial hazard**, is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ and the subject’s [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ [\[6\]](#ref-therneau2026survival):
+> Suppose that a [proportional hazards model](#def-ph-model) holds, and that its [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. The **risk score** of a subject, also called the **hazard multiplier** or the **partial hazard**, is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ and the subject’s [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ [\[7\]](#ref-therneau2026survival):
 >
 > $${\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
 > \tag{2.42}$$
@@ -1007,7 +1007,7 @@ $${\text{ϙ}_{{\mathbb{h}}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\
 >
 > **Definition 2.13 (Semi-parametric model)**
 >
-> A **semi-parametric model** is a family of [probability distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) whose description has two parts [\[7\]](#ref-wikipedia_semi-parametric_model):
+> A **semi-parametric model** is a family of [probability distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) whose description has two parts [\[8\]](#ref-wikipedia_semi-parametric_model):
 >
 > - one or more parameters
 > - an unknown function, whose shape the model leaves unspecified
@@ -1016,7 +1016,7 @@ The [Cox proportional hazards model](#def-ph-model) is [semi-parametric](#def-se
 
 > **NOTE:**
 >
-> **Example 2.9 (The Cox model is semi-parametric)** In a clinical trial, 42 children with leukemia received either 6-MP or a placebo [\[8\]](#ref-freireich1963effect). The [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is the time to relapse. Let $x= 1$ for the 6-MP group and $x= 0$ for the placebo group. The [Cox proportional hazards model](#def-ph-model) for these [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) is:
+> **Example 2.9 (The Cox model is semi-parametric)** In a clinical trial, 42 children with leukemia received either 6-MP or a placebo [\[9\]](#ref-freireich1963effect). The [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is the time to relapse. Let $x= 1$ for the 6-MP group and $x= 0$ for the placebo group. The [Cox proportional hazards model](#def-ph-model) for these [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) is:
 >
 > $${{\mathbb{h}}\mathopen{}\left(t \mid x\right)\mathclose{}} = {{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} {\operatorname{exp}\mathopen{}\left\{\beta x\right\}\mathclose{}} \tag{2.46}$$
 >
@@ -1111,7 +1111,7 @@ $${\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scr
 
 > **NOTE:**
 >
-> **Definition 2.14 (Proportional hazards)** The [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) of an event time $T$ given covariates $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ has **proportional hazards** if the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) $\text{ϙ}_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1 : \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)$ between any two [covariate patterns](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2$ has the same value at every time $t$ [\[5\]](#ref-wikipedia_proportional_hazards). That shared value is denoted $\text{ϙ}_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)$:
+> **Definition 2.14 (Proportional hazards)** The [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) of an event time $T$ given covariates $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ has **proportional hazards** if the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) $\text{ϙ}_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1 : \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)$ between any two [covariate patterns](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2$ has the same value at every time $t$ [\[6\]](#ref-wikipedia_proportional_hazards). That shared value is denoted $\text{ϙ}_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)$:
 >
 > $$\text{ϙ}_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2) \stackrel{\text{def}}{=}\text{ϙ}_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1 : \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2) \tag{2.49}$$
 
@@ -2029,7 +2029,7 @@ The three kinds of [graph](https://morrison-lab.github.io/mcs/chapters/functions
 
 # 4 Hazard ratios and the people still at risk
 
-A [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) at time $t$ describes only the people who are still [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) at time $t$. A treatment that causes [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) also changes who is still at risk. So even in a [randomized experiment](../chapters/causal-inference.llms.md#sec-causal-rct), a [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) after baseline compares two groups that may no longer be alike [\[9\]](#ref-hernan2010hazards).
+A [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) at time $t$ describes only the people who are still [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) at time $t$. A treatment that causes [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) also changes who is still at risk. So even in a [randomized experiment](../chapters/causal-inference.llms.md#sec-causal-rct), a [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) after baseline compares two groups that may no longer be alike [\[10\]](#ref-hernan2010hazards).
 
 > **NOTE:**
 >
@@ -2045,7 +2045,7 @@ A [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) at time $t
 > whi_average <- 1.24
 > ```
 >
-> The Women’s Health Initiative randomized more than 16,000 women to hormone therapy (estrogen plus progestin) or placebo, and compared their [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of coronary heart disease. The abstract reported one [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio), 1.24. The paper also reported a hazard ratio for each year, from 1.81 in year 1 to 0.70 after year 5 ([Figure 4.1](#fig-whi-period-hr)) [\[9\]](#ref-hernan2010hazards).
+> The Women’s Health Initiative randomized more than 16,000 women to hormone therapy (estrogen plus progestin) or placebo, and compared their [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of coronary heart disease. The abstract reported one [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio), 1.24. The paper also reported a hazard ratio for each year, from 1.81 in year 1 to 0.70 after year 5 ([Figure 4.1](#fig-whi-period-hr)) [\[10\]](#ref-hernan2010hazards).
 >
 > The hazard ratio after year 5 is less than 1. Did hormone therapy start to protect women after five years? Not necessarily: a harmful treatment can produce the same pattern ([Example 4.2](#exm-depletion-susceptibles)).
 >
@@ -2064,7 +2064,7 @@ A [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) at time $t
 > >
 > > [![Six points show the hazard ratio in each year of follow-up: 1.81, 1.34, 1.27, 1.25, 1.45, and, for year 6 and later, 0.70. A solid horizontal line marks 1, and a dashed horizontal line marks the average, 1.24. Only the last point is lower than 1.](proportional-hazards-models_files/figure-html/whi-period-hr-1.png)](proportional-hazards-models_files/figure-html/whi-period-hr-1.png "Figure 4.1: Hazard ratios for coronary heart disease by year of follow-up, hormone therapy versus placebo, as quoted by @hernan2010hazards. The dashed line marks the average hazard ratio.")
 > >
-> > Figure 4.1: [Hazard ratios](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) for coronary heart disease by year of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up), hormone therapy versus placebo, as quoted by Hernán [\[9\]](#ref-hernan2010hazards). The dashed line marks the average hazard ratio.
+> > Figure 4.1: [Hazard ratios](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) for coronary heart disease by year of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up), hormone therapy versus placebo, as quoted by Hernán [\[10\]](#ref-hernan2010hazards). The dashed line marks the average hazard ratio.
 
 > **NOTE:**
 >
@@ -2117,14 +2117,14 @@ A [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) at time $t
 >
 > **Definition 4.1 (Depletion of susceptibles)**
 >
-> In the setting of [Theorem 4.1](#thm-population-hazard), suppose that the two arms of a study have the same mix of [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) groups at baseline. **Depletion of susceptibles** has occurred by time $t$ if the arms no longer have the same mix among the people still [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) [\[10\]](#ref-wiktionary_depletion), [\[11\]](#ref-wiktionary_susceptibles):
+> In the setting of [Theorem 4.1](#thm-population-hazard), suppose that the two arms of a study have the same mix of [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) groups at baseline. **Depletion of susceptibles** has occurred by time $t$ if the arms no longer have the same mix among the people still [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) [\[11\]](#ref-wiktionary_depletion), [\[12\]](#ref-wiktionary_susceptibles):
 >
 > $${{\Pr\mathopen{}\left(G = g \mid T \ge t, A = 1\right)\mathclose{}}} \ne {{\Pr\mathopen{}\left(G = g \mid T \ge t, A = 0\right)\mathclose{}}}
 > \tag{4.3}$$
 >
 > for at least one risk group $g$.
 
-Hernán [\[9\]](#ref-hernan2010hazards) calls the result a “built-in selection bias” of the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio): a hazard ratio at time $t$ selects the people who survived to time $t$, and the treatment affects that selection.
+Hernán [\[10\]](#ref-hernan2010hazards) calls the result a “built-in selection bias” of the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio): a hazard ratio at time $t$ selects the people who survived to time $t$, and the treatment affects that selection.
 
 > **NOTE:**
 >
@@ -2259,7 +2259,7 @@ Hernán [\[9\]](#ref-hernan2010hazards) calls the result a “built-in selection
 >
 > *Remark 4.1* (Reporting more than a hazard ratio). [Depletion of susceptibles](#def-depletion-susceptibles) is one possible explanation for the pattern in [Figure 4.1](#fig-whi-period-hr). The trial [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) can’t show how much of the pattern it explains, because nobody measured each woman’s susceptibility. The size of the change depends on how many people have [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event): if events are rare in every [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) group, the people still [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) stay much like the people who started.
 >
-> Hernán [\[9\]](#ref-hernan2010hazards) doesn’t advise against [hazard ratios](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio), but recommends reporting more than one average hazard ratio:
+> Hernán [\[10\]](#ref-hernan2010hazards) doesn’t advise against [hazard ratios](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio), but recommends reporting more than one average hazard ratio:
 >
 > - Report [survival curves](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn), adjusted for [confounders](../chapters/causal-inference.llms.md#def-confounder) in an observational study. A survival curve describes everyone who started, so it doesn’t select survivors.
 > - If you report hazard ratios, report average hazard ratios over several lengths of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up).
@@ -2267,18 +2267,18 @@ Hernán [\[9\]](#ref-hernan2010hazards) calls the result a “built-in selection
 
 # 5 Restricted mean survival time
 
-A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) is a [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard), so it doesn’t say how much more time people live without the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event). It also needs [proportional hazards](#def-ph-model): if the hazard ratio changes over time, its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) depends on the length of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) [\[12\]](#ref-royston2013restricted). Comparing mean [survival](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) times gives an answer in units of time, with or without proportional hazards.
+A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) is a [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard), so it doesn’t say how much more time people live without the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event). It also needs [proportional hazards](#def-ph-model): if the hazard ratio changes over time, its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) depends on the length of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) [\[13\]](#ref-royston2013restricted). Comparing mean [survival](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) times gives an answer in units of time, with or without proportional hazards.
 
 The mean of all the survival times is hard to estimate, because some people are still event-free when the study ends. The mean up to a chosen time is easier.
 
 > **NOTE:**
 >
-> **Definition 5.1 (Restricted mean survival time)** Let $T$ be a time-to-event variable, and let $\tau > 0$ be a time horizon. The **restricted mean survival time** up to $\tau$ is the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the event-free time up to $\tau$ [\[13\]](#ref-wiktionary_restricted), [\[14\]](#ref-wiktionary_mean_survival_time):
+> **Definition 5.1 (Restricted mean survival time)** Let $T$ be a time-to-event variable, and let $\tau > 0$ be a time horizon. The **restricted mean survival time** up to $\tau$ is the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the event-free time up to $\tau$ [\[14\]](#ref-wiktionary_restricted), [\[15\]](#ref-wiktionary_mean_survival_time):
 >
 > $$\mu(\tau) \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\min\mathopen{}\left(T, \tau\right)\mathclose{}}\right]\mathclose{}}
 > \tag{5.1}$$
 >
-> [\[12\]](#ref-royston2013restricted)
+> [\[13\]](#ref-royston2013restricted)
 
 > **NOTE:**
 >
@@ -2480,13 +2480,13 @@ The mean of all the survival times is hard to estimate, because some people are 
 >
 > *Remark 5.1* (Choosing and reporting the horizon).
 >
-> - *Choose the horizon before the analysis.* The [restricted mean survival time](#def-rmst) depends on $\tau$, so an analyst could pick the horizon that gives the most [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) result [\[12\]](#ref-royston2013restricted).
+> - *Choose the horizon before the analysis.* The [restricted mean survival time](#def-rmst) depends on $\tau$, so an analyst could pick the horizon that gives the most [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) result [\[13\]](#ref-royston2013restricted).
 > - *Keep the horizon within the [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time.* Beyond the last observed time, the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) don’t show the [survival curve](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn).
 > - *Report the horizon with the result.* In [Example 5.2](#exm-rmst-bmt), the comparison is in disease-free days during the first two years, not over a lifetime.
 >
 > A [restricted mean survival time](#def-rmst) describes everyone who started, so it doesn’t select survivors the way that a [hazard ratio after baseline](#sec-hr-selection) does. But one number can’t show how two groups diverge over time, so show the survival curves too.
 >
-> Royston and Parmar [\[12\]](#ref-royston2013restricted) prefer to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the area from a smooth parametric survival curve, because they consider the area under a [Kaplan-Meier curve](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator) potentially unreliable.
+> Royston and Parmar [\[13\]](#ref-royston2013restricted) prefer to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the area from a smooth parametric survival curve, because they consider the area under a [Kaplan-Meier curve](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator) potentially unreliable.
 
 # 6 Fitting and building these models
 
@@ -2511,45 +2511,49 @@ A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 
 
 \[4\]
 
-D. R. Cox, “Regression models and life-tables,” *Journal of the Royal Statistical Society: Series B (Methodological)*, vol. 34, no. 2, pp. 187–202, 1972.
+D. G. Kleinbaum and M. Klein, *Survival analysis: A self-learning text*, 3rd ed. Springer, 2012. Available: <https://link.springer.com/book/10.1007/978-1-4419-6646-9>
 
 \[5\]
 
-Wikipedia contributors, “Proportional hazards model — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Proportional_hazards_model>
+D. R. Cox, “Regression models and life-tables,” *Journal of the Royal Statistical Society: Series B (Methodological)*, vol. 34, no. 2, pp. 187–202, 1972.
 
 \[6\]
 
-T. M. Therneau, *A package for survival analysis in R*. 2026. Available: <https://CRAN.R-project.org/package=survival>
+Wikipedia contributors, “Proportional hazards model — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Proportional_hazards_model>
 
 \[7\]
 
-Wikipedia contributors, “Semi-parametric model — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Semi-parametric_model>
+T. M. Therneau, *A package for survival analysis in R*. 2026. Available: <https://CRAN.R-project.org/package=survival>
 
 \[8\]
 
-E. J. Freireich *et al.*, “The effect of 6-mercaptopurine on the duration of steroid-induced remissions in acute leukemia,” *Blood*, vol. 21, pp. 699–716, 1963.
+Wikipedia contributors, “Semi-parametric model — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Semi-parametric_model>
 
 \[9\]
 
-M. A. Hernán, “The hazards of hazard ratios,” *Epidemiology*, vol. 21, no. 1, pp. 13–15, 2010, doi: [10.1097/EDE.0b013e3181c1ea43](https://doi.org/10.1097/EDE.0b013e3181c1ea43).
+E. J. Freireich *et al.*, “The effect of 6-mercaptopurine on the duration of steroid-induced remissions in acute leukemia,” *Blood*, vol. 21, pp. 699–716, 1963.
 
 \[10\]
 
-Wiktionary contributors, “Depletion — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/depletion>
+M. A. Hernán, “The hazards of hazard ratios,” *Epidemiology*, vol. 21, no. 1, pp. 13–15, 2010, doi: [10.1097/EDE.0b013e3181c1ea43](https://doi.org/10.1097/EDE.0b013e3181c1ea43).
 
 \[11\]
 
-Wiktionary contributors, “Susceptibles — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/susceptibles>
+Wiktionary contributors, “Depletion — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/depletion>
 
 \[12\]
 
-P. Royston and M. K. B. Parmar, “Restricted mean survival time: An alternative to the hazard ratio for the design and analysis of randomized trials with a time-to-event outcome,” *BMC Medical Research Methodology*, vol. 13, p. 152, 2013, doi: [10.1186/1471-2288-13-152](https://doi.org/10.1186/1471-2288-13-152).
+Wiktionary contributors, “Susceptibles — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/susceptibles>
 
 \[13\]
 
-Wiktionary contributors, “Restricted — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/restricted>
+P. Royston and M. K. B. Parmar, “Restricted mean survival time: An alternative to the hazard ratio for the design and analysis of randomized trials with a time-to-event outcome,” *BMC Medical Research Methodology*, vol. 13, p. 152, 2013, doi: [10.1186/1471-2288-13-152](https://doi.org/10.1186/1471-2288-13-152).
 
 \[14\]
+
+Wiktionary contributors, “Restricted — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/restricted>
+
+\[15\]
 
 Wiktionary contributors, “Mean survival time — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/mean_survival_time>
 

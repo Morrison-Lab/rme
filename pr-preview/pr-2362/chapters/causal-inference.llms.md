@@ -16,7 +16,7 @@ Estimating causal effects from regression models
 
 Published
 
-Last modified: 2027-01-01: 3:51:11 (UTC)
+Last modified: 2027-01-01: 4:16:27 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2580,7 +2580,7 @@ Under the causal assumptions ([consistency](#def-consistency), conditional [exch
 >
 > *Remark 5.1* (G-computation estimates the standardized mean). [Equation 5.9](#eq-g-computation-standardization) has the same form as [Equation 5.1](#eq-standardization), with [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) in place of the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) quantities. The [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) replace the [conditional means](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation), and the [sample proportions](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) replace the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) values.
 
-G-computation is model-based: it relies on the regression model being correctly specified. A misspecified model will produce [biased](https://morrison-lab.github.io/sds/estimation.html#def-bias) causal estimates even if [confounders](#def-confounder) are included.
+G-computation is model-based: it relies on the regression model being correctly specified. A misspecified model can produce [biased](https://morrison-lab.github.io/sds/estimation.html#def-bias) causal [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) even if it includes every [confounder](#def-confounder), as [Example 5.7](#exm-linear-adjustment-omitted) shows.
 
 G-computation is easily generalized to:
 
@@ -2819,7 +2819,7 @@ When the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is [continuous
 > >
 > > Figure 5.4: [Fitted means](../chapters/Linear-models-overview.llms.md#def-fitted-value) without the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) (lines) and true [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) (rings) in [Example 5.7](#exm-linear-adjustment-omitted).
 
-The regression adjustment estimator for the [ATE](#def-ate) is equivalent to [G-computation](#sec-causal-g-computation) when the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) model is linear and has no treatment-covariate [interactions](../chapters/Intro-to-GLMs.llms.md#def-interaction). When there are interactions, G-computation and the treatment [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) alone can give different [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate). G-computation is preferred in that case.
+The regression adjustment estimator for the [ATE](#def-ate) is equivalent to [G-computation](#sec-causal-g-computation) when the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) model is linear and has no treatment-covariate [interactions](../chapters/Intro-to-GLMs.llms.md#def-interaction). When the model has interactions, the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) alone is the treatment effect only where every interacting [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) is 0. G-computation takes the [average](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the treatment effect over the covariates, so it still [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the ATE, which [Theorem 5.4](#thm-linear-adjustment-interaction) gives. We recommend G-computation for models with interactions.
 
 ## 5.3 Example: regression adjustment for LDL in HERS
 
