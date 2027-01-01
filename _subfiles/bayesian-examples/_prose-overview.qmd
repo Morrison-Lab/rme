@@ -1,0 +1,11 @@
+This page fits four models by [Bayesian inference](@sds:def-bayesian-paradigm) with the program JAGS, driven from R:
+
+- a single [proportion](@mds:def-proportion),
+- a [logistic regression](#def-logistic-regression),
+- a [survival](#def-surv-fn) model,
+- a [random-effects model](#def-one-way-re).
+
+Chapter 14 of @dobson4e has more examples of the same kind.
+The page uses [priors](@sds:def-prior) and [posteriors](@sds:def-posterior),
+the samplers of the [Markov Chain Monte Carlo](mcmc.qmd) page
+and the [convergence](#def-mcmc) checks of the [Checking MCMC Output](mcmc-diagnostics.qmd) page.

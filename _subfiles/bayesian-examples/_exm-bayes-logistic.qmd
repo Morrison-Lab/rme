@@ -1,0 +1,232 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#exm-bayes-logistic}
+#### Symptoms of senility and a cognitive score
+
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
+The `senility` [data set](@sds:def-data-set) records 54 elderly people [@dobson4e, {Section 7.8, Table 7.8}].
+For person $i$,
+$x_i$ is the score on part of the Wechsler Adult Intelligence Scale, <!-- check-term-links: allow: "Scale" is part of the name of the test -->
+and $\Outvar_i$ is 1 if a psychiatric examination found symptoms of senility and 0 otherwise.
+With $\bar{x}$ the [average](@lads:def-mean) score, the [logistic model](#def-logistic-regression) for the symptom [probability](@pds:def-probability) $\prob_i$ is
+
+$$
+\logitf{\prob_i} = \b_0 + \b_1 \paren{x_i - \bar{x}}.
+$$ {#eq-senility-logistic}
+
+As in @exm-centered-dose, subtracting the average helps the sampler:
+its draws depend less on each other.
+Each [coefficient](@lads:def-lincom-coefficient) has a [Gaussian prior](@pds:def-normal) with mean 0 and [standard deviation](@pds:def-sd) 10.
+JAGS takes the [precision](@pds:def-precision) $1/10^2 = 0.01$ in place of the standard deviation.
+The JAGS model also computes the [odds ratio](#def-OR) $\expf{\b_1}$ for a score higher by 1.
+
+```{r}
+#| label: jags-logistic
+#| code-fold: show
+senility <- dobson::senility |>
+  dplyr::rename(
+    score = x,
+    symptoms = s
+  )
+mean_score <- mean(senility$score)
+logistic_model <- "
+model {
+  for (i in 1:n_people) {
+    symptoms[i] ~ dbern(p[i])
+    logit(p[i]) <- intercept + slope * centered_score[i]
+  }
+  intercept ~ dnorm(0, 0.01)
+  slope ~ dnorm(0, 0.01)
+  odds_ratio <- exp(slope)
+}
+"
+n_people <- nrow(senility)
+logistic_data <- list(
+  symptoms = senility$symptoms,
+  centered_score = senility$score - mean_score,
+  n_people = n_people
+)
+logistic_file <- textConnection(logistic_model)
+# Uses `chain_seeds`, made in _exm-bayes-proportion.qmd.
+# nolint start: object_usage_linter.
+logistic_fit <- rjags::jags.model(
+  file = logistic_file,
+  data = logistic_data,
+  inits = chain_seeds,
+  n.chains = 2,
+  quiet = TRUE
+)
+# nolint end
+stats::update(
+  object = logistic_fit,
+  n.iter = 1000,
+  progress.bar = "none"
+)
+logistic_names <- c("intercept", "slope", "odds_ratio")
+logistic_draws <- rjags::coda.samples(
+  model = logistic_fit,
+  variable.names = logistic_names,
+  n.iter = 10000,
+  progress.bar = "none"
+)
+coda::gelman.diag(
+  x = logistic_draws,
+  multivariate = FALSE
+)
+```
+
+The [potential scale reduction factors](#def-psrf) are close to 1.
+@tbl-bayes-logistic compares the draws with the [maximum likelihood estimates](@sds:def-mle) from `glm()`.
+
+::: {#tbl-bayes-logistic}
+
+```{r}
+#| label: jags-logistic-table
+#| code-fold: true
+logistic_table <- logistic_draws |>
+  as.matrix() |>
+  tibble::as_tibble()
+logistic_summary <- logistic_table |>
+  tidyr::pivot_longer(
+    cols = dplyr::everything(),
+    names_to = "quantity",
+    values_to = "draw"
+  ) |>
+  dplyr::summarize(
+    posterior_mean = mean(draw),
+    lower = stats::quantile(draw, 0.025),
+    upper = stats::quantile(draw, 0.975),
+    .by = quantity
+  )
+centred_senility <- senility |>
+  dplyr::mutate(centred_score = score - mean_score)
+senility_glm <- stats::glm(
+  formula = symptoms ~ centred_score,
+  family = "binomial",
+  data = centred_senility
+)
+stopifnot(senility_glm$converged)
+glm_coefficients <- stats::coef(senility_glm)
+glm_slope <- glm_coefficients[["centred_score"]]
+glm_odds_ratio <- exp(glm_slope)
+glm_estimates <- c(
+  intercept = glm_coefficients[["(Intercept)"]],
+  slope = glm_slope,
+  odds_ratio = glm_odds_ratio
+)
+row_labels <- c(
+  intercept = "Intercept term",
+  slope = "Slope",
+  odds_ratio = "Odds ratio"
+)
+logistic_summary |>
+  dplyr::mutate(
+    maximum_likelihood = glm_estimates[quantity],
+    label = row_labels[quantity],
+    row_order = match(quantity, logistic_names)
+  ) |>
+  dplyr::arrange(row_order) |>
+  dplyr::select(
+    Quantity = label,
+    `Posterior mean` = posterior_mean,
+    `Lower 95% limit` = lower,
+    `Upper 95% limit` = upper,
+    `Maximum likelihood` = maximum_likelihood
+  ) |>
+  knitr::kable(digits = 2)
+```
+
+[Bayesian](@sds:def-bayesian-paradigm) and [maximum likelihood fits](@sds:def-mle) of @eq-senility-logistic to the senility [data](@sds:def-data-set).
+
+:::
+
+```{r}
+#| label: jags-logistic-figure-data
+#| include: false
+odds_ratio_row <- logistic_summary |>
+  dplyr::filter(quantity == "odds_ratio")
+score_grid <- tibble::tibble(score = 4:20)
+curve_summary <- logistic_table |>
+  tidyr::expand_grid(score_grid) |>
+  dplyr::mutate(
+    linear_predictor = intercept + slope * (score - mean_score),
+    probability = stats::plogis(linear_predictor)
+  ) |>
+  dplyr::summarize(
+    posterior_mean = mean(probability),
+    lower = stats::quantile(probability, 0.025),
+    upper = stats::quantile(probability, 0.975),
+    .by = score
+  )
+observed_symptoms <- senility |>
+  dplyr::summarize(
+    people = dplyr::n(),
+    share = mean(symptoms),
+    .by = score
+  )
+curve_steps <- diff(curve_summary$posterior_mean)
+stopifnot(odds_ratio_row$upper < 1, curve_steps < 0)
+```
+
+Every increase of 1 in the score multiplies the [odds](@pds:def-odds) of symptoms by about `r sprintf("%.2f", odds_ratio_row$posterior_mean)`.
+The [credible interval](@sds:def-credible-interval) for this [ratio](@mds:def-ratio) is below 1.
+@fig-bayes-logistic shows the symptom [probability](@pds:def-probability) at every score.
+
+::: {#fig-bayes-logistic}
+
+```{r}
+#| label: jags-logistic-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: >-
+#|   A curve of the symptom probability that falls from about 0.8 at a score
+#|   of 4 to near 0 at a score of 20, inside a shaded band. The band is wide
+#|   at low scores and narrow at high ones. Dots for the observed shares
+#|   scatter around the curve.
+score_label <- "Score"
+symptom_label <- "Probability of symptoms"
+people_label <- "People"
+people_counts <- c(1, 3, 5, 7)
+curve_summary |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = score) +
+  ggplot2::geom_ribbon(
+    ggplot2::aes(
+      ymin = lower,
+      ymax = upper
+    ),
+    fill = "#0072B2",
+    alpha = 0.2
+  ) +
+  ggplot2::geom_line(
+    ggplot2::aes(y = posterior_mean),
+    colour = "#0072B2"
+  ) +
+  ggplot2::geom_point(
+    data = observed_symptoms,
+    mapping = ggplot2::aes(
+      y = share,
+      size = people
+    )
+  ) +
+  ggplot2::scale_size_area(
+    max_size = 4,
+    breaks = people_counts
+  ) +
+  ggplot2::labs(
+    x = score_label,
+    y = symptom_label,
+    size = people_label
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The [posterior mean](@sds:def-posterior-mean) of the symptom [probability](@pds:def-probability), with 95% [credible intervals](@sds:def-credible-interval).
+Each dot is the share of the people with that score who had symptoms.
+The legend shows every other number of people,
+so that it stays short.
+
+:::
+
+:::

@@ -1,0 +1,34 @@
+Stan is another widely used program of the same kind [@carpenter2017stan].
+Both programs read a model in their own language,
+take [data](@sds:def-data-set) from R
+and return draws from the [posterior](@sds:def-posterior).
+They [differ](@mds:def-signed-difference) in how they draw:
+
+- *JAGS* updates one unknown at a time,
+  as a [Gibbs sampler](#def-gibbs-sampler) does [@plummer2017jagsmanual].
+  It draws from the [full conditional](#def-full-conditional) directly
+  where it recognizes a [conjugate prior](@sds:def-conjugate-prior),
+  and uses slice or Metropolis sampling otherwise.
+- *Stan* uses Hamiltonian Monte Carlo,
+  which moves all the [parameters](@sds:def-population-parameter) together along the [gradient](@lds:def-gradient) of the [log](@mds:def-natural-log) of the [posterior density](@sds:def-posterior).
+  Its adaptive form is the No-U-Turn sampler [@hoffman2014nuts].
+
+A [discrete](@pds:def-discrete-rv) parameter has no gradient,
+so Stan cannot draw one.
+A Stan model [sums](@mds:def-summation) such a parameter out of the [joint density](@pds:def-joint-pdf) instead [@stanusersguide, {chapter "Latent Discrete Parameters"}].
+@tbl-stan-vs-jags compares the two in other ways, from the JAGS manual [@plummer2017jagsmanual] and the Stan User's Guide [@stanusersguide].
+
+::: {#tbl-stan-vs-jags}
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
+```{r}
+#| label: stan-vs-jags
+#| echo: false
+here::here("inst/extdata/bayes-software.csv") |>
+  readr::read_csv(show_col_types = FALSE) |>
+  knitr::kable(format = "pipe")
+```
+
+JAGS and Stan compared.
+
+:::

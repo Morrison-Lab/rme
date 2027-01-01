@@ -1,0 +1,37 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#prp-zeros-trick}
+#### A Poisson variable is zero with a probability proportional to a chosen likelihood
+
+Let $\llik_i$ be the [log-likelihood](@sds:def-loglik) of [observation](@sds:def-observation) $i$, a [function](@mcs:def-function) of the [parameters](@sds:def-population-parameter).
+Let $C$ be a [constant](@mcs:def-constant) that is larger than every value of $\llik_i$.
+Let $Z_i$ have a [Poisson distribution](@pds:def-poisson) with mean $C - \llik_i$.
+Then the [probability](@pds:def-probability) $\Prf{Z_i = 0}$ is [proportional](@mds:def-proportional) to the [likelihood](@sds:def-lik) $\expf{\llik_i}$ of observation $i$, as a function of the parameters:
+
+$$
+\Prf{Z_i = 0} \propto \expf{\llik_i}
+$$ {#eq-zeros-trick}
+:::
+
+{{< slidebreak >}}
+
+::: {.proof}
+
+$$
+\ba
+\Prf{Z_i = 0}
+&= \expf{-\paren{C - \llik_i}}
+&& \text{(Poisson probability of 0)}
+\\
+&= \expf{\llik_i - C}
+&& \text{(distribute the minus sign)}
+\\
+&= \expf{-C}\, \expf{\llik_i}
+&& \text{(split the exponent)}
+\\
+&\propto \expf{\llik_i}
+&& \text{($C$ is a constant)}
+\ea
+$$ {#eq-zeros-trick-proof}
+
+:::
