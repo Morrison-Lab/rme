@@ -311,6 +311,7 @@ The [tuning parameter](@sds:def-tuning-parameter) $\lambda$ controls the strengt
 - $\lambda = 0$: no penalty, so $\evb_0$ is the [maximum likelihood estimate](@sds:def-mle)
   ([ordinary least squares](@sds:def-ols) for a Gaussian linear model).
 - Large $\lambda$: every penalized [coefficient](#def-linear-predictor) is exactly zero.
+  For a model with no [intercept term](@mds:def-intercept-term),
   @thm-lasso-all-zero says how large $\lambda$ has to be.
 - $\lambda$ between these two: some coefficients may be exactly zero,
   which drops their [predictors](#def-predictors) from the model.
