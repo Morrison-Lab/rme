@@ -4,12 +4,12 @@ For the [risk difference](#def-RD):
 
 $$
 \ba
-\delta(\prob_2,\prob_1)
+\RDf{\prob_2,\prob_1}
 &\eqdef \prob_2 - \prob_1
 && \text{(definition of risk difference)}
 \\ &= -(\prob_1 - \prob_2)
 && \text{(factor out } -1 \text{)}
-\\ &= -\delta(\prob_1, \prob_2)
+\\ &= -\RDf{\prob_1, \prob_2}
 && \text{(definition of risk difference)}
 \ea
 $$ {#eq-rd-switch-ref-steps}

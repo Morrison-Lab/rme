@@ -9,8 +9,8 @@ and that $\probf{\neg OC}$ is the risk for women who do not.
 @exm-RD and @exm-RRD compare $\probf{OC}$ with $\probf{\neg OC}$.
 The [reference probability](#def-reference-prob) is $\probf{\neg OC}$, which is:
 
-- the term that is subtracted in the [risk difference](#def-RD) $\delta(\probf{OC}, \probf{\neg OC})$
-- the [denominator](@mds:def-denominator) of the [risk ratio](#def-RR) $\rho(\probf{OC}, \probf{\neg OC})$
-- the denominator of the [relative risk difference](#def-RRD) $\xi(\probf{OC}, \probf{\neg OC})$
+- the term that is subtracted in the [risk difference](#def-RD) $\RDf{\probf{OC}, \probf{\neg OC}}$
+- the [denominator](@mds:def-denominator) of the [risk ratio](#def-RR) $\ratiof{\probf{OC}, \probf{\neg OC}}$
+- the denominator of the [relative risk difference](#def-RRD) $\RRDf{\probf{OC}, \probf{\neg OC}}$
 
 :::

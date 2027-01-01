@@ -20,13 +20,13 @@ With the OC users as the reference instead, the estimate is:
 
 $$
 \ba
-\delta(\eprob(\neg OC), \eprob(OC))
-&\eqdef \eprob(\neg OC) - \eprob(OC)
-&& \text{(definition of risk difference)}
+\RDf{\eprobf{\neg OC}, \eprobf{OC}}
+&\eqdef \eprobf{\neg OC} - \eprobf{OC}
+\\ &\quad \text{(definition of risk difference)}
 \\ &= `r ref_risk_nOC` - `r ref_risk_OC`
-&& \text{(substitute the estimated risks)}
+\\ &\quad \text{(substitute the estimated risks)}
 \\ &= `r ref_rd_switched`
-&& \text{(subtract)}
+\\ &\quad \text{(subtract)}
 \ea
 $$ {#eq-exm-ref-rd}
 

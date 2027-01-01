@@ -9,7 +9,7 @@ is their [risk difference](#def-RD) divided by the comparison probability $\prob
 which is not 0:
 
 $$
-\xi(\prob_1, \prob_2) \eqdef \frac{\delta(\prob_1, \prob_2)}{\prob_2}
+\RRDf{\prob_1, \prob_2} \eqdef \frac{\RDf{\prob_1, \prob_2}}{\prob_2}
 $$ {#eq-def-RRD}
 
 :::

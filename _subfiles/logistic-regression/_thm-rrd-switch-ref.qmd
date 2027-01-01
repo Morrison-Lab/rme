@@ -8,7 +8,7 @@ and add 1.
 The relative risk difference with $\prob_1$ as the reference
 is the [reciprocal](@mcs:def-reciprocal) of that number, minus 1:
 
-$$\xi(\prob_2,\prob_1) = \invp{\xi(\prob_1,\prob_2) + 1} - 1$$ {#eq-rrd-switch-ref}
+$$\RRDf{\prob_2,\prob_1} = \invp{\RRDf{\prob_1,\prob_2} + 1} - 1$$ {#eq-rrd-switch-ref}
 
 :::
 

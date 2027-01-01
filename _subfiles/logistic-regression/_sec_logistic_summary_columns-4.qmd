@@ -5,7 +5,7 @@ $$\odds - \prob = \frac{\prob^2}{1-\prob}$$ {#eq-summary-odds-minus-prob}
 
 [Odds ratio as the risk ratio times a correction factor](#thm-rare-disease-or-rr)
 $$\ratio(\odds_1, \odds_2)
-= \rho(\prob_1, \prob_2) \cdot \frac{1-\prob_2}{1-\prob_1}$$ {#eq-summary-or-rr}
+= \ratiof{\prob_1, \prob_2} \cdot \frac{1-\prob_2}{1-\prob_1}$$ {#eq-summary-or-rr}
 
 When $\prob_1$ and $\prob_2$ are both small,
 the correction factor is close to 1,

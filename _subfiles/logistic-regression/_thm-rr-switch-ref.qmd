@@ -6,7 +6,7 @@ For nonzero [probabilities](@pds:def-probability) $\prob_1$ and $\prob_2$,
 the [risk ratio](#def-RR) with $\prob_1$ as the reference
 is the [reciprocal](@mcs:def-reciprocal) of the risk ratio with $\prob_2$ as the reference:
 
-$$\rho(\prob_2,\prob_1) = \inv{\rho(\prob_1,\prob_2)}$$ {#eq-rr-switch-ref}
+$$\ratiof{\prob_2,\prob_1} = \inv{\ratiof{\prob_1,\prob_2}}$$ {#eq-rr-switch-ref}
 
 :::
 

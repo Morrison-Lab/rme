@@ -6,7 +6,7 @@ For [probabilities](@pds:def-probability) $\prob_1$ and $\prob_2$,
 the [risk difference](#def-RD) with $\prob_1$ as the reference
 is the negative of the risk difference with $\prob_2$ as the reference:
 
-$$\delta(\prob_2,\prob_1) = -\delta(\prob_1, \prob_2)$$ {#eq-rd-switch-ref}
+$$\RDf{\prob_2,\prob_1} = -\RDf{\prob_1, \prob_2}$$ {#eq-rd-switch-ref}
 
 :::
 

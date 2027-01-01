@@ -13,8 +13,8 @@ The [maximum likelihood estimate](@sds:def-mle) of the [risk ratio](#def-RR) is:
 
 $$
 \ba
-\est\rho(\probf{OC}, \probf{\neg OC})
-&= \rho(\eprobf{OC}, \eprobf{\neg OC})
+\eratiof{\probf{OC}, \probf{\neg OC}}
+&= \ratiof{\eprobf{OC}, \eprobf{\neg OC}}
 && \text{(invariance of MLEs)}
 \\
 &= \frac{\eprobf{OC}}{\eprobf{\neg OC}}

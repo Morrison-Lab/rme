@@ -1,7 +1,7 @@
 :::{#def-RR}
 #### Risk ratio, relative risk ratio, probability ratio
 
-<!-- local-definition-ok: restates the sds risk ratio as a function of any two probabilities, with the symbol rho this chapter uses (rme#1523) -->
+<!-- local-definition-ok: restates the sds risk ratio as a function of any two probabilities (rme#1523) -->
 <!-- no-graph: a ratio of two numbers; the worked examples later in this chapter compute it for specific groups -->
 
 The **[risk ratio](@sds:def-risk-ratio)** of two [probabilities](@pds:def-probability), $\prob_1$ compared to $\prob_2$,
@@ -9,7 +9,7 @@ is the [ratio](@mds:def-ratio) of their values [@wikipedia_risk_ratio],
 where $\prob_2$ is not 0:
 
 $$
-\rho(\prob_1, \prob_2) \eqdef \frac{\prob_1}{\prob_2}
+\ratiof{\prob_1, \prob_2} \eqdef \frac{\prob_1}{\prob_2}
 $$ {#eq-def-RR}
 
 It is also called the **relative risk ratio** or the **probability ratio**.

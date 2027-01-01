@@ -1,15 +1,15 @@
 :::{style="column-count: 2; column-gap: 2em;"}
 
 **[Risk difference](#def-RD)**
-$$\delta(\prob_1,\prob_2) = \prob_1 - \prob_2$$ {#eq-summary-rd}
+$$\RDf{\prob_1,\prob_2} = \prob_1 - \prob_2$$ {#eq-summary-rd}
 
 **[Risk ratio](#def-RR)**
-$$\rho(\prob_1,\prob_2) = \frac{\prob_1}{\prob_2}$$ {#eq-summary-rr}
+$$\ratiof{\prob_1,\prob_2} = \frac{\prob_1}{\prob_2}$$ {#eq-summary-rr}
 
 **[Relative risk difference](#def-RRD)**
-$$\xi(\prob_1,\prob_2) = \frac{\delta(\prob_1,\prob_2)}{\prob_2}$$ {#eq-summary-rrd}
+$$\RRDf{\prob_1,\prob_2} = \frac{\RDf{\prob_1,\prob_2}}{\prob_2}$$ {#eq-summary-rrd}
 
 [Relative risk difference from the risk ratio](#thm-rrd-vs-rr)
-$$\xi(\prob_1,\prob_2) = \rho(\prob_1,\prob_2) - 1$$ {#eq-summary-rrd-rr}
+$$\RRDf{\prob_1,\prob_2} = \ratiof{\prob_1,\prob_2} - 1$$ {#eq-summary-rrd-rr}
 
 :::

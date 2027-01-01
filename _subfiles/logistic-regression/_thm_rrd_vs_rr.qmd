@@ -3,11 +3,11 @@
 #### Relative risk difference equals risk ratio minus 1
 
 For [probabilities](@pds:def-probability) $\prob_1$ and $\prob_2 > 0$,
-the [relative risk difference](#def-RRD) $\xi(\prob_1,\prob_2)$
-is the [risk ratio](#def-RR) $\rho(\prob_1,\prob_2)$ minus 1:
+the [relative risk difference](#def-RRD) $\RRDf{\prob_1,\prob_2}$
+is the [risk ratio](#def-RR) $\ratiof{\prob_1,\prob_2}$ minus 1:
 
 $$
-\xi(\prob_1,\prob_2) = \rho(\prob_1,\prob_2) - 1
+\RRDf{\prob_1,\prob_2} = \ratiof{\prob_1,\prob_2} - 1
 $$ {#eq-rrd-vs-rr}
 
 :::
@@ -18,21 +18,21 @@ $$ {#eq-rrd-vs-rr}
 
 $$
 \ba
-\xi(\prob_1,\prob_2)
-&\eqdef \frac{\delta(\prob_1,\prob_2)}{\prob_2}
-&& \text{(definition of relative risk difference)}
+\RRDf{\prob_1,\prob_2}
+&\eqdef \frac{\RDf{\prob_1,\prob_2}}{\prob_2}
+\\ &\quad \text{(definition of relative risk difference)}
 \\
 &\eqdef \frac{\prob_1-\prob_2}{\prob_2}
-&& \text{(definition of risk difference)}
+\\ &\quad \text{(definition of risk difference)}
 \\
 &= \frac{\prob_1}{\prob_2} - \frac{\prob_2}{\prob_2}
-&& \text{(split the fraction)}
+\\ &\quad \text{(split the fraction)}
 \\
 &= \frac{\prob_1}{\prob_2} - 1
-&& \text{(} \prob_2/\prob_2 = 1 \text{)}
+\\ &\quad \text{(} \prob_2/\prob_2 = 1 \text{)}
 \\
-&\eqdef \rho(\prob_1,\prob_2) - 1
-&& \text{(definition of risk ratio)}
+&\eqdef \ratiof{\prob_1,\prob_2} - 1
+\\ &\quad \text{(definition of risk ratio)}
 \ea
 $$ {#eq-rrd-vs-rr-proof}
 
