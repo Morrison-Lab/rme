@@ -1,0 +1,14 @@
+:::{#def-odds-multiplier}
+
+#### Odds multiplier
+
+<!-- local-definition-ok: this definition moves here from sds, whose logistic inference page then redirects here (Morrison-Lab/sds#711) -->
+
+Let $\vb$ be the [coefficient vector](#def-linear-predictor) of a [logistic regression model](#def-logistic-regression).
+The **odds multiplier** of a [difference in covariate patterns](#def-diff-covs) $\diffvx$ is the [exponential](@mds:def-exponential-function) of the [dot product](@lads:def-dot-product) of $\diffvx$ and $\vb$:
+
+$$
+\oddsfactorf{\diffvx} \eqdef \expf{\diffvx \cdot \vb}
+$$ {#eq-def-odds-multiplier}
+
+:::
