@@ -404,7 +404,7 @@ that is both a [proportional hazards model](#def-ph-model) and an [accelerated f
 [@klein2003survival, p. 49].
 The [exponential distribution](@pds:def-exponential) is the Weibull distribution with $p = 1$.
 
-Three other families of [distributions](@pds:def-distribution) are used in AFT models for [survival data](#def-time-to-event).
+Three other [families](@mcs:def-indexed-family) of [distributions](@pds:def-distribution) are used in AFT models for [survival data](#def-time-to-event).
 An AFT model from a family with no Weibull member is not a proportional hazards model.
 This fact covers the first two families in the list, but not the third:
 
