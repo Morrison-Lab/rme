@@ -22,13 +22,28 @@ simplifies to @eq-prac-linreg-lik-simplified.
 $$
 \ba
 \llik
+&= \logf{\prodto{i}{\nobs} (2\pi\sigma^2)^{-1/2}\expf{-\frac{(\outvar_i-\mean_i)^2}{2\sigma^2}}}
+\\ &\quad \text{(log of the likelihood)}
+\\
 &= \sumto{i}{\nobs} \logf{(2\pi\sigma^2)^{-1/2}\expf{-\frac{(\outvar_i-\mean_i)^2}{2\sigma^2}}}
+\\ &\quad \text{(log of a product)}
+\\
+&= \sumtof{i}{\nobs}{\logf{(2\pi\sigma^2)^{-1/2}} + \logf{\expf{-\frac{(\outvar_i-\mean_i)^2}{2\sigma^2}}}}
+\\ &\quad \text{(log of a product)}
+\\
+&= \sumtof{i}{\nobs}{\logf{(2\pi\sigma^2)^{-1/2}} - \frac{(\outvar_i-\mean_i)^2}{2\sigma^2}}
+\\ &\quad \text{(the log undoes the exponential)}
+\\
+&= \sumtof{i}{\nobs}{-\frac{1}{2}\logf{2\pi\sigma^2} - \frac{(\outvar_i-\mean_i)^2}{2\sigma^2}}
+\\ &\quad \text{(log of a power)}
 \\
 &= -\frac{\nobs}{2}\logf{2\pi\sigma^2}
    - \frac{1}{2\sigma^2}\sumto{i}{\nobs} (\outvar_i - \mean_i)^2
+\\ &\quad \text{(split the sum)}
 \\
 &= -\frac{\nobs}{2}\logf{2\pi\sigma^2}
-   - \frac{\RSS}{2\sigma^2}
+   - \frac{1}{2\sigma^2}\RSS
+\\ &\quad \text{(definition of } \RSS \text{)}
 \ea
 $$ {#eq-prac-linreg-lik-log-solution}
 

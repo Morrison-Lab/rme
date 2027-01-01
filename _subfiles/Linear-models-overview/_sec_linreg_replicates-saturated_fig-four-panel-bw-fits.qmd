@@ -3,6 +3,11 @@
 :::{#fig-fit-null}
 
 ```{r}
+#| fig-alt: >-
+#|   Two panels, one for each sex, of birthweight against gestational age.
+#|   The fitted line is flat at about 2,970 grams in both panels, with flat
+#|   confidence and prediction bands, so most points at young ages lie below
+#|   the line and most points at old ages lie above it.
 plot_PIs_and_CIs(bw, lm0)
 ```
 Null model
@@ -11,6 +16,12 @@ Null model
 :::{#fig-fit-nointxn}
 
 ```{r}
+#| fig-alt: >-
+#|   Two panels, one for each sex, of birthweight against gestational age.
+#|   The fitted lines rise with the same slope in both panels, and the line
+#|   for males is higher.
+#|   Each line has a dark confidence band and a lighter, wider prediction
+#|   band.
 plot_PIs_and_CIs(bw, bw_lm1)
 ```
 No-interactions model (parallel slopes)
@@ -19,6 +30,10 @@ No-interactions model (parallel slopes)
 :::{#fig-fit-intxn}
 
 ```{r}
+#| fig-alt: >-
+#|   Two panels, one for each sex, of birthweight against gestational age.
+#|   Each panel has a straight rising fitted line inside a dark confidence
+#|   band and a lighter, wider prediction band.
 plot_PIs_and_CIs(bw, bw_lm2)
 ```
 [Model](Linear-models-overview.qmd#eq-BW-lm-interact) (linear with age:sex [interaction](#def-interaction))
@@ -27,6 +42,12 @@ plot_PIs_and_CIs(bw, bw_lm2)
 :::{#fig-fit-max}
 
 ```{r}
+#| fig-alt: >-
+#|   Two panels, one for each sex, of birthweight against gestational age.
+#|   The fitted values are joined by a jagged line that bends at each observed
+#|   age.
+#|   The dark confidence band and the lighter prediction band are also jagged,
+#|   and both are wider than those of the straight-line model.
 plot_PIs_and_CIs(bw |> mutate(age = factor(age)), lm_max)
 ```
 Saturated model

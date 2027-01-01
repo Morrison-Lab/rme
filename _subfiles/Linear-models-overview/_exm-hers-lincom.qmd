@@ -44,6 +44,7 @@ ht_se <- sqrt(drop(
 ))
 ht_df <- df.residual(hers_ht)
 ht_ci <- ht_est + c(-1, 1) * qt(0.975, ht_df) * ht_se
+c(estimate = ht_est, lower = ht_ci[1], upper = ht_ci[2])
 ```
 
 Hormone therapy reduces mean LDL cholesterol among statin users

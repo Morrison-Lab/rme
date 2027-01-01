@@ -10,12 +10,12 @@ five common tests are:
 - [Levene's test](#def-levene-test) and the [Brown--Forsythe test](#def-brown-forsythe-test) for equal [variances](@pds:def-variance) across groups
 - the [Fligner--Killeen test](#def-fligner-killeen-test), `fligner.test()`, also for equal variances across groups
 - `lmtest::bptest()` for error variance that changes with the [covariates](#def-predictors)
-  (the [Breusch--Pagan test](#def-breusch-pagan)).
+  (the [Breusch--Pagan test](#def-breusch-pagan))
 - the [Shapiro--Wilk test](#def-shapiro-wilk-test), `shapiro.test()`, for normality
 
 ---
 
-#### Tests for equal variances across groups
+### Tests for equal variances across groups
 
 <!-- No slidebreak here: the heading shares its slide with the definition. -->
 
@@ -55,13 +55,13 @@ five common tests are:
 
 {{< slidebreak >}}
 
-#### Breusch--Pagan test (variance changing with covariates)
+### Breusch--Pagan test (variance changing with covariates)
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_breusch_pagan.qmd >}}
 
 ---
 
-#### Test for normality of standardized residuals
+### Test for normality of standardized residuals
 
 <!-- No slidebreak here: the heading shares its slide with the definition. -->
 
@@ -77,7 +77,7 @@ five common tests are:
 
 ---
 
-#### Tests and plots together
+### Tests and plots together
 
 @tbl-formal-tests-bw puts four of the tests side by side. <!-- check-term-links: allow: hypothesis tests, not diagnostic tests -->
 For each of them,
@@ -96,5 +96,3 @@ a small [p-value](@sds:def-p-value) is evidence against the corresponding model 
 {{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_exm-normality-test-sample-size.qmd >}}
-
----

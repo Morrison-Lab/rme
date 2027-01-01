@@ -1,7 +1,8 @@
 ::: {#exr-prac-slr-closed-form}
 #### Closed-form OLS estimators (adapted from @vittinghoff2e, Chapter 4)
 
-The [normal equations](@sds:def-normal-equations) from @exr-prac-linreg-score have these closed-form [solutions](@mds:def-equation-solution):
+Suppose that the [covariate](@sds:def-covariate) values $\predvar_1, \ldots, \predvar_{\nobs}$ are not all equal.
+Then the [normal equations](@sds:def-normal-equations) from @exr-prac-linreg-score have these [closed-form](@mcs:def-closed-form-expression) [solutions](@mds:def-equation-solution):
 
 $$
 \ba

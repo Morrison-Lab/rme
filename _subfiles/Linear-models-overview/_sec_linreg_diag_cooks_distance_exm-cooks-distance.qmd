@@ -1,9 +1,25 @@
 :::{#exm-cooks-distance}
+#### Cook's distance from a residual and a leverage
+
+<!-- no-figure: the example puts two numbers into a formula. -->
+
 Consider a regression with $p = 2$ parameters.
 Suppose observation $i$ has standardized residual $\stdresid_i = 2$ and leverage $\leverage{ii} = 0.3$.
 Applying @eq-cooks-distance-formula,
 
 $$
-D_i = \frac{(2)^2}{2} \cdot \frac{0.3}{1 - 0.3} = 2 \cdot 0.43 \approx 0.86.
-$$
+\ba
+D_i &= \frac{2^2}{2} \cdot \frac{0.3}{1 - 0.3}
+&& \text{(substitute the values)}
+\\
+&= 2 \cdot \frac{3}{7}
+&& \text{(simplify each fraction)}
+\\
+&= \frac{6}{7}
+&& \text{(multiply)}
+\\
+&\approx 0.86
+&& \text{(round)}
+\ea
+$$ {#eq-cooks-distance-example}
 :::

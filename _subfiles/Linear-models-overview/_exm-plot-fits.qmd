@@ -1,4 +1,4 @@
-#### Example: PLOS Medicine title length data
+### Example: PLOS Medicine title length data
 
 Adapted from @dobson4e [p. 138].
 
@@ -8,12 +8,11 @@ Adapted from @dobson4e [p. 138].
 
 ---
 
-##### Linear fit
+#### Linear fit
 
 ```{r}
-lm_PLOS_linear = lm(
-  formula = nchar ~ authors, 
-  data = PLOS)
+lm_PLOS_linear <- lm(nchar ~ authors, data = PLOS)
+coef(lm_PLOS_linear)
 ```
 
 {{< include _subfiles/Linear-models-overview/_exm-plot-fits_notes-fig-plos-lm.qmd >}}
@@ -22,12 +21,11 @@ lm_PLOS_linear = lm(
 
 ---
 
-##### Quadratic fit {.smaller}
+#### Quadratic fit {.smaller}
 
 ```{r}
-lm_PLOS_quad = lm(
-  formula = nchar ~ authors + I(authors^2), 
-  data = PLOS)
+lm_PLOS_quad <- lm(nchar ~ authors + I(authors^2), data = PLOS)
+coef(lm_PLOS_quad)
 ```
 
 {{< include _subfiles/Linear-models-overview/_exm-plot-fits_notes-fig-plos-lm-quad.qmd >}}
@@ -36,7 +34,7 @@ lm_PLOS_quad = lm(
 
 ---
 
-##### Linear versus quadratic fits
+#### Linear versus quadratic fits
 
 {{< include _subfiles/Linear-models-overview/_exm-plot-fits_notes-fig-plos-lm-resid2.qmd >}}
 
@@ -44,12 +42,14 @@ lm_PLOS_quad = lm(
 
 ---
 
-##### Cubic fit
+#### Cubic fit
 
 ```{r}
-lm_PLOS_cub = lm(
-  formula = nchar ~ authors + I(authors^2) + I(authors^3), 
-  data = PLOS)
+lm_PLOS_cub <- lm(
+  nchar ~ authors + I(authors^2) + I(authors^3),
+  data = PLOS
+)
+coef(lm_PLOS_cub)
 ```
 
 ::: notes
@@ -64,10 +64,11 @@ The smooth curve through its [residuals](#def-resid-fitted) (@fig-plos-lm-cubic-
 
 ---
 
-##### Logarithmic fit
+#### Logarithmic fit
 
 ```{r}
-lm_PLOS_log = lm(nchar ~ log(authors), data = PLOS)
+lm_PLOS_log <- lm(nchar ~ log(authors), data = PLOS)
+coef(lm_PLOS_log)
 ```
 
 {{< include _subfiles/Linear-models-overview/_exm-plot-fits_notes-fig-plos-log.qmd >}}
@@ -76,7 +77,7 @@ lm_PLOS_log = lm(nchar ~ log(authors), data = PLOS)
 
 ---
 
-##### Model selection {.smaller}
+#### Model selection {.smaller}
 
 @tbl-plos-lin-quad-anova compares the linear and [quadratic](@mds:def-quadratic-polynomial) fits.
 
@@ -88,34 +89,17 @@ lm_PLOS_log = lm(nchar ~ log(authors), data = PLOS)
 
 ---
 
-##### AIC/BIC  {.smaller}
+@tbl-plos-aic-bic compares all four fits.
+The [logarithmic](@mds:def-natural-log) fit has the smallest [AIC](@sds:def-aic) and the smallest [BIC](@sds:def-bic),
+so both criteria choose it,
+even though it has fewer [coefficients](#def-linear-predictor) than the [quadratic](@mds:def-quadratic-polynomial) and [cubic](@mds:def-cubic-polynomial) fits.
 
-```{r}
-#| code-fold: show
-#| 
-AIC(lm_PLOS_quad)
-AIC(lm_PLOS_cub)
-```
-
-```{r}
-#| code-fold: show
-#| label: plos-aic
-AIC(lm_PLOS_cub)
-AIC(lm_PLOS_log)
-```
-
-```{r}
-#| code-fold: show
-#| label: plos-bic
-BIC(lm_PLOS_cub)
-BIC(lm_PLOS_log)
-```
+{{< include _subfiles/Linear-models-overview/_tbl-plos-aic-bic.qmd >}}
 
 ---
 
-##### Extrapolation is dangerous
+#### Extrapolation is dangerous
 
 {{< include _subfiles/Linear-models-overview/_exm-plot-fits_notes-fig-plos-multifit.qmd >}}
 
 {{< include _subfiles/Linear-models-overview/_fig-plos-multifit.qmd >}}
-

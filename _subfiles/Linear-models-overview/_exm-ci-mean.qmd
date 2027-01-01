@@ -24,7 +24,7 @@ ex_ci_predict
 ```
 
 The [estimated](@sds:def-estimate) [mean](@pds:def-expectation) is `r ex_mean` g,
-with 95% confidence interval $\sb{`r ex_ci[1]`, `r ex_ci[2]`}$.
+with 95% confidence interval $\sb{`r sprintf("%.1f", ex_ci[1])`, `r sprintf("%.1f", ex_ci[2])`}$.
 `predict()` gives the same [interval](@mcs:def-interval).
 
 :::

@@ -1,5 +1,10 @@
 :::{#fig-pred-int-bw}
 ```{r}
+#| fig-alt: >-
+#|   Two panels, one for each sex, of birthweight against gestational age with
+#|   a rising fitted line.
+#|   A dark confidence band surrounds each line, and a lighter prediction
+#|   band, at least twice as wide at most ages, contains every point.
 plot_PIs_and_CIs(bw, bw_lm2)
 ```
 

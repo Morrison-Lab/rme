@@ -2,7 +2,7 @@
 #### Score equations for simple linear regression
 (adapted from @dobson4e, Chapter 6)
 
-Consider the [log-likelihood](@sds:def-loglik) from @exr-prac-linreg-lik.
+Consider the [log-likelihood](@sds:def-loglik) from @exr-prac-linreg-lik-log.
 
 Show that the [score equations](@sds:def-score-equation)
 $\derivf{\llik}{\b_0} = 0$ and $\derivf{\llik}{\b_1} = 0$
@@ -19,7 +19,7 @@ $$ {#eq-prac-linreg-normal-equations}
 
 ::: {.solution}
 
-@exr-prac-linreg-lik gives the [log-likelihood](@sds:def-loglik)
+@exr-prac-linreg-lik-log gives the [log-likelihood](@sds:def-loglik)
 
 $$
 \llik = -\frac{\nobs}{2}\logf{2\pi\ss}
