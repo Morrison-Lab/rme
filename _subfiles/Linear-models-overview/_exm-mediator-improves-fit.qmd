@@ -7,7 +7,8 @@ We [simulate](@sds:def-simulation-study) 1,000 days of [data](@sds:def-data-set)
 One unit of temperature raises the [outcome](#def-outcome) by 1 directly,
 and by another 1 through blackouts,
 so the total effect of temperature is 2. <!-- check-term-links: allow: a total effect includes every causal path; it is not a sum -->
-@tbl-mediator-improves-fit compares two [linear models](#def-lm-general-form).
+@tbl-mediator-improves-fit compares two [linear models](#def-lm-general-form),
+both [fitted](@sds:def-fitted-model) by [least squares](@sds:def-ols).
 
 ::: {#tbl-mediator-improves-fit}
 
