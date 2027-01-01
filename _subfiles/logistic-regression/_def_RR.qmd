@@ -1,5 +1,5 @@
 :::{#def-RR}
-#### Risk ratio, relative risk ratio, probability ratio
+#### Risk ratio, relative risk, probability ratio
 
 <!-- local-definition-ok: restates the sds risk ratio as a function of any two probabilities (rme#1523) -->
 <!-- no-graph: a ratio of two numbers; the worked examples later in this chapter compute it for specific groups -->
@@ -12,7 +12,7 @@ $$
 \ratiof{\prob_1, \prob_2} \eqdef \frac{\prob_1}{\prob_2}
 $$ {#eq-def-RR}
 
-It is also called the **relative risk ratio** or the **probability ratio**.
+It is also called the **relative risk** or the **probability ratio**.
 Some texts call it a [rate ratio](#def-rate-ratio-patterns), <!-- check-forward-crossrefs: allow: names a different quantity -->
 which is a different quantity in [count regression](count-regression.qmd).
 
