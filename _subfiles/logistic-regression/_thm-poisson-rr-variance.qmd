@@ -6,11 +6,11 @@ Suppose that a [binary outcome](@sds:def-binary-var) is [independent](@pds:def-i
 and that group $g$ has $\groupsize{g}$ people.
 Suppose that $\nevents_g$ people in group $g$ have the [event](#def-outcome-event),
 and that each group has people with the event and people without it.
-Fit a [log-binomial model](#def-log-binomial-model) and a [Poisson regression model](@sds:def-poisson-regression)
+Fit a [log-binomial model](#def-log-binomial-model) and a [Poisson regression model](#def-poisson-reg) <!-- check-forward-crossrefs: allow: names a model that the count-outcomes page defines -->
 with the group as the only [predictor](#def-predictors).
 Both models [estimate](@sds:def-estimate) the same [risk](#def-risk-epi) $\erisk_g = \nevents_g / \groupsize{g}$ in each group.
 Let $V_{\text{B}}$ and $V_{\text{P}}$ be the [estimated](@sds:def-estimate) [variances](@pds:def-variance) of the [log](@mds:def-natural-log) [risk ratio](#def-RR)
-from the log-binomial model and from the [Poisson model](@sds:def-poisson-regression).
+from the log-binomial model and from the [Poisson model](#def-poisson-reg). <!-- check-forward-crossrefs: allow: names a model that the count-outcomes page defines -->
 The [Poisson](@pds:def-poisson) variance $V_{\text{P}}$ is the log-binomial variance $V_{\text{B}}$
 plus 1 divided by the size of each group:
 
@@ -24,7 +24,7 @@ Let $\lincomp_g$ [denote](@mcs:def-denotes) the [log](@mds:def-natural-log) [ris
 Each group has its own $\lincomp_g$,
 so each group can be [fitted](@sds:def-fitted-model) alone.
 
-The [Poisson model](@sds:def-poisson-regression) comes first.
+The [Poisson model](#def-poisson-reg) comes first. <!-- check-forward-crossrefs: allow: names a model that the count-outcomes page defines -->
 A person with [outcome](#def-outcome) $\outvar$ adds $\outvar \lincomp_g - \expf{\lincomp_g} - \logf{\outvar!}$ to the [log-likelihood](@sds:def-loglik).
 The last term is 0,
 because $\outvar$ is 0 or 1.

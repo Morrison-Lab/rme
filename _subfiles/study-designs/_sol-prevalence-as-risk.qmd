@@ -17,7 +17,7 @@ The prevalence ratio is close to a [risk ratio](#def-RR) only under extra assump
 - *The mean duration is the same in both groups.*
   The durations then cancel in @eq-prevalence-odds-ratio,
   so the [ratio](@mds:def-ratio) of the prevalence [odds](#def-odds) equals
-  the [rate ratio](@sds:def-rate-ratio).
+  the [rate ratio](#def-rate-ratio).
 - *The disease is rare in both groups.*
   [Odds ratios are close to ratios of probabilities](#thm-rare-disease-or-rr) for rare [events](@pds:def-event).
   @fig-three-ratios shows that rate ratios are also close to risk ratios

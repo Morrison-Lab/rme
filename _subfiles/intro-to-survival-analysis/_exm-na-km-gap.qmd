@@ -1,0 +1,80 @@
+:::{#exm-na-km-gap}
+#### The two survival estimates for the placebo patients
+
+@fig-na-km-gap shows both [estimates](@sds:def-estimate) of the [survival function](#def-surv-fn)
+for the 21 patients in the `drug6mp` [data](@sds:def-data-set) who received the placebo.
+All of them relapsed.
+
+::: {#fig-na-km-gap}
+
+```{r}
+#| label: na-km-gap-placebo
+#| code-fold: true
+#| fig-alt: >
+#|   Two decreasing step functions of time in weeks, both 1 at week 0.
+#|   They nearly coincide for the first 4 weeks.
+#|   The Nelson-Aalen curve is then higher, by up to 0.05 at week 12.
+#|   At week 23 the Kaplan-Meier curve is 0 and the Nelson-Aalen curve is 0.03.
+placebo_fit <- survival::survfit(survival::Surv(t1) ~ 1, data = drug6mp)
+placebo_gap <-
+  tibble::tibble(
+    week = placebo_fit$time,
+    at_risk = placebo_fit$n.risk,
+    relapses = placebo_fit$n.event
+  ) |>
+  dplyr::mutate(
+    hazard = relapses / at_risk,
+    na = exp(-cumsum(hazard)),
+    km = cumprod(1 - hazard),
+    gap = na - km,
+    bound = cumsum(hazard^2) / 2
+  )
+stopifnot(
+  "the gap is largest at week 12" =
+    placebo_gap$week[which.max(placebo_gap$gap)] == 12
+)
+
+placebo_gap |>
+  tibble::add_row(week = 0, na = 1, km = 1, .before = 1) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = week) +
+  ggplot2::geom_step(ggplot2::aes(y = na, colour = "Nelson-Aalen")) +
+  ggplot2::geom_step(ggplot2::aes(y = km, colour = "Kaplan-Meier")) +
+  ggplot2::labs(
+    x = "Time in remission (weeks)",
+    y = "Estimated probability of remission",
+    colour = "Estimate"
+  )
+```
+
+[Nelson-Aalen](#def-na-surv-est) and [Kaplan-Meier estimates](#def-KM-estimator) of the [survival function](#def-surv-fn) for the 21 placebo patients.
+
+:::
+
+```{r}
+#| include: false
+gap_at <- function(time, column) {
+  value <- placebo_gap[[column]][placebo_gap$week == time]
+  sprintf("%.3f", value)
+}
+```
+
+- **Week 1:**
+  2 of 21 patients relapse.
+  The [Nelson-Aalen estimate](#def-na-surv-est) is larger by `r gap_at(1, "gap")`,
+  and the [upper bound](@mds:def-upper-bound) in @thm-na-km-gap is `r gap_at(1, "bound")`.
+- **Week 12:**
+  only 6 patients are still [at risk](#def-number-at-risk),
+  and 2 of them relapse.
+  The gap reaches its [maximum](@mds:def-maximum), `r gap_at(12, "gap")`,
+  and the [bound](@mds:def-upper-bound) is `r gap_at(12, "bound")`.
+- **Week 23:**
+  the last patient relapses.
+  The [Kaplan-Meier estimate](#def-KM-estimator) is 0.
+  The Nelson-Aalen estimate is `r gap_at(23, "na")`,
+  because an [exponential](@mds:def-exponential-function) is never 0.
+
+The bound is close to the gap at week 1.
+Later, as fewer patients remain at risk, the bound is much larger than the gap.
+
+:::

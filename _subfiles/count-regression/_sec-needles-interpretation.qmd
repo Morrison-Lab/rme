@@ -1,6 +1,6 @@
 For a [Poisson regression model](#def-poisson-reg),
 @thm-poisson-rate-ratio turns each [coefficient](#def-linear-predictor) into a [ratio](@mds:def-ratio) of [expected counts](@pds:def-expectation).
-@vittinghoff2e calls this ratio an [incidence rate ratio](@sds:def-rate-ratio) (IRR). <!-- check-forward-crossrefs: allow: the textbook's name for a ratio that this page has already defined -->
+@vittinghoff2e calls this ratio an [incidence rate ratio](#def-rate-ratio) (IRR). <!-- check-forward-crossrefs: allow: the textbook's name for a ratio that this page has already defined -->
 $\expf{\b_j}$ is the ratio for two participants who [differ by](@mds:def-signed-difference) one unit in $\predvar_j$
 and have the same values of the other [covariates](@sds:def-covariate).
 

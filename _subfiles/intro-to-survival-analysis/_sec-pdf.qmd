@@ -3,8 +3,9 @@ For a [time-to-event variable](#def-time-to-event) $T$ with a [continuous distri
 the [probability density function](@pds:def-pdf) $\pdf(t)$ is defined as usual.
 
 ::: notes
-In most models for [time-to-event variables](#def-time-to-event), this [density](@pds:def-pdf) is 0 at every negative time $t$, that is, $\pdf(t) = 0$ for $t < 0$.
-In other words, the [support](@mds:def-support) of $T$ is typically $[0, \infty)$.
+A [time-to-event variable](#def-time-to-event) is never negative,
+so its [density](@pds:def-pdf) is 0 at every negative time: $\pdf(t) = 0$ for $t < 0$.
+In other words, the [support](@mds:def-support) of $T$ lies inside $[0, \infty)$.
 :::
 
 {{< slidebreak >}}
