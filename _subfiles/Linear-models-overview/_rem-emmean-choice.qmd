@@ -7,10 +7,12 @@ In an [estimated marginal mean](#def-emmean),
 the weights decide which [population](@sds:def-population) the mean describes. <!-- check-term-links: allow: "weights" here are the shares in a weighted average, not the kernel weights of local regression -->
 Equal weights describe a population <!-- check-term-links: allow: "weights" here are the shares in a weighted average, not the kernel weights of local regression -->
 in which every combination of the [categorical covariates](@sds:def-categorical-var) is equally common.
-That population suits a balanced experiment [@emmeans].
+According to the `basics` vignette of `emmeans`,
+equal weights are common in the analysis of experiments,
+but not in the analysis of observational [data](@sds:def-data-set) [@emmeans].
 In an observational study,
-shares that match the [sample](@sds:def-sample) or a population of interest
-are usually easier to interpret.
+we recommend shares that match the [sample](@sds:def-sample) or a population of interest,
+because the mean then describes people in that population.
 
 [Predictive margins](#def-predictive-margins) go one step further: <!-- check-forward-crossrefs: allow: points ahead to a related method -->
 they average the [fitted means](#def-fitted-value) over the people in the sample,
