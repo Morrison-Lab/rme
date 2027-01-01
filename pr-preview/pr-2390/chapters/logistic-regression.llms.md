@@ -16,7 +16,7 @@ Logistic regression and variations
 
 Published
 
-Last modified: 2027-01-01: 10:15:11 (UTC)
+Last modified: 2027-01-01: 10:56:12 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -168,7 +168,7 @@ This content is adapted from:
 > *Solution 1.3*. A [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ has the [Bernoulli distribution](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) with [parameter](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) $\pi\in [0, 1]$ if:
 >
 > $$\begin{aligned}
-> {\Pr\mathopen{}\left(X= x\right)\mathclose{}} &= \text{1}_{x\in {\mathopen{}\left\{0,1\right\}\mathclose{}}}\pi^{x}(1-\pi)^{1-x}\\
+> {\Pr\mathopen{}\left(X= x\right)\mathclose{}} &\stackrel{\text{def}}{=}\text{1}_{x\in {\mathopen{}\left\{0,1\right\}\mathclose{}}}\pi^{x}(1-\pi)^{1-x}\\ % <!-- check-informal-definitions: allow: this recalls the linked definition on pds -->
 > &= \begin{cases}
 > \pi, & x= 1\\
 > 1-\pi, & x= 0

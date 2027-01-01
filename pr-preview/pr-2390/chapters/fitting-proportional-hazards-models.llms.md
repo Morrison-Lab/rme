@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 10:15:11 (UTC)
+Last modified: 2027-01-01: 10:56:12 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2385,23 +2385,21 @@ The table provides [hypothesis tests](https://morrison-lab.github.io/sds/inferen
 
 The [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) 0.3834 is the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of a [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio). Next to it, the table gives the hazard ratio itself, 1.4673, and then a [Wald test](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test).
 
-The (not shown) group 3 vs. group 2 log hazard ratio is 0.3834 − (-0.5742) = 0.9576. The hazard ratio is 2.605.
+The (not shown) group 3 vs. group 2 log hazard ratio is 0.3834 - (-0.5742) = 0.9576. The hazard ratio is 2.605.
 
 Inference on all coefficients and combinations can be constructed using `coef(bmt_cox)` and `vcov(bmt_cox)`, as with [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) and [Poisson regression](../chapters/count-regression.llms.md#def-poisson-reg).
 
-**Concordance** is agreement of first failure between pairs of subjects and higher predicted risk between those subjects, omitting non-informative pairs.
-
-The Rsquare value is Cox and Snell’s pseudo R-squared and is not very useful.
+The `Concordance` line gives the [C-index](../chapters/predictor-selection.llms.md#def-c-index) of the model, 0.625. Everyone in a group has the same [predicted](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score), so 2522 of the 7770 [comparable pairs](../chapters/predictor-selection.llms.md#def-comparable-pair) are ties, and each tie adds one half.
 
 ## 3.2 Tests for nested models
 
-[`summary()`](https://rdrr.io/r/base/summary.html) prints three tests for whether the model with the group covariate is better than the one without
+[`summary()`](https://rdrr.io/r/base/summary.html) prints three [tests](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) of the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) that both [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) are 0. They compare the model with the group [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) to the model without it. Under the null hypothesis, each [statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) has approximately a [chi-squared distribution with 2 degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist):
 
-- `Likelihood ratio test` ([chi-squared](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist))
-- `Wald test` (also chi-squared), obtained by adding the squares of the z-scores
-- `Score` = [log-rank test](../chapters/nonparametric-survival-analysis.llms.md#thm-logrank-two-group), as with comparison of [survival functions](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn).
+- **`Likelihood ratio test`:** the [likelihood ratio test](../chapters/multiple-logistic-regression.llms.md#def-lrt), computed from the [partial likelihoods](#def-ph-partial-lik) of the two models.
+- **`Wald test`:** the [Wald statistic for several constraints](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-statistic-q). It is 13.03 here. It is not the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) z-scores, 6.05. Both coefficients compare a group with the ALL group, so their [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) are [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation), and the [Wald statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-statistic-q) uses their [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov).
+- **`Score (logrank) test`:** the score test. If no two [events](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) happen at the same time, its statistic equals the [log-rank statistic](../chapters/nonparametric-survival-analysis.llms.md#def-logrank-test) [\[2, p. 257\]](#ref-klein2003survival). The `bmt` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have some tied [event times](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event), so the score statistic, 13.807, is close to the log-rank statistic from [`survdiff()`](https://rdrr.io/pkg/survival/man/survdiff.html), 13.804, but not equal to it.
 
-The [likelihood ratio test](../chapters/multiple-logistic-regression.llms.md#def-lrt) is probably best in smaller samples, followed by the [Wald test](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test).
+In small [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), we recommend the likelihood ratio test. In a [simulation study](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study) of a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) with one [binary covariate](https://morrison-lab.github.io/sds/data.html#def-binary-var), the likelihood ratio test did slightly better than the [Wald test](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) in the smaller samples, and the score test rejected a true null hypothesis too often [\[2, pp. 271–272\]](#ref-klein2003survival).
 
 ## 3.3 Survival Curves from the Cox Model
 
