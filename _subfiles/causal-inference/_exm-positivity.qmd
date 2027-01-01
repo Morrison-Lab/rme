@@ -1,4 +1,3 @@
-<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates, and it has no macro -->
 :::{#exm-positivity}
 #### Checking positivity
 
@@ -8,9 +7,9 @@
 
 $$
 \ba
-\condPr{\Trtvar = 1}{L = 0} &= 0.2
+\condPr{\Trtvar = 1}{\Adjcov = 0} &= 0.2
 \\
-\condPr{\Trtvar = 1}{L = 1} &= 0.7
+\condPr{\Trtvar = 1}{\Adjcov = 1} &= 0.7
 \ea
 $$ {#eq-positivity-strata}
 

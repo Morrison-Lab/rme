@@ -1,6 +1,6 @@
 **Propensity score methods** are an alternative approach
 to [confounding](#def-confounding-obs) adjustment in [observational studies](#sec-causal-observational).
-They replace adjustment for a high-dimensional [confounder](#def-confounder) set $\vec{L}$
+They replace adjustment for a high-dimensional [confounder](#def-confounder) set $\vAdjcov$
 with adjustment for a single scalar summary:
 the propensity score.
 
@@ -51,8 +51,8 @@ the propensity score.
 
 The usual model for the [treatment](@pds:def-exposure) is [logistic regression](#def-logistic-regression) with the [covariates](#def-predictors) as the terms:
 
-<!-- check-literal-math-letters: allow: L is this chapter's letter for the covariates and e for the propensity score -->
-$$\logitf{\est{e}(\vec{L}_i)} = \eb_0 + \eb_1 L_{i1} + \cdots + \eb_p L_{ip}$$ {#eq-ps-logistic}
+<!-- check-literal-math-letters: allow: e is this chapter's letter for the propensity score -->
+$$\logitf{\est{e}(\vAdjcov_i)} = \eb_0 + \eb_1 \Adjcov_{i1} + \cdots + \eb_p \Adjcov_{ip}$$ {#eq-ps-logistic}
 
 ## Propensity score methods {#sec-ps-methods}
 
