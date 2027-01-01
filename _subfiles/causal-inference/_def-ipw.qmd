@@ -4,6 +4,7 @@
 #### Inverse probability weight
 
 <!-- wiktionary-link: no-entry: inverse probability weight -->
+<!-- estimand-ok: the weight is computed from the estimated propensity score, as the text says -->
 
 The **inverse probability weight** of individual $i$ is the [reciprocal](@mcs:def-reciprocal) of the [estimated](@sds:def-estimate) [probability](@pds:def-probability) $\Est{\Pr}\paren{\Trtvar = \Trtvar_i \given \vAdjcov_i}$
 of the [treatment](@pds:def-exposure) that the individual received,
