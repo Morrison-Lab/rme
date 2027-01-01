@@ -3,7 +3,7 @@
 
 <!-- local-definition-ok: this unit moves here from sds, whose logistic inference page then redirects here (Morrison-Lab/sds#711) -->
 
-**Weights.** The [linear predictor](#def-linear-predictor) is 0 for every patient,
+**Weights.** The [linear predictor](#def-linear-predictor) is 0 [for every](@mcs:def-universal-quantifier) patient,
 so every [probability](@pds:def-probability) is $\expitf{0} = 1/2$,
 and every weight is $(1/2)(1/2) = 1/4$.
 The [working response](#def-irls) of patient $i$ is
