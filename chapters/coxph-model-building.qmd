@@ -604,8 +604,12 @@ The sign of a [deviance residual](#def-deviance-residual) shows the direction of
 - **Positive**: the subject failed earlier than the model [predicts](@pds:def-prediction).
 - **Negative**: the subject survived longer than the model predicts.
 
+The [distribution](@pds:def-distribution) of the deviance residuals is closer to [Gaussian](@pds:def-normal)
+than that of the [martingale residuals](#def-martingale-residual) [@klein2003survival, p. 381].
+A plot of the deviance residuals can therefore show both kinds of surprise.
+
 When [censoring](#def-right-censor) is light to moderate,
-the deviance residuals should look like [Gaussian](@pds:def-normal) [noise](@sds:def-noise).
+the deviance residuals should look like Gaussian [noise](@sds:def-noise).
 When censoring is heavy,
 many of them are close to 0 [@klein2003survival, p. 382],
 as @exm-deviance-censoring shows.
@@ -665,6 +669,8 @@ we check the original data for recording errors, <!-- check-term-links: allow: r
 and we decide together with the clinician whether to delete that subject
 [@klein2003survival, p. 386].
 We recommend reporting the fit with the subject and the fit without the subject.
+
+[Cook's distance](#def-cooks-distance) has a similar purpose in [linear regression](@sds:def-linear-regression).
 
 {{< slidebreak >}}
 
