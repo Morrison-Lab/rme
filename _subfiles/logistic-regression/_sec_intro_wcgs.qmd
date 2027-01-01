@@ -1,103 +1,16 @@
 ### Coronary heart disease (WCGS) study data
 
-::: notes
-Let's use the data from the Western Collaborative Group Study (WCGS)
-(@rosenman1975coronary) to explore multiple [logistic regression](#def-logistic-regression):
-:::
+We use the [data](@sds:def-data-set) from the Western Collaborative Group Study (WCGS)
+to fit [logistic regression models](#def-logistic-regression) with several [covariates](#def-predictors).
+The WCGS was
+"a large epidemiological study designed to investigate the association between
+the 'type A' behavior pattern and coronary heart disease (CHD)"
+[@vittinghoff2e, p. 9].
 
-*From @vittinghoff2e:*
+It followed employed men who were 39 to 59 years old,
+for 8.5 years on average.
+During that time, 257 of them developed CHD [@rosenman1975coronary].
 
-"The **Western Collaborative Group Study (WCGS)** was a large
-epidemiological study designed to investigate the association between
-the "type A" behavior pattern and coronary heart disease (CHD)".
-
-{{< slidebreak >}}
-
-:::{#exr-def-type-A}
-
-What is "type A" behavior?
-
-:::
-
-{{< slidebreak >}}
-
-:::{#sol-def-type-A}
-*From Wikipedia, "Type A and Type B personality theory":*
-
-"The hypothesis describes Type A individuals as outgoing, ambitious,
-rigidly organized, highly status-conscious, impatient, anxious,
-proactive, and concerned with time management....
-
-The hypothesis describes Type B individuals as a contrast to those of
-Type A. Type B personalities, by definition, are noted to live at lower
-stress levels. They typically work steadily and may enjoy achievement,
-although they have a greater tendency to disregard physical or mental
-stress when they do not achieve."
-:::
-
-{{< slidebreak >}}
-
-#### Study design
-
-*from `?faraway::wcgs`:*
-
-3154 healthy young men aged 39-59 from the San Francisco area were
-assessed for their personality type. All were free from coronary heart
-disease at the start of the research. Eight and a half years later
-change in CHD status was recorded.
-
-*Details (from `faraway::wcgs`)*
-
-The WCGS began in 1960 with 3,524 male volunteers who were employed by
-11 California companies. Subjects were 39 to 59 years old and free of
-heart disease as determined by electrocardiogram. After the initial
-screening, the study population dropped to 3,154 and the number of
-companies to 10 because of various exclusions. The cohort comprised both
-blue- and white-collar employees.
-
-{{< slidebreak >}}
-
-### Baseline data collection
-
-socio-demographic characteristics:
-
--   age
--   education
--   marital status
--   income
--   occupation
--   physical and physiological including:
--   height
--   weight
--   blood pressure
--   electrocardiogram
--   corneal arcus
-
-{{< slidebreak >}}
-
-biochemical measurements:
-
--   cholesterol and lipoprotein fractions;
--   medical and family history and use of medications;
-
-{{< slidebreak >}}
-
-behavioral data:
-
--   Type A interview,
--   smoking,
--   exercise
--   alcohol use.
-
-{{< slidebreak >}}
-
-Later surveys added data on:
-
-* anthropometry
-* triglycerides
-* Jenkins Activity Survey
-* caffeine use
-
-The sample mean follow-up time was 8.5 years, with repeat examinations.
-
-
+[]{#exr-def-type-A}[]{#sol-def-type-A}
+For the study design, the measurements, and the meaning of "type A",
+see [the WCGS data](@sds:sec-wcgs-data) in sds.
