@@ -34,7 +34,7 @@ select_predictors <- function(predictors, outcome, allen_cady) {
     return(p_values)
   }
   if (ncol(predictors) == 1) {
-    return(numeric(0))
+    return(p_values[-tested])
   }
   predictors[, -tested, drop = FALSE] |>
     select_predictors(outcome, allen_cady)
@@ -52,12 +52,13 @@ simulate_selection <- function(data_set_index) {
     matrix(ncol = n_candidates)
   predictors <- sqrt(0.5) * (shared_part + own_part)
   outcome <- rnorm(n_observations)
+  all_predictors <- predictor_p_values(predictors, outcome)
+  allen_cady <- select_predictors(predictors, outcome, allen_cady = TRUE)
+  backward <- select_predictors(predictors, outcome, allen_cady = FALSE)
   final_p_values <- list(
-    "All 10 predictors" = predictor_p_values(predictors, outcome),
-    "Allen-Cady selection" =
-      select_predictors(predictors, outcome, allen_cady = TRUE),
-    "Backward selection" =
-      select_predictors(predictors, outcome, allen_cady = FALSE)
+    "All 10 predictors" = all_predictors,
+    "Allen-Cady selection" = allen_cady,
+    "Backward selection" = backward
   )
   final_p_values |>
     purrr::map(describe_model) |>
