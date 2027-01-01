@@ -1,0 +1,92 @@
+::: {#sol-bikeshare-histogram}
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#711) -->
+
+::: {.panel-tabset group="language"}
+
+##### R
+
+```{r}
+#| code-fold: show
+#| fig-alt: >-
+#|   Histogram of the number of bikes rented per hour.
+#|   The tallest bars are at the smallest counts,
+#|   and the bars shrink steadily toward a long thin tail
+#|   that reaches the largest counts.
+hours_label <- "Number of hours"
+rentals_label <- "Bikes rented in the hour"
+bikeshare |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = bikers) +
+  ggplot2::geom_histogram(bins = 30) + # check-unexplained-choices: allow
+  ggplot2::labs(
+    x = rentals_label,
+    y = hours_label
+  )
+```
+
+##### R (base)
+
+```{r}
+#| code-fold: show
+#| fig-alt: >-
+#|   Histogram of the number of bikes rented per hour.
+#|   The tallest bars are at the smallest counts,
+#|   and the bars shrink steadily toward a long thin tail
+#|   that reaches the largest counts.
+# 30 bars of the same width, from the smallest count to the largest.
+hours_label <- "Number of hours"
+rentals_label <- "Bikes rented in the hour"
+bikers_range <- range(bikeshare$bikers)
+bikers_breaks <- seq(
+  bikers_range[1],
+  bikers_range[2],
+  length.out = 31 # check-unexplained-choices: allow
+)
+hist(
+  bikeshare$bikers,
+  breaks = bikers_breaks, # check-unexplained-choices: allow
+  main = NULL,
+  xlab = rentals_label,
+  ylab = hours_label
+)
+```
+
+##### Python
+
+```{python}
+#| code-fold: show
+#| eval: false
+#| python.reticulate: false
+# Not run: the rme render has no Python environment.
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
+ax.hist(bikeshare["bikers"], bins=30)  # check-unexplained-choices: allow
+ax.set_xlabel("Bikes rented in the hour")
+ax.set_ylabel("Number of hours")
+plt.show()
+```
+
+:::
+
+```{r}
+#| include: false
+bikers_median <- median(bikeshare$bikers)
+hours_per_bin <- nrow(bikeshare) / 30
+hours_per_bin_round <- round(hours_per_bin)
+```
+
+I chose 30 bars,
+which is about `r hours_per_bin_round` hours per bar.
+Far fewer bars would hide the long right tail inside a few wide bars,
+and far more would leave most bars with only a few hours,
+so the outline would look ragged.
+
+The [histogram](@sds:def-histogram) is right-skewed:
+the [sample median](@sds:def-sample-median) of `bikers` is `r bikers_median`,
+below its [sample mean](@sds:def-sample-mean) of `r bikers_mean_round`.
+[Counts](@sds:def-count) cannot be negative,
+and nothing caps them,
+which is the situation that a [Poisson regression model](#def-poisson-reg) is built for.
+
+:::

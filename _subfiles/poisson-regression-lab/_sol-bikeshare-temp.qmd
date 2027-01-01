@@ -1,0 +1,86 @@
+::: {#sol-bikeshare-temp}
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#711) -->
+
+::: {.panel-tabset group="language"}
+
+##### R
+
+```{r}
+#| code-fold: show
+#| fig-alt: >-
+#|   Scatterplot of the number of bikes rented in an hour
+#|   against the temperature.
+#|   The points drift upward from left to right,
+#|   and the points spread more at warm temperatures than at cold ones.
+# Small, faint points, because thousands of hours overlap.
+temperature_label <- "Temperature (scaled to 0 to 1)"
+rentals_label <- "Bikes rented in the hour"
+bikeshare |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = temp,
+    y = bikers
+  ) +
+  ggplot2::geom_point(
+    size = 0.5,
+    alpha = 0.3
+  ) +
+  ggplot2::labs(
+    x = temperature_label,
+    y = rentals_label
+  )
+```
+
+##### R (base)
+
+```{r}
+#| code-fold: show
+#| fig-alt: >-
+#|   Scatterplot of the number of bikes rented in an hour
+#|   against the temperature.
+#|   The points drift upward from left to right,
+#|   and the points spread more at warm temperatures than at cold ones.
+# Small, faint points, because thousands of hours overlap.
+temperature_label <- "Temperature (scaled to 0 to 1)"
+rentals_label <- "Bikes rented in the hour"
+faint_black <- grDevices::adjustcolor("black", alpha.f = 0.3)
+plot(
+  bikeshare$temp,
+  bikeshare$bikers,
+  pch = 16,
+  cex = 0.3,
+  col = faint_black,
+  xlab = temperature_label,
+  ylab = rentals_label
+)
+```
+
+##### Python
+
+```{python}
+#| code-fold: show
+#| eval: false
+#| python.reticulate: false
+# Not run: the rme render has no Python environment.
+# Small, faint points, because thousands of hours overlap.
+fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
+ax.scatter(bikeshare["temp"], bikeshare["bikers"], s=4, alpha=0.3)
+ax.set_xlabel("Temperature (scaled to 0 to 1)")
+ax.set_ylabel("Bikes rented in the hour")
+plt.show()
+```
+
+:::
+
+```{r}
+#| include: false
+temp_bikers_cor <- cor(bikeshare$temp, bikeshare$bikers)
+temp_bikers_cor_round <- round(temp_bikers_cor, 2)
+```
+
+The [counts](@sds:def-count) rise with the temperature, with [sample correlation](@sds:def-pearson-r) `r temp_bikers_cor_round`.
+The spread of the counts grows with their size.
+A [Poisson regression model](#def-poisson-reg) allows for that growth,
+because the [variance](@pds:def-variance) of a [Poisson](@pds:def-poisson) variable is the same as its [expected value](@pds:def-expectation).
+
+:::

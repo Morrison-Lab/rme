@@ -1,0 +1,42 @@
+::: {#sol-bikeshare-ratio}
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#711) -->
+
+::: {.panel-tabset group="language"}
+
+##### R
+
+```{r}
+#| code-fold: show
+# The rate ratio for a 0.1 rise in temp is exp(0.1 * coefficient of temp).
+rate_ratio <- exp(0.1 * pois_coef[["temp"]])
+round(rate_ratio, 3)
+```
+
+##### Python
+
+```{python}
+#| code-fold: show
+#| eval: false
+#| python.reticulate: false
+# Not run: the rme render has no Python environment.
+import numpy as np
+
+# The rate ratio for a 0.1 rise in temp is exp(0.1 * coefficient of temp).
+rate_ratio = np.exp(0.1 * poisson_fit.params["temp"])
+rate_ratio.round(3)
+```
+
+:::
+
+```{r}
+#| include: false
+ratio_round <- round(rate_ratio, 2)
+```
+
+In @thm-poisson-rate-ratio, the [difference between](@mds:def-signed-difference) the two values of `temp` is $0.1$,
+so the [rate ratio](#def-rate-ratio-patterns) is $\expf{0.1 \coef{\text{temp}}}$,
+and its [estimate](@sds:def-estimate) is $\expf{0.1 \ecoef{\text{temp}}}$.
+That estimate is `r ratio_round`,
+so the [estimated](@sds:def-estimate) [event rate](@pds:def-event-rate) of the warmer hour is about `r ratio_round` times that of the cooler hour.
+
+:::

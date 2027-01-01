@@ -1,0 +1,22 @@
+::: {#exr-bikeshare-ratio}
+
+#### Interpret the temperature coefficient
+
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#711) -->
+
+Use the [Poisson regression model](#def-poisson-reg) of @exr-bikeshare-fit.
+Consider two hours with the same `workingday` and `weathersit`,
+one with `temp` $0.1$ higher than the other.
+
+::: {.callout-tip}
+
+#### Hint
+
+The [Poisson regression model](#def-poisson-reg) of @exr-bikeshare-fit has no [interactions](#def-interaction) or transformations involving `temp`,
+so @thm-poisson-rate-ratio applies.
+
+:::
+
+[Estimate](@sds:def-estimate) the [rate ratio](#def-rate-ratio-patterns) comparing the warmer hour with the cooler one.
+
+:::

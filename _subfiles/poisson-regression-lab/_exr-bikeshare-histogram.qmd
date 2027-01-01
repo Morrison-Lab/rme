@@ -1,0 +1,20 @@
+::: {#exr-bikeshare-histogram}
+
+#### A histogram of the hourly count
+
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#711) -->
+
+The [`Bikeshare` data](#sec-bikeshare-lab) give the number of bikes rented in each of many hours, as `bikers`.
+A [histogram](@sds:def-histogram) shows the shape of the whole set of [counts](@sds:def-count).
+
+::: {.callout-tip}
+
+#### Hint
+
+`ggplot2::geom_histogram()` in R, `hist()` in R without the tidyverse, and `ax.hist()` from matplotlib in Python draw a [histogram](@sds:def-histogram).
+
+:::
+
+Draw a [histogram](@sds:def-histogram) of `bikers`.
+
+:::

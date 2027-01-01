@@ -1,0 +1,52 @@
+::: {#sol-bikeshare-negative}
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#711) -->
+
+::: {.panel-tabset group="language"}
+
+##### R
+
+```{r}
+#| code-fold: show
+# Linear regression on the same covariates as the Poisson model.
+linear_fit <- lm(bikers ~ temp + workingday + weathersit, data = bikeshare)
+
+# Count the hours whose fitted value is below zero, for each model.
+fitted_linear <- fitted(linear_fit)
+fitted_poisson <- fitted(poisson_fit)
+n_negative_linear <- sum(fitted_linear < 0)
+n_negative_poisson <- sum(fitted_poisson < 0)
+c(
+  linear = n_negative_linear,
+  poisson = n_negative_poisson
+)
+```
+
+##### Python
+
+```{python}
+#| code-fold: show
+#| eval: false
+#| python.reticulate: false
+# Not run: the rme render has no Python environment.
+# Linear regression on the same covariates as the Poisson model.
+linear_fit = smf.ols(
+    "bikers ~ temp + workingday + C(weathersit, Treatment('clear'))",
+    data=bikeshare,
+).fit()
+
+# Count the hours whose fitted value is below zero, for each model.
+n_negative_linear = (linear_fit.fittedvalues < 0).sum()
+n_negative_poisson = (poisson_fit.fittedvalues < 0).sum()
+{"linear": n_negative_linear, "poisson": n_negative_poisson}
+```
+
+:::
+
+The [linear regression](@sds:def-linear-regression) gives a negative [fitted value](#def-fitted-value) for `r n_negative_linear` hours,
+which is impossible for the [expected value](@pds:def-expectation) of a [count](@sds:def-count).
+
+The [Poisson regression model](#def-poisson-reg) gives no negative fitted value,
+because its [event rate](@pds:def-event-rate) is the [exponential function](@mds:def-exponential-function) of a [linear function](@mds:def-linear-function),
+and the exponential function takes only positive values.
+
+:::

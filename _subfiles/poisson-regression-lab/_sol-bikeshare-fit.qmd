@@ -1,0 +1,76 @@
+::: {#sol-bikeshare-fit}
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#711) -->
+
+::: {.panel-tabset group="language"}
+
+##### R
+
+```{r}
+#| label: tbl-bikeshare-fit
+#| tbl-cap: >-
+#|   Poisson regression of the hourly number of bikes rented
+#|   on temperature, working day, and weather
+#| code-fold: show
+# `clear` is the first level of weathersit,
+# so glm() uses it as the reference level.
+# Poisson regression of the hourly count on the three covariates.
+poisson_fit <- glm(
+  bikers ~ temp + workingday + weathersit,
+  family = "poisson",
+  data = bikeshare
+)
+pois_coef <- coef(poisson_fit)
+poisson_fit |>
+  parameters::parameters() |>
+  parameters::print_md()
+```
+
+##### R (base)
+
+```{r}
+#| code-fold: show
+# `clear` is the first level of weathersit,
+# so glm() uses it as the reference level.
+# Poisson regression of the hourly count on the three covariates.
+pois_base <- glm(
+  bikers ~ temp + workingday + weathersit,
+  family = "poisson",
+  data = bikeshare
+)
+pois_base_summary <- summary(pois_base)
+round(pois_base_summary$coefficients, 3)
+```
+
+##### Python
+
+```{python}
+#| code-fold: show
+#| eval: false
+#| python.reticulate: false
+# Not run: the rme render has no Python environment.
+import statsmodels.api as sm
+import statsmodels.formula.api as smf
+
+poisson_family = sm.families.Poisson()
+# Poisson regression of the hourly count on the three covariates,
+# with `clear` as the reference level of weathersit.
+poisson_fit = smf.glm(
+    "bikers ~ temp + workingday + C(weathersit, Treatment('clear'))",
+    data=bikeshare,
+    family=poisson_family,
+).fit()
+poisson_fit.params.round(3)
+```
+
+:::
+
+```{r}
+#| include: false
+pois_temp <- round(pois_coef[["temp"]], 2)
+```
+
+@tbl-bikeshare-fit shows the [estimates](@sds:def-estimate).
+The [coefficient](#def-linear-predictor) [estimate](@sds:def-estimate) of `temp` is `r pois_temp`, a positive number,
+so the [event rate](@pds:def-event-rate) of the [fitted model](@sds:def-fitted-model) rises with the temperature.
+
+:::

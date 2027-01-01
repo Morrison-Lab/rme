@@ -1,0 +1,22 @@
+::: {#exr-bikeshare-negative}
+
+#### Compare with linear regression
+
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#711) -->
+
+Consider a [linear regression](@sds:def-linear-regression) of `bikers` on the same [covariates](@sds:def-covariate) as the [Poisson regression model](#def-poisson-reg) of @exr-bikeshare-fit.
+A [count](@sds:def-count) is never negative.
+
+::: {.callout-tip}
+
+#### Hint
+
+`lm()` in R and `smf.ols()` in Python [fit](@sds:def-fitted-model) the [linear regression](@sds:def-linear-regression).
+`fitted()` in R returns the [fitted values](#def-fitted-value) of a model,
+and the `fittedvalues` attribute of a `statsmodels` fit holds them in Python.
+
+:::
+
+Count the hours with a negative [fitted value](#def-fitted-value) under each of the two [fitted models](@sds:def-fitted-model).
+
+:::

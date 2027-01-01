@@ -1,0 +1,26 @@
+::: {#exr-bikeshare-fit}
+
+#### Fit a Poisson regression to bike rentals
+
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#711) -->
+
+The [`Bikeshare` data](#sec-bikeshare-lab) give the number of bikes rented in each of many hours.
+Each [count](@sds:def-count) covers one hour,
+so every count has the same [exposure magnitude](@pds:def-exposure).
+Consider a [Poisson regression model](#def-poisson-reg) of the hourly count `bikers`
+on the [covariates](@sds:def-covariate) `temp`, `workingday`, and `weathersit`,
+with `clear` as the [reference level](@sds:def-reference-level) of `weathersit`.
+
+::: {.callout-tip}
+
+#### Hint
+
+In R, `glm()` with `family = "poisson"` [fits](@sds:def-fitted-model) the model.
+In Python, the `statsmodels` function `smf.glm()` fits it with `family=sm.families.Poisson()`.
+Both code `weathersit` as one [dummy variable](@sds:def-dummy-variable) for each [level](@sds:def-categorical-var) except the [reference level](@sds:def-reference-level).
+
+:::
+
+[Estimate](@sds:def-estimate) the [coefficient](#def-linear-predictor) of each [covariate](@sds:def-covariate) in the model.
+
+:::
