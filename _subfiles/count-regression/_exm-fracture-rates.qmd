@@ -1,13 +1,15 @@
 :::{#exm-fracture-rates}
 #### Fracture rates in the Fracture Intervention Trial
 
-The Fracture Intervention Trial assigned postmenopausal women to alendronate,
-a drug that increases bone density, or to a placebo.
-This analysis counts the fractures outside the spine in 6,369 of them.
-A timed walking test split the women into those with a low and those with a high risk of falling.
+Postmenopausal women in the Fracture Intervention Trial were assigned to alendronate,
+a drug that increases bone density, or to a placebo. <!-- check-term-links: allow: "density" is the density of bone, not a probability density -->
+Vittinghoff and coauthors [count](@sds:def-count) the fractures outside the spine in 6,369 of these women.
+A timed walking task split the women into those with a low and those with a high [risk](#def-risk-epi) of falling.
 We copy the four fracture [rates](@pds:def-event-rate) per [person-year](@mds:def-person-years) and their [standard errors](@sds:def-SE)
-from the fitted [Poisson regression](#def-poisson-reg) in @vittinghoff2e [{Table 8.6}].
-These standard errors do not assume that the variance of a count equals its mean.
+from the [fitted](@sds:def-fitted-model) [Poisson regression](#def-poisson-reg) in @vittinghoff2e [{Table 8.6}].
+These standard errors do not assume that the [variance](@pds:def-variance) of a count equals its mean.
+
+@fig-fracture-rates shows that the drug lowered the rate for the low-risk women and not for the high-risk women.
 
 ```{r}
 #| code-fold: show
@@ -64,9 +66,9 @@ fracture_rates |>
   theme(legend.position = "bottom")
 ```
 
-Estimated fracture [rates](@pds:def-event-rate) outside the spine in the Fracture Intervention Trial,
+[Estimated](@sds:def-estimate) fracture [rates](@pds:def-event-rate) outside the spine in the Fracture Intervention Trial,
 with 95% [confidence intervals](@sds:def-confidence-interval),
-by risk of falling and treatment [@vittinghoff2e, {Table 8.6}]
+by [risk](#def-risk-epi) of falling and [treatment](@pds:def-exposure) [@vittinghoff2e, {Table 8.6}]
 
 :::
 
@@ -94,10 +96,10 @@ ratio_high <- fracture_ratios |> dplyr::filter(fall_risk == "High")
 ```
 
 At low fall risk, the [rate ratio](#def-rate-ratio-patterns) for alendronate against placebo is `r sprintf("%.2f", ratio_low$ratio)`,
-with 95% confidence interval `r sprintf("%.2f", ratio_low$low)` to `r sprintf("%.2f", ratio_low$high)`.
+with 95% [confidence interval](@sds:def-confidence-interval) `r sprintf("%.2f", ratio_low$low)` to `r sprintf("%.2f", ratio_low$high)`.
 At high fall risk, it is `r sprintf("%.2f", ratio_high$ratio)`,
-with interval `r sprintf("%.2f", ratio_high$low)` to `r sprintf("%.2f", ratio_high$high)`.
-So the first ratio is [statistically significant](@sds:def-statistically-significant) at the 5% [level](@sds:def-significance-level),
+with confidence interval `r sprintf("%.2f", ratio_high$low)` to `r sprintf("%.2f", ratio_high$high)`.
+So the first rate ratio is [statistically significant](@sds:def-statistically-significant) at the 5% [level](@sds:def-significance-level),
 and the second is not.
 
 :::

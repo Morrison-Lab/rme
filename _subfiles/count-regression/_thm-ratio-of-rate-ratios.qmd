@@ -1,8 +1,8 @@
 <!-- check-literal-math-letters: ignore-file: t and g are the indicators of treatment and subgroup, and T, G and I label the coefficients of treatment, subgroup and their interaction -->
 :::{#thm-ratio-of-rate-ratios}
-#### The interaction coefficient compares two rate ratios
+#### The interaction coefficient is the log of a ratio of rate ratios
 
-Let $t = 1$ for treatment and $t = 0$ for control,
+Let $t = 1$ for [treatment](@pds:def-exposure) and $t = 0$ for placebo,
 and let $g \in \cb{0, 1}$ number two subgroups.
 Suppose that the [rate](@pds:def-event-rate) $\rate(t, g)$ follows a [Poisson regression](#def-poisson-reg) with an [interaction term](#def-interaction-term):
 

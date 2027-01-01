@@ -2,8 +2,8 @@
 #### Significant in one subgroup and not in another is not an interaction
 
 In @exm-fracture-rates, the drug has a [statistically significant](@sds:def-statistically-significant) effect in one subgroup and not in the other.
-In @exm-fracture-interaction, the two effects do not differ significantly.
-Both statements hold at once,
+In @exm-fracture-interaction, the two effects do not [differ](@mds:def-signed-difference) [significantly](@sds:def-significance-level).
+Both findings hold at once,
 because each subgroup's [p-value](@sds:def-p-value) compares that subgroup's effect with zero
 and neither compares the two effects with each other.
 The smaller subgroup also has the wider [confidence interval](@sds:def-confidence-interval),
