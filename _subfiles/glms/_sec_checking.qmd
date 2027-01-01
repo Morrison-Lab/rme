@@ -1,4 +1,4 @@
-@dobson4e [pp. 36--39] describes checking the adequacy of a [fitted model](@sds:def-fitted-model)
+@dobson4e [pp. 36--39] describe checking the adequacy of a [fitted model](@sds:def-fitted-model)
 by examining [residuals](linear-model-diagnostics.qmd#def-resid-fitted):
 summaries of how far each observation falls from its [fitted value](Linear-models-overview.qmd#def-fitted-value).
 In a [generalized linear model](#def-glm) the outcome variance usually changes with the mean,

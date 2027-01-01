@@ -1,4 +1,4 @@
-@dobson4e [p. 21] describes the model fitting process as follows:
+@dobson4e [p. 21] describe the model fitting process as follows:
 
 > The model fitting process described in this book involves four steps:
 >
@@ -15,8 +15,8 @@
 > testing hypotheses about the parameters in the model
 > and interpreting the results.
 
-Note that @dobson4e omits exploratory data analysis (EDA) from this initial list,
-but describes it later as an important preliminary step [@dobson4e, p. 35].
+Note that @dobson4e omit exploratory data analysis (EDA) from these initial steps,
+but describe it later as an important preliminary step [@dobson4e, p. 35].
 We will treat EDA as a "step 0" that precedes these four steps.
 
 ## Step 0: Exploratory data analysis

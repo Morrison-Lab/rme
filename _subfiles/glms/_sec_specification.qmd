@@ -1,4 +1,4 @@
-@dobson4e [p. 36] describes model specification
+@dobson4e [p. 36] describe model specification
 as choosing two parts:
 an equation linking the expected outcome to the explanatory variables,
 and a probability distribution for the outcome.

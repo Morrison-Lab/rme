@@ -1,6 +1,6 @@
 ## Uses of regression models
 
-@vittinghoff2e [pp. 3--4] identifies three broad motivations
+@vittinghoff2e [pp. 3--4] identify three broad motivations
 for using multipredictor regression models:
 
 > Multipredictor regression can be a powerful tool for addressing
@@ -28,7 +28,7 @@ for using multipredictor regression models:
 > over and above other measured variables."
 > (including mediation and interaction)
 
-@kleinbaum2014applied [pp. 41--42] provides a more granular account
+@kleinbaum2014applied [pp. 41--42] provide a more granular account
 of eight overlapping applications of regression analysis:
 
 > In practice, a regression analysis is appropriate
