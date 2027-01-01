@@ -52,6 +52,21 @@ so each panel draws the [mean](@sds:def-sample-mean) of their [working responses
 The dots move from panel to panel,
 because the working responses and the weights are computed again from each new guess.
 
+```{r}
+#| include: false
+# The plot's alt text says which dots are the smallest in the third panel.
+third_weights <- irls_working(
+  irls_guesses[[3]],
+  design = model.matrix(~dose, data = beetles),
+  outcome = beetles$pct
+)
+third_total <- beetles$n * third_weights$weight
+smallest_dots <- order(third_total)[1:2]
+highest_doses <- order(beetles$dose, decreasing = TRUE)[1:2]
+stopifnot(length(third_total) == 8)
+stopifnot(setequal(smallest_dots, highest_doses))
+```
+
 ::: {#fig-irls-beetles}
 
 ```{r}

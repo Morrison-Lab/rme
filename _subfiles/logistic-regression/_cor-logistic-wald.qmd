@@ -8,7 +8,8 @@
 In @thm-logistic-mle-distribution,
 let $\matr{\est{D}}$ be $\matr{D}$ with each unknown [probability](@pds:def-probability) $\prob_i$ replaced by its [fitted value](#def-fitted-value) $\eprob_i$.
 Let $\eSEf{\ecoef{k}}$ be the [square root](@mds:def-square-root) of the [diagonal entry](@lads:def-diagonal-entry) for $\ecoef{k}$ in $\invf{\qform{\matr{\est{D}}}{\mX}}$.
-For a large [sample](@sds:def-sample), an approximate 95% [confidence interval](@sds:def-confidence-interval) for $\coef{k}$ is the [estimate](@sds:def-estimate) plus or minus 1.96 [estimated standard errors](@sds:def-estimated-standard-error):
+For a large [sample](@sds:def-sample),
+an approximate 95% [confidence interval](@sds:def-confidence-interval) for $\coef{k}$ is the [estimate](@sds:def-estimate) plus or minus 1.96 [estimated standard errors](@sds:def-estimated-standard-error):
 
 $$
 \ecoef{k} \pm 1.96 \, \eSEf{\ecoef{k}}
