@@ -16,7 +16,7 @@ Logistic regression and variations
 
 Published
 
-Last modified: 2027-01-01: 10:45:53 (UTC)
+Last modified: 2027-01-01: 12:11:02 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -140,7 +140,15 @@ This content is adapted from:
 >
 > **Definition 1.1 (Logistic regression model)**
 >
-> **[Logistic regression](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression)** is a framework for modeling [binary](https://morrison-lab.github.io/sds/data.html#def-binary) outcomes, [conditional on](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) one or more *[predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors)* (also called *[covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors)*) [\[4\]](#ref-wikipedia_logistic_regression).
+> A **logistic regression model** is a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) for [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var) $Y_1, \ldots, Y_n$ with [covariate vectors](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_n$. It makes two assumptions [\[4\]](#ref-wikipedia_logistic_regression):
+>
+> - the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) are [conditionally independent given](https://morrison-lab.github.io/pds/independence.html#def-cind) the covariate vectors;
+> - the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) ${\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}} = {{\Pr\mathopen{}\left(Y_i= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}}$ is the [expit](../chapters/binary-outcome-associations.llms.md#def-expit) of a [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) with [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
+>
+> $${\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}} = {\operatorname{expit}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
+> \tag{1.1}$$
+>
+> [Definition: expit function, logistic function, inverse-logit function](../chapters/binary-outcome-associations.llms.md#def-expit) defines the expit later on this page. Using such a model is called *logistic regression*.
 
 > **NOTE:**
 >
@@ -165,15 +173,16 @@ This content is adapted from:
 
 > **NOTE:**
 >
-> *Solution 1.3*. The **Bernoulli distribution** family for a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ is defined as:
+> *Solution 1.3*. A [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ has the [Bernoulli distribution](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) with [parameter](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) $\pi\in [0, 1]$ if:
 >
 > $$\begin{aligned}
-> \Pr(X=x) &\stackrel{\text{def}}{=}\text{1}_{x\in {\mathopen{}\left\{0,1\right\}\mathclose{}}}\pi^x(1-\pi)^{1-x}\\
+> {\Pr\mathopen{}\left(X= x\right)\mathclose{}} &\stackrel{\text{def}}{=}\text{1}_{x\in {\mathopen{}\left\{0,1\right\}\mathclose{}}}\pi^{x}(1-\pi)^{1-x}\\ % <!-- check-informal-definitions: allow: this recalls the linked definition on pds -->
 > &= \begin{cases}
-> \pi, & x=1\\
-> 1-\pi, & x=0
+> \pi, & x= 1\\
+> 1-\pi, & x= 0
 > \end{cases}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{1.2}$$
 
 ## 1.2 Logistic regression versus linear regression
 
@@ -1661,9 +1670,57 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 
 > **NOTE:**
 >
-> **Corollary 4.5 (Odds at one covariate pattern from the odds at another)** The [odds](../chapters/binary-outcome-associations.llms.md#def-odds) at [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ are the odds at $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ times the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
+> **Definition 4.3 (Odds multiplier)**
 >
-> $$\omega(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot {\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} \tag{4.23}$$
+> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ be the [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a [logistic regression model](#def-logistic-regression). The **odds multiplier** of a [difference in covariate patterns](#def-diff-covs) $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) of $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
+>
+> $${\theta_{\omega}\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
+> \tag{4.23}$$
+
+> **NOTE:**
+>
+> **Example 4.5 (Odds multipliers for a change in beetle dose)**
+>
+> The `beetles` model ([Table 2.2](#tbl-beetles-model-grouped)) has one [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors), the dose. Its [covariate patterns](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) are $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, \text{dose})}^{\top}$, so an increase of 0.02 in the dose is $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(0, 0.02)}^{\top}$.
+>
+> [Figure 4.3](#fig-odds-multiplier-beetles) shows the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [odds multiplier](#def-odds-multiplier) for each change:
+>
+> - no change has odds multiplier 1;
+> - an increase of 0.02 has odds multiplier 1.98;
+> - a decrease of 0.02 has odds multiplier 0.50.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > change_label <- "Change in log10 of the dose (mg/L)"
+> > multiplier_label <- "Odds multiplier"
+> > ggplot2::ggplot(multiplier_data) +
+> >   ggplot2::aes(
+> >     x = dose_change,
+> >     y = multiplier
+> >   ) +
+> >   ggplot2::geom_line(color = "#0072B2", linewidth = 1) +
+> >   ggplot2::geom_point(
+> >     data = multiplier_points,
+> >     size = 3
+> >   ) +
+> >   ggplot2::labs(
+> >     x = change_label,
+> >     y = multiplier_label
+> >   )
+> > ```
+> >
+> > [![An increasing curve that gets steeper to the right. It passes through three marked points: 0.50 at a change of -0.02, 1 at no change, and 1.98 at a change of 0.02.](logistic-regression_files/figure-revealjs/odds-multiplier-beetles-plot-1.png)](logistic-regression_files/figure-revealjs/odds-multiplier-beetles-plot-1.png "Figure 4.3: Estimated odds multiplier of each change in dose, in the beetles model")
+> >
+> > Figure 4.3: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [odds multiplier](#def-odds-multiplier) of each change in dose, in the `beetles` model
+
+> **NOTE:**
+>
+> **Corollary 4.5 (Odds at one covariate pattern from the odds at another)** The [odds](../chapters/binary-outcome-associations.llms.md#def-odds) at [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ are the odds at $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ times the [odds multiplier](#def-odds-multiplier) of $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
+>
+> $$\omega(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot {\theta_{\omega}\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \tag{4.24}$$
 
 > **NOTE:**
 >
@@ -1679,12 +1736,15 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 > \\
 > &= \omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot {\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
 > && \text{(odds ratio in a logistic model)}
+> \\
+> &= \omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot {\theta_{\omega}\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
+> && \text{(definition of the odds multiplier)}
 > \end{aligned}
-> \tag{4.24}$$
+> \tag{4.25}$$
 
 > **NOTE:**
 >
-> **Example 4.5 (Odds of death at the second-lowest beetle dose)**
+> **Example 4.6 (Odds of death at the second-lowest beetle dose)**
 >
 > In [Example 4.3](#exm-logistic-or-beetles), $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is the lowest dose level and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the next one. The code computes the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of death at both dose levels from the `beetles` model ([Table 2.2](#tbl-beetles-model-grouped)). It then multiplies the odds at $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ by ${\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right\}\mathclose{}}$.
 >
@@ -1716,10 +1776,6 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 >
 > The estimated odds of death are $0.06225$ at the lowest dose level. Multiplying them by $3.152$ gives $0.06225 \times 3.152 = 0.1962$. That value matches the estimated odds at the next dose level, as [Corollary 4.5](#cor-odds-multiplier) states.
 
-> **NOTE:**
->
-> *Remark 4.1* (The odds multiplier). The factor ${\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}$ in [Equation 4.23](#eq-odds-multiplier) is the [odds multiplier](https://morrison-lab.github.io/sds/logistic-inference.html#def-odds-multiplier) of the change $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$.
-
 ## 4.2 Logistic regression in case-control studies
 
 A [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study) enrolls people because of their [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome). So the [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) among the enrolled people are not the risks in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population). Even so, we can fit a [logistic regression model](#def-logistic-regression) to them and interpret its [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) in the usual way [\[2, p. 170\]](#ref-vittinghoff2e).
@@ -1729,7 +1785,7 @@ A [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html
 > **Theorem 4.2 (In a case-control study, only the intercept term of the logistic regression model is different)** Let $Y$ be a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var), and suppose that a [logistic regression model](#def-logistic-regression) with [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ holds in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population):
 >
 > $${\eta\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = \beta_0 + \beta_1 x_1 + \dots + \beta_p x_p
-> \tag{4.25}$$
+> \tag{4.26}$$
 >
 > Let $S$ be the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that a person is in the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample). Suppose that the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of being sampled depends on the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), but not on the covariates:
 >
@@ -1740,7 +1796,7 @@ A [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html
 >
 > $${\operatorname{log}\mathopen{}\left\{\frac{{{\Pr\mathopen{}\left(Y= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, S\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(Y= 0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, S\right)\mathclose{}}}}\right\}\mathclose{}}
 > = \mathopen{}\left(\beta_0 + {\operatorname{log}\mathopen{}\left\{\frac{s_1}{s_0}\right\}\mathclose{}}\right)\mathclose{} + \beta_1 x_1 + \dots + \beta_p x_p
-> \tag{4.26}$$
+> \tag{4.27}$$
 
 > **NOTE:**
 >
@@ -1767,7 +1823,7 @@ A [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html
 > \\ &= \frac{s_1}{s_0} \cdot{\operatorname{odds}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\}\mathclose{}}
 > \\ &\quad \text{(definition of the odds)}
 > \end{aligned}
-> \tag{4.27}$$
+> \tag{4.28}$$
 >
 > Then take the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of both sides:
 >
@@ -1784,11 +1840,11 @@ A [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html
 > \\ &= \mathopen{}\left(\beta_0 + {\operatorname{log}\mathopen{}\left\{\frac{s_1}{s_0}\right\}\mathclose{}}\right)\mathclose{} + \beta_1 x_1 + \dots + \beta_p x_p
 > \\ &\quad \text{(regroup)}
 > \end{aligned}
-> \tag{4.28}$$
+> \tag{4.29}$$
 
 > **NOTE:**
 >
-> **Example 4.6 (A case-control sample from the WCGS cohort)** Rosenman et al. [\[10\]](#ref-rosenman1975coronary) describes the Western Collaborative Group Study (WCGS), which followed 3,154 men and recorded who developed coronary heart disease (CHD). This code enrolls every man who developed CHD, and a [random sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-random-sample) of the other men. It then fits the same model to the whole cohort and to the enrolled men:
+> **Example 4.7 (A case-control sample from the WCGS cohort)** Rosenman et al. [\[10\]](#ref-rosenman1975coronary) describes the Western Collaborative Group Study (WCGS), which followed 3,154 men and recorded who developed coronary heart disease (CHD). This code enrolls every man who developed CHD, and a [random sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-random-sample) of the other men. It then fits the same model to the whole cohort and to the enrolled men:
 >
 > Show R code
 >
@@ -1821,7 +1877,7 @@ A [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html
 > - The [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) for age stays the same.
 > - The [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) increases by the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of 10, which is about 2.3.
 >
-> [Table 4.1](#tbl-logistic-case-control) compares the two [fitted models](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model), and [Figure 4.3](#fig-logistic-case-control) shows their [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) of CHD.
+> [Table 4.1](#tbl-logistic-case-control) compares the two [fitted models](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model), and [Figure 4.4](#fig-logistic-case-control) shows their [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) of CHD.
 >
 > > **NOTE:**
 > >
@@ -1886,9 +1942,9 @@ A [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html
 > >   )
 > > ```
 > >
-> > [![Two almost parallel rising lines of the fitted log-odds of coronary heart disease against age, from 39 to 59 years. The line for the case-control sample lies about 2.3 above the line for the whole cohort.](logistic-regression_files/figure-revealjs/logistic-case-control-plot-1.png)](logistic-regression_files/figure-revealjs/logistic-case-control-plot-1.png "Figure 4.3: Fitted log-odds of coronary heart disease (CHD) by age, in the whole WCGS cohort and in a case-control sample from it. The sampling moves the line up and leaves its slope almost the same.")
+> > [![Two almost parallel rising lines of the fitted log-odds of coronary heart disease against age, from 39 to 59 years. The line for the case-control sample lies about 2.3 above the line for the whole cohort.](logistic-regression_files/figure-revealjs/logistic-case-control-plot-1.png)](logistic-regression_files/figure-revealjs/logistic-case-control-plot-1.png "Figure 4.4: Fitted log-odds of coronary heart disease (CHD) by age, in the whole WCGS cohort and in a case-control sample from it. The sampling moves the line up and leaves its slope almost the same.")
 > >
-> > Figure 4.3: [Fitted log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) of coronary heart disease (CHD) by age, in the whole WCGS cohort and in a case-control [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) from it. The sampling moves the line up and leaves its [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) almost the same.
+> > Figure 4.4: [Fitted log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) of coronary heart disease (CHD) by age, in the whole WCGS cohort and in a case-control [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) from it. The sampling moves the line up and leaves its [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) almost the same.
 >
 > In practice, the investigators of a [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study) often do not know $s_1$ and $s_0$. Then they cannot correct the intercept term, so they cannot [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of CHD [\[2, p. 170\]](#ref-vittinghoff2e). They can still estimate the [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR), which depend only on the slopes.
 

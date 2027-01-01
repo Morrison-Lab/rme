@@ -16,7 +16,7 @@ Count models beyond Poisson regression
 
 Published
 
-Last modified: 2027-01-01: 10:45:53 (UTC)
+Last modified: 2027-01-01: 12:11:02 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -597,7 +597,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 
 > **NOTE:**
 >
-> *Remark 1.2* (Robust to a wrong variance, not to a wrong mean). A [sandwich (robust) variance estimator](#def-sandwich-variance) uses the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted), but it does not require the model’s [variance function](../chapters/canonical-links.llms.md#def-variance-function) to be correct. It accumulates the squared residuals across [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) instead of scaling the variance formula the model supplied. Its validity therefore does not depend on that variance function being the right one, only on the mean model being approximately correct, and on the observations being [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [\[2, Sec. 4.7.3.6 for linear regression\]](#ref-vittinghoff2e), [\[2, Sec. 8.3.1 for the generalized linear model case\]](#ref-vittinghoff2e). The [quasipoisson](#def-quasipoisson) scaling has no such guarantee: its single $\hat{\theta}$ is [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) under the assumption of proportionality.
+> *Remark 1.2* (Robust to a wrong variance, not to a wrong mean). A [sandwich (robust) variance estimator](#def-sandwich-variance) uses the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted), but it does not require the model’s [variance function](../chapters/canonical-links.llms.md#def-variance-function) to be correct. It accumulates the squared residuals across [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) instead of scaling the variance formula the model supplied. Its validity therefore does not depend on that variance function being the right one, only on the mean model being approximately correct, and on the observations being [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). Vittinghoff et al. [\[2\]](#ref-vittinghoff2e) say so for [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) \[p. 122\] and for [generalized linear models](../chapters/Intro-to-GLMs.llms.md#def-glm) \[p. 317\]. The [quasipoisson](#def-quasipoisson) scaling has no such guarantee: its single $\hat{\theta}$ is [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) under the assumption of proportionality.
 
 > **NOTE:**
 >
@@ -873,7 +873,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 >
 > *Remark 1.4* (Robust standard errors can be too small in small samples).
 >
-> [Robust standard errors](#def-robust-se) are not a free improvement, though. For linear regression, Vittinghoff et al. [\[2, Sec. 4.7.3.6\]](#ref-vittinghoff2e) reports simulations in which robust standard errors can be too small in samples as large as 250 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), and recommends the more conservative HC3 [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) at those sizes, which makes the squared [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) of observations with high [leverage](../chapters/linear-model-diagnostics.llms.md#def-leverage) larger. The specific remedy is a linear-model construction, but the caution about small samples is worth carrying over to the sample sizes many epidemiological studies actually have.
+> [Robust standard errors](#def-robust-se) are not a free improvement, though. For [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression), Vittinghoff et al. [\[2, p. 122\]](#ref-vittinghoff2e) reports [simulations](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study) in which robust standard errors can be too small in samples as large as 250 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), and recommends the more conservative HC3 [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) at those sizes, which makes the squared [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) of observations with high [leverage](../chapters/linear-model-diagnostics.llms.md#def-leverage) larger. The specific remedy is a linear-model construction, but the caution about small samples is worth carrying over to the sample sizes many epidemiological studies actually have.
 >
 > The `sandwich` package also computes a version of that estimator for [generalized linear models](../chapters/Intro-to-GLMs.llms.md#def-glm). In the needle-sharing model, which has 109 participants, it raises the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) for homelessness from 0.92 to 1.19.
 
@@ -995,7 +995,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 
 > **NOTE:**
 >
-> **Example 1.8 (A trial to reduce syringe sharing)** Vittinghoff et al. [\[2, Sec. 8.4\]](#ref-vittinghoff2e) plan a trial of a program that aims to halve syringe sharing. They expect a [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of 10 shared syringes in the group without the program and 5 in the group with it, with a [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) that is 30 times the mean. The [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) has [significance level](https://morrison-lab.github.io/sds/inference.html#def-significance-level) 5% and should have 90% [power](https://morrison-lab.github.io/sds/mle-data-examples.html#def-power). We use [Theorem 1.4](#thm-count-sample-size):
+> **Example 1.8 (A trial to reduce syringe sharing)** Vittinghoff et al. [\[2, p. 327\]](#ref-vittinghoff2e) plan a trial of a program that aims to halve syringe sharing. They expect a [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of 10 shared syringes in the group without the program and 5 in the group with it, with a [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) that is 30 times the mean. The [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) has [significance level](https://morrison-lab.github.io/sds/inference.html#def-significance-level) 5% and should have 90% [power](https://morrison-lab.github.io/sds/mle-data-examples.html#def-power). We use [Theorem 1.4](#thm-count-sample-size):
 >
 > Show R code
 >
@@ -1084,7 +1084,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 
 > **NOTE:**
 >
-> *Remark 1.5* (A shorter formula uses the overall mean count). Vittinghoff et al. [\[2, Sec. 8.4\]](#ref-vittinghoff2e) put the overall [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [count](https://morrison-lab.github.io/sds/data.html#def-count), $(\mu_0 + \mu_1) / 2$, in place of both $\mu_0$ and $\mu_1$ in [Equation 1.25](#eq-thm-count-sample-size).
+> *Remark 1.5* (A shorter formula uses the overall mean count). Vittinghoff et al. [\[2, p. 327\]](#ref-vittinghoff2e) put the overall [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [count](https://morrison-lab.github.io/sds/data.html#def-count), $(\mu_0 + \mu_1) / 2$, in place of both $\mu_0$ and $\mu_1$ in [Equation 1.25](#eq-thm-count-sample-size).
 >
 > Show R code
 >
@@ -1400,7 +1400,7 @@ where $$\begin{aligned}
 > \end{aligned}
 > \tag{2.14}$$
 >
-> The [logistic model](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression) puts $\pi$ strictly between 0 and 1, since $\operatorname{expit}$ never attains its limits, and $\mu_0 = t {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} > 0$ whenever $t > 0$. Then $1 + \pi\mu_0 > 1$, so
+> The [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression) puts $\pi$ strictly between 0 and 1, since $\operatorname{expit}$ never attains its limits, and $\mu_0 = t {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} > 0$ whenever $t > 0$. Then $1 + \pi\mu_0 > 1$, so
 >
 > $$(1-\pi)\mu_0 (1+\pi\mu_0) > (1-\pi)\mu_0 = {{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right]\mathclose{}}} \tag{2.15}$$
 >
@@ -1571,7 +1571,7 @@ To combine flexible dispersion modeling with zero-inflation, we also fit a zero-
 >
 > Table 2.2: Zero-inflated [negative binomial model](#def-nb-reg) of the number of shared syringes in the past 30 days, in the needle-sharing study [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e). The first block gives exponentiated [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [count](https://morrison-lab.github.io/sds/data.html#def-count) part. The “Zero-Inflation” block gives [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) for being a [structural zero](#def-structural-zero).
 
-Both zero-inflated models keep the zero-inflation (structural-zero) submodel parsimonious — just the exposure, `ziformula = ~ homeless` — matching Vittinghoff et al. [\[2\]](#ref-vittinghoff2e)’s `inflate(i.homeless)` \[§8.3.1\].
+Both zero-inflated models keep the zero-inflation (structural-zero) submodel parsimonious — just the exposure, `ziformula = ~ homeless` — matching Vittinghoff et al. [\[2\]](#ref-vittinghoff2e)’s `inflate(i.homeless)` \[p. 321\].
 
 A richer zero-inflation submodel is poorly identified here. With the [negative binomial](https://morrison-lab.github.io/pds/mixture-distributions.html#def-nb) in particular, the overdispersion parameter and the zero-inflation component both compete to explain the excess zeros. So adding several [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) to the submodel makes the [logistic](../chapters/logistic-regression.llms.md#def-logistic-regression) fit *separate*: its [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) diverge and the exponentiated estimates ([odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR)) run off to $\pm\infty$. Keeping the submodel small avoids that.
 

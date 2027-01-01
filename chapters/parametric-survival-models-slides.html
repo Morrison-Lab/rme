@@ -1232,11 +1232,39 @@ Table&nbsp;2: <a href="../chapters/intro-to-survival-analysis.html#def-hazard">H
 <p><strong>Note</strong></p>
 </div>
 <div class="callout-content">
-<p>Recall from calculus:</p>
+<p><a href="#/thm-weibull-scale-mean" class="quarto-xref">Theorem&nbsp;8</a> gives the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> of a <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull distribution</a> in terms of the <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function" class="cross-site-xref">gamma function</a> <span class="math inline">\(\Gamma\)</span>. Recall from calculus:</p>
 <ul>
-<li><p><span class="math inline">\(\Gamma(t) \stackrel{\text{def}}{=}\int_{u=0}^{\infty}u^{t-1}\text{e}^{-u}du\)</span></p></li>
-<li><p><span class="math inline">\(\Gamma(t) = (t-1)!\)</span> for <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer" class="cross-site-xref">positive integers</a> <span class="math inline">\(t\)</span></p></li>
-<li><p>It is implemented by the <code><a href="https://rdrr.io/r/base/Special.html">gamma()</a></code> function in R.</p></li>
+<li><p><span class="math inline">\(\Gamma(t) \stackrel{\text{def}}{=}\int_{u=0}^{\infty} u^{t-1} \text{e}^{-u} \, du\)</span> for <span class="math inline">\(t &gt; 0\)</span>. <!-- check-informal-definitions: allow: this recalls the linked definition on mds --></p></li>
+<li>
+<p><span class="math inline">\(\Gamma(t + 1) = t \, \Gamma(t)\)</span> for <span class="math inline">\(t &gt; 0\)</span>, by <a href="https://en.wikipedia.org/wiki/Integration_by_parts">integration by parts</a>:</p>
+<p><span id="eq-gamma-recursion"><span class="math display">\[
+\begin{aligned}
+\Gamma(t + 1)
+&amp;= \int_{u=0}^{\infty} u^{t} \text{e}^{-u} \, du
+\\
+&amp;\quad \text{(definition of } \Gamma\text{)}
+\\
+&amp;= \mathopen{}\left[-u^{t} \text{e}^{-u}\right]\mathclose{}_{u=0}^{\infty} + \int_{u=0}^{\infty} t u^{t-1} \text{e}^{-u} \, du
+\\
+&amp;\quad \text{(by parts)}
+\\
+&amp;= \int_{u=0}^{\infty} t u^{t-1} \text{e}^{-u} \, du
+\\
+&amp;\quad \text{(first term is 0)}
+\\
+&amp;= t \int_{u=0}^{\infty} u^{t-1} \text{e}^{-u} \, du
+\\
+&amp;\quad \text{(factor out } t \text{)}
+\\
+&amp;= t \, \Gamma(t)
+\\
+&amp;\quad \text{(definition of } \Gamma\text{)}
+\end{aligned}
+\tag{28}\]</span></span></p>
+<p>The first term is 0 because <span class="math inline">\(u^{t} \text{e}^{-u}\)</span> <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit" class="cross-site-xref">tends to</a> 0 as <span class="math inline">\(u \to 0\)</span> and as <span class="math inline">\(u \to \infty\)</span>.</p>
+</li>
+<li><p><span class="math inline">\(\Gamma(t) = (t-1)!\)</span> for <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer" class="cross-site-xref">positive integers</a> <span class="math inline">\(t\)</span>. <a href="#/eq-gamma-recursion" class="quarto-xref">Equation&nbsp;28</a> gives this one, starting from <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#exm-gamma-function-one" class="cross-site-xref"><span class="math inline">\(\Gamma(1) = 1\)</span></a>.</p></li>
+<li><p>The R function <code><a href="https://rdrr.io/r/base/Special.html">gamma()</a></code> computes it.</p></li>
 </ul>
 <p><a href="#/fig-gamma-factorials" class="quarto-xref">Figure&nbsp;9</a> plots it.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
@@ -1270,7 +1298,7 @@ Figure&nbsp;9: The <a href="https://morrison-lab.github.io/mds/calculus-ftc.html
 <p><span class="theorem-title"><strong>Theorem 8 (The Weibull mean is a gamma function value divided by the rate)</strong></span> Suppose that <span class="math inline">\(T\)</span> has the <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull distribution</a> with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> <span class="math inline">\(\mathbb{f}(t)\)</span> in <a href="#/eq-weibull-density" class="quarto-xref">Equation&nbsp;17</a>. Then its <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}\)</span> is:</p>
 <p><span id="eq-weibull-scale-mean"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = \frac{1}{\lambda} \, \Gamma\mathopen{}\left(1 + \frac{1}{p}\right)\mathclose{}
-\tag{28}\]</span></span></p>
+\tag{29}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>In the third step, substitute <span class="math inline">\(u = (\lambda t)^p\)</span>. Then <span class="math inline">\(t = u^{1/p} / \lambda\)</span> and <span class="math inline">\(dt = \frac{1}{\lambda p} u^{1/p - 1} \, du\)</span>.</p>
@@ -1292,7 +1320,7 @@ Figure&nbsp;9: The <a href="https://morrison-lab.github.io/mds/calculus-ftc.html
 &amp;= \frac{1}{\lambda} \, \Gamma\mathopen{}\left(1 + \frac{1}{p}\right)\mathclose{}
 &amp;&amp; \text{(} a \, \Gamma(a) = \Gamma(1 + a) \text{)}
 \end{aligned}
-\tag{29}\]</span></span></p>
+\tag{30}\]</span></span></p>
 <p>The first step uses the <a href="../chapters/intro-to-survival-analysis.html#thm-surv-and-mean">mean as an integral of the survival function</a>. The second step uses <a href="#/thm-weibull-survfn" class="quarto-xref">Theorem&nbsp;5</a>. The fourth step replaces the integral with a value of the <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function" class="cross-site-xref">gamma function</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-weibull-scale-mean" class="theorem example">
@@ -1309,7 +1337,7 @@ Figure&nbsp;9: The <a href="https://morrison-lab.github.io/mds/calculus-ftc.html
 &amp;\approx 8.86
 &amp;&amp; \text{(evaluate the gamma function)}
 \end{aligned}
-\tag{30}\]</span></span></p>
+\tag{31}\]</span></span></p>
 <p><a href="#/fig-exm-weibull-scale-mean" class="quarto-xref">Figure&nbsp;10</a> shows how the mean changes with the shape.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb14-2"><a aria-label="2"></a>weibull_mean <span class="ot">&lt;-</span> <span class="cf">function</span>(shape) <span class="fu">gamma</span>(<span class="dv">1</span> <span class="sc">+</span> <span class="dv">1</span> <span class="sc">/</span> shape) <span class="sc">/</span> <span class="fl">0.1</span></span>
@@ -1361,7 +1389,7 @@ Figure&nbsp;10: <a href="https://morrison-lab.github.io/pds/expectation.html#def
 &amp;= p \lambda^p t^{p-1}
 &amp;&amp; \text{(combine the powers of } \lambda \text{)}
 \end{aligned}
-\tag{31}\]</span></span></p>
+\tag{32}\]</span></span></p>
 <p>Then <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">differentiate</a>:</p>
 <p><span id="eq-weibull-haz-slope"><span class="math display">\[
 \begin{aligned}
@@ -1372,7 +1400,7 @@ Figure&nbsp;10: <a href="https://morrison-lab.github.io/pds/expectation.html#def
 &amp;= p \lambda^p (p-1) t^{p-2}
 &amp;&amp; \text{(power rule)}
 \end{aligned}
-\tag{32}\]</span></span></p>
+\tag{33}\]</span></span></p>
 <p>The factors <span class="math inline">\(p\)</span>, <span class="math inline">\(\lambda^p\)</span>, and <span class="math inline">\(t^{p-2}\)</span> are positive for <span class="math inline">\(t &gt; 0\)</span>, so the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> has the same sign as <span class="math inline">\(p - 1\)</span>:</p>
 <ul>
 <li>
@@ -1394,7 +1422,7 @@ Figure&nbsp;10: <a href="https://morrison-lab.github.io/pds/expectation.html#def
 <p><span class="theorem-title"><strong>Theorem 9 (The Weibull log cumulative hazard is linear in log time)</strong></span> If <span class="math inline">\(T\)</span> has a <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull distribution</a> with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density function</a> in <a href="#/eq-weibull-density" class="quarto-xref">Equation&nbsp;17</a>, then its <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a> is a <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function" class="cross-site-xref">linear function</a> of <span class="math inline">\({\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}\)</span> for <span class="math inline">\(t &gt; 0\)</span>, with <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> <span class="math inline">\(p\)</span>:</p>
 <p><span id="eq-weibull-log-cuhaz"><span class="math display">\[
 {\operatorname{log}\mathopen{}\left\{{\mathbb{H}}(t)\right\}\mathclose{}} = p {\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}} + p {\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}
-\tag{33}\]</span></span></p>
+\tag{34}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><a href="#/thm-weibull-cuhaz" class="quarto-xref">Theorem&nbsp;6</a> gives the <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a>. Take its <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a>:</p>
@@ -1413,7 +1441,7 @@ Figure&nbsp;10: <a href="https://morrison-lab.github.io/pds/expectation.html#def
 &amp;= p {\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}} + p {\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}
 &amp;&amp; \text{(distribute)}
 \end{aligned}
-\tag{34}\]</span></span></p>
+\tag{35}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-weibull-log-cuhaz" class="theorem example">
 <p><span class="theorem-title"><strong>Example 10 (Log cumulative hazards of relapse)</strong></span> <a href="#/fig-weibull-log-cuhaz" class="quarto-xref">Figure&nbsp;11</a> plots the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazards</a> of the three relapse models in <a href="#/exm-weibull-props" class="quarto-xref">Example&nbsp;8</a>. Each <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph" class="cross-site-xref">graph</a> is a straight line, as <a href="#/thm-weibull-props" class="quarto-xref">Theorem&nbsp;9</a> says, and its <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> is the shape parameter <span class="math inline">\(p\)</span>. The three lines cross at <span class="math inline">\(t = 10\)</span> months. There <span class="math inline">\(\lambda t = 1\)</span>, so the cumulative hazard is 1 for every <span class="math inline">\(p\)</span>.</p>
@@ -1457,11 +1485,11 @@ Figure&nbsp;11: <a href="https://morrison-lab.github.io/mds/algebra-exponentials
 <p><span class="theorem-title"><strong>Exercise 4 (Weibull parameters from a line)</strong></span> Suppose <span class="math inline">\(T\)</span> has a <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull distribution</a>, and the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph" class="cross-site-xref">graph</a> of its <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a> against <span class="math inline">\({\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}\)</span> is the line</p>
 <p><span id="eq-weibull-line-example"><span class="math display">\[
 {\operatorname{log}\mathopen{}\left\{{\mathbb{H}}(t)\right\}\mathclose{}} = -3 + 1.5 {\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}.
-\tag{35}\]</span></span></p>
+\tag{36}\]</span></span></p>
 <p>Find <span class="math inline">\(p\)</span> and <span class="math inline">\(\lambda\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-weibull-log-cuhaz" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em> (Weibull parameters from a line). </span>Compare <a href="#/eq-weibull-line-example" class="quarto-xref">Equation&nbsp;35</a> with <a href="#/eq-weibull-log-cuhaz" class="quarto-xref">Equation&nbsp;33</a>. The <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> is <span class="math inline">\(p = 1.5\)</span>. The constant term is <span class="math inline">\(p {\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}} = -3\)</span>. Solve it for <span class="math inline">\(\lambda\)</span>:</p>
+<p><span class="proof-title"><em>Solution 2</em> (Weibull parameters from a line). </span>Compare <a href="#/eq-weibull-line-example" class="quarto-xref">Equation&nbsp;36</a> with <a href="#/eq-weibull-log-cuhaz" class="quarto-xref">Equation&nbsp;34</a>. The <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> is <span class="math inline">\(p = 1.5\)</span>. The constant term is <span class="math inline">\(p {\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}} = -3\)</span>. Solve it for <span class="math inline">\(\lambda\)</span>:</p>
 <p><span id="eq-weibull-line-lambda"><span class="math display">\[
 \begin{aligned}
 {\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}}
@@ -1481,7 +1509,7 @@ Figure&nbsp;11: <a href="https://morrison-lab.github.io/mds/algebra-exponentials
 &amp;\approx 0.135
 &amp;&amp; \text{(evaluate)}
 \end{aligned}
-\tag{36}\]</span></span></p>
+\tag{37}\]</span></span></p>
 </div>
 </section><section class="slide level2"><aside class="notes"><p>The Weibull distribution provides more flexibility than the exponential. <a href="#/fig-exm-weibull-hazards" class="quarto-xref">Figure&nbsp;12</a> shows some Weibull hazard functions, with <span class="math inline">\(\lambda = 1\)</span> and <span class="math inline">\(p\)</span> varying:</p>
 <style type="text/css">
@@ -1562,10 +1590,10 @@ Figure&nbsp;13: <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn
 <p><span id="eq-exp-reg-haz"><span class="math display">\[
 {\mathbb{h}}(t \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}},
 \quad \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \beta_0 + \beta_1 x_1 + \dots + \beta_p x_p
-\tag{37}\]</span></span></p>
+\tag{38}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-exp-reg" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (Exponential regression with one binary covariate)</strong></span> Let <span class="math inline">\(x_1 = 1\)</span> for patients on a standard treatment and <span class="math inline">\(x_1 = 0\)</span> for patients on a new treatment, and suppose <span class="math inline">\(\beta_0 = {\operatorname{log}\mathopen{}\left\{0.025\right\}\mathclose{}}\)</span> and <span class="math inline">\(\beta_1 = {\operatorname{log}\mathopen{}\left\{4\right\}\mathclose{}}\)</span>, with time measured in weeks. By <a href="#/eq-exp-reg-haz" class="quarto-xref">Equation&nbsp;37</a>:</p>
+<p><span class="theorem-title"><strong>Example 11 (Exponential regression with one binary covariate)</strong></span> Let <span class="math inline">\(x_1 = 1\)</span> for patients on a standard treatment and <span class="math inline">\(x_1 = 0\)</span> for patients on a new treatment, and suppose <span class="math inline">\(\beta_0 = {\operatorname{log}\mathopen{}\left\{0.025\right\}\mathclose{}}\)</span> and <span class="math inline">\(\beta_1 = {\operatorname{log}\mathopen{}\left\{4\right\}\mathclose{}}\)</span>, with time measured in weeks. By <a href="#/eq-exp-reg-haz" class="quarto-xref">Equation&nbsp;38</a>:</p>
 <p><span id="eqn-1b09ed57" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{h}}(t \mid x_1 = 0)
@@ -1591,7 +1619,7 @@ Figure&nbsp;13: <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn
 <p><span class="theorem-title"><strong>Theorem 10 (The baseline hazard in exponential regression is constant)</strong></span> In an <a href="#/def-exp-reg">exponential regression model</a> with <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">intercept term</a> <span class="math inline">\(\beta_0\)</span>, the <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazard</a> has the same value at every time <span class="math inline">\(t \ge 0\)</span>:</p>
 <p><span id="eq-exp-reg-base-haz"><span class="math display">\[
 {{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}
-\tag{38}\]</span></span></p>
+\tag{39}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-prf-exp-reg-base-haz"><span class="math display">\[
@@ -1609,7 +1637,7 @@ Figure&nbsp;13: <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn
 &amp;= {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}
 \\ &amp;\quad \text{(terms with a factor of 0 vanish)}
 \end{aligned}
-\tag{39}\]</span></span></p>
+\tag{40}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-exp-reg-base-haz" class="theorem example">
 <p><span class="theorem-title"><strong>Example 12 (Baseline hazard in the two-treatment model)</strong></span> &nbsp;</p>
@@ -1624,14 +1652,14 @@ Figure&nbsp;13: <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn
 &amp;= 0.025
 &amp;&amp; \text{(the exponential undoes the log)}
 \end{aligned}
-\tag{40}\]</span></span></p>
+\tag{41}\]</span></span></p>
 <p>This value is the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> of the patients on the new <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">treatment</a>, who have <span class="math inline">\(x_1 = 0\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-exp-reg-hr" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 11 (The hazard ratio in exponential regression is constant over time)</strong></span> In an <a href="#/def-exp-reg">exponential regression model</a>, the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> between <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">covariate patterns</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> has the same value at every time <span class="math inline">\(t \ge 0\)</span>:</p>
 <p><span id="eq-exp-reg-hr"><span class="math display">\[
 \text{ϙ}_{{\mathbb{h}}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}} \cdot\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-\tag{41}\]</span></span></p>
+\tag{42}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-prf-exp-reg-hr"><span class="math display">\[
@@ -1652,7 +1680,7 @@ Figure&nbsp;13: <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn
 &amp;= {\operatorname{exp}\mathopen{}\left\{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}} \cdot\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
 &amp;&amp; \text{(collect the common factor } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 \end{aligned}
-\tag{42}\]</span></span></p>
+\tag{43}\]</span></span></p>
 <p>The last line does not contain <span class="math inline">\(t\)</span>. So the model has <a href="../chapters/proportional-hazards-models.html#def-pha">proportional hazards</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-exp-reg-hr" class="theorem example">
@@ -1669,7 +1697,7 @@ Figure&nbsp;13: <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn
 &amp;= 4
 &amp;&amp; \text{(the exponential undoes the log)}
 \end{aligned}
-\tag{43}\]</span></span></p>
+\tag{44}\]</span></span></p>
 <p>In <a href="#/fig-exp-reg-hr" class="quarto-xref">Figure&nbsp;14</a>, the two <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazards</a> are horizontal lines. The one for the standard treatment is 4 times as high at every time.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb18-2"><a aria-label="2"></a>base_hazard <span class="ot">&lt;-</span> <span class="fl">0.025</span></span>
@@ -1719,7 +1747,7 @@ Figure&nbsp;14: <a href="../chapters/intro-to-survival-analysis.html#def-hazard"
 \\
 {{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} &amp;= \mathopen{}\left[{{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}\right]\mathclose{}^{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
 \end{aligned}
-\tag{44}\]</span></span></p>
+\tag{45}\]</span></span></p>
 <p>An alternative modeling framework is the <strong>Accelerated Failure Time (AFT)</strong> model. Rather than multiplying the hazard rate, covariates accelerate or decelerate the progression of time itself.</p>
 </section><section class="slide level2"><div id="def-acceleration-factor" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Acceleration factor)</strong></span> &nbsp;</p>
@@ -1727,7 +1755,7 @@ Figure&nbsp;14: <a href="../chapters/intro-to-survival-analysis.html#def-hazard"
 <p>Let <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> be the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> <span class="math inline">\(\beta_1 x_1 + \dots + \beta_p x_p\)</span> for <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, with no <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept" class="cross-site-xref">intercept term</a>. The <strong>acceleration factor</strong> for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, denoted <span class="math inline">\({\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span>, is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function" class="cross-site-xref">exponential</a> of that linear predictor <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[3, <span class="nocase">p.&nbsp;394</span>]</a></span>:</p>
 <p><span id="eq-acceleration-factor"><span class="math display">\[
 {\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}
-\tag{45}\]</span></span></p>
+\tag{46}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-acceleration-factor" class="theorem example">
 <p><span class="theorem-title"><strong>Example 14 (Computing an acceleration factor)</strong></span> Suppose there is one <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate</a>, with <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <span class="math inline">\(\beta_1 = {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}\)</span>. A subject has <span class="math inline">\(x_1 = 2\)</span>. Then the subject’s <a href="#/def-acceleration-factor">acceleration factor</a> is:</p>
@@ -1752,7 +1780,7 @@ Figure&nbsp;14: <a href="../chapters/intro-to-survival-analysis.html#def-hazard"
 &amp;= 4
 &amp;&amp; \text{(square)}
 \end{aligned}
-\tag{46}\]</span></span></p>
+\tag{47}\]</span></span></p>
 <p><a href="#/fig-acceleration-factor" class="quarto-xref">Figure&nbsp;15</a> shows the acceleration factor at other values of <span class="math inline">\(x_1\)</span>.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb19-2"><a aria-label="2"></a>accel_coef <span class="ot">&lt;-</span> <span class="fu">log</span>(<span class="dv">2</span>)</span>
@@ -1788,7 +1816,7 @@ Figure&nbsp;15: The <a href="#/def-acceleration-factor">acceleration factor</a> 
 <p><span class="theorem-title"><strong>Definition 3 (Accelerated failure time model, AFT model)</strong></span> An <strong>accelerated failure time model</strong> (also called an <strong>AFT model</strong>) is a <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> for a time <span class="math inline">\(T\)</span> in which the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> for <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the <a href="../chapters/proportional-hazards-models.html#def-baseline-surv">baseline survival function</a> <span class="math inline">\({\mathbb{S}_0}\)</span>, evaluated at the time multiplied by the <a href="#/def-acceleration-factor">acceleration factor</a> <span class="math inline">\({\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span> <span class="citation" data-cites="klein2003survival wikipedia_aft"><a href="#/references" role="doc-biblioref" onclick="">[3, <span class="nocase">p.&nbsp;394</span>]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>:</p>
 <p><span id="eq-aft-surv"><span class="math display">\[
 {{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} \stackrel{\text{def}}{=}{{\mathbb{S}_0}\mathopen{}\left(t \cdot{\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right)\mathclose{}}
-\tag{47}\]</span></span></p>
+\tag{48}\]</span></span></p>
 </div>
 <aside class="notes"><p>The <a href="../chapters/proportional-hazards-models.html#def-baseline-surv">baseline survival function</a> is <span class="math inline">\({{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}} = {{\Pr\mathopen{}\left(T &gt; t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right)\mathclose{}}}\)</span>.</p>
 <p>The <a href="#/def-acceleration-factor">acceleration factor</a> says how fast time passes for a subject with <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, compared with a <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline</a> subject:</p>
@@ -1808,7 +1836,7 @@ Figure&nbsp;15: The <a href="#/def-acceleration-factor">acceleration factor</a> 
           overflow: hidden!important;
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="exm-aft" class="theorem example">
-<p><span class="theorem-title"><strong>Example 15 (An acceleration factor of 4)</strong></span> Suppose the <a href="../chapters/proportional-hazards-models.html#def-baseline-surv">baseline survival function</a> is <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential</a> with <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> 40 weeks, <span class="math inline">\({{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-t/40\right\}\mathclose{}}\)</span>. <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">Covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> has <a href="#/def-acceleration-factor">acceleration factor</a> <span class="math inline">\({\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = 4\)</span>. <a href="#/eq-aft-surv" class="quarto-xref">Equation&nbsp;47</a> gives the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> that a subject with covariate pattern <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is still event-free at 10 weeks:</p>
+<p><span class="theorem-title"><strong>Example 15 (An acceleration factor of 4)</strong></span> Suppose the <a href="../chapters/proportional-hazards-models.html#def-baseline-surv">baseline survival function</a> is <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential</a> with <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> 40 weeks, <span class="math inline">\({{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-t/40\right\}\mathclose{}}\)</span>. <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">Covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> has <a href="#/def-acceleration-factor">acceleration factor</a> <span class="math inline">\({\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = 4\)</span>. <a href="#/eq-aft-surv" class="quarto-xref">Equation&nbsp;48</a> gives the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> that a subject with covariate pattern <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is still event-free at 10 weeks:</p>
 <p><span id="eq-aft-surv-at-10"><span class="math display">\[
 \begin{aligned}
 {{\mathbb{S}\mathopen{}\left(10 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
@@ -1830,7 +1858,7 @@ Figure&nbsp;15: The <a href="#/def-acceleration-factor">acceleration factor</a> 
 &amp;\approx 0.368
 &amp;&amp; \text{(evaluate)}
 \end{aligned}
-\tag{48}\]</span></span></p>
+\tag{49}\]</span></span></p>
 <p>A subject with covariate pattern <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> has the same chance of lasting 10 weeks that a baseline subject has of lasting 40 weeks. <a href="#/fig-aft-curves" class="quarto-xref">Figure&nbsp;16</a> shows the two <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival functions</a>.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb20-2"><a aria-label="2"></a>baseline_survival <span class="ot">&lt;-</span> <span class="cf">function</span>(t) <span class="fu">exp</span>(<span class="sc">-</span>t <span class="sc">/</span> <span class="dv">40</span>)</span>
@@ -1868,7 +1896,7 @@ Figure&nbsp;16: <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn
 <p><span class="theorem-title"><strong>Theorem 12 (An AFT model divides every baseline quantile by the acceleration factor)</strong></span> Suppose that an <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> time <span class="math inline">\(T\)</span> follows an <a href="#/def-aft">AFT model</a> with <a href="#/def-acceleration-factor">acceleration factor</a> <span class="math inline">\({\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span>. Suppose also that the <a href="../chapters/proportional-hazards-models.html#def-baseline-surv">baseline survival function</a> <span class="math inline">\({\mathbb{S}_0}\)</span> has no jumps and is <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality" class="cross-site-xref">strictly</a> decreasing. Let <span class="math inline">\(t_q^0\)</span> be the time by which a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction" class="cross-site-xref">fraction</a> <span class="math inline">\(q\)</span> of <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline</a> subjects have had the event, so that <span class="math inline">\({{\mathbb{S}_0}\mathopen{}\left(t_q^0\right)\mathclose{}} = 1 - q\)</span>. Then the corresponding time for <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is:</p>
 <p><span id="eq-aft-quantiles"><span class="math display">\[
 t_q(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \frac{t_q^0}{{\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
-\tag{49}\]</span></span></p>
+\tag{50}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>At time <span class="math inline">\(t_q(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>, a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction" class="cross-site-xref">fraction</a> <span class="math inline">\(1 - q\)</span> of the subjects with <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> are still event-free:</p>
@@ -1881,7 +1909,7 @@ t_q(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphant
 &amp;= {{\mathbb{S}_0}\mathopen{}\left(t_q(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot{\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right)\mathclose{}}
 &amp;&amp; \text{(AFT survival function)}
 \end{aligned}
-\tag{50}\]</span></span></p>
+\tag{51}\]</span></span></p>
 <p>The <a href="../chapters/proportional-hazards-models.html#def-baseline-surv">baseline survival function</a> <span class="math inline">\({\mathbb{S}_0}\)</span> is <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality" class="cross-site-xref">strictly</a> decreasing. So <span class="math inline">\(t_q^0\)</span> is the only time at which <span class="math inline">\({\mathbb{S}_0}\)</span> equals <span class="math inline">\(1 - q\)</span>:</p>
 <p><span id="eq-prf-aft-quantiles"><span class="math display">\[
 \begin{aligned}
@@ -1893,7 +1921,7 @@ t_q(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphant
 &amp;= \frac{t_q^0}{{\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
 &amp;&amp; \text{(divide by } {\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} &gt; 0 \text{)}
 \end{aligned}
-\tag{51}\]</span></span></p>
+\tag{52}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-aft-quantiles" class="theorem example">
 <p><span class="theorem-title"><strong>Example 16 (Median event times with an acceleration factor of 4)</strong></span> In <a href="#/exm-aft" class="quarto-xref">Example&nbsp;15</a>, the <a href="../chapters/proportional-hazards-models.html#def-baseline-surv">baseline survival function</a> is <span class="math inline">\({{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-t/40\right\}\mathclose{}}\)</span>. Its <a href="../chapters/intro-to-survival-analysis.html#def-median-survival">median</a> is the time <span class="math inline">\(t_{0.5}^0\)</span> that solves <span class="math inline">\({{\mathbb{S}_0}\mathopen{}\left(t_{0.5}^0\right)\mathclose{}} = 0.5\)</span>:</p>
@@ -1917,7 +1945,7 @@ t_{0.5}^0
 &amp;\approx 27.73
 &amp;&amp; \text{(evaluate)}
 \end{aligned}
-\tag{52}\]</span></span></p>
+\tag{53}\]</span></span></p>
 <p><a href="#/thm-aft-quantiles" class="quarto-xref">Theorem&nbsp;12</a> gives the median for <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, whose <a href="#/def-acceleration-factor">acceleration factor</a> is <span class="math inline">\({\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = 4\)</span>:</p>
 <p><span id="eq-exm-aft-median"><span class="math display">\[
 \begin{aligned}
@@ -1934,7 +1962,7 @@ t_{0.5}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vp
 &amp;\approx 6.93
 &amp;&amp; \text{(evaluate)}
 \end{aligned}
-\tag{53}\]</span></span></p>
+\tag{54}\]</span></span></p>
 <p><a href="#/fig-aft-medians" class="quarto-xref">Figure&nbsp;17</a> marks the two medians, in weeks.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb21-2"><a aria-label="2"></a>base_surv <span class="ot">&lt;-</span> <span class="cf">function</span>(t) <span class="fu">exp</span>(<span class="sc">-</span>t <span class="sc">/</span> <span class="dv">40</span>)</span>
@@ -1979,13 +2007,13 @@ Figure&nbsp;17: <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn
 <p><span class="theorem-title"><strong>Theorem 13 (An AFT model divides the baseline mean by the acceleration factor)</strong></span> Suppose that a nonnegative <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> time <span class="math inline">\(T\)</span> follows an <a href="#/def-aft">AFT model</a> with <a href="#/def-acceleration-factor">acceleration factor</a> <span class="math inline">\({\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span>. Suppose also that its <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline</a> <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\({{\mathbb{E}\mathopen{}\left[T \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right]\mathclose{}}}\)</span> is finite. <!-- check-term-links: allow: a finite number, not a finite set --> Then the mean <span class="math inline">\({{\mathbb{E}\mathopen{}\left[T \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\)</span> for <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is:</p>
 <p><span id="eq-aft-mean"><span class="math display">\[
 {{\mathbb{E}\mathopen{}\left[T \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}} = \frac{{{\mathbb{E}\mathopen{}\left[T \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right]\mathclose{}}}}{{\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
-\tag{54}\]</span></span></p>
+\tag{55}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(u \stackrel{\text{def}}{=}t \cdot{\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span> be the rescaled time. Its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> in <span class="math inline">\(t\)</span> is constant:</p>
 <p><span id="eq-prf-aft-mean-du"><span class="math display">\[
 \frac{d u}{d t} = {\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
-\tag{55}\]</span></span></p>
+\tag{56}\]</span></span></p>
 <p>Substitute <span class="math inline">\(u\)</span> in the <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral" class="cross-site-xref">integral</a>. The <a href="#/def-acceleration-factor">acceleration factor</a> is positive, so <span class="math inline">\(u\)</span> also runs from 0 to <span class="math inline">\(\infty\)</span>.</p>
 <p><span id="eq-prf-aft-mean"><span class="math display">\[
 \begin{aligned}
@@ -2005,7 +2033,7 @@ Figure&nbsp;17: <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn
 &amp;= \frac{{{\mathbb{E}\mathopen{}\left[T \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right]\mathclose{}}}}{{\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
 &amp;&amp; \text{(mean from survival)}
 \end{aligned}
-\tag{56}\]</span></span></p>
+\tag{57}\]</span></span></p>
 <p>The first and last steps use the <a href="../chapters/intro-to-survival-analysis.html#thm-surv-and-mean">mean as an integral of the survival function</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-aft-mean" class="theorem example">
@@ -2022,7 +2050,7 @@ Figure&nbsp;17: <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn
 &amp;= 10
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{57}\]</span></span></p>
+\tag{58}\]</span></span></p>
 <p>Each mean is the area under a <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a>. <a href="#/fig-aft-mean" class="quarto-xref">Figure&nbsp;18</a> shows the two areas.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb22-2"><a aria-label="2"></a>baseline_mean <span class="ot">&lt;-</span> <span class="dv">40</span></span>
@@ -2077,7 +2105,7 @@ Figure&nbsp;18: The area under each <a href="../chapters/intro-to-survival-analy
 <p><span class="theorem-title"><strong>Theorem 14 (The cumulative hazard in an AFT model is the baseline one at the rescaled time)</strong></span> Suppose that an <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> time follows an <a href="#/def-aft">AFT model</a> with <a href="#/def-acceleration-factor">acceleration factor</a> <span class="math inline">\({\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span>, and that <span class="math inline">\({{\mathbb{S}_0}\mathopen{}\left(t \cdot{\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right)\mathclose{}} &gt; 0\)</span>. Let <span class="math inline">\({{\mathbb{H}}_0}\)</span> be the <a href="../chapters/proportional-hazards-models.html#def-base-cuhaz">baseline cumulative hazard</a>. Then the <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a> for <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is:</p>
 <p><span id="eq-aft-cuhaz"><span class="math display">\[
 {{\mathbb{H}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {{{\mathbb{H}}_0}\mathopen{}\left(t \cdot{\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right)\mathclose{}}
-\tag{58}\]</span></span></p>
+\tag{59}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-prf-aft-cuhaz"><span class="math display">\[
@@ -2092,7 +2120,7 @@ Figure&nbsp;18: The area under each <a href="../chapters/intro-to-survival-analy
 &amp;= {{{\mathbb{H}}_0}\mathopen{}\left(t \cdot{\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right)\mathclose{}}
 &amp;&amp; \text{(cumulative hazard from survival)}
 \end{aligned}
-\tag{59}\]</span></span></p>
+\tag{60}\]</span></span></p>
 <p>The first and last steps use the <a href="../chapters/intro-to-survival-analysis.html#cor-surv-int-haz">survival function written with the cumulative hazard</a>, solved for the <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-aft-cuhaz" class="theorem example">
@@ -2109,7 +2137,7 @@ Figure&nbsp;18: The area under each <a href="../chapters/intro-to-survival-analy
 &amp;= {\mathopen{}\left(\frac{t}{10}\right)\mathclose{}}^{2}
 &amp;&amp; \text{(divide top and bottom by 4)}
 \end{aligned}
-\tag{60}\]</span></span></p>
+\tag{61}\]</span></span></p>
 <p>At 10 weeks, the cumulative hazard for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is 1. The <a href="../chapters/proportional-hazards-models.html#def-base-cuhaz">baseline cumulative hazard</a> takes 40 weeks to reach 1, as <a href="#/fig-aft-cuhaz" class="quarto-xref">Figure&nbsp;19</a> shows.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb23-2"><a aria-label="2"></a>baseline_cuhaz <span class="ot">&lt;-</span> <span class="cf">function</span>(t) (t <span class="sc">/</span> <span class="dv">40</span>)<span class="sc">^</span><span class="dv">2</span></span>
@@ -2157,7 +2185,7 @@ Figure&nbsp;19: <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">
 <p><span class="theorem-title"><strong>Theorem 15 (An AFT model rescales both the time and the size of the baseline hazard)</strong></span> Suppose that the conditions of <a href="#/thm-aft-cuhaz" class="quarto-xref">Theorem&nbsp;14</a> hold, and that the <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazard</a> <span class="math inline">\({{\mathbb{h}}_0}\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous at</a> time <span class="math inline">\(t \cdot{\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span>. Then the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> for <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is:</p>
 <p><span id="eq-aft-hazard"><span class="math display">\[
 {{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \cdot{{{\mathbb{h}}_0}\mathopen{}\left(t \cdot{\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right)\mathclose{}}
-\tag{61}\]</span></span></p>
+\tag{62}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(u \stackrel{\text{def}}{=}t \cdot{\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span> be the rescaled time.</p>
@@ -2185,7 +2213,7 @@ Figure&nbsp;19: <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">
 &amp;= {\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \cdot{{{\mathbb{h}}_0}\mathopen{}\left(t \cdot{\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right)\mathclose{}}
 &amp;&amp; \text{(reorder factors)}
 \end{aligned}
-\tag{62}\]</span></span></p>
+\tag{63}\]</span></span></p>
 <p>The first and fourth steps use the <a href="../chapters/intro-to-survival-analysis.html#thm-h-logS">hazard written as a derivative</a>. Minus the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> of <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival</a> is the <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-aft-hazard" class="theorem example">
@@ -2202,7 +2230,7 @@ Figure&nbsp;19: <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">
 &amp;= \frac{t}{800}
 &amp;&amp; \text{(multiply)}
 \end{aligned}
-\tag{63}\]</span></span></p>
+\tag{64}\]</span></span></p>
 <p><a href="#/thm-aft-hazard" class="quarto-xref">Theorem&nbsp;15</a> gives the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>:</p>
 <p><span id="eq-exm-aft-hazard"><span class="math display">\[
 \begin{aligned}
@@ -2219,7 +2247,7 @@ Figure&nbsp;19: <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">
 &amp;= 16 \cdot{{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}}
 &amp;&amp; \text{(baseline hazard)}
 \end{aligned}
-\tag{64}\]</span></span></p>
+\tag{65}\]</span></span></p>
 <p>The <a href="../chapters/proportional-hazards-models.html#def-hr-vs-baseline">hazard ratio versus baseline</a> is 16, not 4. The rescaled time contributes one factor of 4, and the size of the hazard contributes the other. <a href="#/fig-aft-hazard" class="quarto-xref">Figure&nbsp;20</a> shows the two hazards.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb24-2"><a aria-label="2"></a>baseline_hazard <span class="ot">&lt;-</span> <span class="cf">function</span>(t) t <span class="sc">/</span> <span class="dv">800</span></span>
@@ -2256,7 +2284,7 @@ Figure&nbsp;20: <a href="../chapters/intro-to-survival-analysis.html#def-hazard"
 <p><span class="theorem-title"><strong>Theorem 16 (An exponential AFT model raises the baseline survival function to a power)</strong></span> Suppose that an <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> time <span class="math inline">\(T\)</span> follows an <a href="#/def-aft">AFT model</a> with <a href="#/def-acceleration-factor">acceleration factor</a> <span class="math inline">\({\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span>. Suppose also that its <a href="../chapters/proportional-hazards-models.html#def-baseline-surv">baseline survival function</a> is <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential</a>, <span class="math inline">\({{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-\lambda t\right\}\mathclose{}}\)</span>. Then the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> for <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the baseline survival function raised to the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power" class="cross-site-xref">power</a> <span class="math inline">\({\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span>:</p>
 <p><span id="eq-exp-aft-surv"><span class="math display">\[
 {{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} = \mathopen{}\left[{{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}\right]\mathclose{}^{{\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
-\tag{65}\]</span></span></p>
+\tag{66}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-prf-exp-aft-surv"><span class="math display">\[
@@ -2274,7 +2302,7 @@ Figure&nbsp;20: <a href="../chapters/intro-to-survival-analysis.html#def-hazard"
 &amp;= \mathopen{}\left[{{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}\right]\mathclose{}^{{\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
 &amp;&amp; \text{(baseline survival function)}
 \end{aligned}
-\tag{66}\]</span></span></p>
+\tag{67}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-exp-aft-surv" class="theorem example">
 <p><span class="theorem-title"><strong>Example 20 (Survival at 10 weeks from the baseline curve)</strong></span> &nbsp;</p>
@@ -2295,14 +2323,14 @@ Figure&nbsp;20: <a href="../chapters/intro-to-survival-analysis.html#def-hazard"
 &amp;= {\operatorname{exp}\mathopen{}\left\{-1\right\}\mathclose{}}
 &amp;&amp; \text{(multiply)}
 \end{aligned}
-\tag{67}\]</span></span></p>
-<p><a href="#/eq-aft-surv-at-10" class="quarto-xref">Equation&nbsp;48</a> has the same answer.</p>
+\tag{68}\]</span></span></p>
+<p><a href="#/eq-aft-surv-at-10" class="quarto-xref">Equation&nbsp;49</a> has the same answer.</p>
 </div>
 </section><section class="slide level2"><div id="cor-exp-aft-ph" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 1 (An exponential AFT model is a proportional hazards model)</strong></span> In the setting of <a href="#/thm-exp-aft-surv" class="quarto-xref">Theorem&nbsp;16</a>, the model is a <a href="../chapters/proportional-hazards-models.html#def-ph-model">proportional hazards model</a>, and the <a href="#/def-acceleration-factor">acceleration factor</a> is also the <a href="../chapters/proportional-hazards-models.html#def-hr-vs-baseline">hazard ratio versus baseline</a>:</p>
 <p><span id="eq-exp-aft-haz"><span class="math display">\[
 {{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \cdot{{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}}
-\tag{68}\]</span></span></p>
+\tag{69}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential</a> <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline</a> is the constant <span class="math inline">\({{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} = \lambda\)</span>. Put it into <a href="#/thm-aft-hazard" class="quarto-xref">Theorem&nbsp;15</a>:</p>
@@ -2318,7 +2346,7 @@ Figure&nbsp;20: <a href="../chapters/intro-to-survival-analysis.html#def-hazard"
 &amp;= {\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \cdot{{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}}
 &amp;&amp; \text{(constant baseline hazard)}
 \end{aligned}
-\tag{69}\]</span></span></p>
+\tag{70}\]</span></span></p>
 <p>The <a href="../chapters/proportional-hazards-models.html#def-hr-vs-baseline">hazard ratio versus baseline</a> is therefore <span class="math inline">\({\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span>. It is the same at every time <span class="math inline">\(t\)</span>, which is what a <a href="../chapters/proportional-hazards-models.html#def-ph-model">proportional hazards model</a> assumes.</p>
 </div>
 </section><section class="slide level2"><div id="exm-exp-aft-ph" class="theorem example">
@@ -2335,7 +2363,7 @@ Figure&nbsp;20: <a href="../chapters/intro-to-survival-analysis.html#def-hazard"
 &amp;= 0.1
 &amp;&amp; \text{(multiply)}
 \end{aligned}
-\tag{70}\]</span></span></p>
+\tag{71}\]</span></span></p>
 <p>The <a href="../chapters/proportional-hazards-models.html#def-hr-vs-baseline">hazard ratio versus baseline</a> is 4, the same as the acceleration factor. In <a href="#/exm-aft-hazard" class="quarto-xref">Example&nbsp;19</a> the baseline is <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull</a> with shape 2, and the same acceleration factor gives a <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> of 16. <a href="#/fig-exp-aft-hazard" class="quarto-xref">Figure&nbsp;21</a> shows the two hazards.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb25-2"><a aria-label="2"></a>exp_hazards <span class="ot">&lt;-</span></span>
@@ -2375,7 +2403,7 @@ Figure&nbsp;21: <a href="../chapters/intro-to-survival-analysis.html#def-hazard"
 <p><span class="theorem-title"><strong>Theorem 17 (A Weibull proportional hazards model rescales the time in the baseline survival function)</strong></span> Suppose that an <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> time <span class="math inline">\(T\)</span> follows a <a href="../chapters/proportional-hazards-models.html#def-ph-model">proportional hazards model</a> with <a href="../chapters/proportional-hazards-models.html#def-risk-score">risk score</a> <span class="math inline">\({\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span>. Suppose also that its <a href="../chapters/proportional-hazards-models.html#def-baseline-surv">baseline survival function</a> is <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull</a> with shape <span class="math inline">\(p &gt; 0\)</span>, <span class="math inline">\({{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-(\lambda t)^p\right\}\mathclose{}}\)</span>. Then the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> for <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the baseline survival function at a multiple of the time:</p>
 <p><span id="eq-weibull-ph-aft"><span class="math display">\[
 {{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} = {{\mathbb{S}_0}\mathopen{}\left(t \cdot{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{1/p}\right)\mathclose{}}
-\tag{71}\]</span></span></p>
+\tag{72}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-prf-weibull-ph-aft"><span class="math display">\[
@@ -2399,7 +2427,7 @@ Figure&nbsp;21: <a href="../chapters/intro-to-survival-analysis.html#def-hazard"
 &amp;= {{\mathbb{S}_0}\mathopen{}\left(t \cdot{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{1/p}\right)\mathclose{}}
 &amp;&amp; \text{(Weibull baseline)}
 \end{aligned}
-\tag{72}\]</span></span></p>
+\tag{73}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-weibull-ph-aft" class="theorem example">
 <p><span class="theorem-title"><strong>Example 22 (Survival at 10 weeks, computed in two ways)</strong></span> Suppose that time is in weeks, and the <a href="../chapters/proportional-hazards-models.html#def-baseline-surv">baseline survival function</a> is <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull</a> with <span class="math inline">\(\lambda = 0.05\)</span> and <span class="math inline">\(p = 2\)</span>. <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">Covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> has <a href="../chapters/proportional-hazards-models.html#def-risk-score">risk score</a> <span class="math inline">\({\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = 4\)</span>. The <a href="../chapters/proportional-hazards-models.html#def-ph-model">proportional hazards</a> form gives the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival</a> at 10 weeks as a <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power" class="cross-site-xref">power</a> of the <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline</a> survival:</p>
@@ -2418,7 +2446,7 @@ Figure&nbsp;21: <a href="../chapters/intro-to-survival-analysis.html#def-hazard"
 &amp;= {\operatorname{exp}\mathopen{}\left\{-1\right\}\mathclose{}}
 &amp;&amp; \text{(power of an exponential)}
 \end{aligned}
-\tag{73}\]</span></span></p>
+\tag{74}\]</span></span></p>
 <p><a href="#/thm-weibull-ph-aft" class="quarto-xref">Theorem&nbsp;17</a> gives it as the baseline survival at a later time:</p>
 <p><span id="eq-exm-weibull-aft-form"><span class="math display">\[
 \begin{aligned}
@@ -2435,7 +2463,7 @@ Figure&nbsp;21: <a href="../chapters/intro-to-survival-analysis.html#def-hazard"
 &amp;= {\operatorname{exp}\mathopen{}\left\{-1\right\}\mathclose{}}
 &amp;&amp; \text{(multiply, then square)}
 \end{aligned}
-\tag{74}\]</span></span></p>
+\tag{75}\]</span></span></p>
 <p>Both forms give <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{-1\right\}\mathclose{}} \approx 0.368\)</span>. <a href="#/fig-weibull-ph-aft" class="quarto-xref">Figure&nbsp;22</a> marks this height on both curves.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb26-2"><a aria-label="2"></a>weibull_base_surv <span class="ot">&lt;-</span> <span class="cf">function</span>(t) <span class="fu">exp</span>(<span class="sc">-</span>(<span class="fl">0.05</span> <span class="sc">*</span> t)<span class="sc">^</span><span class="dv">2</span>)</span>
@@ -2484,7 +2512,7 @@ Figure&nbsp;22: <a href="https://morrison-lab.github.io/pds/distributions.html#d
 <p><span class="theorem-title"><strong>Corollary 2 (A Weibull proportional hazards model is an AFT model)</strong></span> In the setting of <a href="#/thm-weibull-ph-aft" class="quarto-xref">Theorem&nbsp;17</a>, the model is also an <a href="#/def-aft">AFT model</a>. Its <a href="#/def-acceleration-factor">acceleration factor</a> is the <a href="../chapters/proportional-hazards-models.html#def-risk-score">risk score</a> raised to the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power" class="cross-site-xref">power</a> <span class="math inline">\(1/p\)</span>:</p>
 <p><span id="eq-weibull-accel-factor"><span class="math display">\[
 {\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{1/p}
-\tag{75}\]</span></span></p>
+\tag{76}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>An <a href="#/def-aft">AFT model</a> has <span class="math inline">\({{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} = {{\mathbb{S}_0}\mathopen{}\left(t \cdot{\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right)\mathclose{}}\)</span>. <a href="#/thm-weibull-ph-aft" class="quarto-xref">Theorem&nbsp;17</a> gives this form, with <span class="math inline">\({\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{1/p}\)</span> in the place of <span class="math inline">\({\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span>.</p>
@@ -2503,7 +2531,7 @@ Figure&nbsp;22: <a href="https://morrison-lab.github.io/pds/distributions.html#d
 &amp;= 2
 &amp;&amp; \text{(square root)}
 \end{aligned}
-\tag{76}\]</span></span></p>
+\tag{77}\]</span></span></p>
 <p>A subject whose <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> is four times the <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazard</a> reaches each level of <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival</a> in half the time. <a href="#/fig-weibull-accel-factor" class="quarto-xref">Figure&nbsp;23</a> shows the acceleration factor at other risk scores.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb27-2"><a aria-label="2"></a>accel_shape_1 <span class="ot">&lt;-</span> <span class="cf">function</span>(score) score</span>
@@ -2539,7 +2567,7 @@ Figure&nbsp;23: <a href="#/def-acceleration-factor">Acceleration factor</a> of a
 <p><span class="theorem-title"><strong>Definition 4 (Standard extreme value distribution)</strong></span> The <strong>standard extreme value distribution</strong> is the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous random variable</a> <span class="math inline">\(W\)</span> that exceeds each <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a> <span class="math inline">\(w\)</span> with this <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="citation" data-cites="klein2003survival wikipedia_gumbel"><a href="#/references" role="doc-biblioref" onclick="">[3, <span class="nocase">p.&nbsp;396</span>]</a>, <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>:</p>
 <p><span id="eq-std-extreme-value"><span class="math display">\[
 {\Pr\mathopen{}\left(W &gt; w\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{-\text{e}^{w}\right\}\mathclose{}}
-\tag{77}\]</span></span></p>
+\tag{78}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-std-extreme-value" class="theorem example">
 <p><span class="theorem-title"><strong>Example 24 (The median of the standard extreme value distribution)</strong></span> Let <span class="math inline">\(W\)</span> have the <a href="#/def-std-extreme-value">standard extreme value distribution</a>. Its <a href="https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function" class="cross-site-xref">median</a> is the number <span class="math inline">\(w\)</span> for which <span class="math inline">\({\Pr\mathopen{}\left(W &gt; w\right)\mathclose{}} = 0.5\)</span>:</p>
@@ -2564,7 +2592,7 @@ w
 &amp;\approx -0.3665
 &amp;&amp; \text{(evaluate)}
 \end{aligned}
-\tag{78}\]</span></span></p>
+\tag{79}\]</span></span></p>
 <p><a href="#/fig-std-extreme-value" class="quarto-xref">Figure&nbsp;24</a> marks this median.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb28-2"><a aria-label="2"></a>extreme_tail <span class="ot">&lt;-</span> <span class="cf">function</span>(w) <span class="fu">exp</span>(<span class="sc">-</span><span class="fu">exp</span>(w))</span>
@@ -2600,7 +2628,7 @@ Figure&nbsp;24: <a href="https://morrison-lab.github.io/pds/probability-basics.h
 <p><span class="theorem-title"><strong>Theorem 18 (The log of a Weibull event time is a linear predictor plus a scaled extreme value variable)</strong></span> Suppose that an <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> time <span class="math inline">\(T\)</span> follows the <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull</a> <a href="../chapters/proportional-hazards-models.html#def-ph-model">proportional hazards model</a> of <a href="#/thm-weibull-ph-aft" class="quarto-xref">Theorem&nbsp;17</a>, with <a href="../chapters/proportional-hazards-models.html#def-risk-score">risk score</a> <span class="math inline">\({\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\)</span> for a <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>. Let <span class="math inline">\(\alpha \stackrel{\text{def}}{=}-{\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}}\)</span> and <span class="math inline">\(\sigma \stackrel{\text{def}}{=}1/p\)</span>. Let <span class="math inline">\(W\)</span> have the <a href="#/def-std-extreme-value">standard extreme value distribution</a>. Then for <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> of the event time has the same <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> as <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[3, <span class="nocase">p.&nbsp;398</span>]</a></span>:</p>
 <p><span id="eq-weibull-log-linear"><span class="math display">\[
 \alpha - \sigma \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + \sigma W
-\tag{79}\]</span></span></p>
+\tag{80}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>For any <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a> <span class="math inline">\(y\)</span>:</p>
@@ -2640,11 +2668,11 @@ Figure&nbsp;24: <a href="https://morrison-lab.github.io/pds/probability-basics.h
 &amp;= {\Pr\mathopen{}\left(\alpha - \sigma \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + \sigma W &gt; y\right)\mathclose{}}
 \\ &amp;\quad \text{(add } \alpha - \sigma \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \text{)}
 \end{aligned}
-\tag{80}\]</span></span></p>
+\tag{81}\]</span></span></p>
 <p>The two variables exceed every number <span class="math inline">\(y\)</span> with the same <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a>. They therefore have the same <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-weibull-log-linear" class="theorem example">
-<p><span class="theorem-title"><strong>Example 25 (Median event times from the log-linear form)</strong></span> In <a href="#/exm-weibull-ph-aft" class="quarto-xref">Example&nbsp;22</a>, <span class="math inline">\(\lambda = 0.05\)</span> and <span class="math inline">\(p = 2\)</span>. In <a href="#/thm-weibull-log-linear" class="quarto-xref">Theorem&nbsp;18</a>, these values give <span class="math inline">\(\alpha = -{\operatorname{log}\mathopen{}\left\{0.05\right\}\mathclose{}} \approx 2.9957\)</span> and <span class="math inline">\(\sigma = 1/2\)</span>. The <a href="https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function" class="cross-site-xref">median</a> of <span class="math inline">\(W\)</span> is <span class="math inline">\(-0.3665\)</span>, from <a href="#/eq-exm-std-extreme-value" class="quarto-xref">Equation&nbsp;78</a>.</p>
+<p><span class="theorem-title"><strong>Example 25 (Median event times from the log-linear form)</strong></span> In <a href="#/exm-weibull-ph-aft" class="quarto-xref">Example&nbsp;22</a>, <span class="math inline">\(\lambda = 0.05\)</span> and <span class="math inline">\(p = 2\)</span>. In <a href="#/thm-weibull-log-linear" class="quarto-xref">Theorem&nbsp;18</a>, these values give <span class="math inline">\(\alpha = -{\operatorname{log}\mathopen{}\left\{0.05\right\}\mathclose{}} \approx 2.9957\)</span> and <span class="math inline">\(\sigma = 1/2\)</span>. The <a href="https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function" class="cross-site-xref">median</a> of <span class="math inline">\(W\)</span> is <span class="math inline">\(-0.3665\)</span>, from <a href="#/eq-exm-std-extreme-value" class="quarto-xref">Equation&nbsp;79</a>.</p>
 <p>The <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline</a> has <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> 0. The <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> of its <a href="../chapters/intro-to-survival-analysis.html#def-median-survival">median</a> is:</p>
 <p><span id="eq-exm-weibull-base-median"><span class="math display">\[
 \begin{aligned}
@@ -2655,7 +2683,7 @@ Figure&nbsp;24: <a href="https://morrison-lab.github.io/pds/probability-basics.h
 &amp;= 2.8124
 &amp;&amp; \text{(subtract)}
 \end{aligned}
-\tag{81}\]</span></span></p>
+\tag{82}\]</span></span></p>
 <p>The baseline median is <span class="math inline">\(\text{e}^{2.8124}\)</span>, about 16.65 weeks.</p>
 <p><a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">Covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> has <a href="../chapters/proportional-hazards-models.html#def-risk-score">risk score</a> 4, so its linear predictor is <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{log}\mathopen{}\left\{4\right\}\mathclose{}} \approx 1.3863\)</span>. The log of its median is the log of the baseline median minus:</p>
 <p><span id="eq-exm-weibull-median-shift"><span class="math display">\[
@@ -2670,8 +2698,8 @@ Figure&nbsp;24: <a href="https://morrison-lab.github.io/pds/probability-basics.h
 &amp;= {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}
 &amp;&amp; \text{(square root)}
 \end{aligned}
-\tag{82}\]</span></span></p>
-<p>The median for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the baseline median divided by 2, about 8.33 weeks. The divisor is the <a href="#/def-acceleration-factor">acceleration factor</a> in <a href="#/eq-exm-weibull-accel-factor" class="quarto-xref">Equation&nbsp;76</a>. <a href="#/fig-weibull-log-linear" class="quarto-xref">Figure&nbsp;25</a> marks both medians on a log time axis.</p>
+\tag{83}\]</span></span></p>
+<p>The median for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the baseline median divided by 2, about 8.33 weeks. The divisor is the <a href="#/def-acceleration-factor">acceleration factor</a> in <a href="#/eq-exm-weibull-accel-factor" class="quarto-xref">Equation&nbsp;77</a>. <a href="#/fig-weibull-log-linear" class="quarto-xref">Figure&nbsp;25</a> marks both medians on a log time axis.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb29-2"><a aria-label="2"></a>log_axis_base_surv <span class="ot">&lt;-</span> <span class="cf">function</span>(t) <span class="fu">exp</span>(<span class="sc">-</span>(<span class="fl">0.05</span> <span class="sc">*</span> t)<span class="sc">^</span><span class="dv">2</span>)</span>
 <span id="cb29-3"><a aria-label="3"></a>log_axis_x_surv <span class="ot">&lt;-</span> <span class="cf">function</span>(t) <span class="fu">exp</span>(<span class="sc">-</span><span class="dv">4</span> <span class="sc">*</span> (<span class="fl">0.05</span> <span class="sc">*</span> t)<span class="sc">^</span><span class="dv">2</span>)</span>
@@ -2716,11 +2744,11 @@ Figure&nbsp;25: <a href="https://morrison-lab.github.io/pds/distributions.html#d
 </figure>
 </div>
 </div>
-</section><section class="slide level2"><p>Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{PH}}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> in <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>. By <a href="#/eq-weibull-log-linear" class="quarto-xref">Equation&nbsp;79</a>, the coefficients in the model for <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> time are:</p>
+</section><section class="slide level2"><p>Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{PH}}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> in <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>. By <a href="#/eq-weibull-log-linear" class="quarto-xref">Equation&nbsp;80</a>, the coefficients in the model for <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> time are:</p>
 <p><span id="eq-weibull-aft-ph-coef"><span class="math display">\[
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{AFT}} = -\sigma \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{PH}}
-\tag{83}\]</span></span></p>
-<p>R’s <code>survreg()</code> function <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{AFT}}\)</span> and <span class="math inline">\(\sigma\)</span>. Both sides of <a href="#/eq-weibull-aft-ph-coef" class="quarto-xref">Equation&nbsp;83</a> belong to the same <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull</a> model. The <code>coxph()</code> function fits a different model, which does not assume a Weibull <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazard</a>, so its estimates do not satisfy <a href="#/eq-weibull-aft-ph-coef" class="quarto-xref">Equation&nbsp;83</a> exactly. <a href="#/exm-aft-ph-hr" class="quarto-xref">Example&nbsp;28</a> compares the estimates in the leukemia <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>.</p>
+\tag{84}\]</span></span></p>
+<p>R’s <code>survreg()</code> function <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{AFT}}\)</span> and <span class="math inline">\(\sigma\)</span>. Both sides of <a href="#/eq-weibull-aft-ph-coef" class="quarto-xref">Equation&nbsp;84</a> belong to the same <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull</a> model. The <code>coxph()</code> function fits a different model, which does not assume a Weibull <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazard</a>, so its estimates do not satisfy <a href="#/eq-weibull-aft-ph-coef" class="quarto-xref">Equation&nbsp;84</a> exactly. <a href="#/exm-aft-ph-hr" class="quarto-xref">Example&nbsp;28</a> compares the estimates in the leukemia <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>.</p>
 <p>The <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull distribution</a> is the only <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous distribution</a> that is both a <a href="../chapters/proportional-hazards-models.html#def-ph-model">proportional hazards model</a> and an <a href="#/def-aft">accelerated failure time model</a> <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[3, <span class="nocase">p.&nbsp;49</span>]</a></span>. The <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> is the Weibull distribution with <span class="math inline">\(p = 1\)</span>.</p>
 <p>Three other <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-indexed-family" class="cross-site-xref">families</a> of <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distributions</a> are used in AFT models for <a href="../chapters/intro-to-survival-analysis.html#def-time-to-event">survival data</a>. An AFT model from a family with no Weibull member is not a proportional hazards model. This fact covers the first two families in the list, but not the third:</p>
 <ul>
@@ -2734,7 +2762,7 @@ Figure&nbsp;25: <a href="https://morrison-lab.github.io/pds/distributions.html#d
 <p><span class="theorem-title"><strong>Theorem 19 (In a log-logistic AFT model, the odds ratio for the event does not depend on time)</strong></span> Suppose that an <a href="../chapters/intro-to-survival-analysis.html#def-time-to-event">event time</a> <span class="math inline">\(T\)</span> follows an <a href="#/def-aft">accelerated failure time model</a> whose <a href="../chapters/proportional-hazards-models.html#def-baseline-surv">baseline survival function</a> is <a href="../chapters/intro-to-survival-analysis.html#def-loglogistic">log-logistic</a> with shape <span class="math inline">\(\alpha&gt; 0\)</span> and <a href="../chapters/intro-to-survival-analysis.html#def-median-survival">median</a> <span class="math inline">\(m &gt; 0\)</span>. Then at every time <span class="math inline">\(t &gt; 0\)</span>, the <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> for <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> that the event has occurred, <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event --> divided by the odds for the <a href="../chapters/proportional-hazards-models.html#def-baseline-surv">baseline</a> pattern, equal the <a href="#/def-acceleration-factor">acceleration factor</a> raised to the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power" class="cross-site-xref">power</a> <span class="math inline">\(\alpha\)</span> <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[3, <span class="nocase">p.&nbsp;404</span>]</a></span>:</p>
 <p><span id="eq-loglogistic-aft-odds"><span class="math display">\[
 \frac{{\operatorname{odds}\mathopen{}\left\{1 - {{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\right\}\mathclose{}}}{{\operatorname{odds}\mathopen{}\left\{1 - {{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}}} = {\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\alpha}
-\tag{84}\]</span></span></p>
+\tag{85}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> under the <a href="../chapters/proportional-hazards-models.html#def-baseline-surv">baseline survival function</a> are:</p>
@@ -2759,7 +2787,7 @@ Figure&nbsp;25: <a href="https://morrison-lab.github.io/pds/distributions.html#d
 &amp;= (t/m)^{\alpha}
 &amp;&amp; \text{(subtract the equal terms)}
 \end{aligned}
-\tag{85}\]</span></span></p>
+\tag{86}\]</span></span></p>
 <p>In an <a href="#/def-aft">AFT model</a>, the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> at time <span class="math inline">\(t\)</span> is the baseline survival function at time <span class="math inline">\(t \cdot{\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span>. Therefore, the odds for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> at time <span class="math inline">\(t\)</span> are the <a href="../chapters/proportional-hazards-models.html#def-baseline-surv">baseline</a> odds at time <span class="math inline">\(t \cdot{\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span>:</p>
 <p><span id="eq-prf-loglogistic-aft-odds"><span class="math display">\[
 \begin{aligned}
@@ -2776,8 +2804,8 @@ Figure&nbsp;25: <a href="https://morrison-lab.github.io/pds/distributions.html#d
 &amp;= {\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\alpha} \cdot{\operatorname{odds}\mathopen{}\left\{1 - {{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}}
 \\ &amp;\quad \text{(baseline odds)}
 \end{aligned}
-\tag{86}\]</span></span></p>
-<p>The baseline odds are positive, because <span class="math inline">\(t &gt; 0\)</span>. Dividing both sides by them gives <a href="#/eq-loglogistic-aft-odds" class="quarto-xref">Equation&nbsp;84</a>.</p>
+\tag{87}\]</span></span></p>
+<p>The baseline odds are positive, because <span class="math inline">\(t &gt; 0\)</span>. Dividing both sides by them gives <a href="#/eq-loglogistic-aft-odds" class="quarto-xref">Equation&nbsp;85</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-loglogistic-aft-odds" class="theorem example">
 <p><span class="theorem-title"><strong>Example 26 (A constant odds ratio of 4, and a hazard ratio that falls from 4 toward 1)</strong></span> Suppose that time is in years, and the <a href="../chapters/proportional-hazards-models.html#def-baseline-surv">baseline survival function</a> is <a href="../chapters/intro-to-survival-analysis.html#def-loglogistic">log-logistic</a> with shape 2 and <a href="../chapters/intro-to-survival-analysis.html#def-median-survival">median</a> 5, as in <a href="../chapters/intro-to-survival-analysis.html#exm-surv-dist-loglogistic">Example: A log-logistic distribution can have its highest hazard at the median</a>. <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">Covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> has <a href="#/def-acceleration-factor">acceleration factor</a> <span class="math inline">\({\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = 2\)</span>. <a href="#/thm-loglogistic-aft-odds" class="quarto-xref">Theorem&nbsp;19</a> gives the <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> at every time:</p>
@@ -2790,7 +2818,7 @@ Figure&nbsp;25: <a href="https://morrison-lab.github.io/pds/distributions.html#d
 &amp;= 4
 &amp;&amp; \text{(square)}
 \end{aligned}
-\tag{87}\]</span></span></p>
+\tag{88}\]</span></span></p>
 <p>The <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazard</a> is <span class="math inline">\({{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} = 2t / (25 + t^2)\)</span>. <a href="#/thm-aft-hazard" class="quarto-xref">Theorem&nbsp;15</a> gives the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>:</p>
 <p><span id="eq-exm-loglogistic-aft-hazard"><span class="math display">\[
 \begin{aligned}
@@ -2807,7 +2835,7 @@ Figure&nbsp;25: <a href="https://morrison-lab.github.io/pds/distributions.html#d
 &amp;= \frac{8t}{25 + 4t^2}
 &amp;&amp; \text{(square)}
 \end{aligned}
-\tag{88}\]</span></span></p>
+\tag{89}\]</span></span></p>
 <p>The <a href="../chapters/proportional-hazards-models.html#def-hr-vs-baseline">hazard ratio versus baseline</a> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of the two hazards:</p>
 <p><span id="eq-exm-loglogistic-aft-hr"><span class="math display">\[
 \begin{aligned}
@@ -2824,7 +2852,7 @@ Figure&nbsp;25: <a href="https://morrison-lab.github.io/pds/distributions.html#d
 &amp;= \frac{4 (25 + t^2)}{25 + 4t^2}
 &amp;&amp; \text{(divide the top and bottom by } 2t \text{)}
 \end{aligned}
-\tag{89}\]</span></span></p>
+\tag{90}\]</span></span></p>
 <p>The <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> is close to 4 at the start, equals <span class="math inline">\(4 \cdot 50 / 125 = 1.6\)</span> at 5 years, and keeps falling toward 1, as <a href="#/fig-loglogistic-aft-odds" class="quarto-xref">Figure&nbsp;26</a> shows. So the model is not a <a href="../chapters/proportional-hazards-models.html#def-ph-model">proportional hazards model</a>.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb30-2"><a aria-label="2"></a>loglogistic_surv <span class="ot">&lt;-</span> <span class="cf">function</span>(t) <span class="dv">25</span> <span class="sc">/</span> (<span class="dv">25</span> <span class="sc">+</span> t<span class="sc">^</span><span class="dv">2</span>)</span>
@@ -2992,7 +3020,7 @@ Figure&nbsp;26: <a href="../chapters/binary-outcome-associations.html#def-OR">Od
 <span id="cb33-21"><a aria-label="21"></a><span class="co">#&gt; n= 42</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>In <code>survreg()</code>, regression parameters are reported on the log-time scale (<span class="math inline">\(Y = \log T = \alpha + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{AFT}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \sigma W\)</span>). The estimated coefficient <span class="math inline">\(\hat{\beta}_{\text{AFT}}\)</span> for standard treatment is negative, indicating a reduction in log survival time (faster progression to relapse). The scale <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(\hat{\sigma}\)</span> corresponds to <span class="math inline">\(1 / p\)</span>. By <a href="#/eq-weibull-aft-ph-coef" class="quarto-xref">Equation&nbsp;83</a>, this Weibull model’s estimated <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">log hazard ratio</a> is <span class="math inline">\(\hat{\beta}_{\text{PH}} = -\hat{\beta}_{\text{AFT}} / \hat{\sigma}\)</span>.</p>
+<p>In <code>survreg()</code>, regression parameters are reported on the log-time scale (<span class="math inline">\(Y = \log T = \alpha + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{AFT}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \sigma W\)</span>). The estimated coefficient <span class="math inline">\(\hat{\beta}_{\text{AFT}}\)</span> for standard treatment is negative, indicating a reduction in log survival time (faster progression to relapse). The scale <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(\hat{\sigma}\)</span> corresponds to <span class="math inline">\(1 / p\)</span>. By <a href="#/eq-weibull-aft-ph-coef" class="quarto-xref">Equation&nbsp;84</a>, this Weibull model’s estimated <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">log hazard ratio</a> is <span class="math inline">\(\hat{\beta}_{\text{PH}} = -\hat{\beta}_{\text{AFT}} / \hat{\sigma}\)</span>.</p>
 <h3 id="exponential-parametric-model">Exponential parametric model</h3>
 <p>Setting the scale parameter to <span class="math inline">\(\sigma = 1\)</span> (<span class="math inline">\(p = 1\)</span>) yields the exponential parametric model:</p>
 <div class="cell">
@@ -3018,10 +3046,10 @@ Figure&nbsp;26: <a href="../chapters/binary-outcome-associations.html#def-OR">Od
 <span id="cb34-20"><a aria-label="20"></a><span class="co">#&gt; n= 42</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>In the <a href="#/def-exp-reg">exponential model</a>, <span class="math inline">\(\sigma = 1\)</span>, so <a href="#/eq-weibull-aft-ph-coef" class="quarto-xref">Equation&nbsp;83</a> becomes:</p>
+<p>In the <a href="#/def-exp-reg">exponential model</a>, <span class="math inline">\(\sigma = 1\)</span>, so <a href="#/eq-weibull-aft-ph-coef" class="quarto-xref">Equation&nbsp;84</a> becomes:</p>
 <p><span id="eq-exp-aft-ph-coef"><span class="math display">\[
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{AFT}} = -\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{PH}}
-\tag{90}\]</span></span></p>
+\tag{91}\]</span></span></p>
 <p>The <a href="#/def-aft">AFT</a> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> is the negative of the same exponential model’s <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">log hazard ratio</a>.</p>
 </section><section class="slide level2"><div id="exm-anderson-exp-mle" class="theorem example">
 <p><span class="theorem-title"><strong>Example 27 (Exponential rate estimates for the leukemia trial)</strong></span> By the <a href="../chapters/intro-to-survival-analysis.html#thm-mle-exp">MLE of the exponential rate parameter</a>, each group’s estimated hazard rate is its number of relapses divided by its total follow-up time:</p>
@@ -3058,7 +3086,7 @@ Figure&nbsp;26: <a href="../chapters/binary-outcome-associations.html#def-OR">Od
 <p>The <code>survreg()</code> fit’s <code>rxstandard</code> coefficient, <span class="math inline">\(-1.527\)</span>, is the negative of this log hazard ratio, as the exponential AFT model predicts, and its intercept, <span class="math inline">\(3.686\)</span>, is <span class="math inline">\({\operatorname{log}\mathopen{}\left\{359/9\right\}\mathclose{}}\)</span>, the log of the estimated mean remission time on the new treatment.</p>
 </div>
 </section><section class="slide level2"><div id="exm-aft-ph-hr" class="theorem example">
-<p><span class="theorem-title"><strong>Example 28 (Three estimates of the treatment hazard ratio)</strong></span> We have <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> three models to the leukemia <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>. Each one gives an <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> of the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a>, standard treatment divided by new treatment. For the <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull</a> and <a href="#/def-exp-reg">exponential models</a>, we compute it from the <code>survreg()</code> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> and <a href="#/eq-weibull-aft-ph-coef" class="quarto-xref">Equation&nbsp;83</a>.</p>
+<p><span class="theorem-title"><strong>Example 28 (Three estimates of the treatment hazard ratio)</strong></span> We have <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> three models to the leukemia <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>. Each one gives an <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> of the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a>, standard treatment divided by new treatment. For the <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull</a> and <a href="#/def-exp-reg">exponential models</a>, we compute it from the <code>survreg()</code> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> and <a href="#/eq-weibull-aft-ph-coef" class="quarto-xref">Equation&nbsp;84</a>.</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a aria-label="1"></a>aft_to_ph <span class="ot">&lt;-</span> <span class="cf">function</span>(fit) {</span>
 <span id="cb36-2"><a aria-label="2"></a>  <span class="sc">-</span><span class="fu">coef</span>(fit)[[<span class="st">"rxstandard"</span>]] <span class="sc">/</span> fit<span class="sc">$</span>scale</span>
@@ -3111,7 +3139,7 @@ Table&nbsp;3: The three models give different <a href="https://morrison-lab.gith
 </div>
 </figure>
 </div>
-<p>In <a href="#/tbl-aft-ph-hr" class="quarto-xref">Table&nbsp;3</a>, the Weibull estimate is not equal to the <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox</a> estimate. If we put the Cox estimate into <a href="#/eq-weibull-aft-ph-coef" class="quarto-xref">Equation&nbsp;83</a>, we get <span class="math inline">\(-0.732 \times 1.572 \approx -1.151\)</span>. The <code>survreg()</code> coefficient is <span class="math inline">\(-1.267\)</span>.</p>
+<p>In <a href="#/tbl-aft-ph-hr" class="quarto-xref">Table&nbsp;3</a>, the Weibull estimate is not equal to the <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox</a> estimate. If we put the Cox estimate into <a href="#/eq-weibull-aft-ph-coef" class="quarto-xref">Equation&nbsp;84</a>, we get <span class="math inline">\(-0.732 \times 1.572 \approx -1.151\)</span>. The <code>survreg()</code> coefficient is <span class="math inline">\(-1.267\)</span>.</p>
 <p>The models differ in what they assume about the <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazard</a>. The exponential model assumes that it is constant. The Weibull model lets it increase or decrease. The <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> makes no assumption about its shape. <a href="#/fig-aft-ph-hr" class="quarto-xref">Figure&nbsp;27</a> compares the two parametric models with the <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier curves</a>.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a aria-label="1"></a>fitted_curves <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(</span>
 <span id="cb38-2"><a aria-label="2"></a>  <span class="at">time =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">35</span>, <span class="at">by =</span> <span class="fl">0.25</span>),</span>
@@ -3246,13 +3274,13 @@ Figure&nbsp;28: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 &amp;\approx 6.02 \ \frac{\text{relapses}}{\text{year}}
 &amp;&amp; \text{(weeks} / \text{weeks} = 1 \text{)}
 \end{aligned}
-\tag{91}\]</span></span></p>
+\tag{92}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-time-unit-hazard" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 20 (Changing the unit of time multiplies the hazard by the size of the new unit)</strong></span> Let <span class="math inline">\(T\)</span> be a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous random variable</a> with <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard function</a> <span class="math inline">\({\mathbb{h}}_T\)</span>. Let one new unit of time equal <span class="math inline">\(c &gt; 0\)</span> old units, so that the same time in new units is <span class="math inline">\(U \stackrel{\text{def}}{=}T / c\)</span>. Then the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> of <span class="math inline">\(U\)</span> is <span class="math inline">\(c\)</span> times the hazard of <span class="math inline">\(T\)</span> at the same moment:</p>
 <p><span id="eq-time-unit-hazard"><span class="math display">\[
 {\mathbb{h}}_U(u) = c \, {\mathbb{h}}_T(cu)
-\tag{92}\]</span></span></p>
+\tag{93}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>First find the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> of <span class="math inline">\(U\)</span>:</p>
@@ -3268,7 +3296,7 @@ Figure&nbsp;28: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 &amp;= \mathbb{S}_T(cu)
 &amp;&amp; \text{(survival function)}
 \end{aligned}
-\tag{93}\]</span></span></p>
+\tag{94}\]</span></span></p>
 <p>Next find the <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a>:</p>
 <p><span id="eq-time-unit-cuhaz"><span class="math display">\[
 \begin{aligned}
@@ -3280,7 +3308,7 @@ Figure&nbsp;28: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 &amp;= {\mathbb{H}}_T(cu)
 &amp;&amp; \text{(cumulative hazard)}
 \end{aligned}
-\tag{94}\]</span></span></p>
+\tag{95}\]</span></span></p>
 <p>Then <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">differentiate</a> to find the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a>:</p>
 <p><span id="eq-time-unit-hazard-proof"><span class="math display">\[
 \begin{aligned}
@@ -3296,7 +3324,7 @@ Figure&nbsp;28: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 &amp;= c \, {\mathbb{h}}_T(cu)
 &amp;&amp; \text{(reorder)}
 \end{aligned}
-\tag{95}\]</span></span></p>
+\tag{96}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-time-unit-hazard" class="theorem example">
 <p><span class="theorem-title"><strong>Example 29 (The leukemia relapse hazard in weeks and in years)</strong></span> <a href="#/fig-time-unit-hazard" class="quarto-xref">Figure&nbsp;29</a> shows the <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull</a> model’s <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> relapse <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> for the standard treatment, with time in weeks and with time in years.</p>
@@ -3353,14 +3381,14 @@ Figure&nbsp;29: The <a href="https://morrison-lab.github.io/sds/estimation.html#
 &amp;\approx 4.6
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{96}\]</span></span></p>
+\tag{97}\]</span></span></p>
 <p>The <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> is the same as it was with time in weeks.</p>
 </div>
 </section><section class="slide level2"><div id="cor-time-unit-hr" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 3 (The hazard ratio does not depend on the unit of time)</strong></span> Let <span class="math inline">\(T_1\)</span> and <span class="math inline">\(T_0\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous random variables</a> for two groups, with <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard functions</a> <span class="math inline">\({\mathbb{h}}_{T_1}\)</span> and <span class="math inline">\({\mathbb{h}}_{T_0}\)</span>. Let <span class="math inline">\(U_1 \stackrel{\text{def}}{=}T_1 / c\)</span> and <span class="math inline">\(U_0 \stackrel{\text{def}}{=}T_0 / c\)</span> be the same times in a new unit equal to <span class="math inline">\(c &gt; 0\)</span> old units. By <a href="#/thm-time-unit-hazard" class="quarto-xref">Theorem&nbsp;20</a>, at every moment when group 0’s <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> is positive, the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of the two hazards is the same in both units:</p>
 <p><span id="eq-time-unit-hr"><span class="math display">\[
 \frac{{\mathbb{h}}_{U_1}(u)}{{\mathbb{h}}_{U_0}(u)} = \frac{{\mathbb{h}}_{T_1}(cu)}{{\mathbb{h}}_{T_0}(cu)}
-\tag{97}\]</span></span></p>
+\tag{98}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Apply <a href="#/thm-time-unit-hazard" class="quarto-xref">Theorem&nbsp;20</a> to each group:</p>
@@ -3372,7 +3400,7 @@ Figure&nbsp;29: The <a href="https://morrison-lab.github.io/sds/estimation.html#
 &amp;= \frac{{\mathbb{h}}_{T_1}(cu)}{{\mathbb{h}}_{T_0}(cu)}
 &amp;&amp; \text{(divide top and bottom by } c \text{)}
 \end{aligned}
-\tag{98}\]</span></span></p>
+\tag{99}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-time-unit-hr" class="theorem example">
 <p><span class="theorem-title"><strong>Example 30 (The leukemia hazard ratio with time in weeks and in years)</strong></span> &nbsp;</p>
@@ -3432,7 +3460,7 @@ Figure&nbsp;29: The <a href="https://morrison-lab.github.io/sds/estimation.html#
 <p><span class="theorem-title"><strong>Definition 5 (Gamma regression model)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: allow: neither dictionary has an entry for this model, so the definition cites the book -->
 <p>Let <span class="math inline">\(Y\)</span> be a positive <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> be a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a>. The <strong>gamma regression model</strong> is the <a href="../chapters/Intro-to-GLMs.html#def-glm">generalized linear model</a> in which <span class="math inline">\(Y\)</span> has a <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">gamma distribution</a> with shape <span class="math inline">\(\alpha\)</span> and mean <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[7, <span class="nocase">Sec. 8.2, pp.&nbsp;314–316</span>]</a></span>:</p>
-<p><span id="eq-gamma-regression"><span class="math display">\[Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\sim {\operatorname{Gam}\mathopen{}\left(\alpha, \frac{\alpha}{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}\right)\mathclose{}} \tag{99}\]</span></span></p>
+<p><span id="eq-gamma-regression"><span class="math display">\[Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\sim {\operatorname{Gam}\mathopen{}\left(\alpha, \frac{\alpha}{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}\right)\mathclose{}} \tag{100}\]</span></span></p>
 <p>The shape <span class="math inline">\(\alpha\)</span> is the same for every covariate pattern. The model can use any <a href="../chapters/Intro-to-GLMs.html#def-link-function">link function</a> for the mean. <!-- check-prose-symbols: allow: the sentence that defines the model gives the symbol --> A common choice is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a>: the model then sets <span class="math inline">\({\operatorname{log}\mathopen{}\left\{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-gamma-regression-fit" class="theorem example">
@@ -3483,7 +3511,7 @@ Figure&nbsp;30: Urinary copper is positive and skewed to the right in every dise
 <p>Find the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-gamma-regression-sd" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em> (Standard deviation of a gamma outcome). </span>By <a href="#/eq-gamma-regression" class="quarto-xref">Equation&nbsp;99</a>, the <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">rate parameter</a> is <span class="math inline">\(4/10 = 0.4\)</span>. The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of a <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">gamma distribution</a> is <a href="https://morrison-lab.github.io/pds/distributions.html#cor-gamma-variance" class="cross-site-xref">its shape divided by the square of its rate</a>:</p>
+<p><span class="proof-title"><em>Solution 5</em> (Standard deviation of a gamma outcome). </span>By <a href="#/eq-gamma-regression" class="quarto-xref">Equation&nbsp;100</a>, the <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">rate parameter</a> is <span class="math inline">\(4/10 = 0.4\)</span>. The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of a <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">gamma distribution</a> is <a href="https://morrison-lab.github.io/pds/distributions.html#cor-gamma-variance" class="cross-site-xref">its shape divided by the square of its rate</a>:</p>
 <p><span id="eq-sol-gamma-regression-sd"><span class="math display">\[
 \begin{aligned}
 {\operatorname{SD}\mathopen{}\left(Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
@@ -3493,16 +3521,16 @@ Figure&nbsp;30: Urinary copper is positive and skewed to the right in every dise
 &amp;= \frac{2}{0.4} &amp;&amp; \text{(square root)} \\
 &amp;= 5 &amp;&amp; \text{(division)}
 \end{aligned}
-\tag{100}\]</span></span></p>
+\tag{101}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> is half of the mean.</p>
 </div>
 </section><section class="slide level2"><div id="thm-gamma-regression-sd" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 21 (The standard deviation is proportional to the mean in gamma regression)</strong></span> If <span class="math inline">\(Y\)</span> follows the <a href="#/def-gamma-regression">gamma regression model</a> with shape <span class="math inline">\(\alpha\)</span>, then the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> of <span class="math inline">\(Y\)</span> is the mean divided by the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root" class="cross-site-xref">square root</a> of the shape:</p>
-<p><span id="eq-gamma-regression-sd"><span class="math display">\[{\operatorname{SD}\mathopen{}\left(Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = \frac{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\sqrt{\alpha}} \tag{101}\]</span></span></p>
+<p><span id="eq-gamma-regression-sd"><span class="math display">\[{\operatorname{SD}\mathopen{}\left(Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = \frac{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\sqrt{\alpha}} \tag{102}\]</span></span></p>
 <p>It is <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional" class="cross-site-xref">proportional</a> to the mean: <span class="math inline">\({\operatorname{SD}\mathopen{}\left(Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \propto \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>. <!-- check-prose-symbols: allow: the same line gives the symbol --></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\lambda \stackrel{\text{def}}{=}\alpha / \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> be the <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">rate parameter</a> in <a href="#/eq-gamma-regression" class="quarto-xref">Equation&nbsp;99</a>. The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of a <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">gamma distribution</a> is <a href="https://morrison-lab.github.io/pds/distributions.html#cor-gamma-variance" class="cross-site-xref">its shape divided by the square of its rate</a>:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\lambda \stackrel{\text{def}}{=}\alpha / \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> be the <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">rate parameter</a> in <a href="#/eq-gamma-regression" class="quarto-xref">Equation&nbsp;100</a>. The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of a <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">gamma distribution</a> is <a href="https://morrison-lab.github.io/pds/distributions.html#cor-gamma-variance" class="cross-site-xref">its shape divided by the square of its rate</a>:</p>
 <p><span id="eq-prf-gamma-regression-sd"><span class="math display">\[
 \begin{aligned}
 {\operatorname{SD}\mathopen{}\left(Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
@@ -3512,7 +3540,7 @@ Figure&nbsp;30: Urinary copper is positive and skewed to the right in every dise
 &amp;= \sqrt{\alpha} \cdot \frac{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\alpha} &amp;&amp; \text{(substitute } \lambda \text{)} \\
 &amp;= \frac{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\sqrt{\alpha}} &amp;&amp; \text{(} \sqrt{\alpha} / \alpha = 1 / \sqrt{\alpha} \text{)}
 \end{aligned}
-\tag{102}\]</span></span></p>
+\tag{103}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-gamma-regression-sd" class="theorem example">
 <p><span class="theorem-title"><strong>Example 32 (Spread of urinary copper by stage)</strong></span> By <a href="#/thm-gamma-regression-sd" class="quarto-xref">Theorem&nbsp;21</a>, the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> to the mean should be about the same in every disease stage. <a href="#/fig-gamma-copper-sd" class="quarto-xref">Figure&nbsp;31</a> compares the two quantities by stage.</p>

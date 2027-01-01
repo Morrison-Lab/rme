@@ -16,7 +16,7 @@ Risks, odds, odds ratios, and the logit and expit functions
 
 Published
 
-Last modified: 2027-01-01: 10:45:53 (UTC)
+Last modified: 2027-01-01: 12:11:02 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -838,7 +838,7 @@ This course is about [regression models](../chapters/Intro-to-GLMs.llms.md#def-r
 >
 > The event is 3 times as probable as its [complement](https://morrison-lab.github.io/pds/probability-basics.html#def-complement).
 
-The relationship between a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) and its [odds](#def-odds) in [Equation 1.31](#eq-odds-prob) is a core component of [logistic regression models](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression). We give the [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) on the right side its own name and symbol, so that we can refer to it concisely.
+The relationship between a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) and its [odds](#def-odds) in [Equation 1.31](#eq-odds-prob) is a central part of [logistic regression models](../chapters/logistic-regression.llms.md#def-logistic-regression). We give the [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) on the right side its own name and symbol, so that we can refer to it concisely.
 
 > **NOTE:**
 >

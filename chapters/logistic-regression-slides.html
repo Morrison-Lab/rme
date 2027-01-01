@@ -429,8 +429,16 @@ text-align: center;
 </div>
 </section><section class="slide level2"><div id="def-logistic-regression" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Logistic regression model)</strong></span> &nbsp;</p>
-<!-- local-definition-ok: rme's informal framing for epidemiology readers; the formal model is sds's -->
-<p><strong><a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression" class="cross-site-xref">Logistic regression</a></strong> is a framework for modeling <a href="https://morrison-lab.github.io/sds/data.html#def-binary" class="cross-site-xref">binary</a> outcomes, <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">conditional on</a> one or more <em><a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a></em> (also called <em><a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a></em>) <span class="citation" data-cites="wikipedia_logistic_regression"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>. <!-- check-serial-comma: allow --></p>
+<!-- local-definition-ok: this definition moves here from sds, whose logistic inference page then redirects here (Morrison-Lab/sds#711) -->
+<p>A <strong>logistic regression model</strong> is a <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> for <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var" class="cross-site-xref">binary outcomes</a> <span class="math inline">\(Y_1, \ldots, Y_n\)</span> with <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate vectors</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_n\)</span>. It makes two assumptions <span class="citation" data-cites="wikipedia_logistic_regression"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>:</p>
+<ul>
+<li>the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> are <a href="https://morrison-lab.github.io/pds/independence.html#def-cind" class="cross-site-xref">conditionally independent given</a> the covariate vectors;</li>
+<li>the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob" class="cross-site-xref">conditional probability</a> <span class="math inline">\({\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}} = {{\Pr\mathopen{}\left(Y_i= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}}\)</span> is the <a href="../chapters/binary-outcome-associations.html#def-expit">expit</a> of a <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> with <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>:</li>
+</ul>
+<p><span id="eq-logistic-model"><span class="math display">\[
+{\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}} = {\operatorname{expit}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
+\tag{1}\]</span></span></p>
+<p><a href="../chapters/binary-outcome-associations.html#def-expit">Definition: expit function, logistic function, inverse-logit function</a> defines the expit later on this page. Using such a model is called <em>logistic regression</em>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-binary-examples" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (Examples of binary outcomes)</strong></span> What are some examples of <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var" class="cross-site-xref">binary outcomes</a> in the health sciences?</p>
@@ -451,16 +459,16 @@ text-align: center;
 <p><span class="theorem-title"><strong>Exercise 3</strong></span> Write down a mathematical definition of the Bernoulli distribution.</p>
 </div>
 </section><section class="slide level2"><div id="sol-def-bernoulli" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span>The <strong>Bernoulli distribution</strong> family for a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variable</a> <span class="math inline">\(X\)</span> is defined as:</p>
-<p><span id="eqn-931c4047" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Solution 3</em>. </span>A <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variable</a> <span class="math inline">\(X\)</span> has the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli distribution</a> with <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameter</a> <span class="math inline">\(\pi\in [0, 1]\)</span> if:</p>
+<p><span id="eq-sol-def-bernoulli"><span class="math display">\[
 \begin{aligned}
-\Pr(X=x) &amp;\stackrel{\text{def}}{=}\text{1}_{x\in {\mathopen{}\left\{0,1\right\}\mathclose{}}}\pi^x(1-\pi)^{1-x}\\
+{\Pr\mathopen{}\left(X= x\right)\mathclose{}} &amp;\stackrel{\text{def}}{=}\text{1}_{x\in {\mathopen{}\left\{0,1\right\}\mathclose{}}}\pi^{x}(1-\pi)^{1-x}\\ % &lt;!-- check-informal-definitions: allow: this recalls the linked definition on pds --&gt;
 &amp;= \begin{cases}
-\pi, &amp; x=1\\
-1-\pi, &amp; x=0
+\pi, &amp; x= 1\\
+1-\pi, &amp; x= 0
 \end{cases}
 \end{aligned}
-\]</span></span></p>
+\tag{2}\]</span></span></p>
 </div>
 </section><section id="logistic-regression-versus-linear-regression" class="slide level2" data-number="1.2"><h2>
 <span class="header-section-number">1.2</span> Logistic regression versus linear regression</h2>
@@ -565,7 +573,7 @@ text-align: center;
 <p>One <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> covers both values, because a number to the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power" class="cross-site-xref">power</a> 1 is itself, and a number to the power 0 is 1:</p>
 <p><span id="eq-bernoulli-lik-factor"><span class="math display">\[
 \mathcal{L}_i\mathopen{}\left(\pi_i\right)\mathclose{} = \pi_i^{y_i} \mathopen{}\left(1 - \pi_i\right)\mathclose{}^{1-y_i} % &lt;!-- check-macro-expansions: allow: one minus a value, not a deviation --&gt;
-\tag{1}\]</span></span></p>
+\tag{3}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> of all the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> is therefore:</p>
 <p><span id="eq-sol-bernoulli-lik"><span class="math display">\[
 \begin{aligned}
@@ -579,13 +587,13 @@ text-align: center;
 \\ &amp;= \prod_{i=1}^n\pi_i^{y_i} \mathopen{}\left(1 - \pi_i\right)\mathclose{}^{1-y_i} % &lt;!-- check-macro-expansions: allow: one minus a value, not a deviation --&gt;
 \\ &amp;\quad \text{(substitute each factor)}
 \end{aligned}
-\tag{2}\]</span></span></p>
+\tag{4}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-bernoulli-lik-general" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (The likelihood of independent binary outcomes is a product of event and non-event probabilities)</strong></span> Let <span class="math inline">\(Y_1, \ldots, Y_{n}\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">mutually independent</a> <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var" class="cross-site-xref">binary outcomes</a>, and let <span class="math inline">\(\pi_i\)</span> be the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> that <span class="math inline">\(Y_i = 1\)</span>, which can be different for each <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span>. Then the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observed values</a> <span class="math inline">\(y_1, \ldots, y_{n}\)</span> is the product of one factor per observation: <span class="math inline">\(\pi_i\)</span> for each <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a>, and <span class="math inline">\(1 - \pi_i\)</span> for each non-event:</p>
 <p><span id="eq-bernoulli-lik-general"><span class="math display">\[
 {\mathcal{L}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}\right)\mathclose{}} = \prod_{i=1}^n\pi_i^{y_i} \mathopen{}\left(1 - \pi_i\right)\mathclose{}^{1-y_i} % &lt;!-- check-macro-expansions: allow: one minus a value, not a deviation --&gt;
-\tag{3}\]</span></span></p>
+\tag{5}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This proof is the solution to <a href="#/exr-bernoulli-likelihood-general" class="quarto-xref">Exercise&nbsp;5</a>, worked in <a href="#/sol-bernoulli-likelihood-general" class="quarto-xref">Solution&nbsp;5</a>.</p>
@@ -593,7 +601,7 @@ text-align: center;
 </section><section class="slide level2"><div id="exm-bernoulli-lik-general" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Likelihood of three binary outcomes)</strong></span> &nbsp;</p>
 <!-- no-figure: arithmetic with three observations, which has no curve or data to plot -->
-<p>Suppose that three <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> have the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> 1, 0, and 1, and that their <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">event probabilities</a> are 0.8, 0.3, and 0.6. The second observation is a non-event, so its <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-factor" class="cross-site-xref">likelihood factor</a> is <span class="math inline">\(1 - 0.3 = 0.7\)</span>. According to <a href="#/eq-bernoulli-lik-general" class="quarto-xref">Equation&nbsp;3</a>, the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> is:</p>
+<p>Suppose that three <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> have the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> 1, 0, and 1, and that their <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">event probabilities</a> are 0.8, 0.3, and 0.6. The second observation is a non-event, so its <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-factor" class="cross-site-xref">likelihood factor</a> is <span class="math inline">\(1 - 0.3 = 0.7\)</span>. According to <a href="#/eq-bernoulli-lik-general" class="quarto-xref">Equation&nbsp;5</a>, the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> is:</p>
 <p><span id="eq-bernoulli-lik-exm"><span class="math display">\[
 \begin{aligned}
 {\mathcal{L}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}\right)\mathclose{}}
@@ -604,7 +612,7 @@ text-align: center;
 \\ &amp;= 0.336
 &amp;&amp; \text{(multiply)}
 \end{aligned}
-\tag{4}\]</span></span></p>
+\tag{6}\]</span></span></p>
 <p>R’s <code><a href="https://rdrr.io/r/stats/Binomial.html">dbinom()</a></code> computes the same three factors:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>ex_y <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>)</span>
@@ -622,7 +630,7 @@ text-align: center;
 <p>Derive the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> of <span class="math inline">\(y_1, \ldots, y_{n}\)</span> as a function of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-bernoulli-loglik-general" class="proof solution">
-<p><span class="proof-title"><em>Solution 6</em> (Take the logarithm of the likelihood). </span>Let <span class="math inline">\(\ell_i\mathopen{}\left(\pi_i\right)\mathclose{}\)</span> be the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-factor" class="cross-site-xref">likelihood factor</a> <span class="math inline">\(\mathcal{L}_i\mathopen{}\left(\pi_i\right)\mathclose{}\)</span> in <a href="#/eq-bernoulli-lik-factor" class="quarto-xref">Equation&nbsp;1</a>. Then:</p>
+<p><span class="proof-title"><em>Solution 6</em> (Take the logarithm of the likelihood). </span>Let <span class="math inline">\(\ell_i\mathopen{}\left(\pi_i\right)\mathclose{}\)</span> be the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-factor" class="cross-site-xref">likelihood factor</a> <span class="math inline">\(\mathcal{L}_i\mathopen{}\left(\pi_i\right)\mathclose{}\)</span> in <a href="#/eq-bernoulli-lik-factor" class="quarto-xref">Equation&nbsp;3</a>. Then:</p>
 <p><span id="eq-bernoulli-loglik-component"><span class="math display">\[
 \begin{aligned}
 \ell_i\mathopen{}\left(\pi_i\right)\mathclose{}
@@ -633,7 +641,7 @@ text-align: center;
 \\ &amp;= y_i {\operatorname{log}\mathopen{}\left\{\pi_i\right\}\mathclose{}} + \mathopen{}\left(1 - y_i\right)\mathclose{} {\operatorname{log}\mathopen{}\left\{1-\pi_i\right\}\mathclose{}} % &lt;!-- check-macro-expansions: allow: one minus a value, not a deviation --&gt;
 \\ &amp;\quad \text{(log of a power)}
 \end{aligned}
-\tag{5}\]</span></span></p>
+\tag{7}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> of all the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> is therefore:</p>
 <p><span id="eq-sol-bernoulli-loglik"><span class="math display">\[
 \begin{aligned}
@@ -649,13 +657,13 @@ text-align: center;
 \\ &amp;= \sum_{i=1}^n\mathopen{}\left(y_i {\operatorname{log}\mathopen{}\left\{\pi_i\right\}\mathclose{}} + \mathopen{}\left(1 - y_i\right)\mathclose{} {\operatorname{log}\mathopen{}\left\{1-\pi_i\right\}\mathclose{}}\right)\mathclose{} % &lt;!-- check-macro-expansions: allow: one minus a value, not a deviation --&gt;
 \\ &amp;\quad \text{(substitute } \ell_i\mathopen{}\left(\pi_i\right)\mathclose{} \text{)}
 \end{aligned}
-\tag{6}\]</span></span></p>
+\tag{8}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-bernoulli-loglik-general" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (The log-likelihood of independent binary outcomes is a sum over the observations)</strong></span> Under the assumptions of <a href="#/thm-bernoulli-lik-general" class="quarto-xref">Theorem&nbsp;1</a>, suppose also that no <span class="math inline">\(\pi_i\)</span> is 0 or 1. Then the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> of <span class="math inline">\(y_1, \ldots, y_{n}\)</span> is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of one term per <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a>: <span class="math inline">\({\operatorname{log}\mathopen{}\left\{\pi_i\right\}\mathclose{}}\)</span> for each <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a>, and <span class="math inline">\({\operatorname{log}\mathopen{}\left\{1 - \pi_i\right\}\mathclose{}}\)</span> for each non-event:</p>
 <p><span id="eq-bernoulli-loglik-general"><span class="math display">\[
 {\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}\right)\mathclose{}} = \sum_{i=1}^n\mathopen{}\left(y_i {\operatorname{log}\mathopen{}\left\{\pi_i\right\}\mathclose{}} + \mathopen{}\left(1 - y_i\right)\mathclose{} {\operatorname{log}\mathopen{}\left\{1-\pi_i\right\}\mathclose{}}\right)\mathclose{} % &lt;!-- check-macro-expansions: allow: one minus a value, not a deviation --&gt;
-\tag{7}\]</span></span></p>
+\tag{9}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This proof is the solution to <a href="#/exr-bernoulli-loglik-general" class="quarto-xref">Exercise&nbsp;6</a>, worked in <a href="#/sol-bernoulli-loglik-general" class="quarto-xref">Solution&nbsp;6</a>.</p>
@@ -676,7 +684,7 @@ text-align: center;
 <span id="cb5-9"><a aria-label="9"></a>  <span class="fu">round</span>(<span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>According to <a href="#/eq-bernoulli-loglik-general" class="quarto-xref">Equation&nbsp;7</a>, the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> is:</p>
+<p>According to <a href="#/eq-bernoulli-loglik-general" class="quarto-xref">Equation&nbsp;9</a>, the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> is:</p>
 <p><span id="eq-bernoulli-loglik-exm"><span class="math display">\[
 \begin{aligned}
 {\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}\right)\mathclose{}}
@@ -689,7 +697,7 @@ text-align: center;
 \\ &amp;= -1.0906
 \\ &amp;\quad \text{(add)}
 \end{aligned}
-\tag{8}\]</span></span></p>
+\tag{10}\]</span></span></p>
 <p>The logarithm of the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> 0.336 is the same number, up to rounding: -1.0906.</p>
 </div>
 </section><section class="slide level2"><h3 id="modeling-pi_i-as-a-function-of-x_i">Modeling <span class="math inline">\(\pi_i\)</span> as a function of <span class="math inline">\(X_i\)</span>
@@ -703,11 +711,11 @@ text-align: center;
 \\
 &amp;= {{g^{-1}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}
 \end{aligned}
-\tag{9}\]</span></span></p>
+\tag{11}\]</span></span></p>
 <p>Here <span class="math inline">\({g^{-1}}\)</span> is the <a href="../chapters/Intro-to-GLMs.html#def-inverse-link">inverse link function</a>. <a href="#/def-logistic-regression">Logistic regression</a> uses the <a href="../chapters/binary-outcome-associations.html#def-expit">expit function</a>:</p>
 <p><span id="eq-logistic-link"><span class="math display">\[
 {\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {\operatorname{expit}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-\tag{10}\]</span></span></p>
+\tag{12}\]</span></span></p>
 <h3 id="meet-the-beetles">Meet the beetles</h3>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a></span>
 <span id="cb6-2"><a aria-label="2"></a><span class="fu">library</span>(glmx)</span>
@@ -1242,7 +1250,7 @@ Table&nbsp;5: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 {{\operatorname{odds}}'\mathopen{}\left\{\pi\right\}\mathclose{}} &amp;= \frac{d \omega}{d \pi}
 \\ &amp;= \frac{1}{{\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}}
 \end{aligned}
-\tag{11}\]</span></span></p>
+\tag{13}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Express the <a href="../chapters/binary-outcome-associations.html#thm-prob-to-odds">odds in terms of the probability</a>, then use the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-quotient-rule" class="cross-site-xref">quotient rule</a>:</p>
@@ -1263,11 +1271,11 @@ Table&nbsp;5: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 \\ &amp;= \frac{1}{{\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}}
 \\ &amp;\quad \text{(} {-\pi} + \pi= 0 \text{)}
 \end{aligned}
-\tag{12}\]</span></span></p>
+\tag{14}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="cor-deriv-odds" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 1 (Derivative of odds function in terms of odds)</strong></span> By <a href="#/thm-deriv-odds" class="quarto-xref">Theorem&nbsp;3</a>, the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of the <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> <span class="math inline">\(\omega\)</span> with respect to the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(\pi\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> of one plus the odds:</p>
-<p><span id="eq-deriv-odds-odds"><span class="math display">\[\frac{d \omega}{d \pi} = {\mathopen{}\left(1+\omega\right)\mathclose{}}^{2} \tag{13}\]</span></span></p>
+<p><span id="eq-deriv-odds-odds"><span class="math display">\[\frac{d \omega}{d \pi} = {\mathopen{}\left(1+\omega\right)\mathclose{}}^{2} \tag{15}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Use the <a href="../chapters/binary-outcome-associations.html#cor-inverse-odds-nonevent">identity for one plus the odds</a>:</p>
@@ -1280,7 +1288,7 @@ Table&nbsp;5: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 \\ &amp;= {\mathopen{}\left(1+\omega\right)\mathclose{}}^{2}
 &amp;&amp; \text{(substitute } \frac{1}{1-\pi} = 1+\omega\text{)}
 \end{aligned}
-\tag{14}\]</span></span></p>
+\tag{16}\]</span></span></p>
 </div>
 </section><section id="derivatives-of-inverse-odds-function" class="slide level2" data-number="3.2"><h2>
 <span class="header-section-number">3.2</span> Derivatives of inverse-odds function</h2>
@@ -1295,7 +1303,7 @@ Table&nbsp;5: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 \\ &amp;= \frac{1}{{\mathopen{}\left(1+\omega\right)\mathclose{}}^{2}}
 &amp;&amp; \text{(in terms of the odds)}
 \end{aligned}
-\tag{15}\]</span></span></p>
+\tag{17}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Use the <a href="https://en.wikipedia.org/wiki/Inverse_function_rule">inverse function rule</a>, <a href="#/thm-deriv-odds" class="quarto-xref">Theorem&nbsp;3</a>, and <a href="../chapters/binary-outcome-associations.html#lem-one-minus-odds-inv">one minus the inverse odds</a>:</p>
@@ -1312,7 +1320,7 @@ Table&nbsp;5: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 \\ &amp;= \frac{1}{{\mathopen{}\left(1+\omega\right)\mathclose{}}^{2}}
 \\ &amp;\quad \text{(square of a reciprocal)}
 \end{aligned}
-\tag{16}\]</span></span></p>
+\tag{18}\]</span></span></p>
 </div>
 </section><section class="slide level2"><aside class="notes"><p>We can also <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">differentiate</a> the <a href="../chapters/binary-outcome-associations.html#def-inv-odds">inverse-odds function</a> directly, using the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-quotient-rule" class="cross-site-xref">quotient rule</a>:</p>
 <p><span id="eq-deriv-invodds-direct"><span class="math display">\[
@@ -1334,7 +1342,7 @@ Table&nbsp;5: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 \\ &amp;= {\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}
 \\ &amp;\quad \text{(one minus the probability)}
 \end{aligned}
-\tag{17}\]</span></span></p>
+\tag{19}\]</span></span></p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1349,7 +1357,7 @@ Table&nbsp;5: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 <span class="header-section-number">3.3</span> Derivatives of logit function</h2>
 <div id="lem-d_logodds-d_odds" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 1 (Derivative of log-odds by odds)</strong></span> If an <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> has positive <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> <span class="math inline">\(\omega\)</span> and <a href="../chapters/binary-outcome-associations.html#def-logodds">log-odds</a> <span class="math inline">\(\eta\)</span>, then the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> <span class="math inline">\(\frac{d \eta}{d \omega}\)</span> of the log-odds with respect to the odds is the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal" class="cross-site-xref">reciprocal</a> of the odds:</p>
-<p><span id="eq-d_logodds-d_odds"><span class="math display">\[\frac{d \eta}{d \omega} = \frac{1}{\omega} \tag{18}\]</span></span></p>
+<p><span id="eq-d_logodds-d_odds"><span class="math display">\[\frac{d \eta}{d \omega} = \frac{1}{\omega} \tag{20}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-prf-d_logodds-d_odds"><span class="math display">\[
@@ -1359,11 +1367,11 @@ Table&nbsp;5: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 \\ &amp;= \frac{1}{\omega}
 &amp;&amp; \text{(derivative of the natural log)}
 \end{aligned}
-\tag{19}\]</span></span></p>
+\tag{21}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-d_logodds-d_odds" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 5 (The derivative of log-odds by odds is the probability of no event over the probability of the event)</strong></span> If an <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> has <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(\pi\)</span>, neither 0 nor 1, then the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of its <a href="../chapters/binary-outcome-associations.html#def-logodds">log-odds</a> <span class="math inline">\(\eta\)</span> with respect to its <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> <span class="math inline">\(\omega\)</span> is the probability of no event divided by the probability of the event:</p>
-<p><span id="eq-d_logodds-d_odds-prob"><span class="math display">\[\frac{d \eta}{d \omega} = \frac{1-\pi}{\pi} \tag{20}\]</span></span></p>
+<p><span id="eq-d_logodds-d_odds-prob"><span class="math display">\[\frac{d \eta}{d \omega} = \frac{1-\pi}{\pi} \tag{22}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-prf-d_logodds-d_odds-prob"><span class="math display">\[
@@ -1373,11 +1381,11 @@ Table&nbsp;5: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 \\ &amp;= \frac{1-\pi}{\pi}
 &amp;&amp; \text{(odds as a function of probability)}
 \end{aligned}
-\tag{21}\]</span></span></p>
+\tag{23}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-d_logodds-d_prob" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 6 (Derivative of log-odds by probability)</strong></span> If an <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> has <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(\pi\)</span>, neither 0 nor 1, then the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of its <a href="../chapters/binary-outcome-associations.html#def-logodds">log-odds</a> <span class="math inline">\(\eta\)</span> with respect to that probability is the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal" class="cross-site-xref">reciprocal</a> of the probability of the event times the probability of no event:</p>
-<p><span id="eq-d_logodds-d_prob"><span class="math display">\[\frac{d \eta}{d \pi} = \frac{1}{\pi(1-\pi)} \tag{22}\]</span></span></p>
+<p><span id="eq-d_logodds-d_prob"><span class="math display">\[\frac{d \eta}{d \pi} = \frac{1}{\pi(1-\pi)} \tag{24}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Use <a href="#/thm-d_logodds-d_odds" class="quarto-xref">Theorem&nbsp;5</a>, <a href="#/thm-deriv-odds" class="quarto-xref">Theorem&nbsp;3</a>, and the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule" class="cross-site-xref">chain rule</a>:</p>
@@ -1390,11 +1398,11 @@ Table&nbsp;5: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 \\ &amp;= \frac{1}{\pi(1-\pi)}
 &amp;&amp; \text{(divide top and bottom by } 1-\pi\text{)}
 \end{aligned}
-\tag{23}\]</span></span></p>
+\tag{25}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="cor-deriv-logit" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 2 (Derivative of logit function)</strong></span> By <a href="#/thm-d_logodds-d_prob" class="quarto-xref">Theorem&nbsp;6</a>, the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> <span class="math inline">\(\operatorname{logit}'(\pi)\)</span> of the <a href="../chapters/binary-outcome-associations.html#def-logit-fn">logit function</a> at a <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(\pi\)</span>, neither 0 nor 1, is the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal" class="cross-site-xref">reciprocal</a> of that probability times one minus it:</p>
-<p><span id="eq-deriv-logit"><span class="math display">\[\operatorname{logit}'(\pi) = \frac{1}{\pi(1-\pi)} \tag{24}\]</span></span></p>
+<p><span id="eq-deriv-logit"><span class="math display">\[\operatorname{logit}'(\pi) = \frac{1}{\pi(1-\pi)} \tag{26}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Use the <a href="../chapters/binary-outcome-associations.html#cor-logodds-logit">logit form of the log-odds</a>:</p>
@@ -1407,13 +1415,13 @@ Table&nbsp;5: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 \\ &amp;= \frac{1}{\pi(1-\pi)}
 \\ &amp;\quad \text{(derivative of log-odds by probability)}
 \end{aligned}
-\tag{25}\]</span></span></p>
+\tag{27}\]</span></span></p>
 </div>
 </section><section id="derivatives-of-expit-function" class="slide level2" data-number="3.4"><h2>
 <span class="header-section-number">3.4</span> Derivatives of expit function</h2>
 <div id="lem-deriv-invodds" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 2 (Derivative of odds w.r.t. log-odds)</strong></span> The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of the <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> <span class="math inline">\(\omega\)</span> with respect to the <a href="../chapters/binary-outcome-associations.html#def-logodds">log-odds</a> <span class="math inline">\(\eta\)</span> is the odds:</p>
-<p><span id="eq-d_odds-d_logodds"><span class="math display">\[\frac{d \omega}{d \eta} = \omega \tag{26}\]</span></span></p>
+<p><span id="eq-d_odds-d_logodds"><span class="math display">\[\frac{d \omega}{d \eta} = \omega \tag{28}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Use <a href="../chapters/binary-outcome-associations.html#lem-odds-from-logodds">the odds from the log-odds</a> and <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-deriv-exp" class="cross-site-xref">the derivative of the exponential function</a>:</p>
@@ -1426,11 +1434,11 @@ Table&nbsp;5: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 \\ &amp;= \omega
 &amp;&amp; \text{(odds from log-odds)}
 \end{aligned}
-\tag{27}\]</span></span></p>
+\tag{29}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-d_odds-d_logodds" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 7 (The derivative of odds w.r.t. log-odds is the probability of the event over the probability of no event)</strong></span> If an <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> has <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(\pi\)</span>, neither 0 nor 1, then the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of its <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> <span class="math inline">\(\omega\)</span> with respect to its <a href="../chapters/binary-outcome-associations.html#def-logodds">log-odds</a> <span class="math inline">\(\eta\)</span> is the probability of the event divided by the probability of no event:</p>
-<p><span id="eq-d_omega-d_eta"><span class="math display">\[\frac{d \omega}{d \eta} = \frac{\pi}{1-\pi} \tag{28}\]</span></span></p>
+<p><span id="eq-d_omega-d_eta"><span class="math display">\[\frac{d \omega}{d \eta} = \frac{\pi}{1-\pi} \tag{30}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Use <a href="#/lem-deriv-invodds" class="quarto-xref">Lemma&nbsp;2</a> and then express the <a href="../chapters/binary-outcome-associations.html#thm-prob-to-odds">odds in terms of the probability</a>:</p>
@@ -1441,11 +1449,11 @@ Table&nbsp;5: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 \\ &amp;= \frac{\pi}{1-\pi}
 &amp;&amp; \text{(odds as a function of probability)}
 \end{aligned}
-\tag{29}\]</span></span></p>
+\tag{31}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-d_prob-d_logodds" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 8 (Derivative of probability w.r.t. log-odds)</strong></span> If an <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> has <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(\pi\)</span>, neither 0 nor 1, then the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of that probability with respect to the <a href="../chapters/binary-outcome-associations.html#def-logodds">log-odds</a> <span class="math inline">\(\eta\)</span> is the probability of the event times the probability of no event:</p>
-<p><span id="eq-d_prob-d_logodds"><span class="math display">\[\frac{d \pi}{d \eta} = \pi(1-\pi) \tag{30}\]</span></span></p>
+<p><span id="eq-d_prob-d_logodds"><span class="math display">\[\frac{d \pi}{d \eta} = \pi(1-\pi) \tag{32}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Use the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule" class="cross-site-xref">chain rule</a>, <a href="#/thm-d_odds-d_logodds" class="quarto-xref">Theorem&nbsp;7</a>, and <a href="#/thm-deriv-invodds" class="quarto-xref">Theorem&nbsp;4</a>:</p>
@@ -1458,7 +1466,7 @@ Table&nbsp;5: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 \\ &amp;= \pi(1-\pi)
 &amp;&amp; \text{(divide top and bottom by } 1-\pi\text{)}
 \end{aligned}
-\tag{31}\]</span></span></p>
+\tag{33}\]</span></span></p>
 <p>Alternatively, use the <a href="https://en.wikipedia.org/wiki/Inverse_function_rule">inverse function rule</a> and <a href="#/thm-d_logodds-d_prob" class="quarto-xref">Theorem&nbsp;6</a>:</p>
 <p><span id="eq-prf-d_prob-d_logodds-inverse"><span class="math display">\[
 \begin{aligned}
@@ -1469,11 +1477,11 @@ Table&nbsp;5: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 \\ &amp;= \pi(1-\pi)
 &amp;&amp; \text{(reciprocal of a reciprocal)}
 \end{aligned}
-\tag{32}\]</span></span></p>
+\tag{34}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="cor-d_pi-d_eta-var" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 3 (Derivative of probability w.r.t. linear predictor as a variance)</strong></span> Suppose the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(Y\)</span> is <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli</a> for people whose <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> equals <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>. Let the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of <span class="math inline">\(Y= 1\)</span> be <span class="math inline">\(\pi= {{\Pr\mathopen{}\left(Y= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\)</span>, neither 0 nor 1, and let the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> <span class="math inline">\(\eta\)</span> equal the <a href="../chapters/binary-outcome-associations.html#def-logodds">log-odds</a>. Then by <a href="#/thm-d_prob-d_logodds" class="quarto-xref">Theorem&nbsp;8</a>, the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> <span class="math inline">\(\frac{d \pi}{d \eta}\)</span> of the probability <span class="math inline">\(\pi\)</span> with respect to the linear predictor is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance" class="cross-site-xref">conditional variance</a> <span class="math inline">\({{\operatorname{Var}\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\)</span> of the outcome:</p>
-<p><span id="eq-d_pi-d_eta-var"><span class="math display">\[\frac{d \pi}{d \eta} = {{\operatorname{Var}\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} \tag{33}\]</span></span></p>
+<p><span id="eq-d_pi-d_eta-var"><span class="math display">\[\frac{d \pi}{d \eta} = {{\operatorname{Var}\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} \tag{35}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>First find the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance" class="cross-site-xref">conditional variance</a>, using the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#thm-variance" class="cross-site-xref">simplified expression for variance</a>, the <a href="https://morrison-lab.github.io/pds/expectation.html#exm-lotus" class="cross-site-xref">expected square of a Bernoulli variable</a>, and the <a href="https://morrison-lab.github.io/pds/expectation.html#thm-bernoulli-mean" class="cross-site-xref">mean of a Bernoulli variable</a>:</p>
@@ -1488,7 +1496,7 @@ Table&nbsp;5: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 \\ &amp;= \pi(1-\pi)
 \\ &amp;\quad \text{(factor out } \pi\text{)}
 \end{aligned}
-\tag{34}\]</span></span></p>
+\tag{36}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> has the same value:</p>
 <p><span id="eq-prf-d_pi-d_eta-var"><span class="math display">\[
 \begin{aligned}
@@ -1497,11 +1505,11 @@ Table&nbsp;5: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 \\ &amp;= {{\operatorname{Var}\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
 \\ &amp;\quad \text{(conditional variance)}
 \end{aligned}
-\tag{35}\]</span></span></p>
+\tag{37}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="cor-deriv-expit" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 4 (Derivative of expit)</strong></span> By <a href="#/thm-d_prob-d_logodds" class="quarto-xref">Theorem&nbsp;8</a>, the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> <span class="math inline">\({\operatorname{expit}'\mathopen{}\left\{\eta\right\}\mathclose{}}\)</span> of the <a href="../chapters/binary-outcome-associations.html#def-expit">expit function</a> at <a href="../chapters/binary-outcome-associations.html#def-logodds">log-odds</a> <span class="math inline">\(\eta\)</span> is the value of that function times one minus that value:</p>
-<p><span id="eq-deriv-expit"><span class="math display">\[{\operatorname{expit}'\mathopen{}\left\{\eta\right\}\mathclose{}} = {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}(1 - {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}) \tag{36}\]</span></span></p>
+<p><span id="eq-deriv-expit"><span class="math display">\[{\operatorname{expit}'\mathopen{}\left\{\eta\right\}\mathclose{}} = {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}(1 - {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}) \tag{38}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Use the <a href="../chapters/binary-outcome-associations.html#thm-expit-prob-logodds">expit form of the probability</a>:</p>
@@ -1514,7 +1522,7 @@ Table&nbsp;5: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 \\ &amp;= {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}(1 - {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}})
 \\ &amp;\quad \text{(substitute } \pi= {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} \text{)}
 \end{aligned}
-\tag{37}\]</span></span></p>
+\tag{39}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-deriv-expit-beetles" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (Slope of expit for the beetles model)</strong></span> &nbsp;</p>
@@ -1535,7 +1543,7 @@ Table&nbsp;5: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 {\operatorname{expit}'\mathopen{}\left\{0.4277\right\}\mathclose{}}
 = 0.6053 \times (1 - 0.6053)
 = 0.2389
-\tag{38}\]</span></span></p>
+\tag{40}\]</span></span></p>
 <p><a href="#/fig-expit-slope-beetles" class="quarto-xref">Figure&nbsp;6</a> draws the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line" class="cross-site-xref">tangent line</a>, which has this <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> and touches the <a href="../chapters/binary-outcome-associations.html#def-expit">expit</a> curve at the fitted log-odds.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a>expit_log_odds <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">4</span>, <span class="dv">4</span>, <span class="at">by =</span> <span class="fl">0.05</span>)</span>
 <span id="cb23-2"><a aria-label="2"></a>expit_curve <span class="ot">&lt;-</span></span>
@@ -1680,7 +1688,7 @@ Table&nbsp;6: Matrix of <a href="#/def-logistic-regression">logistic regression<
 <p><span id="eq-d-logodds-d-x"><span class="math display">\[
 \underbrace{\frac{\partial \eta}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}_{(p+1) \times 1}
 = \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{(p+1) \times 1}
-\tag{39}\]</span></span></p>
+\tag{41}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">Differentiate</a> the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> with respect to the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, using <a href="https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#thm-deriv-lincom" class="cross-site-xref">the derivative of a linear combination</a>:</p>
@@ -1691,7 +1699,7 @@ Table&nbsp;6: Matrix of <a href="#/def-logistic-regression">logistic regression<
 \\ &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 \\ &amp;\quad \text{(derivative of a linear combination w.r.t. covariate vector)}
 \end{aligned}
-\tag{40}\]</span></span></p>
+\tag{42}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-d-logodds-d-x" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (Evaluating the gradient of the log-odds)</strong></span> &nbsp;</p>
@@ -1706,7 +1714,7 @@ Table&nbsp;6: Matrix of <a href="#/def-logistic-regression">logistic regression<
 &amp;= \underbrace{\begin{pmatrix}-2 \\ 0.5\end{pmatrix}}_{2 \times 1}
 &amp;&amp; \text{(substitute } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= (-2, 0.5)' \text{)}
 \end{aligned}
-\tag{41}\]</span></span></p>
+\tag{43}\]</span></span></p>
 <p>The second entry says that increasing the predictor <span class="math inline">\(x\)</span> by one unit changes the <a href="../chapters/binary-outcome-associations.html#def-logodds">log-odds</a> by <span class="math inline">\(0.5\)</span>, whatever the values of <span class="math inline">\(x\)</span> and the intercept term.</p>
 </div>
 </section><section class="slide level2"><div id="exr-logistic-slope" class="theorem exercise">
@@ -1721,7 +1729,7 @@ Y_i\mid X_i&amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}({\pi\mathopen{}\le
 \\
 {\eta\mathopen{}\left(x\right)\mathclose{}} &amp;= \alpha + \beta x
 \end{aligned}
-\tag{42}\]</span></span></p>
+\tag{44}\]</span></span></p>
 <p>Find <span class="math inline">\(\frac{d \pi}{d x}\)</span>, the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative of</a> <span class="math inline">\({\pi\mathopen{}\left(x\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}\)</span> with respect to <span class="math inline">\(x\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-logistic-slope" class="proof solution">
@@ -1738,7 +1746,7 @@ Y_i\mid X_i&amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}({\pi\mathopen{}\le
 \\ &amp;= {{\color{red}{{{\operatorname{Var}\mathopen{}\left(Y \mid X=x\right)\mathclose{}}}}}} \cdot{{\color{teal}{\beta}}}
 \\ &amp;\quad \text{(conditional variance of a Bernoulli outcome)}
 \end{aligned}
-\tag{43}\]</span></span></p>
+\tag{45}\]</span></span></p>
 <aside class="notes"><p>When <span class="math inline">\(\beta\neq 0\)</span>, the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> is steepest at <span class="math inline">\(\pi= 0.5\)</span>, where <span class="math inline">\(\eta= 0\)</span>. In this model, that happens at <span class="math inline">\(x= -\alpha/\beta\)</span>. The slope goes to 0 as <span class="math inline">\(x\)</span> goes to <span class="math inline">\(-\infty\)</span> or <span class="math inline">\(+\infty\)</span> (compare with <a href="../chapters/binary-outcome-associations.html#fig-expit-plot">the graph of the expit function</a>).</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1753,7 +1761,7 @@ Y_i\mid X_i&amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}({\pi\mathopen{}\le
       }</style></aside>
 </div>
 </section><section class="slide level2"><div id="cor-logistic-slope" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 5 (Derivative of the probability with respect to the predictor)</strong></span> By <a href="#/thm-d_prob-d_logodds" class="quarto-xref">Theorem&nbsp;8</a>, in the <a href="#/def-logistic-regression">logistic regression model</a> of <a href="#/eq-unipredictor-logreg" class="quarto-xref">Equation&nbsp;42</a>, the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> <span class="math inline">\(\frac{d \pi}{d x}\)</span> of the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(\pi\)</span> with respect to the <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <span class="math inline">\(x\)</span> is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance" class="cross-site-xref">conditional variance</a> <span class="math inline">\({{\operatorname{Var}\mathopen{}\left(Y \mid X=x\right)\mathclose{}}}\)</span> of the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> times the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <span class="math inline">\(\beta\)</span> of the predictor:</p>
+<p><span class="theorem-title"><strong>Corollary 5 (Derivative of the probability with respect to the predictor)</strong></span> By <a href="#/thm-d_prob-d_logodds" class="quarto-xref">Theorem&nbsp;8</a>, in the <a href="#/def-logistic-regression">logistic regression model</a> of <a href="#/eq-unipredictor-logreg" class="quarto-xref">Equation&nbsp;44</a>, the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> <span class="math inline">\(\frac{d \pi}{d x}\)</span> of the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(\pi\)</span> with respect to the <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <span class="math inline">\(x\)</span> is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance" class="cross-site-xref">conditional variance</a> <span class="math inline">\({{\operatorname{Var}\mathopen{}\left(Y \mid X=x\right)\mathclose{}}}\)</span> of the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> times the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <span class="math inline">\(\beta\)</span> of the predictor:</p>
 <p><span id="eq-logistic-slope"><span class="math display">\[
 \begin{aligned}
 \frac{d \pi}{d x}
@@ -1761,13 +1769,13 @@ Y_i\mid X_i&amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}({\pi\mathopen{}\le
 \\
 &amp;= {{\operatorname{Var}\mathopen{}\left(Y \mid X=x\right)\mathclose{}}} \cdot\beta
 \end{aligned}
-\tag{44}\]</span></span></p>
+\tag{46}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This proof is the solution to <a href="#/exr-logistic-slope" class="quarto-xref">Exercise&nbsp;8</a>, worked in <a href="#/sol-logistic-slope" class="quarto-xref">Solution&nbsp;8</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-logistic-slope" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (The slope of a logistic probability curve)</strong></span> Suppose <span class="math inline">\(\alpha = -2\)</span> and <span class="math inline">\(\beta= 0.5\)</span> in the one-<a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <a href="#/def-logistic-regression">logistic regression model</a> of <a href="#/eq-unipredictor-logreg" class="quarto-xref">Equation&nbsp;42</a>. The R code approximates the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> <span class="math inline">\(\frac{d \pi}{d x}\)</span> at <span class="math inline">\(x= 1\)</span> with a <a href="https://en.wikipedia.org/wiki/Finite_difference">central difference</a>, and compares it with the formula of <a href="#/cor-logistic-slope" class="quarto-xref">Corollary&nbsp;5</a>:</p>
+<p><span class="theorem-title"><strong>Example 5 (The slope of a logistic probability curve)</strong></span> Suppose <span class="math inline">\(\alpha = -2\)</span> and <span class="math inline">\(\beta= 0.5\)</span> in the one-<a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <a href="#/def-logistic-regression">logistic regression model</a> of <a href="#/eq-unipredictor-logreg" class="quarto-xref">Equation&nbsp;44</a>. The R code approximates the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> <span class="math inline">\(\frac{d \pi}{d x}\)</span> at <span class="math inline">\(x= 1\)</span> with a <a href="https://en.wikipedia.org/wiki/Finite_difference">central difference</a>, and compares it with the formula of <a href="#/cor-logistic-slope" class="quarto-xref">Corollary&nbsp;5</a>:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a>ex_alpha <span class="ot">&lt;-</span> <span class="sc">-</span><span class="dv">2</span></span>
 <span id="cb24-2"><a aria-label="2"></a>ex_beta <span class="ot">&lt;-</span> <span class="fl">0.5</span></span>
@@ -1846,7 +1854,7 @@ Figure&nbsp;7: The <a href="https://morrison-lab.github.io/pds/probability-basic
 <li><span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}'\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span></li>
 </ul>
 <p>Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> two <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">covariate patterns</a>, representing two individuals or two subpopulations. The <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> comparing them is:</p>
-<p><span id="eq-def-ror"><span class="math display">\[\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{\omega(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} \tag{45}\]</span></span> <!-- check-informal-definitions: allow: the general definition is def-OR; this display writes it for two covariate patterns --></p>
+<p><span id="eq-def-ror"><span class="math display">\[\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{\omega(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} \tag{47}\]</span></span> <!-- check-informal-definitions: allow: the general definition is def-OR; this display writes it for two covariate patterns --></p>
 <p>Express this odds ratio in terms of the <a href="../chapters/binary-outcome-associations.html#def-logodds">log-odds</a> <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> and <span class="math inline">\(\eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-logistic-OR" class="proof solution">
@@ -1862,23 +1870,23 @@ Figure&nbsp;7: The <a href="https://morrison-lab.github.io/pds/probability-basic
 &amp;= {\operatorname{exp}\mathopen{}\left\{{{\color{red}{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}}\right\}\mathclose{}}
 &amp;&amp; \text{(quotient of exponentials)}
 \end{aligned}
-\tag{46}\]</span></span></p>
+\tag{48}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="lem-logistic-OR" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 4 (The odds ratio is the exponential of the difference in log-odds)</strong></span> In a <a href="#/def-logistic-regression">logistic regression model</a>, the <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> comparing <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">covariate patterns</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function" class="cross-site-xref">exponential</a> of the <a href="../chapters/binary-outcome-associations.html#def-logodds">log-odds</a> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> minus the log-odds at <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span>:</p>
-<p><span id="eq-logistic-ror"><span class="math display">\[\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{{{\color{red}{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}}\right\}\mathclose{}} \tag{47}\]</span></span></p>
+<p><span id="eq-logistic-ror"><span class="math display">\[\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{{{\color{red}{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}}\right\}\mathclose{}} \tag{49}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This proof is the solution to <a href="#/exr-logistic-OR-general" class="quarto-xref">Exercise&nbsp;9</a>, worked in <a href="#/sol-logistic-OR" class="quarto-xref">Solution&nbsp;9</a>. <!-- check-solution-citations: allow --></p>
 </div>
 </section><section class="slide level2"><div id="def-difflogodds" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Difference in log-odds)</strong></span> The <strong>difference in log-odds</strong> between two <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">covariate patterns</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> is the <a href="../chapters/binary-outcome-associations.html#def-logodds">log-odds</a> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> minus the log-odds at <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span>:</p>
-<p><span id="eq-def-difflogodds"><span class="math display">\[{{\color{red}{\Delta\eta}}} \stackrel{\text{def}}{=}{{\color{red}{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}} \tag{48}\]</span></span></p>
+<p><span id="eq-def-difflogodds"><span class="math display">\[{{\color{red}{\Delta\eta}}} \stackrel{\text{def}}{=}{{\color{red}{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}} \tag{50}\]</span></span></p>
 <p>It is <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denoted</a> <span class="math inline">\(\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\)</span>, or <span class="math inline">\(\Delta\eta\)</span> for short.</p>
 </div>
 </section><section class="slide level2"><div id="cor-logistic-OR" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 6 (The odds ratio is the exponential of <span class="math inline">\(\Delta\eta\)</span>)</strong></span> <a href="#/lem-logistic-OR" class="quarto-xref">Lemma&nbsp;4</a> implies that in a <a href="#/def-logistic-regression">logistic regression model</a>, the <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> comparing <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">covariate patterns</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function" class="cross-site-xref">exponential</a> of the <a href="#/def-difflogodds">difference in log-odds</a> between them:</p>
-<p><span id="eq-logistic-ror-diff"><span class="math display">\[\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{{{\color{red}{\Delta\eta}}}\right\}\mathclose{}} \tag{49}\]</span></span></p>
+<p><span id="eq-logistic-ror-diff"><span class="math display">\[\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{{{\color{red}{\Delta\eta}}}\right\}\mathclose{}} \tag{51}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-logistic-ror-diff-proof"><span class="math display">\[
@@ -1890,7 +1898,7 @@ Figure&nbsp;7: The <a href="https://morrison-lab.github.io/pds/probability-basic
 &amp;\stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{{{\color{red}{\Delta\eta}}}\right\}\mathclose{}}
 \\ &amp;\quad \text{(definition of the difference in log-odds)}
 \end{aligned}
-\tag{50}\]</span></span></p>
+\tag{52}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-diff-logodds" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 10 (Difference in log-odds from the covariates)</strong></span> In a <a href="#/def-logistic-regression">logistic regression model</a>, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> two <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">covariate patterns</a>.</p>
@@ -1918,22 +1926,22 @@ Figure&nbsp;7: The <a href="https://morrison-lab.github.io/pds/probability-basic
 &amp;= ({{\color{teal}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}}})\cdot\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 &amp;&amp; \text{(matrix product as a dot product)}
 \end{aligned}
-\tag{51}\]</span></span></p>
+\tag{53}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="lem-diff-logodds" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 5 (The difference in log-odds is linear in the covariates)</strong></span> In a <a href="#/def-logistic-regression">logistic regression model</a> with <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, the <a href="#/def-difflogodds">difference in log-odds</a> between <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">covariate patterns</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> is the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product" class="cross-site-xref">dot product</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>:</p>
-<p><span id="eq-diff-logodds-covs"><span class="math display">\[{{\color{red}{\Delta\eta}}}= ({{\color{teal}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}}})\cdot\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{52}\]</span></span></p>
+<p><span id="eq-diff-logodds-covs"><span class="math display">\[{{\color{red}{\Delta\eta}}}= ({{\color{teal}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}}})\cdot\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{54}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This proof is the solution to <a href="#/exr-diff-logodds" class="quarto-xref">Exercise&nbsp;10</a>, worked in <a href="#/sol-diff-logodds" class="quarto-xref">Solution&nbsp;10</a>. <!-- check-solution-citations: allow --></p>
 </div>
 </section><section class="slide level2"><div id="def-diff-covs" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Difference in covariate patterns)</strong></span> The <strong>difference in covariate patterns</strong> between <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span>, denoted <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, is the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> minus the covariate pattern <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span>:</p>
-<p><span id="eq-def-diff-covs"><span class="math display">\[{{\color{teal}{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}} \stackrel{\text{def}}{=}{{\color{teal}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}}} \tag{53}\]</span></span></p>
+<p><span id="eq-def-diff-covs"><span class="math display">\[{{\color{teal}{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}} \stackrel{\text{def}}{=}{{\color{teal}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}}} \tag{55}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="cor-diff-logodds" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 7 (The difference in log-odds is the dot product of <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>)</strong></span> <a href="#/lem-diff-logodds" class="quarto-xref">Lemma&nbsp;5</a> implies that in a <a href="#/def-logistic-regression">logistic regression model</a> with <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, the <a href="#/def-difflogodds">difference in log-odds</a> is the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product" class="cross-site-xref">dot product</a> of the <a href="#/def-diff-covs">difference in covariate patterns</a> <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>:</p>
-<p><span id="eq-diff-logodds-diffvx"><span class="math display">\[{{\color{red}{\Delta\eta}}}= ({{\color{teal}{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{54}\]</span></span></p>
+<p><span id="eq-diff-logodds-diffvx"><span class="math display">\[{{\color{red}{\Delta\eta}}}= ({{\color{teal}{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{56}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-diff-logodds-diffvx-proof"><span class="math display">\[
@@ -1945,7 +1953,7 @@ Figure&nbsp;7: The <a href="https://morrison-lab.github.io/pds/probability-basic
 &amp;\stackrel{\text{def}}{=}({{\color{teal}{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 &amp;&amp; \text{(definition of the difference in patterns)}
 \end{aligned}
-\tag{55}\]</span></span></p>
+\tag{57}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-simplify-logistic-OR" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 11 (Odds ratio from the difference in covariate patterns)</strong></span> In a <a href="#/def-logistic-regression">logistic regression model</a>, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> two <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">covariate patterns</a>.</p>
@@ -1962,11 +1970,11 @@ Figure&nbsp;7: The <a href="https://morrison-lab.github.io/pds/probability-basic
 &amp;= {\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
 &amp;&amp; \text{(difference in log-odds as a dot product)}
 \end{aligned}
-\tag{56}\]</span></span></p>
+\tag{58}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-logistic-OR" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 9 (The odds ratio is the exponential of <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>)</strong></span> In a <a href="#/def-logistic-regression">logistic regression model</a> with <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, the <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> comparing <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">covariate patterns</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function" class="cross-site-xref">exponential</a> of the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product" class="cross-site-xref">dot product</a> of the <a href="#/def-diff-covs">difference in covariate patterns</a> <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>:</p>
-<p><span id="eq-or-delta"><span class="math display">\[\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} \tag{57}\]</span></span></p>
+<p><span id="eq-or-delta"><span class="math display">\[\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} \tag{59}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This proof is the solution to <a href="#/exr-simplify-logistic-OR" class="quarto-xref">Exercise&nbsp;11</a>, worked in <a href="#/sol-simplify-logistic-OR" class="quarto-xref">Solution&nbsp;11</a>. <!-- check-solution-citations: allow --></p>
@@ -1992,12 +2000,12 @@ Figure&nbsp;7: The <a href="https://morrison-lab.github.io/pds/probability-basic
 &amp;\approx 3.15
 &amp;&amp; \text{(evaluate the exponential)}
 \end{aligned}
-\tag{58}\]</span></span></p>
+\tag{60}\]</span></span></p>
 <p>An increase of <span class="math inline">\(0.0335\)</span> units in dose, the gap between the two lowest dose levels, multiplies the estimated <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> of death by about <span class="math inline">\(3.15\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="cor-log-or" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 8 (Log odds ratio equals the difference in log-odds)</strong></span> <a href="#/cor-logistic-OR" class="quarto-xref">Corollary&nbsp;6</a> implies that in a <a href="#/def-logistic-regression">logistic regression model</a>, the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">natural logarithm</a> of the <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> comparing <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">covariate patterns</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> is the <a href="#/def-difflogodds">difference in log-odds</a> between them:</p>
-<p><span id="eq-log-or-diff-logodds"><span class="math display">\[{\operatorname{log}\mathopen{}\left\{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}} = \Delta\eta \tag{59}\]</span></span></p>
+<p><span id="eq-log-or-diff-logodds"><span class="math display">\[{\operatorname{log}\mathopen{}\left\{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}} = \Delta\eta \tag{61}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-log-or-diff-logodds-proof"><span class="math display">\[
@@ -2008,7 +2016,7 @@ Figure&nbsp;7: The <a href="https://morrison-lab.github.io/pds/probability-basic
 &amp;= \Delta\eta
 \\ &amp;\quad \text{(natural logarithm and exponential are inverse functions)}
 \end{aligned}
-\tag{60}\]</span></span></p>
+\tag{62}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-cor-log-or" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (Log odds ratio between adjacent beetle dose levels)</strong></span> <a href="#/fig-log-or-beetles" class="quarto-xref">Figure&nbsp;8</a> shows the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="../chapters/binary-outcome-associations.html#def-logodds">log-odds</a> of death from the <code>beetles</code> model (<a href="#/tbl-beetles-model-grouped" class="quarto-xref">Table&nbsp;2</a>), with the two lowest dose levels marked.</p>
@@ -2067,12 +2075,62 @@ Figure&nbsp;8: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 <p>The red segment runs from <span class="math inline">\(-2.78\)</span> to <span class="math inline">\(-1.63\)</span>, so the estimated <a href="#/def-difflogodds">difference in log-odds</a> is <span class="math inline">\(\widehat{\Delta\eta}\approx 1.15\)</span>.</p>
 <p><a href="#/exm-logistic-or-beetles" class="quarto-xref">Example&nbsp;6</a> gives an estimated <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> of about <span class="math inline">\(3.15\)</span> for the same two dose levels. Its <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">natural logarithm</a> is <span class="math inline">\({\operatorname{log}\mathopen{}\left\{3.15\right\}\mathclose{}} \approx 1.15\)</span>, which is that same difference in log-odds.</p>
 </div>
+</section><section class="slide level2"><div id="def-odds-multiplier" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (Odds multiplier)</strong></span> &nbsp;</p>
+<!-- local-definition-ok: this definition moves here from sds, whose logistic inference page then redirects here (Morrison-Lab/sds#711) -->
+<p>Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> be the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient vector</a> of a <a href="#/def-logistic-regression">logistic regression model</a>. The <strong>odds multiplier</strong> of a <a href="#/def-diff-covs">difference in covariate patterns</a> <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function" class="cross-site-xref">exponential</a> of the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product" class="cross-site-xref">dot product</a> of <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>:</p>
+<p><span id="eq-def-odds-multiplier"><span class="math display">\[
+{\theta_{\omega}\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
+\tag{63}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-odds-multiplier" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (Odds multipliers for a change in beetle dose)</strong></span> &nbsp;</p>
+<!-- local-definition-ok: this example takes the id of the sds example that it replaces; the sds page then redirects here (Morrison-Lab/sds#711) -->
+<p>The <code>beetles</code> model (<a href="#/tbl-beetles-model-grouped" class="quarto-xref">Table&nbsp;2</a>) has one <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a>, the dose. Its <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">covariate patterns</a> are <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, \text{dose})}^{\top}\)</span>, so an increase of 0.02 in the dose is <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(0, 0.02)}^{\top}\)</span>.</p>
+<p><a href="#/fig-odds-multiplier-beetles" class="quarto-xref">Figure&nbsp;9</a> shows the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="#/def-odds-multiplier">odds multiplier</a> for each change:</p>
+<ul>
+<li>no change has odds multiplier 1;</li>
+<li>an increase of 0.02 has odds multiplier 1.98;</li>
+<li>a decrease of 0.02 has odds multiplier 0.50.</li>
+</ul>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a>change_label <span class="ot">&lt;-</span> <span class="st">"Change in log10 of the dose (mg/L)"</span></span>
+<span id="cb27-2"><a aria-label="2"></a>multiplier_label <span class="ot">&lt;-</span> <span class="st">"Odds multiplier"</span></span>
+<span id="cb27-3"><a aria-label="3"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(multiplier_data) <span class="sc">+</span></span>
+<span id="cb27-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb27-5"><a aria-label="5"></a>    <span class="at">x =</span> dose_change,</span>
+<span id="cb27-6"><a aria-label="6"></a>    <span class="at">y =</span> multiplier</span>
+<span id="cb27-7"><a aria-label="7"></a>  ) <span class="sc">+</span></span>
+<span id="cb27-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"#0072B2"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb27-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb27-10"><a aria-label="10"></a>    <span class="at">data =</span> multiplier_points,</span>
+<span id="cb27-11"><a aria-label="11"></a>    <span class="at">size =</span> <span class="dv">3</span></span>
+<span id="cb27-12"><a aria-label="12"></a>  ) <span class="sc">+</span></span>
+<span id="cb27-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb27-14"><a aria-label="14"></a>    <span class="at">x =</span> change_label,</span>
+<span id="cb27-15"><a aria-label="15"></a>    <span class="at">y =</span> multiplier_label</span>
+<span id="cb27-16"><a aria-label="16"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-odds-multiplier-beetles" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-odds-multiplier-beetles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> <a href="#/def-odds-multiplier">odds multiplier</a> of each change in dose, in the <code>beetles</code> model
+</figcaption><div aria-describedby="fig-odds-multiplier-beetles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="logistic-regression_files/figure-revealjs/odds-multiplier-beetles-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: Estimated odds multiplier of each change in dose, in the beetles model"><img data-src="logistic-regression_files/figure-revealjs/odds-multiplier-beetles-plot-1.png" alt="An increasing curve that gets steeper to the right. It passes through three marked points: 0.50 at a change of -0.02, 1 at no change, and 1.98 at a change of 0.02." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
 </section><section class="slide level2"><div id="cor-odds-multiplier" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 9 (Odds at one covariate pattern from the odds at another)</strong></span> The <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> at <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> are the odds at <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> times the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function" class="cross-site-xref">exponential</a> of <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>:</p>
-<p><span id="eq-odds-multiplier"><span class="math display">\[\omega(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot {\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} \tag{61}\]</span></span></p>
+<p><span class="theorem-title"><strong>Corollary 9 (Odds at one covariate pattern from the odds at another)</strong></span> The <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> at <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> are the odds at <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> times the <a href="#/def-odds-multiplier">odds multiplier</a> of <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>:</p>
+<p><span id="eq-odds-multiplier"><span class="math display">\[\omega(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot {\theta_{\omega}\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \tag{64}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>The second step uses <a href="#/eq-def-ror" class="quarto-xref">Equation&nbsp;45</a> for the <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a>, and the third step uses <a href="#/thm-logistic-OR" class="quarto-xref">Theorem&nbsp;9</a>:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>The second step uses <a href="#/eq-def-ror" class="quarto-xref">Equation&nbsp;47</a> for the <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a>, and the third step uses <a href="#/thm-logistic-OR" class="quarto-xref">Theorem&nbsp;9</a>:</p>
 <p><span id="eq-odds-multiplier-proof"><span class="math display">\[
 \begin{aligned}
 \omega(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
@@ -2084,42 +2142,42 @@ Figure&nbsp;8: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 \\
 &amp;= \omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot {\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
 &amp;&amp; \text{(odds ratio in a logistic model)}
+\\
+&amp;= \omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot {\theta_{\omega}\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
+&amp;&amp; \text{(definition of the odds multiplier)}
 \end{aligned}
-\tag{62}\]</span></span></p>
+\tag{65}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-cor-odds-multiplier" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (Odds of death at the second-lowest beetle dose)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 9 (Odds of death at the second-lowest beetle dose)</strong></span> &nbsp;</p>
 <!-- no-figure: the example checks one product of two numbers -->
 <p>In <a href="#/exm-logistic-or-beetles" class="quarto-xref">Example&nbsp;6</a>, <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> is the lowest dose level and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the next one. The code computes the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> of death at both dose levels from the <code>beetles</code> model (<a href="#/tbl-beetles-model-grouped" class="quarto-xref">Table&nbsp;2</a>). It then multiplies the odds at <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> by <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right\}\mathclose{}}\)</span>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a><span class="co"># estimated probabilities of death at the two lowest dose levels</span></span>
-<span id="cb27-2"><a aria-label="2"></a>beetles_low_doses <span class="ot">&lt;-</span> beetles <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">slice</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>)</span>
-<span id="cb27-3"><a aria-label="3"></a>beetles_low_probs <span class="ot">&lt;-</span> <span class="fu">predict</span>(</span>
-<span id="cb27-4"><a aria-label="4"></a>  beetles_glm_grouped,</span>
-<span id="cb27-5"><a aria-label="5"></a>  <span class="at">newdata =</span> beetles_low_doses,</span>
-<span id="cb27-6"><a aria-label="6"></a>  <span class="at">type =</span> <span class="st">"response"</span></span>
-<span id="cb27-7"><a aria-label="7"></a>)</span>
-<span id="cb27-8"><a aria-label="8"></a>beetles_low_probs <span class="ot">&lt;-</span> <span class="fu">unname</span>(beetles_low_probs)</span>
-<span id="cb27-9"><a aria-label="9"></a><span class="co"># estimated odds of death at those dose levels</span></span>
-<span id="cb27-10"><a aria-label="10"></a>beetles_low_odds <span class="ot">&lt;-</span> beetles_low_probs <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> beetles_low_probs)</span>
-<span id="cb27-11"><a aria-label="11"></a><span class="co"># exp of the dose difference times the dose coefficient</span></span>
-<span id="cb27-12"><a aria-label="12"></a>beetles_dose_gap <span class="ot">&lt;-</span> beetles<span class="sc">$</span>dose[<span class="dv">2</span>] <span class="sc">-</span> beetles<span class="sc">$</span>dose[<span class="dv">1</span>]</span>
-<span id="cb27-13"><a aria-label="13"></a>beetles_dose_coef <span class="ot">&lt;-</span> <span class="fu">coef</span>(beetles_glm_grouped)[[<span class="st">"dose"</span>]]</span>
-<span id="cb27-14"><a aria-label="14"></a>beetles_gap_term <span class="ot">&lt;-</span> beetles_dose_gap <span class="sc">*</span> beetles_dose_coef</span>
-<span id="cb27-15"><a aria-label="15"></a>beetles_multiplier <span class="ot">&lt;-</span> <span class="fu">exp</span>(beetles_gap_term)</span>
-<span id="cb27-16"><a aria-label="16"></a>beetles_odds_product <span class="ot">&lt;-</span> beetles_low_odds[<span class="dv">1</span>] <span class="sc">*</span> beetles_multiplier</span>
-<span id="cb27-17"><a aria-label="17"></a><span class="fu">c</span>(</span>
-<span id="cb27-18"><a aria-label="18"></a>  <span class="at">odds_lowest =</span> beetles_low_odds[<span class="dv">1</span>],</span>
-<span id="cb27-19"><a aria-label="19"></a>  <span class="at">odds_next =</span> beetles_low_odds[<span class="dv">2</span>],</span>
-<span id="cb27-20"><a aria-label="20"></a>  <span class="at">lowest_times_multiplier =</span> beetles_odds_product</span>
-<span id="cb27-21"><a aria-label="21"></a>)</span>
-<span id="cb27-22"><a aria-label="22"></a><span class="co">#&gt;             odds_lowest               odds_next lowest_times_multiplier </span></span>
-<span id="cb27-23"><a aria-label="23"></a><span class="co">#&gt;               0.0622489               0.1962121               0.1962121</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a><span class="co"># estimated probabilities of death at the two lowest dose levels</span></span>
+<span id="cb28-2"><a aria-label="2"></a>beetles_low_doses <span class="ot">&lt;-</span> beetles <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">slice</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>)</span>
+<span id="cb28-3"><a aria-label="3"></a>beetles_low_probs <span class="ot">&lt;-</span> <span class="fu">predict</span>(</span>
+<span id="cb28-4"><a aria-label="4"></a>  beetles_glm_grouped,</span>
+<span id="cb28-5"><a aria-label="5"></a>  <span class="at">newdata =</span> beetles_low_doses,</span>
+<span id="cb28-6"><a aria-label="6"></a>  <span class="at">type =</span> <span class="st">"response"</span></span>
+<span id="cb28-7"><a aria-label="7"></a>)</span>
+<span id="cb28-8"><a aria-label="8"></a>beetles_low_probs <span class="ot">&lt;-</span> <span class="fu">unname</span>(beetles_low_probs)</span>
+<span id="cb28-9"><a aria-label="9"></a><span class="co"># estimated odds of death at those dose levels</span></span>
+<span id="cb28-10"><a aria-label="10"></a>beetles_low_odds <span class="ot">&lt;-</span> beetles_low_probs <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> beetles_low_probs)</span>
+<span id="cb28-11"><a aria-label="11"></a><span class="co"># exp of the dose difference times the dose coefficient</span></span>
+<span id="cb28-12"><a aria-label="12"></a>beetles_dose_gap <span class="ot">&lt;-</span> beetles<span class="sc">$</span>dose[<span class="dv">2</span>] <span class="sc">-</span> beetles<span class="sc">$</span>dose[<span class="dv">1</span>]</span>
+<span id="cb28-13"><a aria-label="13"></a>beetles_dose_coef <span class="ot">&lt;-</span> <span class="fu">coef</span>(beetles_glm_grouped)[[<span class="st">"dose"</span>]]</span>
+<span id="cb28-14"><a aria-label="14"></a>beetles_gap_term <span class="ot">&lt;-</span> beetles_dose_gap <span class="sc">*</span> beetles_dose_coef</span>
+<span id="cb28-15"><a aria-label="15"></a>beetles_multiplier <span class="ot">&lt;-</span> <span class="fu">exp</span>(beetles_gap_term)</span>
+<span id="cb28-16"><a aria-label="16"></a>beetles_odds_product <span class="ot">&lt;-</span> beetles_low_odds[<span class="dv">1</span>] <span class="sc">*</span> beetles_multiplier</span>
+<span id="cb28-17"><a aria-label="17"></a><span class="fu">c</span>(</span>
+<span id="cb28-18"><a aria-label="18"></a>  <span class="at">odds_lowest =</span> beetles_low_odds[<span class="dv">1</span>],</span>
+<span id="cb28-19"><a aria-label="19"></a>  <span class="at">odds_next =</span> beetles_low_odds[<span class="dv">2</span>],</span>
+<span id="cb28-20"><a aria-label="20"></a>  <span class="at">lowest_times_multiplier =</span> beetles_odds_product</span>
+<span id="cb28-21"><a aria-label="21"></a>)</span>
+<span id="cb28-22"><a aria-label="22"></a><span class="co">#&gt;             odds_lowest               odds_next lowest_times_multiplier </span></span>
+<span id="cb28-23"><a aria-label="23"></a><span class="co">#&gt;               0.0622489               0.1962121               0.1962121</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The estimated odds of death are <span class="math inline">\(0.06225\)</span> at the lowest dose level. Multiplying them by <span class="math inline">\(3.152\)</span> gives <span class="math inline">\(0.06225 \times 3.152 = 0.1962\)</span>. That value matches the estimated odds at the next dose level, as <a href="#/cor-odds-multiplier" class="quarto-xref">Corollary&nbsp;9</a> states.</p>
-</div>
-</section><section class="slide level2"><div id="rem-odds-multiplier-name" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (The odds multiplier). </span>The factor <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\)</span> in <a href="#/eq-odds-multiplier" class="quarto-xref">Equation&nbsp;61</a> is the <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-odds-multiplier" class="cross-site-xref">odds multiplier</a> of the change <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>.</p>
 </div>
 </section><section id="sec-logistic-case-control" class="slide level2" data-number="4.2"><h2>
 <span class="header-section-number">4.2</span> Logistic regression in case-control studies</h2>
@@ -2128,7 +2186,7 @@ Figure&nbsp;8: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 <p><span class="theorem-title"><strong>Theorem 10 (In a case-control study, only the intercept term of the logistic regression model is different)</strong></span> Let <span class="math inline">\(Y\)</span> be a <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var" class="cross-site-xref">binary outcome</a>, and suppose that a <a href="#/def-logistic-regression">logistic regression model</a> with <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> holds in the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a>:</p>
 <p><span id="eq-logistic-population"><span class="math display">\[
 {\eta\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = \beta_0 + \beta_1 x_1 + \dots + \beta_p x_p
-\tag{63}\]</span></span></p>
+\tag{66}\]</span></span></p>
 <p>Let <span class="math inline">\(S\)</span> be the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> that a person is in the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">sample</a>. Suppose that the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of being sampled depends on the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>, <!-- check-prose-symbols: allow: the two equations in the list show it --> but not on the covariates:</p>
 <ul>
 <li>
@@ -2140,7 +2198,7 @@ Figure&nbsp;8: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 <p><span id="eq-logistic-sampled"><span class="math display">\[
 {\operatorname{log}\mathopen{}\left\{\frac{{{\Pr\mathopen{}\left(Y= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, S\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(Y= 0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, S\right)\mathclose{}}}}\right\}\mathclose{}}
 = \mathopen{}\left(\beta_0 + {\operatorname{log}\mathopen{}\left\{\frac{s_1}{s_0}\right\}\mathclose{}}\right)\mathclose{} + \beta_1 x_1 + \dots + \beta_p x_p
-\tag{64}\]</span></span></p>
+\tag{67}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>First, find the <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> of the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> among the sampled people with <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>:</p>
@@ -2166,7 +2224,7 @@ Figure&nbsp;8: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 \\ &amp;= \frac{s_1}{s_0} \cdot{\operatorname{odds}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\}\mathclose{}}
 \\ &amp;\quad \text{(definition of the odds)}
 \end{aligned}
-\tag{65}\]</span></span></p>
+\tag{68}\]</span></span></p>
 <p>Then take the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of both sides:</p>
 <p><span id="eq-prf-logistic-sampled"><span class="math display">\[
 \begin{aligned}
@@ -2182,32 +2240,32 @@ Figure&nbsp;8: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 \\ &amp;= \mathopen{}\left(\beta_0 + {\operatorname{log}\mathopen{}\left\{\frac{s_1}{s_0}\right\}\mathclose{}}\right)\mathclose{} + \beta_1 x_1 + \dots + \beta_p x_p
 \\ &amp;\quad \text{(regroup)}
 \end{aligned}
-\tag{66}\]</span></span></p>
+\tag{69}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-logistic-case-control" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (A case-control sample from the WCGS cohort)</strong></span> <span class="citation" data-cites="rosenman1975coronary">Rosenman et al. <a href="#/references" role="doc-biblioref" onclick="">[10]</a></span> describes the Western Collaborative Group Study (WCGS), which followed 3,154 men and recorded who developed coronary heart disease (CHD). This code enrolls every man who developed CHD, and a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-random-sample" class="cross-site-xref">random sample</a> of the other men. It then fits the same model to the whole cohort and to the enrolled men:</p>
+<p><span class="theorem-title"><strong>Example 10 (A case-control sample from the WCGS cohort)</strong></span> <span class="citation" data-cites="rosenman1975coronary">Rosenman et al. <a href="#/references" role="doc-biblioref" onclick="">[10]</a></span> describes the Western Collaborative Group Study (WCGS), which followed 3,154 men and recorded who developed coronary heart disease (CHD). This code enrolls every man who developed CHD, and a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-random-sample" class="cross-site-xref">random sample</a> of the other men. It then fits the same model to the whole cohort and to the enrolled men:</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a>wcgs_file <span class="ot">&lt;-</span> here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"Data"</span>, <span class="st">"wcgs.rda"</span>)</span>
-<span id="cb28-2"><a aria-label="2"></a><span class="fu">load</span>(wcgs_file)</span>
-<span id="cb28-3"><a aria-label="3"></a><span class="co"># chance of enrolling a man who did not develop CHD (chosen for this example)</span></span>
-<span id="cb28-4"><a aria-label="4"></a>p_noncase <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
-<span id="cb28-5"><a aria-label="5"></a>sampling_ratio <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> p_noncase</span>
-<span id="cb28-6"><a aria-label="6"></a>log_sampling_ratio <span class="ot">&lt;-</span> <span class="fu">log</span>(sampling_ratio)</span>
-<span id="cb28-7"><a aria-label="7"></a><span class="co"># center age at 45 years, so that the intercept term describes a 45-year-old</span></span>
-<span id="cb28-8"><a aria-label="8"></a>wcgs_age <span class="ot">&lt;-</span> wcgs <span class="sc">|&gt;</span></span>
-<span id="cb28-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">age_45 =</span> age <span class="sc">-</span> <span class="dv">45</span>, <span class="at">chd =</span> <span class="fu">as.integer</span>(chd69 <span class="sc">==</span> <span class="st">"Yes"</span>))</span>
-<span id="cb28-10"><a aria-label="10"></a><span class="fu">set.seed</span>(<span class="dv">204</span>)</span>
-<span id="cb28-11"><a aria-label="11"></a>wcgs_draws <span class="ot">&lt;-</span> wcgs_age <span class="sc">|&gt;</span></span>
-<span id="cb28-12"><a aria-label="12"></a>  <span class="fu">nrow</span>() <span class="sc">|&gt;</span></span>
-<span id="cb28-13"><a aria-label="13"></a>  <span class="fu">runif</span>()</span>
-<span id="cb28-14"><a aria-label="14"></a>wcgs_cc <span class="ot">&lt;-</span> wcgs_age <span class="sc">|&gt;</span></span>
-<span id="cb28-15"><a aria-label="15"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(chd <span class="sc">==</span> <span class="dv">1</span> <span class="sc">|</span> wcgs_draws <span class="sc">&lt;</span> p_noncase)</span>
-<span id="cb28-16"><a aria-label="16"></a>n_with_chd <span class="ot">&lt;-</span> <span class="fu">sum</span>(wcgs_cc<span class="sc">$</span>chd)</span>
-<span id="cb28-17"><a aria-label="17"></a>n_without_chd <span class="ot">&lt;-</span> <span class="fu">nrow</span>(wcgs_cc) <span class="sc">-</span> n_with_chd</span>
-<span id="cb28-18"><a aria-label="18"></a>fit_cohort <span class="ot">&lt;-</span> <span class="fu">glm</span>(chd <span class="sc">~</span> age_45, <span class="at">data =</span> wcgs_age, <span class="at">family =</span> <span class="st">"binomial"</span>)</span>
-<span id="cb28-19"><a aria-label="19"></a>fit_cc <span class="ot">&lt;-</span> <span class="fu">glm</span>(chd <span class="sc">~</span> age_45, <span class="at">data =</span> wcgs_cc, <span class="at">family =</span> <span class="st">"binomial"</span>)</span>
-<span id="cb28-20"><a aria-label="20"></a><span class="fu">stopifnot</span>(fit_cohort<span class="sc">$</span>converged, fit_cc<span class="sc">$</span>converged)</span>
-<span id="cb28-21"><a aria-label="21"></a>dplyr<span class="sc">::</span><span class="fu">count</span>(wcgs_cc, chd69)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a>wcgs_file <span class="ot">&lt;-</span> here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"Data"</span>, <span class="st">"wcgs.rda"</span>)</span>
+<span id="cb29-2"><a aria-label="2"></a><span class="fu">load</span>(wcgs_file)</span>
+<span id="cb29-3"><a aria-label="3"></a><span class="co"># chance of enrolling a man who did not develop CHD (chosen for this example)</span></span>
+<span id="cb29-4"><a aria-label="4"></a>p_noncase <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
+<span id="cb29-5"><a aria-label="5"></a>sampling_ratio <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> p_noncase</span>
+<span id="cb29-6"><a aria-label="6"></a>log_sampling_ratio <span class="ot">&lt;-</span> <span class="fu">log</span>(sampling_ratio)</span>
+<span id="cb29-7"><a aria-label="7"></a><span class="co"># center age at 45 years, so that the intercept term describes a 45-year-old</span></span>
+<span id="cb29-8"><a aria-label="8"></a>wcgs_age <span class="ot">&lt;-</span> wcgs <span class="sc">|&gt;</span></span>
+<span id="cb29-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">age_45 =</span> age <span class="sc">-</span> <span class="dv">45</span>, <span class="at">chd =</span> <span class="fu">as.integer</span>(chd69 <span class="sc">==</span> <span class="st">"Yes"</span>))</span>
+<span id="cb29-10"><a aria-label="10"></a><span class="fu">set.seed</span>(<span class="dv">204</span>)</span>
+<span id="cb29-11"><a aria-label="11"></a>wcgs_draws <span class="ot">&lt;-</span> wcgs_age <span class="sc">|&gt;</span></span>
+<span id="cb29-12"><a aria-label="12"></a>  <span class="fu">nrow</span>() <span class="sc">|&gt;</span></span>
+<span id="cb29-13"><a aria-label="13"></a>  <span class="fu">runif</span>()</span>
+<span id="cb29-14"><a aria-label="14"></a>wcgs_cc <span class="ot">&lt;-</span> wcgs_age <span class="sc">|&gt;</span></span>
+<span id="cb29-15"><a aria-label="15"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(chd <span class="sc">==</span> <span class="dv">1</span> <span class="sc">|</span> wcgs_draws <span class="sc">&lt;</span> p_noncase)</span>
+<span id="cb29-16"><a aria-label="16"></a>n_with_chd <span class="ot">&lt;-</span> <span class="fu">sum</span>(wcgs_cc<span class="sc">$</span>chd)</span>
+<span id="cb29-17"><a aria-label="17"></a>n_without_chd <span class="ot">&lt;-</span> <span class="fu">nrow</span>(wcgs_cc) <span class="sc">-</span> n_with_chd</span>
+<span id="cb29-18"><a aria-label="18"></a>fit_cohort <span class="ot">&lt;-</span> <span class="fu">glm</span>(chd <span class="sc">~</span> age_45, <span class="at">data =</span> wcgs_age, <span class="at">family =</span> <span class="st">"binomial"</span>)</span>
+<span id="cb29-19"><a aria-label="19"></a>fit_cc <span class="ot">&lt;-</span> <span class="fu">glm</span>(chd <span class="sc">~</span> age_45, <span class="at">data =</span> wcgs_cc, <span class="at">family =</span> <span class="st">"binomial"</span>)</span>
+<span id="cb29-20"><a aria-label="20"></a><span class="fu">stopifnot</span>(fit_cohort<span class="sc">$</span>converged, fit_cc<span class="sc">$</span>converged)</span>
+<span id="cb29-21"><a aria-label="21"></a>dplyr<span class="sc">::</span><span class="fu">count</span>(wcgs_cc, chd69)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -2221,24 +2279,24 @@ Figure&nbsp;8: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 <li>The <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> for age stays the same.</li>
 <li>The <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">intercept term</a> increases by the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of 10, which is about 2.3.</li>
 </ul>
-<p><a href="#/tbl-logistic-case-control" class="quarto-xref">Table&nbsp;7</a> compares the two <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted models</a>, and <a href="#/fig-logistic-case-control" class="quarto-xref">Figure&nbsp;9</a> shows their <a href="../chapters/binary-outcome-associations.html#def-logodds">log-odds</a> of CHD.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a>coefs_cohort <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit_cohort)<span class="sc">$</span>coefficients</span>
-<span id="cb29-2"><a aria-label="2"></a>coefs_cc <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit_cc)<span class="sc">$</span>coefficients</span>
-<span id="cb29-3"><a aria-label="3"></a>n_cohort <span class="ot">&lt;-</span> <span class="fu">nobs</span>(fit_cohort)</span>
-<span id="cb29-4"><a aria-label="4"></a>n_cc <span class="ot">&lt;-</span> <span class="fu">nobs</span>(fit_cc)</span>
-<span id="cb29-5"><a aria-label="5"></a>slope_change <span class="ot">&lt;-</span> <span class="fu">abs</span>(coefs_cc[<span class="dv">2</span>, <span class="dv">1</span>] <span class="sc">-</span> coefs_cohort[<span class="dv">2</span>, <span class="dv">1</span>])</span>
-<span id="cb29-6"><a aria-label="6"></a><span class="fu">stopifnot</span>(slope_change <span class="sc">&lt;</span> coefs_cc[<span class="dv">2</span>, <span class="dv">2</span>] <span class="sc">/</span> <span class="dv">2</span>)</span>
-<span id="cb29-7"><a aria-label="7"></a>corrected_intercept <span class="ot">&lt;-</span> coefs_cc[<span class="dv">1</span>, <span class="dv">1</span>] <span class="sc">-</span> log_sampling_ratio</span>
-<span id="cb29-8"><a aria-label="8"></a>tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
-<span id="cb29-9"><a aria-label="9"></a>  <span class="sc">~</span>Fit, <span class="sc">~</span>Men, <span class="sc">~</span><span class="st">`</span><span class="at">Intercept term</span><span class="st">`</span>, <span class="sc">~</span><span class="st">`</span><span class="at">Slope for age</span><span class="st">`</span>, <span class="sc">~</span><span class="st">`</span><span class="at">Standard error of slope</span><span class="st">`</span>,</span>
-<span id="cb29-10"><a aria-label="10"></a>  <span class="st">"Whole cohort"</span>, n_cohort,</span>
-<span id="cb29-11"><a aria-label="11"></a>  coefs_cohort[<span class="dv">1</span>, <span class="dv">1</span>], coefs_cohort[<span class="dv">2</span>, <span class="dv">1</span>], coefs_cohort[<span class="dv">2</span>, <span class="dv">2</span>],</span>
-<span id="cb29-12"><a aria-label="12"></a>  <span class="st">"Case-control sample"</span>, n_cc,</span>
-<span id="cb29-13"><a aria-label="13"></a>  coefs_cc[<span class="dv">1</span>, <span class="dv">1</span>], coefs_cc[<span class="dv">2</span>, <span class="dv">1</span>], coefs_cc[<span class="dv">2</span>, <span class="dv">2</span>],</span>
-<span id="cb29-14"><a aria-label="14"></a>  <span class="st">"Case-control sample, corrected"</span>, n_cc,</span>
-<span id="cb29-15"><a aria-label="15"></a>  corrected_intercept, coefs_cc[<span class="dv">2</span>, <span class="dv">1</span>], coefs_cc[<span class="dv">2</span>, <span class="dv">2</span>]</span>
-<span id="cb29-16"><a aria-label="16"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb29-17"><a aria-label="17"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="#/tbl-logistic-case-control" class="quarto-xref">Table&nbsp;7</a> compares the two <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted models</a>, and <a href="#/fig-logistic-case-control" class="quarto-xref">Figure&nbsp;10</a> shows their <a href="../chapters/binary-outcome-associations.html#def-logodds">log-odds</a> of CHD.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a>coefs_cohort <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit_cohort)<span class="sc">$</span>coefficients</span>
+<span id="cb30-2"><a aria-label="2"></a>coefs_cc <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit_cc)<span class="sc">$</span>coefficients</span>
+<span id="cb30-3"><a aria-label="3"></a>n_cohort <span class="ot">&lt;-</span> <span class="fu">nobs</span>(fit_cohort)</span>
+<span id="cb30-4"><a aria-label="4"></a>n_cc <span class="ot">&lt;-</span> <span class="fu">nobs</span>(fit_cc)</span>
+<span id="cb30-5"><a aria-label="5"></a>slope_change <span class="ot">&lt;-</span> <span class="fu">abs</span>(coefs_cc[<span class="dv">2</span>, <span class="dv">1</span>] <span class="sc">-</span> coefs_cohort[<span class="dv">2</span>, <span class="dv">1</span>])</span>
+<span id="cb30-6"><a aria-label="6"></a><span class="fu">stopifnot</span>(slope_change <span class="sc">&lt;</span> coefs_cc[<span class="dv">2</span>, <span class="dv">2</span>] <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb30-7"><a aria-label="7"></a>corrected_intercept <span class="ot">&lt;-</span> coefs_cc[<span class="dv">1</span>, <span class="dv">1</span>] <span class="sc">-</span> log_sampling_ratio</span>
+<span id="cb30-8"><a aria-label="8"></a>tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb30-9"><a aria-label="9"></a>  <span class="sc">~</span>Fit, <span class="sc">~</span>Men, <span class="sc">~</span><span class="st">`</span><span class="at">Intercept term</span><span class="st">`</span>, <span class="sc">~</span><span class="st">`</span><span class="at">Slope for age</span><span class="st">`</span>, <span class="sc">~</span><span class="st">`</span><span class="at">Standard error of slope</span><span class="st">`</span>,</span>
+<span id="cb30-10"><a aria-label="10"></a>  <span class="st">"Whole cohort"</span>, n_cohort,</span>
+<span id="cb30-11"><a aria-label="11"></a>  coefs_cohort[<span class="dv">1</span>, <span class="dv">1</span>], coefs_cohort[<span class="dv">2</span>, <span class="dv">1</span>], coefs_cohort[<span class="dv">2</span>, <span class="dv">2</span>],</span>
+<span id="cb30-12"><a aria-label="12"></a>  <span class="st">"Case-control sample"</span>, n_cc,</span>
+<span id="cb30-13"><a aria-label="13"></a>  coefs_cc[<span class="dv">1</span>, <span class="dv">1</span>], coefs_cc[<span class="dv">2</span>, <span class="dv">1</span>], coefs_cc[<span class="dv">2</span>, <span class="dv">2</span>],</span>
+<span id="cb30-14"><a aria-label="14"></a>  <span class="st">"Case-control sample, corrected"</span>, n_cc,</span>
+<span id="cb30-15"><a aria-label="15"></a>  corrected_intercept, coefs_cc[<span class="dv">2</span>, <span class="dv">1</span>], coefs_cc[<span class="dv">2</span>, <span class="dv">2</span>]</span>
+<span id="cb30-16"><a aria-label="16"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb30-17"><a aria-label="17"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-logistic-case-control" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-logistic-case-control-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;7: <a href="#/def-logistic-regression">Logistic regression models</a> of coronary heart disease (CHD) by age in the WCGS <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>. The <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">intercept term</a> is the <a href="../chapters/binary-outcome-associations.html#def-logodds">log-odds</a> of CHD for a 45-year-old man. The last <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> subtracts 2.303 from the intercept term.
@@ -2290,36 +2348,36 @@ Table&nbsp;7: <a href="#/def-logistic-regression">Logistic regression models</a>
 </figure>
 </div>
 <p>The two slopes are close, and the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference between</a> them is less than half of the <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> in the sample. The intercept terms are far apart. Subtracting 2.3 from the sample’s intercept term brings it close to the cohort’s.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a>ages <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">age =</span> <span class="dv">39</span><span class="sc">:</span><span class="dv">59</span>) <span class="sc">|&gt;</span></span>
-<span id="cb30-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">age_45 =</span> age <span class="sc">-</span> <span class="dv">45</span>)</span>
-<span id="cb30-3"><a aria-label="3"></a>lines_cohort <span class="ot">&lt;-</span> ages <span class="sc">|&gt;</span></span>
-<span id="cb30-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb30-5"><a aria-label="5"></a>    <span class="at">fit =</span> <span class="st">"Whole cohort"</span>,</span>
-<span id="cb30-6"><a aria-label="6"></a>    <span class="at">logodds =</span> <span class="fu">predict</span>(fit_cohort, <span class="at">newdata =</span> ages)</span>
-<span id="cb30-7"><a aria-label="7"></a>  )</span>
-<span id="cb30-8"><a aria-label="8"></a>lines_cc <span class="ot">&lt;-</span> ages <span class="sc">|&gt;</span></span>
-<span id="cb30-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb30-10"><a aria-label="10"></a>    <span class="at">fit =</span> <span class="st">"Case-control sample"</span>,</span>
-<span id="cb30-11"><a aria-label="11"></a>    <span class="at">logodds =</span> <span class="fu">predict</span>(fit_cc, <span class="at">newdata =</span> ages)</span>
-<span id="cb30-12"><a aria-label="12"></a>  )</span>
-<span id="cb30-13"><a aria-label="13"></a>dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(lines_cohort, lines_cc) <span class="sc">|&gt;</span></span>
-<span id="cb30-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb30-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> logodds, <span class="at">color =</span> fit, <span class="at">linetype =</span> fit) <span class="sc">+</span></span>
-<span id="cb30-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb30-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb30-18"><a aria-label="18"></a>    <span class="at">x =</span> <span class="st">"Age (years)"</span>,</span>
-<span id="cb30-19"><a aria-label="19"></a>    <span class="at">y =</span> <span class="st">"Fitted log-odds of CHD"</span>,</span>
-<span id="cb30-20"><a aria-label="20"></a>    <span class="at">color =</span> <span class="st">"Men in the fit"</span>,</span>
-<span id="cb30-21"><a aria-label="21"></a>    <span class="at">linetype =</span> <span class="st">"Men in the fit"</span></span>
-<span id="cb30-22"><a aria-label="22"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a>ages <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">age =</span> <span class="dv">39</span><span class="sc">:</span><span class="dv">59</span>) <span class="sc">|&gt;</span></span>
+<span id="cb31-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">age_45 =</span> age <span class="sc">-</span> <span class="dv">45</span>)</span>
+<span id="cb31-3"><a aria-label="3"></a>lines_cohort <span class="ot">&lt;-</span> ages <span class="sc">|&gt;</span></span>
+<span id="cb31-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb31-5"><a aria-label="5"></a>    <span class="at">fit =</span> <span class="st">"Whole cohort"</span>,</span>
+<span id="cb31-6"><a aria-label="6"></a>    <span class="at">logodds =</span> <span class="fu">predict</span>(fit_cohort, <span class="at">newdata =</span> ages)</span>
+<span id="cb31-7"><a aria-label="7"></a>  )</span>
+<span id="cb31-8"><a aria-label="8"></a>lines_cc <span class="ot">&lt;-</span> ages <span class="sc">|&gt;</span></span>
+<span id="cb31-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb31-10"><a aria-label="10"></a>    <span class="at">fit =</span> <span class="st">"Case-control sample"</span>,</span>
+<span id="cb31-11"><a aria-label="11"></a>    <span class="at">logodds =</span> <span class="fu">predict</span>(fit_cc, <span class="at">newdata =</span> ages)</span>
+<span id="cb31-12"><a aria-label="12"></a>  )</span>
+<span id="cb31-13"><a aria-label="13"></a>dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(lines_cohort, lines_cc) <span class="sc">|&gt;</span></span>
+<span id="cb31-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb31-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> logodds, <span class="at">color =</span> fit, <span class="at">linetype =</span> fit) <span class="sc">+</span></span>
+<span id="cb31-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb31-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb31-18"><a aria-label="18"></a>    <span class="at">x =</span> <span class="st">"Age (years)"</span>,</span>
+<span id="cb31-19"><a aria-label="19"></a>    <span class="at">y =</span> <span class="st">"Fitted log-odds of CHD"</span>,</span>
+<span id="cb31-20"><a aria-label="20"></a>    <span class="at">color =</span> <span class="st">"Men in the fit"</span>,</span>
+<span id="cb31-21"><a aria-label="21"></a>    <span class="at">linetype =</span> <span class="st">"Men in the fit"</span></span>
+<span id="cb31-22"><a aria-label="22"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-logistic-case-control" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-logistic-case-control-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9: <a href="../chapters/binary-outcome-associations.html#def-logodds">Fitted log-odds</a> of coronary heart disease (CHD) by age, in the whole WCGS cohort and in a case-control <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">sample</a> from it. The sampling moves the line up and leaves its <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> almost the same.
+Figure&nbsp;10: <a href="../chapters/binary-outcome-associations.html#def-logodds">Fitted log-odds</a> of coronary heart disease (CHD) by age, in the whole WCGS cohort and in a case-control <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">sample</a> from it. The sampling moves the line up and leaves its <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> almost the same.
 </figcaption><div aria-describedby="fig-logistic-case-control-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="logistic-regression_files/figure-revealjs/logistic-case-control-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: Fitted log-odds of coronary heart disease (CHD) by age, in the whole WCGS cohort and in a case-control sample from it. The sampling moves the line up and leaves its slope almost the same."><img data-src="logistic-regression_files/figure-revealjs/logistic-case-control-plot-1.png" alt="Two almost parallel rising lines of the fitted log-odds of coronary heart disease against age, from 39 to 59 years. The line for the case-control sample lies about 2.3 above the line for the whole cohort." width="672"></a></p>
+<figure><p><a href="logistic-regression_files/figure-revealjs/logistic-case-control-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;10: Fitted log-odds of coronary heart disease (CHD) by age, in the whole WCGS cohort and in a case-control sample from it. The sampling moves the line up and leaves its slope almost the same."><img data-src="logistic-regression_files/figure-revealjs/logistic-case-control-plot-1.png" alt="Two almost parallel rising lines of the fitted log-odds of coronary heart disease against age, from 39 to 59 years. The line for the case-control sample lies about 2.3 above the line for the whole cohort." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2395,74 +2453,74 @@ Figure&nbsp;9: <a href="../chapters/binary-outcome-associations.html#def-logodds
 </section><section id="odds-and-log-odds" class="slide level2 unnumbered"><h2>Odds and log-odds</h2>
 <p>These association-measure results are covered in <a href="../chapters/binary-outcome-associations.html">Measures of Association for Binary Outcomes</a>.</p>
 <div style="column-count: 2; column-gap: 2em;">
-<p><strong><a href="../chapters/binary-outcome-associations.html#def-odds">Odds</a></strong> <span id="eq-summary-odds"><span class="math display">\[\omega= \frac{{\Pr\mathopen{}\left(A\right)\mathclose{}}}{{\Pr\mathopen{}\left(\neg A\right)\mathclose{}}} \tag{67}\]</span></span></p>
-<p><strong><a href="../chapters/binary-outcome-associations.html#def-c-odds">Conditional odds</a></strong> <span id="eq-summary-conditional-odds"><span class="math display">\[\omega(A \mid B) = \frac{{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(\neg A \mid B\right)\mathclose{}}}} \tag{68}\]</span></span></p>
-<p><strong><a href="../chapters/binary-outcome-associations.html#def-odds-fn">Odds function</a></strong> <span id="eq-summary-odds-fn"><span class="math display">\[{\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}} = \frac{\pi}{1-\pi} \tag{69}\]</span></span></p>
+<p><strong><a href="../chapters/binary-outcome-associations.html#def-odds">Odds</a></strong> <span id="eq-summary-odds"><span class="math display">\[\omega= \frac{{\Pr\mathopen{}\left(A\right)\mathclose{}}}{{\Pr\mathopen{}\left(\neg A\right)\mathclose{}}} \tag{70}\]</span></span></p>
+<p><strong><a href="../chapters/binary-outcome-associations.html#def-c-odds">Conditional odds</a></strong> <span id="eq-summary-conditional-odds"><span class="math display">\[\omega(A \mid B) = \frac{{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(\neg A \mid B\right)\mathclose{}}}} \tag{71}\]</span></span></p>
+<p><strong><a href="../chapters/binary-outcome-associations.html#def-odds-fn">Odds function</a></strong> <span id="eq-summary-odds-fn"><span class="math display">\[{\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}} = \frac{\pi}{1-\pi} \tag{72}\]</span></span></p>
 <p><a href="../chapters/binary-outcome-associations.html#thm-prob-to-odds">Odds from the probability</a>, and <a href="../chapters/binary-outcome-associations.html#cor-oddsf-to-odds">from the odds function</a> <span id="eq-summary-prob-to-odds"><span class="math display">\[
 \begin{aligned}
 \omega&amp;= \frac{\pi}{1-\pi} \\
 &amp;= {\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}}
 \end{aligned}
-\tag{70}\]</span></span></p>
+\tag{73}\]</span></span></p>
 <p><a href="../chapters/binary-outcome-associations.html#thm-odds-simplified">Simplified odds expressions</a> <span id="eq-summary-odds-simplified"><span class="math display">\[
 \begin{aligned}
 {\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}} &amp;= \frac{1}{{\pi^{-1}}-1} \\
 &amp;= {\mathopen{}\left({\pi^{-1}}-1\right)\mathclose{}}^{-1}
 \end{aligned}
-\tag{71}\]</span></span></p>
+\tag{74}\]</span></span></p>
 <p><a href="../chapters/binary-outcome-associations.html#cor-odds-neg">Odds of a non-event</a> <span id="eq-summary-odds-neg"><span class="math display">\[
 \begin{aligned}
 \omega(\neg A) &amp;= \frac{1-\pi}{\pi} \\
 &amp;= {\pi^{-1}}-1
 \end{aligned}
-\tag{72}\]</span></span></p>
-<p><strong><a href="../chapters/binary-outcome-associations.html#def-OR">Odds ratio</a></strong> <span id="eq-summary-or"><span class="math display">\[\text{ϙ}(\omega_1, \omega_2) = \frac{\omega_1}{\omega_2} \tag{73}\]</span></span></p>
+\tag{75}\]</span></span></p>
+<p><strong><a href="../chapters/binary-outcome-associations.html#def-OR">Odds ratio</a></strong> <span id="eq-summary-or"><span class="math display">\[\text{ϙ}(\omega_1, \omega_2) = \frac{\omega_1}{\omega_2} \tag{76}\]</span></span></p>
 <p><a href="../chapters/binary-outcome-associations.html#thm-or-ratio-ratio">Odds ratio as a ratio of ratios of probabilities</a> <span id="eq-summary-or-probs"><span class="math display">\[\text{ϙ}(\omega_1, \omega_2)
-= \frac{\mathopen{}\left(\frac{\pi_1}{1-\pi_1}\right)\mathclose{}}{\mathopen{}\left(\frac{\pi_2}{1-\pi_2}\right)\mathclose{}} \tag{74}\]</span></span></p>
-<p><a href="../chapters/binary-outcome-associations.html#thm-or-swap">Odds ratios are reversible</a> <span id="eq-summary-or-swap"><span class="math display">\[\text{ϙ}_{\omega}(A \mid B) = \text{ϙ}_{\omega}(B \mid A) \tag{75}\]</span></span></p>
-<p><a href="../chapters/binary-outcome-associations.html#thm-conditional-OR-swap">Reversing a conditional odds ratio</a> <span id="eq-summary-conditional-or-swap"><span class="math display">\[\text{ϙ}_{\omega}(A \mid B, C) = \text{ϙ}_{\omega}(B \mid A, C) \tag{76}\]</span></span></p>
+= \frac{\mathopen{}\left(\frac{\pi_1}{1-\pi_1}\right)\mathclose{}}{\mathopen{}\left(\frac{\pi_2}{1-\pi_2}\right)\mathclose{}} \tag{77}\]</span></span></p>
+<p><a href="../chapters/binary-outcome-associations.html#thm-or-swap">Odds ratios are reversible</a> <span id="eq-summary-or-swap"><span class="math display">\[\text{ϙ}_{\omega}(A \mid B) = \text{ϙ}_{\omega}(B \mid A) \tag{78}\]</span></span></p>
+<p><a href="../chapters/binary-outcome-associations.html#thm-conditional-OR-swap">Reversing a conditional odds ratio</a> <span id="eq-summary-conditional-or-swap"><span class="math display">\[\text{ϙ}_{\omega}(A \mid B, C) = \text{ϙ}_{\omega}(B \mid A, C) \tag{79}\]</span></span></p>
 </div>
 </section><section id="inverse-odds-and-probability-recovery" class="slide level2 unnumbered"><h2>Inverse-odds and probability recovery</h2>
 <div style="column-count: 2; column-gap: 2em;">
-<p><a href="../chapters/binary-outcome-associations.html#thm-odds-to-prob">Probability from the odds</a> <span id="eq-summary-prob-from-odds"><span class="math display">\[\pi= \frac{\omega}{1+\omega} \tag{77}\]</span></span></p>
-<p><strong><a href="../chapters/binary-outcome-associations.html#def-inv-odds">Inverse-odds function</a></strong> <span id="eq-summary-inv-odds"><span class="math display">\[{\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}} = \frac{\omega}{1 + \omega} \tag{78}\]</span></span></p>
-<p><a href="../chapters/binary-outcome-associations.html#cor-invodds-pi">Inverse-odds recovers probability</a> <span id="eq-summary-invodds-pi"><span class="math display">\[\pi= {\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}} \tag{79}\]</span></span></p>
+<p><a href="../chapters/binary-outcome-associations.html#thm-odds-to-prob">Probability from the odds</a> <span id="eq-summary-prob-from-odds"><span class="math display">\[\pi= \frac{\omega}{1+\omega} \tag{80}\]</span></span></p>
+<p><strong><a href="../chapters/binary-outcome-associations.html#def-inv-odds">Inverse-odds function</a></strong> <span id="eq-summary-inv-odds"><span class="math display">\[{\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}} = \frac{\omega}{1 + \omega} \tag{81}\]</span></span></p>
+<p><a href="../chapters/binary-outcome-associations.html#cor-invodds-pi">Inverse-odds recovers probability</a> <span id="eq-summary-invodds-pi"><span class="math display">\[\pi= {\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}} \tag{82}\]</span></span></p>
 <p><a href="../chapters/binary-outcome-associations.html#lem-invodds-simplified">Simplified inverse-odds</a> <span id="eq-summary-invodds-simplified"><span class="math display">\[
 \begin{aligned}
 {\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}} &amp;= \frac{1}{1+{\omega^{-1}}} \\
 &amp;= {\mathopen{}\left(1+{\omega^{-1}}\right)\mathclose{}}^{-1}
 \end{aligned}
-\tag{80}\]</span></span></p>
-<p><a href="../chapters/binary-outcome-associations.html#lem-one-minus-odds-inv">Probability of a non-event from the odds</a> <span id="eq-summary-nonevent-prob"><span class="math display">\[1 - \pi= \frac{1}{1+\omega} \tag{81}\]</span></span></p>
-<p><a href="../chapters/binary-outcome-associations.html#cor-inverse-odds-nonevent">One plus the odds</a> <span id="eq-summary-one-plus-odds"><span class="math display">\[1+\omega= \frac{1}{1-\pi} \tag{82}\]</span></span></p>
+\tag{83}\]</span></span></p>
+<p><a href="../chapters/binary-outcome-associations.html#lem-one-minus-odds-inv">Probability of a non-event from the odds</a> <span id="eq-summary-nonevent-prob"><span class="math display">\[1 - \pi= \frac{1}{1+\omega} \tag{84}\]</span></span></p>
+<p><a href="../chapters/binary-outcome-associations.html#cor-inverse-odds-nonevent">One plus the odds</a> <span id="eq-summary-one-plus-odds"><span class="math display">\[1+\omega= \frac{1}{1-\pi} \tag{85}\]</span></span></p>
 </div>
 </section><section id="log-odds-logit-and-expit" class="slide level2 unnumbered"><h2>Log-odds (logit) and expit</h2>
 <div style="column-count: 2; column-gap: 2em;">
-<p><strong><a href="../chapters/binary-outcome-associations.html#def-logodds">Log-odds</a></strong> <span id="eq-summary-logodds"><span class="math display">\[\eta= {\operatorname{log}\mathopen{}\left\{\omega\right\}\mathclose{}} \tag{83}\]</span></span></p>
-<p><a href="../chapters/binary-outcome-associations.html#thm-logodds-pi">Log-odds from the probability</a> <span id="eq-summary-logodds-prob"><span class="math display">\[\eta= {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}} \tag{84}\]</span></span></p>
-<p><strong><a href="../chapters/binary-outcome-associations.html#def-logit-fn">Logit function</a></strong> <span id="eq-summary-logit"><span class="math display">\[{\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{{\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}}\right\}\mathclose{}} \tag{85}\]</span></span></p>
-<p><a href="../chapters/binary-outcome-associations.html#thm-logit-function">Logit function, expanded</a> <span id="eq-summary-logit-expanded"><span class="math display">\[{\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}} \tag{86}\]</span></span></p>
-<p><a href="../chapters/binary-outcome-associations.html#cor-logodds-logit">Log-odds as the logit of the probability</a> <span id="eq-summary-logodds-logit"><span class="math display">\[\eta= {\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}} \tag{87}\]</span></span></p>
-<p><a href="../chapters/binary-outcome-associations.html#lem-odds-from-logodds">Odds from the log-odds</a> <span id="eq-summary-odds-from-logodds"><span class="math display">\[\omega= {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}} \tag{88}\]</span></span></p>
-<p><a href="../chapters/binary-outcome-associations.html#thm-prob-from-logodds">Probability from the log-odds</a> <span id="eq-summary-prob-from-logodds"><span class="math display">\[\pi= \frac{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}{1+{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}} \tag{89}\]</span></span></p>
-<p><strong><a href="../chapters/binary-outcome-associations.html#def-expit">Expit / inverse-logit function</a></strong> <span id="eq-summary-expit"><span class="math display">\[{\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} = {\operatorname{invodds}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}} \tag{90}\]</span></span></p>
+<p><strong><a href="../chapters/binary-outcome-associations.html#def-logodds">Log-odds</a></strong> <span id="eq-summary-logodds"><span class="math display">\[\eta= {\operatorname{log}\mathopen{}\left\{\omega\right\}\mathclose{}} \tag{86}\]</span></span></p>
+<p><a href="../chapters/binary-outcome-associations.html#thm-logodds-pi">Log-odds from the probability</a> <span id="eq-summary-logodds-prob"><span class="math display">\[\eta= {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}} \tag{87}\]</span></span></p>
+<p><strong><a href="../chapters/binary-outcome-associations.html#def-logit-fn">Logit function</a></strong> <span id="eq-summary-logit"><span class="math display">\[{\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{{\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}}\right\}\mathclose{}} \tag{88}\]</span></span></p>
+<p><a href="../chapters/binary-outcome-associations.html#thm-logit-function">Logit function, expanded</a> <span id="eq-summary-logit-expanded"><span class="math display">\[{\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}} \tag{89}\]</span></span></p>
+<p><a href="../chapters/binary-outcome-associations.html#cor-logodds-logit">Log-odds as the logit of the probability</a> <span id="eq-summary-logodds-logit"><span class="math display">\[\eta= {\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}} \tag{90}\]</span></span></p>
+<p><a href="../chapters/binary-outcome-associations.html#lem-odds-from-logodds">Odds from the log-odds</a> <span id="eq-summary-odds-from-logodds"><span class="math display">\[\omega= {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}} \tag{91}\]</span></span></p>
+<p><a href="../chapters/binary-outcome-associations.html#thm-prob-from-logodds">Probability from the log-odds</a> <span id="eq-summary-prob-from-logodds"><span class="math display">\[\pi= \frac{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}{1+{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}} \tag{92}\]</span></span></p>
+<p><strong><a href="../chapters/binary-outcome-associations.html#def-expit">Expit / inverse-logit function</a></strong> <span id="eq-summary-expit"><span class="math display">\[{\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} = {\operatorname{invodds}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}} \tag{93}\]</span></span></p>
 <p><a href="../chapters/binary-outcome-associations.html#thm-expit-expressions">Expit, expanded</a> <span id="eq-summary-expit-expanded"><span class="math display">\[
 \begin{aligned}
 {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} &amp;= \frac{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}{1+{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}} \\
 &amp;= {\mathopen{}\left(1 + {\operatorname{exp}\mathopen{}\left\{-\eta\right\}\mathclose{}}\right)\mathclose{}}^{-1}
 \end{aligned}
-\tag{91}\]</span></span></p>
-<p><a href="../chapters/binary-outcome-associations.html#thm-expit-prob-logodds">Probability as the expit of the log-odds</a> <span id="eq-prob-as-expit"><span class="math display">\[\pi= {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} \tag{92}\]</span></span></p>
+\tag{94}\]</span></span></p>
+<p><a href="../chapters/binary-outcome-associations.html#thm-expit-prob-logodds">Probability as the expit of the log-odds</a> <span id="eq-prob-as-expit"><span class="math display">\[\pi= {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} \tag{95}\]</span></span></p>
 <p><a href="../chapters/binary-outcome-associations.html#thm-logit-expit">Logit and expit are inverses</a> <span id="eq-summary-logit-expit-inverse"><span class="math display">\[
 \begin{aligned}
 {\operatorname{logit}\mathopen{}\left\{{\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}} &amp;= \eta\\
 {\operatorname{expit}\mathopen{}\left\{{\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}\right\}\mathclose{}} &amp;= \pi
 \end{aligned}
-\tag{93}\]</span></span></p>
+\tag{96}\]</span></span></p>
 </div>
 <div id="fig-expit-logit-diagram-summary" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-expit-logit-diagram-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;10: Diagram of <a href="#/def-logistic-regression">logistic regression</a> link and inverse <a href="../chapters/Intro-to-GLMs.html#sec-why-link">link functions</a>
+Figure&nbsp;11: Diagram of <a href="#/def-logistic-regression">logistic regression</a> link and inverse <a href="../chapters/Intro-to-GLMs.html#sec-why-link">link functions</a>
 </figcaption><div aria-describedby="fig-expit-logit-diagram-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <p><span id="eqn-b78cd68d" class="equation-anchor-auto"><span class="math display">\[
 \underbrace{\pi}_{{\Pr\mathopen{}\left(Y=1\right)\mathclose{}}}
@@ -2490,9 +2548,9 @@ Figure&nbsp;10: Diagram of <a href="#/def-logistic-regression">logistic regressi
 </div>
 </section><section id="rare-events" class="slide level2 unnumbered"><h2>Rare events</h2>
 <div style="column-count: 2; column-gap: 2em;">
-<p><a href="../chapters/binary-outcome-associations.html#thm-odds-minus-probs">Odds minus probability</a>, for the <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> <span class="math inline">\(\omega\)</span> that correspond to the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(\pi\)</span> <span id="eq-summary-odds-minus-prob"><span class="math display">\[\omega- \pi= \frac{\pi^2}{1-\pi} \tag{94}\]</span></span></p>
+<p><a href="../chapters/binary-outcome-associations.html#thm-odds-minus-probs">Odds minus probability</a>, for the <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> <span class="math inline">\(\omega\)</span> that correspond to the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(\pi\)</span> <span id="eq-summary-odds-minus-prob"><span class="math display">\[\omega- \pi= \frac{\pi^2}{1-\pi} \tag{97}\]</span></span></p>
 <p><a href="../chapters/binary-outcome-associations.html#thm-rare-disease-or-rr">Odds ratio as the risk ratio times a correction factor</a> <span id="eq-summary-or-rr"><span class="math display">\[\text{ϙ}(\omega_1, \omega_2)
-= \rho(\pi_1, \pi_2) \cdot \frac{1-\pi_2}{1-\pi_1} \tag{95}\]</span></span></p>
+= \rho(\pi_1, \pi_2) \cdot \frac{1-\pi_2}{1-\pi_1} \tag{98}\]</span></span></p>
 <p>When <span class="math inline">\(\pi_1\)</span> and <span class="math inline">\(\pi_2\)</span> are both small, the correction factor is close to 1, so the <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> is close to the <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratio</a>.</p>
 </div>
 </section><section id="derivatives" class="slide level2 unnumbered"><h2>Derivatives</h2>
@@ -2539,7 +2597,7 @@ Figure&nbsp;10: Diagram of <a href="#/def-logistic-regression">logistic regressi
 &amp;{\operatorname{expit}'\mathopen{}\left\{\eta\right\}\mathclose{}}
 \\ &amp;= {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} \cdot\mathopen{}\left(1 - {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}\right)\mathclose{} % &lt;!-- check-macro-expansions: allow: one minus a value, not a deviation --&gt;
 \end{aligned}
-\tag{96}\]</span></span></p>
+\tag{99}\]</span></span></p>
 </div>
 </section><section id="logistic-regression-model-1" class="slide level2 unnumbered"><h2>Logistic regression model</h2>
 <div style="column-count: 2; column-gap: 2em;">
@@ -2548,24 +2606,24 @@ Figure&nbsp;10: Diagram of <a href="#/def-logistic-regression">logistic regressi
 &amp;Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Bernoulli}({\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i\right)\mathclose{}})
 \\ &amp;{\operatorname{logit}\mathopen{}\left\{{\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 \end{aligned}
-\tag{97}\]</span></span></p>
+\tag{100}\]</span></span></p>
 </div>
 </section><section id="odds-ratios-in-logistic-regression" class="slide level2 unnumbered"><h2>Odds ratios in logistic regression</h2>
 <div style="column-count: 2; column-gap: 2em;">
-<p><a href="#/lem-logistic-OR">Odds ratio from two log-odds</a> <span id="eq-summary-or-logodds"><span class="math display">\[\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}} \tag{98}\]</span></span></p>
-<p><strong><a href="#/def-difflogodds">Difference in log-odds</a></strong> <span id="eq-summary-difflogodds"><span class="math display">\[\Delta\eta= \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \tag{99}\]</span></span></p>
-<p><a href="#/cor-logistic-OR">Odds ratio in terms of <span class="math inline">\(\Delta\eta\)</span></a> <span id="eq-summary-or-difflogodds"><span class="math display">\[\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\Delta\eta\right\}\mathclose{}} \tag{100}\]</span></span></p>
-<p><a href="#/lem-diff-logodds"><span class="math inline">\(\Delta\eta\)</span> from the covariate patterns</a> <span id="eq-summary-difflogodds-patterns"><span class="math display">\[\Delta\eta= \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{101}\]</span></span> <!-- check-macro-expansions: allow: a difference of two covariate patterns, neither a fixed reference --></p>
-<p><strong><a href="#/def-diff-covs">Difference in covariate patterns</a></strong> <span id="eq-summary-diffvx"><span class="math display">\[\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}} \tag{102}\]</span></span></p>
-<p><a href="#/cor-diff-logodds"><span class="math inline">\(\Delta\eta\)</span> from <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span></a> <span id="eq-summary-difflogodds-diffvx"><span class="math display">\[\Delta\eta= \Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{103}\]</span></span></p>
-<p><a href="#/thm-logistic-OR">Odds ratio in terms of <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span></a> <span id="eq-summary-or-diffvx"><span class="math display">\[\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} \tag{104}\]</span></span></p>
-<p><a href="#/cor-log-or">Log of the odds ratio</a> <span id="eq-summary-log-or"><span class="math display">\[{\operatorname{log}\mathopen{}\left\{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}} = \Delta\eta \tag{105}\]</span></span></p>
+<p><a href="#/lem-logistic-OR">Odds ratio from two log-odds</a> <span id="eq-summary-or-logodds"><span class="math display">\[\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}} \tag{101}\]</span></span></p>
+<p><strong><a href="#/def-difflogodds">Difference in log-odds</a></strong> <span id="eq-summary-difflogodds"><span class="math display">\[\Delta\eta= \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \tag{102}\]</span></span></p>
+<p><a href="#/cor-logistic-OR">Odds ratio in terms of <span class="math inline">\(\Delta\eta\)</span></a> <span id="eq-summary-or-difflogodds"><span class="math display">\[\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\Delta\eta\right\}\mathclose{}} \tag{103}\]</span></span></p>
+<p><a href="#/lem-diff-logodds"><span class="math inline">\(\Delta\eta\)</span> from the covariate patterns</a> <span id="eq-summary-difflogodds-patterns"><span class="math display">\[\Delta\eta= \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{104}\]</span></span> <!-- check-macro-expansions: allow: a difference of two covariate patterns, neither a fixed reference --></p>
+<p><strong><a href="#/def-diff-covs">Difference in covariate patterns</a></strong> <span id="eq-summary-diffvx"><span class="math display">\[\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}} \tag{105}\]</span></span></p>
+<p><a href="#/cor-diff-logodds"><span class="math inline">\(\Delta\eta\)</span> from <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span></a> <span id="eq-summary-difflogodds-diffvx"><span class="math display">\[\Delta\eta= \Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{106}\]</span></span></p>
+<p><a href="#/thm-logistic-OR">Odds ratio in terms of <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span></a> <span id="eq-summary-or-diffvx"><span class="math display">\[\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} \tag{107}\]</span></span></p>
+<p><a href="#/cor-log-or">Log of the odds ratio</a> <span id="eq-summary-log-or"><span class="math display">\[{\operatorname{log}\mathopen{}\left\{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}} = \Delta\eta \tag{108}\]</span></span></p>
 </div>
 </section><section id="odds-ratios-in-study-designs" class="slide level2 unnumbered"><h2>Odds ratios in study designs</h2>
 <p><strong><a href="../chapters/binary-outcome-associations.html#def-disease-OR">Disease odds ratio</a></strong></p>
-<p><span id="eq-summary-disease-or"><span class="math display">\[\text{ϙ}_{\omega}(D \mid E) = \frac{\omega(D \mid E)}{\omega(D \mid\neg E)} \tag{106}\]</span></span></p>
+<p><span id="eq-summary-disease-or"><span class="math display">\[\text{ϙ}_{\omega}(D \mid E) = \frac{\omega(D \mid E)}{\omega(D \mid\neg E)} \tag{109}\]</span></span></p>
 <p><strong><a href="../chapters/binary-outcome-associations.html#def-exposure-OR">Exposure odds ratio</a></strong></p>
-<p><span id="eq-summary-exposure-or"><span class="math display">\[\text{ϙ}_{\omega}(E \mid D) = \frac{\omega(E \mid D)}{\omega(E \mid\neg D)} \tag{107}\]</span></span></p>
+<p><span id="eq-summary-exposure-or"><span class="math display">\[\text{ϙ}_{\omega}(E \mid D) = \frac{\omega(E \mid D)}{\omega(E \mid\neg D)} \tag{110}\]</span></span></p>
 <p><strong>Case-control studies</strong> (<a href="../chapters/binary-outcome-associations.html#sec-CC-studies">section</a>): outcome-stratified sampling breaks estimation of <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risks</a>, <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratios</a>, and the components of the disease odds ratio (<a href="../chapters/binary-outcome-associations.html#def-disease-OR">def</a>), but the exposure odds ratio (<a href="../chapters/binary-outcome-associations.html#def-exposure-OR">def</a>) is estimable, and it equals the disease odds ratio by reversibility (<a href="../chapters/binary-outcome-associations.html#thm-or-swap">thm</a>).</p>
 <p><strong><span class="math inline">\(2 \times 2\)</span> table shortcut</strong> (<a href="../chapters/binary-outcome-associations.html#tbl-2x2-generic">table</a>; cell counts <span class="math inline">\(a, b\)</span> = exposed events and non-events, <span class="math inline">\(c, d\)</span> = unexposed events and non-events):</p>
 <p><span id="eq-summary-2x2-or"><span class="math display">\[
@@ -2574,7 +2632,7 @@ Figure&nbsp;10: Diagram of <a href="#/def-logistic-regression">logistic regressi
 \hat{\omega}(\text{event} \mid\text{unexposed}) &amp;= \frac{c}{d} \\
 \hat{\text{ϙ}}_{\omega}(\text{exposed}, \text{unexposed}) &amp;= \frac{ad}{bc}
 \end{aligned}
-\tag{108}\]</span></span></p>
+\tag{111}\]</span></span></p>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">

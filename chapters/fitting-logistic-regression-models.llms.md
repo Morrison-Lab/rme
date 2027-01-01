@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 10:45:53 (UTC)
+Last modified: 2027-01-01: 12:11:02 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1875,7 +1875,7 @@ Software usually finds the same guesses in another way. For each guess, it fits 
 >   }
 > )
 > signif(largest_gaps, 1)
-> #> [1] 0e+00 2e-11 4e-11 2e-11 4e-12 2e-13 1e-13
+> #> [1] 0e+00 1e-11 2e-11 1e-11 2e-12 1e-12 7e-13
 > ```
 >
 > [Theorem 1.9](#thm-irls-newton) shows that the two [algorithms](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm) give equal guesses. The gaps are not all 0 because the computer rounds each number that it stores.
