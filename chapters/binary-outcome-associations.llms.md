@@ -16,7 +16,7 @@ Risks, odds, odds ratios, and the logit and expit functions
 
 Published
 
-Last modified: 2027-01-01: 13:12:11 (UTC)
+Last modified: 2027-01-01: 14:40:58 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -320,7 +320,7 @@ One way to compare two [probabilities](https://morrison-lab.github.io/pds/probab
 >
 > The **[risk difference](https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-difference)** of two [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi_1$ and $\pi_2$ is the [difference of](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) their values [\[9\]](#ref-wikipedia_risk_difference):
 >
-> $$\delta(\pi_1, \pi_2) \stackrel{\text{def}}{=}\pi_1 - \pi_2
+> $${\operatorname{RD}\mathopen{}\left(\pi_1, \pi_2\right)\mathclose{}} \stackrel{\text{def}}{=}\pi_1 - \pi_2
 > \tag{1.5}$$
 
 > **NOTE:**
@@ -332,18 +332,18 @@ One way to compare two [probabilities](https://morrison-lab.github.io/pds/probab
 > In [Example 1.3](#exm-oc-mi), the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the [risk difference](#def-RD) between OC users and OC non-users is:
 >
 > $$\begin{aligned}
-> \hat{\delta}({\pi\mathopen{}\left(OC\right)\mathclose{}}, {\pi\mathopen{}\left(\neg OC\right)\mathclose{}})
-> &= \delta({\hat{\pi}\mathopen{}\left(OC\right)\mathclose{}}, {\hat{\pi}\mathopen{}\left(\neg OC\right)\mathclose{}})
-> && \text{(invariance of MLEs)}
+> \widehat{\operatorname{RD}}\mathopen{}\left({\pi\mathopen{}\left(OC\right)\mathclose{}}, {\pi\mathopen{}\left(\neg OC\right)\mathclose{}}\right)\mathclose{}
+> &= {\operatorname{RD}\mathopen{}\left({\hat{\pi}\mathopen{}\left(OC\right)\mathclose{}}, {\hat{\pi}\mathopen{}\left(\neg OC\right)\mathclose{}}\right)\mathclose{}}
+> \\ &\quad \text{(invariance of MLEs)}
 > \\
 > &= {\hat{\pi}\mathopen{}\left(OC\right)\mathclose{}} - {\hat{\pi}\mathopen{}\left(\neg OC\right)\mathclose{}}
-> && \text{(definition of risk difference)}
+> \\ &\quad \text{(definition of risk difference)}
 > \\
 > &= 0.0026 - 0.0007
-> && \text{(substitute the estimates)}
+> \\ &\quad \text{(substitute the estimates)}
 > \\
 > &= 0.0019
-> && \text{(subtract)}
+> \\ &\quad \text{(subtract)}
 > \end{aligned}
 > \tag{1.6}$$
 
@@ -368,12 +368,12 @@ See the note about working with percentages in the [algebra page of the lab’s 
 >
 > Name this function of them:
 >
-> $$\rho(\pi_1, \pi_2) = \frac{\pi_1}{\pi_2}
+> $${\text{ϙ}\mathopen{}\left(\pi_1, \pi_2\right)\mathclose{}} = \frac{\pi_1}{\pi_2}
 > \tag{1.7}$$
 
 > **NOTE:**
 >
-> *Solution 1.5* (The ratio of two probabilities is a risk ratio). The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\rho(\pi_1, \pi_2)$ is the [risk ratio](https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-ratio) of $\pi_1$ compared to $\pi_2$.
+> *Solution 1.5* (The ratio of two probabilities is a risk ratio). The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) ${\text{ϙ}\mathopen{}\left(\pi_1, \pi_2\right)\mathclose{}}$ is the [risk ratio](https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-ratio) of $\pi_1$ compared to $\pi_2$.
 
 > **NOTE:**
 >
@@ -381,7 +381,7 @@ See the note about working with percentages in the [algebra page of the lab’s 
 >
 > The **[risk ratio](https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-ratio)** of two [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), $\pi_1$ compared to $\pi_2$, is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of their values [\[10\]](#ref-wikipedia_risk_ratio), where $\pi_2$ is not 0:
 >
-> $$\rho(\pi_1, \pi_2) \stackrel{\text{def}}{=}\frac{\pi_1}{\pi_2}
+> $${\text{ϙ}\mathopen{}\left(\pi_1, \pi_2\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{\pi_1}{\pi_2}
 > \tag{1.8}$$
 >
 > It is also called the **relative risk ratio** or the **probability ratio**. Some texts call it a [rate ratio](../chapters/count-regression.llms.md#def-rate-ratio-patterns), which is a different quantity in [count regression](../chapters/count-regression.llms.md).
@@ -397,8 +397,8 @@ See the note about working with percentages in the [algebra page of the lab’s 
 > *Solution 1.6* (The estimated risk of MI is about 3.7 times as high for OC users). The [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the [risk ratio](#def-RR) is:
 >
 > $$\begin{aligned}
-> \hat{\rho}({\pi\mathopen{}\left(OC\right)\mathclose{}}, {\pi\mathopen{}\left(\neg OC\right)\mathclose{}})
-> &= \rho({\hat{\pi}\mathopen{}\left(OC\right)\mathclose{}}, {\hat{\pi}\mathopen{}\left(\neg OC\right)\mathclose{}})
+> {\hat{\text{ϙ}}\mathopen{}\left({\pi\mathopen{}\left(OC\right)\mathclose{}}, {\pi\mathopen{}\left(\neg OC\right)\mathclose{}}\right)\mathclose{}}
+> &= {\text{ϙ}\mathopen{}\left({\hat{\pi}\mathopen{}\left(OC\right)\mathclose{}}, {\hat{\pi}\mathopen{}\left(\neg OC\right)\mathclose{}}\right)\mathclose{}}
 > && \text{(invariance of MLEs)}
 > \\
 > &= \frac{{\hat{\pi}\mathopen{}\left(OC\right)\mathclose{}}}{{\hat{\pi}\mathopen{}\left(\neg OC\right)\mathclose{}}}
@@ -435,34 +435,34 @@ The second sentence in [Solution 1.7](#sol-interpret-rr) subtracts 1 from the [
 >
 > The **relative risk difference** of two [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), $\pi_1$ compared to $\pi_2$, is their [risk difference](#def-RD) divided by the comparison probability $\pi_2$, which is not 0:
 >
-> $$\xi(\pi_1, \pi_2) \stackrel{\text{def}}{=}\frac{\delta(\pi_1, \pi_2)}{\pi_2}
+> $${\operatorname{RRD}\mathopen{}\left(\pi_1, \pi_2\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{{\operatorname{RD}\mathopen{}\left(\pi_1, \pi_2\right)\mathclose{}}}{\pi_2}
 > \tag{1.10}$$
 
 > **NOTE:**
 >
-> **Theorem 1.1 (Relative risk difference equals risk ratio minus 1)** For [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi_1$ and $\pi_2 > 0$, the [relative risk difference](#def-RRD) $\xi(\pi_1,\pi_2)$ is the [risk ratio](#def-RR) $\rho(\pi_1,\pi_2)$ minus 1:
+> **Theorem 1.1 (Relative risk difference equals risk ratio minus 1)** For [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi_1$ and $\pi_2 > 0$, the [relative risk difference](#def-RRD) ${\operatorname{RRD}\mathopen{}\left(\pi_1,\pi_2\right)\mathclose{}}$ is the [risk ratio](#def-RR) ${\text{ϙ}\mathopen{}\left(\pi_1,\pi_2\right)\mathclose{}}$ minus 1:
 >
-> $$\xi(\pi_1,\pi_2) = \rho(\pi_1,\pi_2) - 1
+> $${\operatorname{RRD}\mathopen{}\left(\pi_1,\pi_2\right)\mathclose{}} = {\text{ϙ}\mathopen{}\left(\pi_1,\pi_2\right)\mathclose{}} - 1
 > \tag{1.11}$$
 
 > **NOTE:**
 >
 > *Proof*. $$\begin{aligned}
-> \xi(\pi_1,\pi_2)
-> &\stackrel{\text{def}}{=}\frac{\delta(\pi_1,\pi_2)}{\pi_2}
-> && \text{(definition of relative risk difference)}
+> {\operatorname{RRD}\mathopen{}\left(\pi_1,\pi_2\right)\mathclose{}}
+> &\stackrel{\text{def}}{=}\frac{{\operatorname{RD}\mathopen{}\left(\pi_1,\pi_2\right)\mathclose{}}}{\pi_2}
+> \\ &\quad \text{(definition of relative risk difference)}
 > \\
 > &\stackrel{\text{def}}{=}\frac{\pi_1-\pi_2}{\pi_2}
-> && \text{(definition of risk difference)}
+> \\ &\quad \text{(definition of risk difference)}
 > \\
 > &= \frac{\pi_1}{\pi_2} - \frac{\pi_2}{\pi_2}
-> && \text{(split the fraction)}
+> \\ &\quad \text{(split the fraction)}
 > \\
 > &= \frac{\pi_1}{\pi_2} - 1
-> && \text{(} \pi_2/\pi_2 = 1 \text{)}
+> \\ &\quad \text{(} \pi_2/\pi_2 = 1 \text{)}
 > \\
-> &\stackrel{\text{def}}{=}\rho(\pi_1,\pi_2) - 1
-> && \text{(definition of risk ratio)}
+> &\stackrel{\text{def}}{=}{\text{ϙ}\mathopen{}\left(\pi_1,\pi_2\right)\mathclose{}} - 1
+> \\ &\quad \text{(definition of risk ratio)}
 > \end{aligned}
 > \tag{1.12}$$
 
@@ -473,18 +473,18 @@ The second sentence in [Solution 1.7](#sol-interpret-rr) subtracts 1 from the [
 > In [Example 1.3](#exm-oc-mi), the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the [relative risk difference](#def-RRD) of MI for OC users compared to non-users is:
 >
 > $$\begin{aligned}
-> \hat{\xi}({\pi\mathopen{}\left(OC\right)\mathclose{}}, {\pi\mathopen{}\left(\neg OC\right)\mathclose{}})
-> &= \xi({\hat{\pi}\mathopen{}\left(OC\right)\mathclose{}}, {\hat{\pi}\mathopen{}\left(\neg OC\right)\mathclose{}})
-> && \text{(invariance of MLEs)}
+> \widehat{\operatorname{RRD}}\mathopen{}\left({\pi\mathopen{}\left(OC\right)\mathclose{}}, {\pi\mathopen{}\left(\neg OC\right)\mathclose{}}\right)\mathclose{}
+> &= {\operatorname{RRD}\mathopen{}\left({\hat{\pi}\mathopen{}\left(OC\right)\mathclose{}}, {\hat{\pi}\mathopen{}\left(\neg OC\right)\mathclose{}}\right)\mathclose{}}
+> \\ &\quad \text{(invariance of MLEs)}
 > \\
-> &= \frac{\delta({\hat{\pi}\mathopen{}\left(OC\right)\mathclose{}}, {\hat{\pi}\mathopen{}\left(\neg OC\right)\mathclose{}})}{{\hat{\pi}\mathopen{}\left(\neg OC\right)\mathclose{}}}
-> && \text{(relative risk difference)}
+> &= \frac{{\operatorname{RD}\mathopen{}\left({\hat{\pi}\mathopen{}\left(OC\right)\mathclose{}}, {\hat{\pi}\mathopen{}\left(\neg OC\right)\mathclose{}}\right)\mathclose{}}}{{\hat{\pi}\mathopen{}\left(\neg OC\right)\mathclose{}}}
+> \\ &\quad \text{(relative risk difference)}
 > \\
 > &= \frac{0.0019}{0.0007}
-> && \text{(substitute the estimates)}
+> \\ &\quad \text{(substitute the estimates)}
 > \\
 > &\approx 2.714
-> && \text{(divide)}
+> \\ &\quad \text{(divide)}
 > \end{aligned}
 > \tag{1.13}$$
 >
@@ -493,15 +493,15 @@ The second sentence in [Solution 1.7](#sol-interpret-rr) subtracts 1 from the [
 > [Theorem 1.1](#thm-rrd-vs-rr) gives the same number from the [risk ratio](#def-RR) that [Solution 1.6](#sol-exr-RR) estimates:
 >
 > $$\begin{aligned}
-> \hat{\xi}({\pi\mathopen{}\left(OC\right)\mathclose{}}, {\pi\mathopen{}\left(\neg OC\right)\mathclose{}})
-> &= \hat{\rho}({\pi\mathopen{}\left(OC\right)\mathclose{}}, {\pi\mathopen{}\left(\neg OC\right)\mathclose{}}) - 1
-> && \text{(risk ratio minus 1)}
+> \widehat{\operatorname{RRD}}\mathopen{}\left({\pi\mathopen{}\left(OC\right)\mathclose{}}, {\pi\mathopen{}\left(\neg OC\right)\mathclose{}}\right)\mathclose{}
+> &= {\hat{\text{ϙ}}\mathopen{}\left({\pi\mathopen{}\left(OC\right)\mathclose{}}, {\pi\mathopen{}\left(\neg OC\right)\mathclose{}}\right)\mathclose{}} - 1
+> \\ &\quad \text{(risk ratio minus 1)}
 > \\
 > &\approx 3.714 - 1
-> && \text{(substitute the estimate)}
+> \\ &\quad \text{(substitute the estimate)}
 > \\
 > &= 2.714
-> && \text{(subtract)}
+> \\ &\quad \text{(subtract)}
 > \end{aligned}
 > \tag{1.14}$$
 
@@ -521,27 +521,27 @@ The second sentence in [Solution 1.7](#sol-interpret-rr) subtracts 1 from the [
 >
 > Recall from [Exercise 1.1](#exr-probs) that ${\pi\mathopen{}\left(OC\right)\mathclose{}}$ is the [risk](#def-risk-epi) of a myocardial infarction (MI) for women who use oral contraceptives (OC), and that ${\pi\mathopen{}\left(\neg OC\right)\mathclose{}}$ is the risk for women who do not. [Example 1.6](#exm-RD) and [Example 1.7](#exm-RRD) compare ${\pi\mathopen{}\left(OC\right)\mathclose{}}$ with ${\pi\mathopen{}\left(\neg OC\right)\mathclose{}}$. The [reference probability](#def-reference-prob) is ${\pi\mathopen{}\left(\neg OC\right)\mathclose{}}$, which is:
 >
-> - the term that is subtracted in the [risk difference](#def-RD) $\delta({\pi\mathopen{}\left(OC\right)\mathclose{}}, {\pi\mathopen{}\left(\neg OC\right)\mathclose{}})$
-> - the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) of the [risk ratio](#def-RR) $\rho({\pi\mathopen{}\left(OC\right)\mathclose{}}, {\pi\mathopen{}\left(\neg OC\right)\mathclose{}})$
-> - the denominator of the [relative risk difference](#def-RRD) $\xi({\pi\mathopen{}\left(OC\right)\mathclose{}}, {\pi\mathopen{}\left(\neg OC\right)\mathclose{}})$
+> - the term that is subtracted in the [risk difference](#def-RD) ${\operatorname{RD}\mathopen{}\left({\pi\mathopen{}\left(OC\right)\mathclose{}}, {\pi\mathopen{}\left(\neg OC\right)\mathclose{}}\right)\mathclose{}}$
+> - the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) of the [risk ratio](#def-RR) ${\text{ϙ}\mathopen{}\left({\pi\mathopen{}\left(OC\right)\mathclose{}}, {\pi\mathopen{}\left(\neg OC\right)\mathclose{}}\right)\mathclose{}}$
+> - the denominator of the [relative risk difference](#def-RRD) ${\operatorname{RRD}\mathopen{}\left({\pi\mathopen{}\left(OC\right)\mathclose{}}, {\pi\mathopen{}\left(\neg OC\right)\mathclose{}}\right)\mathclose{}}$
 
 > **NOTE:**
 >
 > **Exercise 1.8 (Switching the reference group of a risk difference)** Let $\pi_1$ and $\pi_2$ be two [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). A comparison of $\pi_1$ with $\pi_2$ uses $\pi_2$ as the [reference probability](#def-reference-prob). Switching the [reference group](https://morrison-lab.github.io/sds/data.html#def-reference-level) swaps the two probabilities.
 >
-> Express the [risk difference](#def-RD) $\delta(\pi_2,\pi_1)$ in terms of $\delta(\pi_1,\pi_2)$.
+> Express the [risk difference](#def-RD) ${\operatorname{RD}\mathopen{}\left(\pi_2,\pi_1\right)\mathclose{}}$ in terms of ${\operatorname{RD}\mathopen{}\left(\pi_1,\pi_2\right)\mathclose{}}$.
 
 > **NOTE:**
 >
 > *Solution 1.8*. For the [risk difference](#def-RD):
 >
 > $$\begin{aligned}
-> \delta(\pi_2,\pi_1)
+> {\operatorname{RD}\mathopen{}\left(\pi_2,\pi_1\right)\mathclose{}}
 > &\stackrel{\text{def}}{=}\pi_2 - \pi_1
 > && \text{(definition of risk difference)}
 > \\ &= -(\pi_1 - \pi_2)
 > && \text{(factor out } -1 \text{)}
-> \\ &= -\delta(\pi_1, \pi_2)
+> \\ &= -{\operatorname{RD}\mathopen{}\left(\pi_1, \pi_2\right)\mathclose{}}
 > && \text{(definition of risk difference)}
 > \end{aligned}
 > \tag{1.15}$$
@@ -550,7 +550,7 @@ The second sentence in [Solution 1.7](#sol-interpret-rr) subtracts 1 from the [
 >
 > **Theorem 1.2 (Switching the reference group changes the sign of a risk difference)** For [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi_1$ and $\pi_2$, the [risk difference](#def-RD) with $\pi_1$ as the reference is the negative of the risk difference with $\pi_2$ as the reference:
 >
-> $$\delta(\pi_2,\pi_1) = -\delta(\pi_1, \pi_2) \tag{1.16}$$
+> $${\operatorname{RD}\mathopen{}\left(\pi_2,\pi_1\right)\mathclose{}} = -{\operatorname{RD}\mathopen{}\left(\pi_1, \pi_2\right)\mathclose{}} \tag{1.16}$$
 
 > **NOTE:**
 >
@@ -563,13 +563,13 @@ The second sentence in [Solution 1.7](#sol-interpret-rr) subtracts 1 from the [
 > In [Example 1.6](#exm-RD), the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [risk difference](#def-RD) of MI between OC users and non-users was 0.0019, with the non-users as the reference. With the OC users as the reference instead, the estimate is:
 >
 > $$\begin{aligned}
-> \delta(\hat{\pi}(\neg OC), \hat{\pi}(OC))
-> &\stackrel{\text{def}}{=}\hat{\pi}(\neg OC) - \hat{\pi}(OC)
-> && \text{(definition of risk difference)}
+> {\operatorname{RD}\mathopen{}\left({\hat{\pi}\mathopen{}\left(\neg OC\right)\mathclose{}}, {\hat{\pi}\mathopen{}\left(OC\right)\mathclose{}}\right)\mathclose{}}
+> &\stackrel{\text{def}}{=}{\hat{\pi}\mathopen{}\left(\neg OC\right)\mathclose{}} - {\hat{\pi}\mathopen{}\left(OC\right)\mathclose{}}
+> \\ &\quad \text{(definition of risk difference)}
 > \\ &= 0.0007 - 0.0026
-> && \text{(substitute the estimated risks)}
+> \\ &\quad \text{(substitute the estimated risks)}
 > \\ &= -0.0019
-> && \text{(subtract)}
+> \\ &\quad \text{(subtract)}
 > \end{aligned}
 > \tag{1.17}$$
 >
@@ -579,20 +579,20 @@ The second sentence in [Solution 1.7](#sol-interpret-rr) subtracts 1 from the [
 >
 > **Exercise 1.9 (Switching the reference group of a risk ratio)** Let $\pi_1$ and $\pi_2$ be two nonzero [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). A comparison of $\pi_1$ with $\pi_2$ uses $\pi_2$ as the reference. Switching the [reference group](https://morrison-lab.github.io/sds/data.html#def-reference-level) swaps the two probabilities.
 >
-> Express the [risk ratio](#def-RR) $\rho(\pi_2,\pi_1)$ in terms of $\rho(\pi_1,\pi_2)$.
+> Express the [risk ratio](#def-RR) ${\text{ϙ}\mathopen{}\left(\pi_2,\pi_1\right)\mathclose{}}$ in terms of ${\text{ϙ}\mathopen{}\left(\pi_1,\pi_2\right)\mathclose{}}$.
 
 > **NOTE:**
 >
 > *Solution 1.9*. For the [risk ratio](#def-RR):
 >
 > $$\begin{aligned}
-> \rho(\pi_2,\pi_1)
+> {\text{ϙ}\mathopen{}\left(\pi_2,\pi_1\right)\mathclose{}}
 > &\stackrel{\text{def}}{=}\frac{\pi_2}{\pi_1}
-> && \text{(definition of risk ratio)}
+> \\ &\quad \text{(definition of risk ratio)}
 > \\ &= {\mathopen{}\left(\frac{\pi_1}{\pi_2}\right)\mathclose{}}^{-1}
-> && \text{(reciprocal of the inverted fraction)}
-> \\ &= {\mathopen{}\left(\rho(\pi_1,\pi_2)\right)\mathclose{}}^{-1}
-> && \text{(definition of risk ratio)}
+> \\ &\quad \text{(reciprocal of the inverted fraction)}
+> \\ &= {\mathopen{}\left({\text{ϙ}\mathopen{}\left(\pi_1,\pi_2\right)\mathclose{}}\right)\mathclose{}}^{-1}
+> \\ &\quad \text{(definition of risk ratio)}
 > \end{aligned}
 > \tag{1.18}$$
 
@@ -600,7 +600,7 @@ The second sentence in [Solution 1.7](#sol-interpret-rr) subtracts 1 from the [
 >
 > **Theorem 1.3 (Switching the reference group inverts a risk ratio)** For nonzero [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi_1$ and $\pi_2$, the [risk ratio](#def-RR) with $\pi_1$ as the reference is the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the risk ratio with $\pi_2$ as the reference:
 >
-> $$\rho(\pi_2,\pi_1) = {\mathopen{}\left(\rho(\pi_1,\pi_2)\right)\mathclose{}}^{-1} \tag{1.19}$$
+> $${\text{ϙ}\mathopen{}\left(\pi_2,\pi_1\right)\mathclose{}} = {\mathopen{}\left({\text{ϙ}\mathopen{}\left(\pi_1,\pi_2\right)\mathclose{}}\right)\mathclose{}}^{-1} \tag{1.19}$$
 
 > **NOTE:**
 >
@@ -613,8 +613,8 @@ The second sentence in [Solution 1.7](#sol-interpret-rr) subtracts 1 from the [
 > In [Solution 1.6](#sol-exr-RR), the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [risk ratio](#def-RR) of MI for OC users compared with non-users was about 3.714. With the OC users as the reference instead, the estimate is:
 >
 > $$\begin{aligned}
-> \rho(\hat{\pi}(\neg OC), \hat{\pi}(OC))
-> &\stackrel{\text{def}}{=}\frac{\hat{\pi}(\neg OC)}{\hat{\pi}(OC)}
+> {\text{ϙ}\mathopen{}\left({\hat{\pi}\mathopen{}\left(\neg OC\right)\mathclose{}}, {\hat{\pi}\mathopen{}\left(OC\right)\mathclose{}}\right)\mathclose{}}
+> &\stackrel{\text{def}}{=}\frac{{\hat{\pi}\mathopen{}\left(\neg OC\right)\mathclose{}}}{{\hat{\pi}\mathopen{}\left(OC\right)\mathclose{}}}
 > && \text{(definition of risk ratio)}
 > \\ &= \frac{0.0007}{0.0026}
 > && \text{(substitute the estimated risks)}
@@ -629,30 +629,30 @@ The second sentence in [Solution 1.7](#sol-interpret-rr) subtracts 1 from the [
 >
 > **Exercise 1.10 (Switching the reference group of a relative risk difference)** Let $\pi_1$ and $\pi_2$ be two nonzero [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). A comparison of $\pi_1$ with $\pi_2$ uses $\pi_2$ as the reference. Switching the [reference group](https://morrison-lab.github.io/sds/data.html#def-reference-level) swaps the two probabilities.
 >
-> Express the [relative risk difference](#def-RRD) $\xi(\pi_2,\pi_1)$ in terms of $\xi(\pi_1,\pi_2)$.
+> Express the [relative risk difference](#def-RRD) ${\operatorname{RRD}\mathopen{}\left(\pi_2,\pi_1\right)\mathclose{}}$ in terms of ${\operatorname{RRD}\mathopen{}\left(\pi_1,\pi_2\right)\mathclose{}}$.
 
 > **NOTE:**
 >
 > *Solution 1.10*. For the [relative risk difference](#def-RRD), first use [Theorem 1.1](#thm-rrd-vs-rr) to express the [risk ratio](#def-RR) in terms of the relative risk difference:
 >
 > $$\begin{aligned}
-> \xi(\pi_1,\pi_2) + 1
-> &= \mathopen{}\left(\rho(\pi_1,\pi_2) - 1\right)\mathclose{} + 1
-> && \text{(risk ratio minus 1)}
-> \\ &= \rho(\pi_1,\pi_2)
-> && \text{(} {-1} + 1 = 0 \text{)}
+> {\operatorname{RRD}\mathopen{}\left(\pi_1,\pi_2\right)\mathclose{}} + 1
+> &= \mathopen{}\left({\text{ϙ}\mathopen{}\left(\pi_1,\pi_2\right)\mathclose{}} - 1\right)\mathclose{} + 1
+> \\ &\quad \text{(risk ratio minus 1)}
+> \\ &= {\text{ϙ}\mathopen{}\left(\pi_1,\pi_2\right)\mathclose{}}
+> \\ &\quad \text{(} {-1} + 1 = 0 \text{)}
 > \end{aligned}
 > \tag{1.21}$$
 >
 > Then apply [Theorem 1.1](#thm-rrd-vs-rr) to the switched pair $(\pi_2, \pi_1)$:
 >
 > $$\begin{aligned}
-> \xi(\pi_2,\pi_1)
-> &= \rho(\pi_2,\pi_1) - 1
+> {\operatorname{RRD}\mathopen{}\left(\pi_2,\pi_1\right)\mathclose{}}
+> &= {\text{ϙ}\mathopen{}\left(\pi_2,\pi_1\right)\mathclose{}} - 1
 > \\ &\quad \text{(risk ratio minus 1)}
-> \\ &= {\mathopen{}\left(\rho(\pi_1,\pi_2)\right)\mathclose{}}^{-1} - 1
+> \\ &= {\mathopen{}\left({\text{ϙ}\mathopen{}\left(\pi_1,\pi_2\right)\mathclose{}}\right)\mathclose{}}^{-1} - 1
 > \\ &\quad \text{(risk ratio with the reference switched)}
-> \\ &= {\mathopen{}\left(\xi(\pi_1,\pi_2) + 1\right)\mathclose{}}^{-1} - 1
+> \\ &= {\mathopen{}\left({\operatorname{RRD}\mathopen{}\left(\pi_1,\pi_2\right)\mathclose{}} + 1\right)\mathclose{}}^{-1} - 1
 > \\ &\quad \text{(substitute for the risk ratio)}
 > \end{aligned}
 > \tag{1.22}$$
@@ -661,7 +661,7 @@ The second sentence in [Solution 1.7](#sol-interpret-rr) subtracts 1 from the [
 >
 > **Theorem 1.4 (Switching the reference group inverts one plus the relative risk difference)** For nonzero [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi_1$ and $\pi_2$, take the [relative risk difference](#def-RRD) with $\pi_2$ as the reference, and add 1. The relative risk difference with $\pi_1$ as the reference is the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of that number, minus 1:
 >
-> $$\xi(\pi_2,\pi_1) = {\mathopen{}\left(\xi(\pi_1,\pi_2) + 1\right)\mathclose{}}^{-1} - 1 \tag{1.23}$$
+> $${\operatorname{RRD}\mathopen{}\left(\pi_2,\pi_1\right)\mathclose{}} = {\mathopen{}\left({\operatorname{RRD}\mathopen{}\left(\pi_1,\pi_2\right)\mathclose{}} + 1\right)\mathclose{}}^{-1} - 1 \tag{1.23}$$
 
 > **NOTE:**
 >
@@ -674,21 +674,21 @@ The second sentence in [Solution 1.7](#sol-interpret-rr) subtracts 1 from the [
 > In [Example 1.7](#exm-RRD), the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [relative risk difference](#def-RRD) of MI for OC users compared with non-users was about 2.714. With the OC users as the reference instead, the estimate is:
 >
 > $$\begin{aligned}
-> \xi(\hat{\pi}(\neg OC), \hat{\pi}(OC))
-> &\stackrel{\text{def}}{=}\frac{\delta(\hat{\pi}(\neg OC), \hat{\pi}(OC))}{\hat{\pi}(OC)}
-> && \text{(definition)}
+> {\operatorname{RRD}\mathopen{}\left({\hat{\pi}\mathopen{}\left(\neg OC\right)\mathclose{}}, {\hat{\pi}\mathopen{}\left(OC\right)\mathclose{}}\right)\mathclose{}}
+> &\stackrel{\text{def}}{=}\frac{{\operatorname{RD}\mathopen{}\left({\hat{\pi}\mathopen{}\left(\neg OC\right)\mathclose{}}, {\hat{\pi}\mathopen{}\left(OC\right)\mathclose{}}\right)\mathclose{}}}{{\hat{\pi}\mathopen{}\left(OC\right)\mathclose{}}}
+> \\ &\quad \text{(definition)}
 > \\ &= \frac{-0.0019}{0.0026}
-> && \text{(substitute the estimates)}
+> \\ &\quad \text{(substitute the estimates)}
 > \\ &\approx -0.731
-> && \text{(divide)}
+> \\ &\quad \text{(divide)}
 > \end{aligned}
 > \tag{1.24}$$
 >
 > So the estimate of the [risk](#def-risk-epi) for OC non-users is about 73% less than the estimate for OC users. [Theorem 1.4](#thm-rrd-switch-ref) gives the same number from the first estimate:
 >
 > $$\begin{aligned}
-> \xi(\hat{\pi}(\neg OC), \hat{\pi}(OC))
-> &= {\mathopen{}\left(\xi(\hat{\pi}(OC), \hat{\pi}(\neg OC)) + 1\right)\mathclose{}}^{-1} - 1
+> {\operatorname{RRD}\mathopen{}\left({\hat{\pi}\mathopen{}\left(\neg OC\right)\mathclose{}}, {\hat{\pi}\mathopen{}\left(OC\right)\mathclose{}}\right)\mathclose{}}
+> &= {\mathopen{}\left({\operatorname{RRD}\mathopen{}\left({\hat{\pi}\mathopen{}\left(OC\right)\mathclose{}}, {\hat{\pi}\mathopen{}\left(\neg OC\right)\mathclose{}}\right)\mathclose{}} + 1\right)\mathclose{}}^{-1} - 1
 > \\ &\quad \text{(switched reference)}
 > \\ &\approx {\mathopen{}\left(2.714 + 1\right)\mathclose{}}^{-1} - 1
 > \\ &\quad \text{(first estimate)}
@@ -2068,7 +2068,7 @@ Conditional odds ratios have the same reversibility property:
 > **Theorem 1.14 (The odds ratio is the risk ratio times a correction factor)** Let $\pi_1$ and $\pi_2$ be two [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that are neither 0 nor 1, and let $\omega_1$ and $\omega_2$ be the corresponding [odds](#def-odds). The [odds ratio](#def-OR) is the [risk ratio](#def-RR) times a correction factor, which is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two probabilities of a non-event, in the opposite order:
 >
 > $$\text{ϙ}(\omega_1, \omega_2)
-> = \rho(\pi_1, \pi_2) \cdot \frac{1-\pi_2}{1-\pi_1}
+> = {\text{ϙ}\mathopen{}\left(\pi_1, \pi_2\right)\mathclose{}} \cdot \frac{1-\pi_2}{1-\pi_1}
 > \tag{1.95}$$
 
 > **NOTE:**
@@ -2089,7 +2089,7 @@ Conditional odds ratios have the same reversibility property:
 > &= \frac{\pi_1}{\pi_2} \cdot \frac{1-\pi_2}{1-\pi_1}
 > && \text{(reorder the factors)}
 > \\
-> &= \rho(\pi_1, \pi_2) \cdot \frac{1-\pi_2}{1-\pi_1}
+> &= {\text{ϙ}\mathopen{}\left(\pi_1, \pi_2\right)\mathclose{}} \cdot \frac{1-\pi_2}{1-\pi_1}
 > && \text{(definition of risk ratio)}
 > \end{aligned}
 > \tag{1.96}$$
@@ -2160,14 +2160,14 @@ Conditional odds ratios have the same reversibility property:
 >
 > $$\begin{aligned}
 > \mathopen{}\left(\pi_1 = \pi_2\right)\mathclose{}
-> &\iff \mathopen{}\left(\delta(\pi_1, \pi_2) = 0\right)\mathclose{}
-> && \text{(risk difference)}
+> &\iff \mathopen{}\left({\operatorname{RD}\mathopen{}\left(\pi_1, \pi_2\right)\mathclose{}} = 0\right)\mathclose{}
+> \\ &\quad \text{(risk difference)}
 > \\
-> &\iff \mathopen{}\left(\rho(\pi_1, \pi_2) = 1\right)\mathclose{}
-> && \text{(risk ratio)}
+> &\iff \mathopen{}\left({\text{ϙ}\mathopen{}\left(\pi_1, \pi_2\right)\mathclose{}} = 1\right)\mathclose{}
+> \\ &\quad \text{(risk ratio)}
 > \\
 > &\iff \mathopen{}\left(\text{ϙ}(\omega_1, \omega_2) = 1\right)\mathclose{}
-> && \text{(odds ratio)}
+> \\ &\quad \text{(odds ratio)}
 > \end{aligned}
 > \tag{1.97}$$
 
@@ -2176,24 +2176,24 @@ Conditional odds ratios have the same reversibility property:
 > *Proof*. Each condition reduces to $\pi_1 = \pi_2$. For the [risk difference](#def-RD):
 >
 > $$\begin{aligned}
-> \mathopen{}\left(\delta(\pi_1, \pi_2) = 0\right)\mathclose{}
+> \mathopen{}\left({\operatorname{RD}\mathopen{}\left(\pi_1, \pi_2\right)\mathclose{}} = 0\right)\mathclose{}
 > &\iff \mathopen{}\left(\pi_1 - \pi_2 = 0\right)\mathclose{} % <!-- check-macro-expansions: allow: a difference of two probabilities, neither a fixed reference -->
-> && \text{(definition of risk difference)}
+> \\ &\quad \text{(definition of risk difference)}
 > \\
 > &\iff \mathopen{}\left(\pi_1 = \pi_2\right)\mathclose{}
-> && \text{(add } \pi_2 \text{ to both sides)}
+> \\ &\quad \text{(add } \pi_2 \text{ to both sides)}
 > \end{aligned}
 > \tag{1.98}$$
 >
 > For the [risk ratio](#def-RR):
 >
 > $$\begin{aligned}
-> \mathopen{}\left(\rho(\pi_1, \pi_2) = 1\right)\mathclose{}
+> \mathopen{}\left({\text{ϙ}\mathopen{}\left(\pi_1, \pi_2\right)\mathclose{}} = 1\right)\mathclose{}
 > &\iff \mathopen{}\left(\frac{\pi_1}{\pi_2} = 1\right)\mathclose{}
-> && \text{(definition of risk ratio)}
+> \\ &\quad \text{(definition of risk ratio)}
 > \\
 > &\iff \mathopen{}\left(\pi_1 = \pi_2\right)\mathclose{}
-> && \text{(multiply both sides by } \pi_2 \text{)}
+> \\ &\quad \text{(multiply both sides by } \pi_2 \text{)}
 > \end{aligned}
 > \tag{1.99}$$
 >
@@ -2202,13 +2202,13 @@ Conditional odds ratios have the same reversibility property:
 > $$\begin{aligned}
 > \mathopen{}\left(\text{ϙ}(\omega_1, \omega_2) = 1\right)\mathclose{}
 > &\iff \mathopen{}\left(\frac{\omega_1}{\omega_2} = 1\right)\mathclose{}
-> && \text{(definition of odds ratio)}
+> \\ &\quad \text{(definition of odds ratio)}
 > \\
 > &\iff \mathopen{}\left(\omega_1 = \omega_2\right)\mathclose{}
-> && \text{(multiply both sides by } \omega_2 \text{)}
+> \\ &\quad \text{(multiply both sides by } \omega_2 \text{)}
 > \\
 > &\iff \mathopen{}\left(\pi_1 = \pi_2\right)\mathclose{}
-> && \text{(equal odds mean equal probabilities)}
+> \\ &\quad \text{(equal odds mean equal probabilities)}
 > \end{aligned}
 > \tag{1.100}$$
 >

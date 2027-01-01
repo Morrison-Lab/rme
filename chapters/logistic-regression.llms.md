@@ -16,7 +16,7 @@ Logistic regression and variations
 
 Published
 
-Last modified: 2027-01-01: 13:12:11 (UTC)
+Last modified: 2027-01-01: 14:40:58 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2131,7 +2131,7 @@ These association-measure results are covered in [Measures of Association for Bi
 [Odds minus probability](../chapters/binary-outcome-associations.llms.md#thm-odds-minus-probs), for the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) $\omega$ that correspond to the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$ $$\omega- \pi= \frac{\pi^2}{1-\pi} \tag{5.28}$$
 
 [Odds ratio as the risk ratio times a correction factor](../chapters/binary-outcome-associations.llms.md#thm-rare-disease-or-rr) $$\text{ϙ}(\omega_1, \omega_2)
-= \rho(\pi_1, \pi_2) \cdot \frac{1-\pi_2}{1-\pi_1} \tag{5.29}$$
+= {\text{ϙ}\mathopen{}\left(\pi_1, \pi_2\right)\mathclose{}} \cdot \frac{1-\pi_2}{1-\pi_1} \tag{5.29}$$
 
 When $\pi_1$ and $\pi_2$ are both small, the correction factor is close to 1, so the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is close to the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR).
 

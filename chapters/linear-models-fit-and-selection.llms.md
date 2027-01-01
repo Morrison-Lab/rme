@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 13:12:11 (UTC)
+Last modified: 2027-01-01: 14:40:58 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -138,9 +138,9 @@ Likelihood ratio tests require **nested** models: one must be a special case of 
 The [Akaike information criterion](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and the [Bayesian information criterion](https://morrison-lab.github.io/sds/model-validation.html#def-bic) are defined in the [statistics notes](https://morrison-lab.github.io/sds/):
 
 $$\begin{aligned}
-\text{AIC} &= -2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}} + 2 p^{*}
+\operatorname{AIC}&\stackrel{\text{def}}{=}-2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}} + 2 p^{*}% <!-- check-informal-definitions: allow: this recalls the linked definition on sds -->
 \\
-\text{BIC} &= -2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}} + p^{*}{\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}
+\operatorname{BIC}&\stackrel{\text{def}}{=}-2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}} + p^{*}{\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} % <!-- check-informal-definitions: allow: this recalls the linked definition on sds -->
 \end{aligned}
 \tag{1.1}$$
 

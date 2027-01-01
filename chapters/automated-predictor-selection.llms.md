@@ -16,7 +16,7 @@ Stepwise, criterion-based, and penalized methods
 
 Published
 
-Last modified: 2027-01-01: 13:12:11 (UTC)
+Last modified: 2027-01-01: 14:40:58 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -295,11 +295,13 @@ When comparing non-nested models, we can use information criteria:
 
 - **AIC** ([Akaike Information Criterion](https://morrison-lab.github.io/sds/model-validation.html#def-aic)):
 
-  $$\text{AIC} = -2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}} + 2 p^{*} \tag{3.1}$$
+  $$\operatorname{AIC}\stackrel{\text{def}}{=}-2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}} + 2 p^{*}% <!-- check-informal-definitions: allow: this recalls the linked definition on sds -->
+  \tag{3.1}$$
 
 - **BIC** ([Bayesian Information Criterion](https://morrison-lab.github.io/sds/model-validation.html#def-bic)):
 
-  $$\text{BIC} = -2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}} + p^{*}{\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} \tag{3.2}$$
+  $$\operatorname{BIC}\stackrel{\text{def}}{=}-2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}} + p^{*}{\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} % <!-- check-informal-definitions: allow: this recalls the linked definition on sds -->
+  \tag{3.2}$$
 
 Here ${\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}}$ is the [maximized](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), $p^{*}$ is the number of [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter), and $n$ is the [number of observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
 
@@ -317,7 +319,7 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 > The [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) of model A is
 >
 > $$\begin{aligned}
-> \text{AIC}_A
+> \operatorname{AIC}_A
 > &= -2 \mathopen{}\left(-120.0\right)\mathclose{} + 2 \cdot 3
 > && \text{(AIC, with 3 parameters)}
 > \\
@@ -332,7 +334,7 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 > and the AIC of model B is
 >
 > $$\begin{aligned}
-> \text{AIC}_B
+> \operatorname{AIC}_B
 > &= -2 \mathopen{}\left(-118.5\right)\mathclose{} + 2 \cdot 5
 > && \text{(AIC, with 5 parameters)}
 > \\
@@ -347,7 +349,7 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 > The [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) replaces the factor 2 in the penalty with ${\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}$. Here, ${\operatorname{log}\mathopen{}\left\{100\right\}\mathclose{}} \approx 4.605$. The BIC of model A is
 >
 > $$\begin{aligned}
-> \text{BIC}_A
+> \operatorname{BIC}_A
 > &= 240 + 3 {\operatorname{log}\mathopen{}\left\{100\right\}\mathclose{}}
 > && \text{(BIC, with 3 parameters)}
 > \\
@@ -362,7 +364,7 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 > and the BIC of model B is
 >
 > $$\begin{aligned}
-> \text{BIC}_B
+> \operatorname{BIC}_B
 > &= 237 + 5 {\operatorname{log}\mathopen{}\left\{100\right\}\mathclose{}}
 > && \text{(BIC, with 5 parameters)}
 > \\
@@ -380,14 +382,14 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 >
 > **Theorem 3.1 (AIC compares nested models as a likelihood ratio test does)** Suppose that model $M_0$ is [nested](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models) in model $M_1$, which has $k$ more [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter), and that both are [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) to the same [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). Let $\Lambda$ be their [likelihood ratio test statistic](../chapters/multiple-logistic-regression.llms.md#def-lrt-statistic). Then $M_1$ has the smaller [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) exactly when $\Lambda$ is greater than twice $k$:
 >
-> $$\mathopen{}\left(\text{AIC}_1 < \text{AIC}_0\right)\mathclose{} \iff \mathopen{}\left(\Lambda> 2k\right)\mathclose{} \tag{3.7}$$
+> $$\mathopen{}\left(\operatorname{AIC}_1 < \operatorname{AIC}_0\right)\mathclose{} \iff \mathopen{}\left(\Lambda> 2k\right)\mathclose{} \tag{3.7}$$
 
 > **NOTE:**
 >
 > *Proof*. Let $p$ be the number of [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) in $M_0$, so that $M_1$ has $p + k$, and let $\hat{\ell}_0$ and $\hat{\ell}_1$ be the two maximized [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik).
 >
 > $$\begin{aligned}
-> &\text{AIC}_0 - \text{AIC}_1
+> &\operatorname{AIC}_0 - \operatorname{AIC}_1
 > \\ &\stackrel{\text{def}}{=}\mathopen{}\left(-2 \hat{\ell}_0 + 2p\right)\mathclose{} - \mathopen{}\left(-2 \hat{\ell}_1 + 2(p + k)\right)\mathclose{}
 > \\ &\quad \text{(definition of AIC)}
 > \\ &= \mathopen{}\left(-2 \hat{\ell}_0 + 2p\right)\mathclose{} - \mathopen{}\left(-2 \hat{\ell}_1 + 2p + 2k\right)\mathclose{}
@@ -513,14 +515,14 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 >
 > **Theorem 3.2 (BIC compares nested models as a likelihood ratio test does)** Suppose that model $M_0$ is [nested](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models) in model $M_1$, which has $k$ more [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter), and that both are [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) to the same $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). Let $\Lambda$ be their [likelihood ratio test statistic](../chapters/multiple-logistic-regression.llms.md#def-lrt-statistic). Then $M_1$ has the smaller [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) exactly when $\Lambda$ is greater than $k$ times the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of $n$:
 >
-> $$\mathopen{}\left(\text{BIC}_1 < \text{BIC}_0\right)\mathclose{} \iff \mathopen{}\left(\Lambda> k {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}\right)\mathclose{} \tag{3.13}$$
+> $$\mathopen{}\left(\operatorname{BIC}_1 < \operatorname{BIC}_0\right)\mathclose{} \iff \mathopen{}\left(\Lambda> k {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}\right)\mathclose{} \tag{3.13}$$
 
 > **NOTE:**
 >
 > *Proof*. Let $p$ be the number of [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) in $M_0$, so that $M_1$ has $p + k$, and let $\hat{\ell}_0$ and $\hat{\ell}_1$ be the two maximized [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik).
 >
 > $$\begin{aligned}
-> &\text{BIC}_0 - \text{BIC}_1
+> &\operatorname{BIC}_0 - \operatorname{BIC}_1
 > \\ &\stackrel{\text{def}}{=}\mathopen{}\left(-2 \hat{\ell}_0 + p {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}\right)\mathclose{} - \mathopen{}\left(-2 \hat{\ell}_1 + (p + k) {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}\right)\mathclose{}
 > \\ &\quad \text{(definition of BIC)}
 > \\ &= \mathopen{}\left(-2 \hat{\ell}_0 + p {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}\right)\mathclose{} - \mathopen{}\left(-2 \hat{\ell}_1 + p {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} + k {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}\right)\mathclose{}
@@ -1326,7 +1328,7 @@ The [tuning parameter](https://morrison-lab.github.io/sds/model-validation.html#
 >
 > **Example 4.2 (The penalty that removes every predictor of LDL)**
 >
-> [`glmnet()`](https://rdrr.io/pkg/glmnet/man/glmnet.html) [standardizes](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-standardization) each [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) before it fits the [LASSO](#def-lasso). Let $x_{ij}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [standardized value](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-standardization) of predictor $j$ for woman $i$. For a [Gaussian linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form), [`glmnet()`](https://rdrr.io/pkg/glmnet/man/glmnet.html) [maximizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) the penalized average ([`glmnet` vignette](https://cran.r-project.org/web/packages/glmnet/vignettes/glmnet.pdf))
+> [`glmnet()`](https://glmnet.stanford.edu/reference/glmnet.html) [standardizes](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-standardization) each [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) before it fits the [LASSO](#def-lasso). Let $x_{ij}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [standardized value](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-standardization) of predictor $j$ for woman $i$. For a [Gaussian linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form), [`glmnet()`](https://glmnet.stanford.edu/reference/glmnet.html) [maximizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) the penalized average ([`glmnet` vignette](https://cran.r-project.org/web/packages/glmnet/vignettes/glmnet.pdf))
 >
 > $$-\frac{1}{2 n} \sum_{i=1}^n{\mathopen{}\left(y_{i}- {\bar{y}}- \sum_{j=1}^{p} x_{ij} \beta_j\right)\mathclose{}}^{2} - \lambda\sum_{j=1}^{p} \mathopen{}\left|\beta_j\right|\mathclose{}
 > \tag{4.10}$$
@@ -1374,7 +1376,7 @@ The [tuning parameter](https://morrison-lab.github.io/sds/model-validation.html#
 > >
 > > Table 4.2: [Partial derivatives](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) of the first part of [Equation 4.10](#eq-lasso-glmnet) at zero [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), for LDL in HERS.
 >
-> The largest [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) is 8.05, for `statins`. According to [Theorem 4.2](#thm-lasso-all-zero), all seven [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) are zero at a penalty of 8.05 or more. [`glmnet()`](https://rdrr.io/pkg/glmnet/man/glmnet.html) starts at the same penalty: `max(lasso_fit$lambda)` is 8.05.
+> The largest [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) is 8.05, for `statins`. According to [Theorem 4.2](#thm-lasso-all-zero), all seven [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) are zero at a penalty of 8.05 or more. [`glmnet()`](https://glmnet.stanford.edu/reference/glmnet.html) starts at the same penalty: `max(lasso_fit$lambda)` is 8.05.
 
 ## 4.4 Leave-one-out error of a penalized fit
 

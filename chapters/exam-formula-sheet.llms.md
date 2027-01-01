@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 13:12:11 (UTC)
+Last modified: 2027-01-01: 14:40:58 (UTC)
 
 # 1 Epi 202: Probability
 
@@ -49,7 +49,7 @@ $$I\stackrel{\text{def}}{=}-\ell''(\mathord{\smash[b]{\underset{\raise.3ex\hbox{
 
 $$\hat\theta_{ML}\ \dot \sim\ {\operatorname{N}\mathopen{}\left(\theta,{\mathopen{}\left[\mathcal{I}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})\right]\mathclose{}}^{-1}\right)\mathclose{}}$$
 
-For one parameter $\theta_k$:
+For one [parameter](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) $\theta_k$:
 
 $$\text{CI}_{1-\alpha}(\theta_k)
 =
@@ -58,17 +58,18 @@ $$\text{CI}_{1-\alpha}(\theta_k)
 \pm
 z_{1 - \frac{\alpha}{2}}
 {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\theta}_k\right)\mathclose{}}
-\right]\mathclose{}$$
+\right]\mathclose{}
+\tag{2.1}$$
 
 $$Z_k
 \stackrel{\text{def}}{=}
 \frac{\hat{\theta}_k-\theta_{k,0}}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\theta}_k\right)\mathclose{}}}
-\tag{2.1}$$
+\tag{2.2}$$
 
 Under the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) $H_0:\theta_k=\theta_{k,0}$:
 
 $$Z_k \ \dot{\sim} \ {\operatorname{N}\mathopen{}\left(0,1\right)\mathclose{}}
-\tag{2.2}$$
+\tag{2.3}$$
 
 Let $z_k$ be the [observed value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of $Z_k$.
 
@@ -293,7 +294,7 @@ These association-measure results are covered in [Measures of Association for Bi
 [Odds minus probability](../chapters/binary-outcome-associations.llms.md#thm-odds-minus-probs), for the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) $\omega$ that correspond to the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$ $$\omega- \pi= \frac{\pi^2}{1-\pi} \tag{4.30}$$
 
 [Odds ratio as the risk ratio times a correction factor](../chapters/binary-outcome-associations.llms.md#thm-rare-disease-or-rr) $$\text{ϙ}(\omega_1, \omega_2)
-= \rho(\pi_1, \pi_2) \cdot \frac{1-\pi_2}{1-\pi_1} \tag{4.31}$$
+= {\text{ϙ}\mathopen{}\left(\pi_1, \pi_2\right)\mathclose{}} \cdot \frac{1-\pi_2}{1-\pi_1} \tag{4.31}$$
 
 When $\pi_1$ and $\pi_2$ are both small, the correction factor is close to 1, so the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is close to the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR).
 
@@ -525,9 +526,11 @@ $$X^2 = \sum_{k=1}^{q} {\mathopen{}\left(X_k\right)\mathclose{}}^{2} \ \dot{\sim
 
 **AIC and BIC** \[lower is better\] ([AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) [\[1\]](#ref-akaike1974new); [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) [\[2\]](#ref-schwarz1978estimating)), for a model with $p^{*}$ [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) (in [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression), $p^{*}= p$)
 
-$$\text{AIC} = -2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}} + 2 p^{*} \tag{4.62}$$
+$$\operatorname{AIC}\stackrel{\text{def}}{=}-2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}} + 2 p^{*}% <!-- check-informal-definitions: allow: this recalls the linked definition on sds -->
+\tag{4.62}$$
 
-$$\text{BIC} = -2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}} + p^{*}{\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} \tag{4.63}$$
+$$\operatorname{BIC}\stackrel{\text{def}}{=}-2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}} + p^{*}{\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} % <!-- check-informal-definitions: allow: this recalls the linked definition on sds -->
+\tag{4.63}$$
 
 **Likelihood ratio test** ([def](../chapters/multiple-logistic-regression.llms.md#def-lrt); for a [nested model](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models) with $p_0$ [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) and a larger one with $p_1$ — here $\ell_1$ and $\ell_0$ are the two fitted models’ [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), not the [saturated model](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model)’s)
 
@@ -586,13 +589,13 @@ $$\underbrace{\mathbf{W}}_{q \times q} = {\operatorname{diag}\mathopen{}\left(n_
 
 ## Comparing probabilities
 
-**[Risk difference](../chapters/binary-outcome-associations.llms.md#def-RD)** $$\delta(\pi_1,\pi_2) = \pi_1 - \pi_2 \tag{4.74}$$
+**[Risk difference](../chapters/binary-outcome-associations.llms.md#def-RD)** $${\operatorname{RD}\mathopen{}\left(\pi_1,\pi_2\right)\mathclose{}} = \pi_1 - \pi_2 \tag{4.74}$$
 
-**[Risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR)** $$\rho(\pi_1,\pi_2) = \frac{\pi_1}{\pi_2} \tag{4.75}$$
+**[Risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR)** $${\text{ϙ}\mathopen{}\left(\pi_1,\pi_2\right)\mathclose{}} = \frac{\pi_1}{\pi_2} \tag{4.75}$$
 
-**[Relative risk difference](../chapters/binary-outcome-associations.llms.md#def-RRD)** $$\xi(\pi_1,\pi_2) = \frac{\delta(\pi_1,\pi_2)}{\pi_2} \tag{4.76}$$
+**[Relative risk difference](../chapters/binary-outcome-associations.llms.md#def-RRD)** $${\operatorname{RRD}\mathopen{}\left(\pi_1,\pi_2\right)\mathclose{}} = \frac{{\operatorname{RD}\mathopen{}\left(\pi_1,\pi_2\right)\mathclose{}}}{\pi_2} \tag{4.76}$$
 
-[Relative risk difference from the risk ratio](../chapters/binary-outcome-associations.llms.md#thm-rrd-vs-rr) $$\xi(\pi_1,\pi_2) = \rho(\pi_1,\pi_2) - 1 \tag{4.77}$$
+[Relative risk difference from the risk ratio](../chapters/binary-outcome-associations.llms.md#thm-rrd-vs-rr) $${\operatorname{RRD}\mathopen{}\left(\pi_1,\pi_2\right)\mathclose{}} = {\text{ϙ}\mathopen{}\left(\pi_1,\pi_2\right)\mathclose{}} - 1 \tag{4.77}$$
 
 ## Marginal risks from logistic regression
 

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 13:12:11 (UTC)
+Last modified: 2027-01-01: 14:40:58 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1872,7 +1872,14 @@ where the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-n
 
 By its definition, the [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value) of $Y^*$ is the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) at $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$:
 
-$$\hat{Y}^* = \hat{\mu}(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
+$$\begin{aligned}
+\hat{Y}^*
+&\stackrel{\text{def}}{=}\hat{\mu}(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) % <!-- check-informal-definitions: allow: this recalls the linked definition of a predicted value -->
+&& \text{(definition of the predicted value)}
+\\
+&= {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
+&& \text{(mean of the linear model, at } \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\text{)}
+\end{aligned}
 \tag{1.61}$$
 
 We base the [prediction interval](https://morrison-lab.github.io/sds/prediction-intervals.html#def-prediction-interval) on the **[prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error)** $Y^* - \hat{Y}^*$, so we first find its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance).
@@ -2101,7 +2108,7 @@ $${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \hat{Y}^*
 >
 > The [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) $\varepsilon^*$ is independent of the [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set), so it is independent of the pair $(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}, \hat{\sigma}^2)$. Since $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ and $\hat{\sigma}^2$ are also independent of each other, $\varepsilon^*$, $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, and $\hat{\sigma}^2$ are [mutually independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). $Z$ depends only on $\varepsilon^*$ and $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, and $V$ depends only on $\hat{\sigma}^2$, so $V$ is independent of $Z$.
 >
-> *Putting them together.* Dividing a [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) variable by the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of an [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [chi-square](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) variable over its [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-t-dist) gives a variable with a $t$ distribution, so $Z / \sqrt{V/(n-p)} \sim t_{n-p}$. The unknown $\sigma$ cancels from this [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio):
+> *Putting them together.* Dividing a [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) variable by the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of an [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [chi-square](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) variable over its [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-t-dist) gives a variable with a $t$ distribution, so $Z / \sqrt{V/(n-p)} \sim t_{n-p}$. This [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) does not depend on the unknown $\sigma$:
 >
 > $$\begin{aligned}
 > \frac{Z}{\sqrt{V/(n-p)}}

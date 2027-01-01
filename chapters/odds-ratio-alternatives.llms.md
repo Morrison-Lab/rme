@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 13:12:11 (UTC)
+Last modified: 2027-01-01: 14:40:58 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2768,13 +2768,13 @@ The [Other Link Functions for Binary Outcomes](../chapters/binary-outcome-link-f
 
 ## Comparing probabilities
 
-**[Risk difference](../chapters/binary-outcome-associations.llms.md#def-RD)** $$\delta(\pi_1,\pi_2) = \pi_1 - \pi_2 \tag{1.97}$$
+**[Risk difference](../chapters/binary-outcome-associations.llms.md#def-RD)** $${\operatorname{RD}\mathopen{}\left(\pi_1,\pi_2\right)\mathclose{}} = \pi_1 - \pi_2 \tag{1.97}$$
 
-**[Risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR)** $$\rho(\pi_1,\pi_2) = \frac{\pi_1}{\pi_2} \tag{1.98}$$
+**[Risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR)** $${\text{ϙ}\mathopen{}\left(\pi_1,\pi_2\right)\mathclose{}} = \frac{\pi_1}{\pi_2} \tag{1.98}$$
 
-**[Relative risk difference](../chapters/binary-outcome-associations.llms.md#def-RRD)** $$\xi(\pi_1,\pi_2) = \frac{\delta(\pi_1,\pi_2)}{\pi_2} \tag{1.99}$$
+**[Relative risk difference](../chapters/binary-outcome-associations.llms.md#def-RRD)** $${\operatorname{RRD}\mathopen{}\left(\pi_1,\pi_2\right)\mathclose{}} = \frac{{\operatorname{RD}\mathopen{}\left(\pi_1,\pi_2\right)\mathclose{}}}{\pi_2} \tag{1.99}$$
 
-[Relative risk difference from the risk ratio](../chapters/binary-outcome-associations.llms.md#thm-rrd-vs-rr) $$\xi(\pi_1,\pi_2) = \rho(\pi_1,\pi_2) - 1 \tag{1.100}$$
+[Relative risk difference from the risk ratio](../chapters/binary-outcome-associations.llms.md#thm-rrd-vs-rr) $${\operatorname{RRD}\mathopen{}\left(\pi_1,\pi_2\right)\mathclose{}} = {\text{ϙ}\mathopen{}\left(\pi_1,\pi_2\right)\mathclose{}} - 1 \tag{1.100}$$
 
 ## Marginal risks from logistic regression
 

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 13:12:11 (UTC)
+Last modified: 2027-01-01: 14:40:58 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -225,10 +225,10 @@ This page starts with the [probability](https://morrison-lab.github.io/pds/proba
 Most [marginal likelihoods](https://morrison-lab.github.io/sds/bayesian-inference.html#def-marginal-likelihood) are hard to compute. The [Bayesian information criterion (BIC)](https://morrison-lab.github.io/sds/model-validation.html#def-bic) gives a way around that work. When the models have equal [prior probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-prior-probability), a large-sample approximation to the [posterior model probability](#def-posterior-model-probability) is [\[1, Sec. 14.8, p. 340\]](#ref-dobson4e), [\[2\]](#ref-schwarz1978estimating)
 
 $${{\mathbb{p}\mathopen{}\left(M_k \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}}} \approx
-\frac{{\operatorname{exp}\mathopen{}\left\{-\frac{1}{2} \text{BIC}_k\right\}\mathclose{}}}{\sum_{l=1}^{K} {\operatorname{exp}\mathopen{}\left\{-\frac{1}{2} \text{BIC}_l\right\}\mathclose{}}}.
+\frac{{\operatorname{exp}\mathopen{}\left\{-\frac{1}{2} \operatorname{BIC}_k\right\}\mathclose{}}}{\sum_{l=1}^{K} {\operatorname{exp}\mathopen{}\left\{-\frac{1}{2} \operatorname{BIC}_l\right\}\mathclose{}}}.
 \tag{2.1}$$
 
-Here $\text{BIC}_k$ is the criterion of model $M_k$, one of the $K$ candidates. The code of [Example 2.1](#exm-bic-weights) subtracts the smallest BIC from every BIC first. Doing so divides the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) and the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) by the same number, and it keeps the [exponentials](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) from rounding to 0.
+Here $\operatorname{BIC}_k$ is the criterion of model $M_k$, one of the $K$ candidates. The code of [Example 2.1](#exm-bic-weights) subtracts the smallest BIC from every BIC first. Doing so divides the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) and the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) by the same number, and it keeps the [exponentials](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) from rounding to 0.
 
 > **NOTE:**
 >
