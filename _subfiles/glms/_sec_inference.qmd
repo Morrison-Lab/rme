@@ -1,15 +1,28 @@
-The final step is inference:
-@dobson4e [§2.3.5] lists [confidence intervals](@sds:def-confidence-interval),
-[hypothesis tests](@sds:sec-hypothesis-tests) about the parameters,
-and interpretation of the results.
+We finish with inference.
+The two main tools of inference are [confidence intervals](@sds:def-confidence-interval)
+and [hypothesis tests](@sds:sec-hypothesis-tests) [@dobson4e, p. 79].
+Hypothesis tests help to choose a model.
+To interpret a model, @dobson4e [pp. 39--40] find an [estimate](@sds:def-estimate)
+and its [standard error](@sds:def-standard-error) or confidence interval
+far more useful than a [p-value](@sds:def-p-value).
+
 By [the central limit theorem for MLEs](@sds:thm-dist-mle),
-in large samples $\eb$ is approximately Gaussian,
+in large [samples](@sds:def-sample) $\evb$ is approximately [Gaussian](@pds:def-normal),
 with covariance matrix approximated by the inverse of the [observed information](@sds:def-oinf)
-$-\hessf{\eb}$.
-A 95% [Wald confidence interval](@sds:def-wald-ci) for $\b_j$ is then
-$\eb_j \pm 1.96 \cdot \eSEf{\eb_j}$,
-and the [Wald statistic](@sds:def-wald-test) $z_j \eqdef \eb_j / \eSEf{\eb_j}$
-tests $H_0: \b_j = 0$.
+$-\hessf{\evb}$.
+A 95% [Wald confidence interval](@sds:def-wald-ci) for $\coef{j}$ is then:
+
+$$
+\ecoef{j} \pm \quantilef{0.975} \cd \eSEf{\ecoef{j}}
+$$ {#eq-glm-wald-ci}
+
+Here $\quantilef{0.975} \approx 1.96$ is the 97.5th [percentile](@pds:def-quantile-function)
+of the [standard Gaussian distribution](@pds:def-std-normal).
+The [Wald statistic](@sds:def-wald-test) for the [null hypothesis](@sds:def-null-hypothesis) $\coef{j} = 0$ is:
+
+$$
+z_j = \frac{\ecoef{j}}{\eSEf{\ecoef{j}}}
+$$ {#eq-glm-wald-statistic}
 
 {{< slidebreak >}}
 
