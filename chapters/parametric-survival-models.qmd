@@ -126,13 +126,18 @@ For $p \leq 1$, it falls from the start.
 {{< slidebreak >}}
 
 ::: callout-note
+@thm-weibull-scale-mean gives the [mean](@pds:def-expectation) of a [Weibull distribution](@pds:def-weibull)
+in terms of the [gamma function](@mds:def-gamma-function) $\gammafn$.
 Recall from calculus:
 
--   $\Gamma(t) \eqdef \int_{u=0}^{\infty}u^{t-1}\ef{-u}du$
+-   $\gammafn(t) = \int_{u=0}^{\infty} u^{t-1} \ef{-u} \, du$ for $t > 0$.
 
--   $\Gamma(t) = (t-1)!$ for [positive integers](@mcs:def-positive-integer) $t$
+-   $\gammafn(t + 1) = t \, \gammafn(t)$ for $t > 0$, by [integration by parts](https://en.wikipedia.org/wiki/Integration_by_parts).
 
--   It is implemented by the `gamma()` function in R.
+-   $\gammafn(t) = (t-1)!$ for [positive integers](@mcs:def-positive-integer) $t$.
+    The previous equation gives this one, starting from $\gammafn(1) = 1$.
+
+-   The R function `gamma()` computes it.
 
 @fig-gamma-factorials plots it.
 
