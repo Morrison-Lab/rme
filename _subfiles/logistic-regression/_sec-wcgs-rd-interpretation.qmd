@@ -14,7 +14,8 @@ after standardizing over the observed age distribution
 Because this rendered example uses `r B` [bootstrap samples](@sds:def-bootstrap-sample),
 the displayed [standard error](@sds:def-SE) and [confidence interval](@sds:def-confidence-interval) are illustrative.
 For final inferential reporting,
-rerun with at least 2000 bootstrap samples.
+we recommend at least 2,000 bootstrap samples
+(@sec-marginal-effect-considerations). <!-- check-forward-crossrefs: allow: the advice on the number of bootstrap samples is later on this page -->
 
 A 95% CI that excludes zero does not by itself imply
 practical or clinical importance;

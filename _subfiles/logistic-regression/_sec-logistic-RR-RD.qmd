@@ -68,8 +68,8 @@ bootstrap,
 the multivariate delta method,
 or some other special technique.
 
-The **bootstrap** is generally the most straightforward approach
-and does not require deriving complex formulas.
+We start with the **bootstrap**,
+because we can use it without deriving the [standard error](@sds:def-SE) of each [estimate](@sds:def-estimate).
 
 {{< slidebreak >}}
 

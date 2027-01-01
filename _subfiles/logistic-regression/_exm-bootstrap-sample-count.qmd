@@ -1,13 +1,18 @@
 :::{#exm-bootstrap-sample-count}
 
-#### Percentile limits vary more from run to run than bootstrap standard errors
+#### Confidence limits vary more from run to run than bootstrap standard errors
 
-<!-- no-figure: the table compares two numbers for each number of bootstrap samples -->
+<!-- no-figure: the table compares three numbers for each number of bootstrap samples -->
 
 Suppose that a [bootstrap distribution](@sds:def-bootstrap-distribution) is [Gaussian](@pds:def-normal) with [mean](@pds:def-expectation) 0 and [standard deviation](@pds:def-sd) 1,
 so that 1 is the [standard error](@sds:def-SE) that we want.
 We repeat the whole computation 2,000 times for each number of [bootstrap samples](@sds:def-bootstrap-sample).
-Each time, we compute the [bootstrap standard error](@sds:def-bootstrap-se) and the 2.5% [percentile limit](@sds:def-bootstrap-ci-percentile):
+Each time, we compute the [bootstrap standard error](@sds:def-bootstrap-se)
+and the [lower limit of a 95% confidence interval](@sds:def-confidence-interval) in two ways:
+the [percentile limit](@sds:def-bootstrap-ci-percentile) and the [BCa limit](@sds:def-bootstrap-ci-bca).
+The [estimate](@sds:def-estimate) itself is 0,
+and we set the [acceleration](@sds:def-bca-acceleration) to 0,
+its value when the [distribution](@pds:def-distribution) is symmetric: <!-- check-term-links: allow: "symmetric" is the shape of a distribution here, not a property of a matrix -->
 
 ```{r}
 #| label: bootstrap-sample-count
@@ -19,7 +24,13 @@ summarize_one_bootstrap <- function(repeat_index, n_samples) {
   bootstrap_estimates <- rnorm(n_samples)
   lower_limit <- quantile(bootstrap_estimates, 0.025, names = FALSE)
   standard_error <- sd(bootstrap_estimates)
-  tibble::tibble(standard_error, lower_limit)
+  # the bias correction compares the bootstrap estimates with the estimate, 0
+  share_below <- mean(bootstrap_estimates < 0)
+  bias_correction <- qnorm(share_below)
+  bca_z <- 2 * bias_correction + qnorm(0.025)
+  bca_level <- pnorm(bca_z)
+  bca_limit <- quantile(bootstrap_estimates, bca_level, names = FALSE)
+  tibble::tibble(standard_error, lower_limit, bca_limit)
 }
 
 vary_between_repeats <- function(n_samples) {
@@ -29,7 +40,8 @@ vary_between_repeats <- function(n_samples) {
     dplyr::summarize(
       bootstrap_samples = n_samples,
       sd_of_standard_error = sd(standard_error),
-      sd_of_lower_limit = sd(lower_limit)
+      sd_of_percentile_limit = sd(lower_limit),
+      sd_of_bca_limit = sd(bca_limit)
     )
 }
 
@@ -40,18 +52,23 @@ bootstrap_variation <- bootstrap_sample_counts |>
 bootstrap_variation |>
   dplyr::mutate(
     sd_of_standard_error = round(sd_of_standard_error, 3),
-    sd_of_lower_limit = round(sd_of_lower_limit, 3)
+    sd_of_percentile_limit = round(sd_of_percentile_limit, 3),
+    sd_of_bca_limit = round(sd_of_bca_limit, 3)
   )
 ```
 
 ```{r}
 #| include: false
 sd_se <- bootstrap_variation$sd_of_standard_error
-sd_limit <- bootstrap_variation$sd_of_lower_limit
+sd_limit <- bootstrap_variation$sd_of_percentile_limit
+sd_bca <- bootstrap_variation$sd_of_bca_limit
+bca_to_percentile <- sd_bca / sd_limit
 limit_to_se <- sd_limit / sd_se
 stopifnot(
   "the text says that the limit varies more than 3 times as much" =
     limit_to_se > 3,
+  "the text says that the BCa limit varies more than the percentile limit" =
+    bca_to_percentile > 1.1,
   "the text says that both columns decrease" =
     diff(sd_se) < 0,
   "the text says that both columns decrease" =
@@ -65,5 +82,9 @@ stopifnot(
   the percentile limit varies more than 3 times as much as the standard error.
   With 2,000 bootstrap samples,
   it varies by about `r round(100 * sd_limit[4])`% of a standard error.
+- **BCa limit:** it varies more than the percentile limit,
+  because its [bias correction](@sds:def-bca-bias-correction) also changes from run to run.
+  With 2,000 bootstrap samples,
+  it varies by about `r round(100 * sd_bca[4])`% of a standard error.
 
 :::
