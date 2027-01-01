@@ -33,6 +33,9 @@ lines_cc <- ages |>
     se = predicted_cc$se.fit
   )
 z_value <- qnorm(0.975)
+age_label <- "Age (years)"
+logodds_label <- "Fitted log-odds of CHD"
+fit_label <- "Men in the fit"
 dplyr::bind_rows(lines_cohort, lines_cc) |>
   dplyr::mutate(
     lower = logodds - z_value * se,
@@ -56,11 +59,11 @@ dplyr::bind_rows(lines_cohort, lines_cc) |>
   ) +
   ggplot2::geom_line(linewidth = 1) +
   ggplot2::labs(
-    x = "Age (years)",
-    y = "Fitted log-odds of CHD",
-    color = "Men in the fit",
-    fill = "Men in the fit",
-    linetype = "Men in the fit"
+    x = age_label,
+    y = logodds_label,
+    color = fit_label,
+    fill = fit_label,
+    linetype = fit_label
   )
 ```
 
