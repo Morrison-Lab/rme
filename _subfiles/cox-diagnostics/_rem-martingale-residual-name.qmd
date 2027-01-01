@@ -1,0 +1,9 @@
+:::{#rem-martingale-residual-name}
+#### Martingale residuals are estimated martingales
+
+For each subject, subtract the [expected number](@sds:def-expected-count) of [events](#def-outcome-event) up to time $t$ from the [observed](@pds:def-realization) number.
+If we knew the true [coefficients](#def-linear-predictor) and the true [baseline cumulative hazard](#def-base-cuhaz) of the [Cox model](#def-ph-model),
+this [difference](@mds:def-signed-difference) would be a [martingale](#def-martingale) in $t$ [@klein2003survival, p. 360].
+The [martingale residual](#def-martingale-residual) uses [estimates](@sds:def-estimate) in their place,
+and gives the value at the end of the subject's [follow-up](@mds:def-follow-up).
+:::
