@@ -1,8 +1,19 @@
 :::{#def-logistic-regression}
 #### Logistic regression model
 
-<!-- local-definition-ok: rme's informal framing for epidemiology readers; the formal model is sds's -->
+<!-- local-definition-ok: this definition moves here from sds, whose logistic inference page then redirects here (Morrison-Lab/sds#711) -->
 
-**[Logistic regression](@sds:def-logistic-regression)** is a framework for modeling [binary](@sds:def-binary) outcomes,
-[conditional on](@pds:def-cond-expectation) one or more *[predictors](#def-predictors)* (also called *[covariates](#def-predictors)*) [@wikipedia_logistic_regression]. <!-- check-serial-comma: allow -->
+A **logistic regression model** is a [regression model](#def-regression-model) for [binary outcomes](@sds:def-binary-var) $\Outvar_1, \ldots, \Outvar_\nobs$ with [covariate vectors](#def-predictors) $\vX_1, \ldots, \vX_\nobs$.
+It makes two assumptions [@wikipedia_logistic_regression]:
+
+- the [outcomes](#def-outcome) are [conditionally independent given](@pds:def-cind) the covariate vectors;
+- the [conditional probability](@pds:def-conditional-prob) $\probf{\vx_\iobs} = \condPr{\Outvar_\iobs = 1}{\vX_\iobs = \vx_\iobs}$ is the [expit](#def-expit) of a [linear predictor](#def-linear-predictor) with [coefficient vector](#def-linear-predictor) $\vb$:
+
+$$
+\probf{\vx_\iobs} = \expitf{\vx_\iobs \cdot \vb}
+$$ {#eq-logistic-model}
+
+@def-expit defines the expit later on this page.
+Using such a model is called *logistic regression*.
+
 :::

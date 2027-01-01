@@ -31,6 +31,10 @@ Before committing any `.qmd`, `.R`, or config file change:
      After committing, run the same check with `LINT_BASE=origin/main Rscript .github/scripts/lint_nested_calls.R`
      (needs `lms`: `remotes::install_github("Morrison-Lab/psc/lms")`)
 3. Run `spelling::spell_check_package()` --- fix errors you introduced; add technical terms to `inst/WORDLIST`
+   - This reads only `DESCRIPTION`, `man/`, `vignettes/`, and the README, NEWS, and index files at the root,
+     so it never sees the chapters.
+     `check-typos.yml` covers those: it flags known misspellings on the lines a pull request adds.
+     A word that it misreads goes in `_typos.toml`.
 4. Run every `Morrison-Lab/gha` check this repository's workflows call, with their own settings, in one command (about 10 seconds):
 
    ```bash
