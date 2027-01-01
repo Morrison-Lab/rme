@@ -658,12 +658,12 @@ $$ {#eq-cox-dfbetas}
 
 If a dfbeta is close to 0,
 the subject has little influence on that coefficient.
-A dfbeta far from 0 suggests a large influence.
+A dfbeta far from 0 suggests a large influence [@klein2003survival, p. 385].
 
 When we find an influential subject,
 we check the original data for recording errors, <!-- check-term-links: allow: recording errors are mistakes in the data, not the error term of a model -->
 and we decide together with the clinician whether to delete that subject
-[@klein2003survival, pp. 385--386].
+[@klein2003survival, p. 386].
 We recommend reporting the fit with the subject and the fit without the subject.
 
 {{< slidebreak >}}

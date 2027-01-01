@@ -14,14 +14,16 @@ and fit the correct model to each [data set](@sds:def-data-set).
 set.seed(1)
 n_subjects <- 500
 censoring_rates <- c(Light = 0.3, Heavy = 15)
+censoring_levels <- names(censoring_rates)
+covariate <- rnorm(n_subjects)
 deviance_sim <-
-  tibble::tibble(
-    covariate = rnorm(n_subjects),
+  tibble::tibble(covariate) |>
+  dplyr::mutate(
     risk_score = exp(0.5 * covariate),
     event_time = rexp(n_subjects, rate = risk_score),
     unit_censoring_time = rexp(n_subjects)
   ) |>
-  tidyr::expand_grid(censoring = names(censoring_rates)) |>
+  tidyr::expand_grid(censoring = censoring_levels) |>
   dplyr::mutate(
     censoring_time = unit_censoring_time / censoring_rates[censoring],
     time = pmin(event_time, censoring_time),
@@ -74,7 +76,7 @@ so the cluster near 0 under heavy censoring does not show a lack of fit.
 #|   and the few failures are a separate group above 1.
 library(ggplot2)
 deviance_sim |>
-  dplyr::mutate(censoring = factor(censoring, names(censoring_rates))) |>
+  dplyr::mutate(censoring = factor(censoring, censoring_levels)) |>
   ggplot() +
   aes(x = linear_predictor, y = deviance) +
   geom_hline(yintercept = 0, linetype = "dashed") +
