@@ -41,11 +41,11 @@ boot.ci(boot_results, type = c("perc", "bca"))
 
 The [`boot`](https://cran.r-project.org/package=boot) package provides several types of confidence intervals,
 including the percentile method (`perc`)
-and the bias-corrected and accelerated (BCa) method (`bca`),
-which can provide better coverage in some situations.
-The BCa method is more demanding than the percentile method:
-its bias-correction and acceleration estimates are unstable
-at the illustrative `R = 300` used here
-(and can warn or fail outright),
-so use a substantially larger `R` (at least 2000)
-before relying on `bca` intervals.
+and the [bias-corrected and accelerated (BCa)](@sds:def-bootstrap-ci-bca) method (`bca`).
+The BCa method shifts the [percentile limits](@sds:def-bootstrap-ci-percentile)
+to [correct for bias and skewness](@sds:rem-bca-interval-correction) in the [bootstrap distribution](@sds:def-bootstrap-distribution).
+The [BCa limits](@sds:def-bootstrap-ci-bca) vary more from run to run than the percentile limits,
+because their [bias correction](@sds:def-bca-bias-correction) also depends on the [bootstrap samples](@sds:def-bootstrap-sample)
+(@exm-bootstrap-sample-count). <!-- check-forward-crossrefs: allow: the example is with the advice on the number of bootstrap samples, later on this page -->
+With `R = 300`, `boot.ci()` prints a note that both [intervals](@sds:def-confidence-interval) may be unstable.
+We recommend at least 2,000 bootstrap samples for both methods.

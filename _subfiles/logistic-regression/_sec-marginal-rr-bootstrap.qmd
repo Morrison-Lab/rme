@@ -63,8 +63,8 @@ boot_results_rr <- boot(
   R = 300
 )
 
-# BCa intervals can be unstable at this small R;
-# increase to R = 2000+ before relying on bca results.
+# Both intervals can be unstable at this small R;
+# increase to R = 2000+ before relying on either one.
 boot_ci_rr <- boot.ci(boot_results_rr, type = c("perc", "bca"))
 
 cat("Marginal Risk Ratio (Type A vs Type B):",
