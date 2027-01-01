@@ -1,0 +1,56 @@
+::::{#exm-aic-noise-predictor}
+#### A predictor unrelated to LDL never raises AIC by more than 2
+
+<!-- no-figure: the example counts how often AIC rises and by how much -->
+
+We start from a model of LDL cholesterol with age and BMI in the [HERS data](@sds:def-data-set).
+Then we add a [predictor](#def-predictors)
+that we [simulate](@sds:def-simulation-study) from the [standard Gaussian distribution](@pds:def-std-normal)
+without using LDL,
+and compute the change in [AIC](@sds:def-aic).
+We repeat this [step](@pds:def-step) 1,000 times: <!-- check-hardcoded-values: allow: the number of repetitions is set in the next chunk -->
+
+```{r}
+#| label: aic-noise-predictor
+#| code-fold: show
+n_noise_predictors <- 1000
+hers_complete <- tidyr::drop_na(hers_ldl, LDL, age, BMI)
+n_women <- nrow(hers_complete)
+aic_without_noise <- lm(LDL ~ age + BMI, data = hers_complete) |>
+  AIC()
+
+set.seed(204)
+aic_change <- function(repetition) {
+  with_noise <- dplyr::mutate(hers_complete, noise = rnorm(n_women))
+  aic_with_noise <- lm(LDL ~ age + BMI + noise, data = with_noise) |>
+    AIC()
+  aic_with_noise - aic_without_noise
+}
+aic_changes <- purrr::map_dbl(1:n_noise_predictors, aic_change)
+share_raised <- mean(aic_changes > 0)
+largest_change <- max(aic_changes)
+c(share_raised = share_raised, largest_change = largest_change) |>
+  round(3)
+```
+
+```{r}
+#| include: false
+stopifnot(
+  "the corollary says that AIC never rises by more than 2" =
+    aic_changes <= 2 + 1e-8
+)
+```
+
+AIC rose in `r round(100 * share_raised)`% of the repetitions,
+and never by more than 2,
+as @cor-aic-increase says.
+In the other `r round(100 * (1 - share_raised))`%,
+AIC preferred the model with the simulated predictor.
+
+Therefore, an AIC that is less than 2 units higher
+does not show that the added predictor of a [larger model](@sds:def-nested-regression-models) matters:
+adding a predictor that is unrelated to the [outcome](#def-outcome)
+raised AIC in `r round(100 * share_raised)`% of the repetitions,
+and it never raised AIC by more than 2 units.
+
+::::

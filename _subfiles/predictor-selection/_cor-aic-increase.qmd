@@ -1,0 +1,41 @@
+:::{#cor-aic-increase}
+#### Adding a parameter raises AIC by at most 2
+
+The [bound](@mds:def-non-strict-inequality) follows from the proof of @thm-aic-lrt.
+Suppose that model $M_0$ is [nested](@sds:def-nested-regression-models) in model $M_1$,
+which has $k$ more [parameters](@sds:def-population-parameter),
+and that both are [fitted](@sds:def-fitted-model) by [maximum likelihood](@sds:def-mle) to the same [observations](@sds:def-observation).
+Then the [AIC](@sds:def-aic) of $M_1$ exceeds the AIC of $M_0$ by at most $2k$:
+
+$$\aic_1 - \aic_0 \le 2k$$ {#eq-aic-increase}
+
+:::
+
+::: proof
+
+Let $\est{\llik}_0$ and $\est{\llik}_1$ be the two [maximized](@mds:def-maximum) [log-likelihoods](@sds:def-loglik),
+and let $\lrstat \eqdef 2 \devof{\est{\llik}_1}{\est{\llik}_0}$ be the [likelihood ratio test statistic](#def-lrt-statistic).
+Every [distribution](@pds:def-distribution) in $M_0$ is also in $M_1$,
+so $\est{\llik}_1 \ge \est{\llik}_0$,
+and $\lrstat \ge 0$.
+
+$$
+\ba
+\aic_1 - \aic_0
+&= -\paren{\aic_0 - \aic_1}
+&& \text{(factor out } -1 \text{)}
+\\
+&= -\paren{\lrstat - 2k}
+&& \text{(} \aic_0 - \aic_1 = \lrstat - 2k \text{)}
+\\
+&= 2k - \lrstat
+&& \text{(distribute the minus sign)}
+\\
+&\le 2k
+&& \text{(} \lrstat \ge 0 \text{)}
+\ea
+$$ {#eq-prf-aic-increase}
+
+The substitution in the second line of the proof comes from @eq-prf-aic-lrt.
+
+:::
