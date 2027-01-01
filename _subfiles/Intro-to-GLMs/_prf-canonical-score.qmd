@@ -25,7 +25,9 @@ $$
 \ea
 $$ {#eq-canonical-score-loglik}
 
-Its [derivative](@mds:def-derivative) with respect to $\param_i$ is:
+@thm-edf-mean-variance shows that the mean $\mean_i$ is $b'(\param_i)$.
+
+With respect to $\param_i$, the [derivative](@mds:def-derivative) is:
 
 $$
 \ba
@@ -36,8 +38,6 @@ $$
 && \text{(the mean is } b'(\param_i)\text{)}
 \ea
 $$ {#eq-canonical-score-deriv-natural}
-
-@thm-edf-mean-variance shows that the mean $\mean_i$ is $b'(\param_i)$.
 
 {{< slidebreak >}}
 
