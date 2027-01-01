@@ -6,7 +6,7 @@ and that unexposed people develop it at a smaller, positive constant [rate](@mds
 Everyone is followed until they develop the disease or a period of length $t$ ends.
 Let $\prob_1$ and $\prob_0$ be the two [risks](#def-risk-epi) over that period,
 and let $\odds_1$ and $\odds_0$ be the two [odds](#def-odds).
-Then the [risk ratio](#def-RR) is less than the [rate ratio](@sds:def-rate-ratio),
+Then the [risk ratio](#def-RR) is less than the [rate ratio](#def-rate-ratio),
 which is less than the [odds ratio](#def-OR):
 
 $$
@@ -61,7 +61,7 @@ $$
 \ea
 $$ {#eq-prf-three-ratios-integral}
 
-**The [risk ratio](#def-RR) is less than the [rate ratio](@sds:def-rate-ratio).**
+**The [risk ratio](#def-RR) is less than the [rate ratio](#def-rate-ratio).**
 Divide @eq-prf-three-ratios-integral by the risk:
 
 $$

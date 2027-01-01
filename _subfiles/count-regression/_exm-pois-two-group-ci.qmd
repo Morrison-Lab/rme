@@ -36,7 +36,7 @@ $$
 $$ {#eq-exm-pois-two-group-ci}
 
 [Exponentiating](@mds:def-exponential-function) both [endpoints](@mcs:def-interval) gives a 95% [confidence interval](@sds:def-confidence-interval)
-for the [rate ratio](@sds:def-rate-ratio):
+for the [rate ratio](#def-rate-ratio):
 
 $$
 \sb{\expf{-0.066}, \expf{1.452}} \approx \sb{0.94, 4.27}

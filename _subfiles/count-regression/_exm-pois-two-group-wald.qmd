@@ -28,7 +28,7 @@ $$
 $$ {#eq-pois-two-group-wald-p}
 
 At the 5% [level](@sds:def-significance-level), these [data](@sds:def-data-set) do not reject equal [event rates](@pds:def-event-rate).
-The 95% [confidence interval](@sds:def-confidence-interval) for the [rate ratio](@sds:def-rate-ratio) in @exm-pois-two-group-ci agrees,
+The 95% [confidence interval](@sds:def-confidence-interval) for the [rate ratio](#def-rate-ratio) in @exm-pois-two-group-ci agrees,
 because it includes 1.
 
 R reports the same [statistic](@sds:def-wald-test) and p-value:

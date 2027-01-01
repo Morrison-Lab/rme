@@ -34,7 +34,7 @@ S_g
 \ea
 $$ {#eq-prf-modified-poisson-squares}
 
-@thm-robust-two-group gives the [robust variance](#def-sandwich-variance) of a [Poisson model](@sds:def-poisson-regression) with two groups. <!-- check-forward-crossrefs: allow: the later page proves this formula for counts, and a binary outcome is a count of 0 or 1 -->
+@thm-robust-two-group gives the [robust variance](#def-sandwich-variance) of a [Poisson model](#def-poisson-reg) with two groups. <!-- check-forward-crossrefs: allow: the later page proves this formula for counts, and a binary outcome is a count of 0 or 1 --> <!-- check-forward-crossrefs: allow: names a model that the count-outcomes page defines -->
 Its proof is in the later chapter [Overdispersion and Excess Zeros](overdispersion-excess-zeros.qmd).
 The sum of the [outcomes](#def-outcome) in group $g$ is $\nevents_g$,
 so each group adds $S_g / \nevents_g^2$:
