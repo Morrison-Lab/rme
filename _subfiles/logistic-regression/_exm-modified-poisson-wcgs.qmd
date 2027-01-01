@@ -58,7 +58,7 @@ rr_models
 
 In @fig-modified-poisson-wcgs,
 the three [risk ratio](#def-RR) [estimates](@sds:def-estimate) agree to two digits.
-The [standard error](@sds:def-SE) of the [log](@mds:def-natural-log) risk ratio is `r sprintf("%.3f", rr_models$se[2])` from the [Poisson model](@sds:def-poisson-regression),
+The [standard error](@sds:def-SE) of the [log](@mds:def-natural-log) risk ratio is `r sprintf("%.3f", rr_models$se[2])` from the [Poisson model](#def-poisson-reg), <!-- check-forward-crossrefs: allow: names a model that the count-outcomes page defines -->
 and `r sprintf("%.3f", rr_models$se[3])` from the modified Poisson model.
 The log-binomial model gives `r sprintf("%.3f", rr_models$se[1])`.
 

@@ -1,0 +1,16 @@
+:::{#def-rate-ratio}
+#### Rate ratio
+
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#711) -->
+<!-- wiktionary-link: no-entry: rate ratio -->
+<!-- no-graph: a ratio of two numbers; the example after it computes one -->
+
+The **rate ratio** of two [event rates](@pds:def-event-rate), $\rate_1$ compared to $\rate_0$,
+is the [ratio](@mds:def-ratio) of their values [@wikipedia_rate_ratio],
+where $\rate_0$ is not 0:
+
+$$
+\rateratio \eqdef \frac{\rate_1}{\rate_0}
+$$ {#eq-def-rate-ratio}
+
+:::

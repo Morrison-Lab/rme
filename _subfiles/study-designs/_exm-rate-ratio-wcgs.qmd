@@ -1,0 +1,41 @@
+:::{#exm-rate-ratio-wcgs}
+#### Coronary heart disease rates by behavior type
+
+<!-- no-figure: two rates and their ratio; the table they come from is earlier on this page -->
+
+```{r}
+#| include: false
+wcgs_rates <- wcgs_counts |>
+  mutate(
+    rate = 1000 * cases / person_years,
+    rate_text = sprintf("%.1f", rate)
+  ) |>
+  arrange(desc(rate))
+ratio_gap <- wcgs_rates$rate[1] / wcgs_rates$rate[2] - wcgs_irr
+stopifnot(
+  nrow(wcgs_rates) == 2,
+  wcgs_rates$dibpat == c("Type A", "Type B"),
+  abs(ratio_gap) < 1e-8
+)
+```
+
+In @tbl-wcgs-cohort,
+the men with Type A behavior had
+`r type_a$cases` [events](@pds:def-event) in `r format(round(type_a$person_years), big.mark = ",")` [person-years](@mds:def-person-years),
+an [estimated](@sds:def-estimate) [rate](@pds:def-event-rate) of `r wcgs_rates$rate_text[1]` per 1,000 person-years.
+The men with Type B behavior had
+`r type_b$cases` events in `r format(round(type_b$person_years), big.mark = ",")` person-years,
+an estimated rate of `r wcgs_rates$rate_text[2]` per 1,000 person-years.
+The estimated [rate ratio](#def-rate-ratio) comparing Type A with Type B is
+
+$$
+\ba
+\frac{\erate_1}{\erate_0}
+&= \frac{`r type_a$cases` / `r fmt(type_a$person_years)`}{`r type_b$cases` / `r fmt(type_b$person_years)`}
+&& \text{(divide events by person-years)} \\
+&\approx `r sprintf("%.2f", wcgs_irr)`.
+&& \text{(divide)}
+\ea
+$$ {#eq-rate-ratio-wcgs}
+
+:::

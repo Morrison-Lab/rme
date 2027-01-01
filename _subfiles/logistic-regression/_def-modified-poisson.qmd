@@ -4,7 +4,7 @@
 
 <!-- wiktionary-link: wrong-sense: Modified -->
 <!-- wiktionary-link: no-entry: Modified -->
-**Modified Poisson regression** fits a [Poisson regression model](@sds:def-poisson-regression)
+**Modified Poisson regression** is an [estimation](@sds:def-estimator) method that fits a [Poisson regression model](#def-poisson-reg) <!-- check-forward-crossrefs: allow: names a model that the count-outcomes page defines -->
 to a [binary outcome](@sds:def-binary-var),
 and reports robust ("sandwich") [standard errors](@sds:def-SE)
 instead of the ones that assume a [Poisson](@pds:def-poisson) [outcome](#def-outcome)

@@ -20,6 +20,6 @@ $$
 $$ {#eq-incidence-density-wcgs}
 
 By @thm-incidence-density-sampling,
-this [ratio](@mds:def-ratio) is the [rate ratio](@sds:def-rate-ratio)
+this [ratio](@mds:def-ratio) is the [rate ratio](#def-rate-ratio)
 for CHD, comparing Type A with Type B behavior.
 :::
