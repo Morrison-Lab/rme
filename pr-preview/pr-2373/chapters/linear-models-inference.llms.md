@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 6:24:19 (UTC)
+Last modified: 2027-01-01: 6:55:56 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -769,7 +769,29 @@ A small $p$-value says that an estimated slope is distinguishable from zero. It 
 
 > **NOTE:**
 >
-> *Remark 1.1* (Significance is not importance). Statistical significance depends on the sample size as well as on the size of the effect. When we report a slope, we should report the estimate and its confidence interval, and judge whether the values in the interval are large enough to matter in the scientific setting, not only whether the interval excludes zero. With $n= 10^4$ in place of $n= 10^6$, the standard error of the same slope would be about 0.01, so the same true slope would usually not be significant at all.
+> **Example 1.10 (The same slope is rarely significant in a smaller sample)**
+>
+> Suppose that we take only $n= 10^4$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) from the model in [Example 1.9](#exm-tiny-slope). The [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of $\hat{\beta}_{1}$ is then about $1 / \sqrt{n}$, because $X$ and the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) both have [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) 1. This code approximates the [power](https://morrison-lab.github.io/sds/mle-data-examples.html#def-power) of a 5% [level](https://morrison-lab.github.io/sds/inference.html#def-significance-level) [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) of $H_0: \beta_{1} = 0$:
+>
+> Show R code
+>
+> ``` downlit
+> n_small <- 1e4
+> se_small <- 1 / sqrt(n_small)
+> z_small <- beta1_true / se_small
+> power_upper <- pnorm(1.96 - z_small, lower.tail = FALSE)
+> power_lower <- pnorm(-1.96 - z_small)
+> power_small <- power_upper + power_lower
+> c(se = se_small, power = power_small)
+> #>       se    power 
+> #> 0.010000 0.170066
+> ```
+>
+> The [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) is as large as the true [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope). The slope is [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) in only about 17% of [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of this size.
+
+> **NOTE:**
+>
+> *Remark 1.1* (Significance is not importance). Statistical significance depends on the sample size as well as on the size of the effect. When we report a slope, we should report the estimate and its confidence interval, and judge whether the values in the interval are large enough to matter in the scientific setting, not only whether the interval excludes zero.
 
 ### 1.2.5 Results described as “trending toward significance”
 
@@ -777,7 +799,7 @@ Some reports say that a [p-value](https://morrison-lab.github.io/sds/inference.h
 
 > **NOTE:**
 >
-> **Example 1.10 (A p-value of 0.08 after doubling the sample size)**
+> **Example 1.11 (A p-value of 0.08 after doubling the sample size)**
 >
 > Show R code
 >
@@ -920,7 +942,7 @@ Some reports say that a [p-value](https://morrison-lab.github.io/sds/inference.h
 
 > **NOTE:**
 >
-> **Example 1.11 (Confidence interval for the mean birthweight of 40-week males)**
+> **Example 1.12 (Confidence interval for the mean birthweight of 40-week males)**
 >
 > For the `birthweight` model with an [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction-term) (`bw_lm2`), this code applies [Theorem 1.3](#thm-ci-mean) at sex male and gestational age 40 weeks, and compares the result with the [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) from [`predict()`](https://rdrr.io/r/stats/predict.html):
 >
@@ -1022,7 +1044,7 @@ Some reports say that a [p-value](https://morrison-lab.github.io/sds/inference.h
 
 > **NOTE:**
 >
-> **Example 1.12 (Standard error of the mean birthweight of 40-week boys)**
+> **Example 1.13 (Standard error of the mean birthweight of 40-week boys)**
 >
 > For the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact), a boy born at 40 weeks has the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) values $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1, 40, 40)}^{\top}$: the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept), male, age, and their product.
 >
@@ -1255,7 +1277,7 @@ The confidence bands in [Figure 1.4](#fig-pred-int) are visibly narrower near t
 
 > **NOTE:**
 >
-> **Example 1.13 (Variance of the estimated mean birthweight at three gestational ages)**
+> **Example 1.14 (Variance of the estimated mean birthweight at three gestational ages)**
 >
 > We regress birthweight on gestational age alone. We then compute the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) in [Equation 1.36](#eq-var-fitted-slr) at the average age, 1.5 weeks before it, and three weeks before it, with $\sigma^2$ replaced by its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\sigma}^2$:
 >
@@ -1322,7 +1344,7 @@ The confidence bands in [Figure 1.4](#fig-pred-int) are visibly narrower near t
 
 > **NOTE:**
 >
-> **Example 1.14 (The birthweight confidence bands are narrowest at the average gestational age)** [Figure 1.5](#fig-ci-narrowest-bw) shows the regression of birthweight on gestational age alone. Its [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) is narrowest at the average age, 38.5 weeks:
+> **Example 1.15 (The birthweight confidence bands are narrowest at the average gestational age)** [Figure 1.5](#fig-ci-narrowest-bw) shows the regression of birthweight on gestational age alone. Its [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) is narrowest at the average age, 38.5 weeks:
 >
 > > **NOTE:**
 > >
@@ -1394,7 +1416,7 @@ The confidence bands in [Figure 1.4](#fig-pred-int) are visibly narrower near t
 
 > **NOTE:**
 >
-> **Example 1.15 (The birthweight line passes through the point of averages)**
+> **Example 1.16 (The birthweight line passes through the point of averages)**
 >
 > This code compares the average birthweight with the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) birthweight at the average gestational age, from the [regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) of birthweight on gestational age alone:
 >
@@ -1414,11 +1436,11 @@ The confidence bands in [Figure 1.4](#fig-pred-int) are visibly narrower near t
 
 Intuitively, the fitted line is “anchored” at the center of the data: according to [Proposition 1.2](#prp-slr-line-through-means), the line passes exactly through $({\bar{a}}, {\bar{y}})$, whose coordinates are the two [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean), so the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean at ${\bar{a}}$ is relatively stable across different [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample). Moving away from ${\bar{a}}$, small changes in the estimated slope cause the fitted line to “pivot” around that anchor, producing larger changes in the predicted mean the further $a$ is from ${\bar{a}}$.
 
-The [number of observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) near $a$ does not explain the shape of the band. In [Equation 1.42](#eq-se-fitted-slr), the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) enter only through their number $n$, their average ${\bar{a}}$, the [centered sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-centered-sums) $S_{AA}$, and the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\sigma}$. [Example 1.16](#exm-ci-narrowest-no-data) shows a band that is narrowest where there are no observations. The shape depends on the assumption that the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is a line, which lets observations at every age inform the estimate at $a$. A method without that assumption, such as [local regression](../chapters/generalized-additive-models.llms.md#def-local-regression), needs observations near $a$.
+The [number of observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) near $a$ does not explain the shape of the band. In [Equation 1.42](#eq-se-fitted-slr), the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) enter only through their number $n$, their average ${\bar{a}}$, the [centered sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-centered-sums) $S_{AA}$, and the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\sigma}$. [Example 1.17](#exm-ci-narrowest-no-data) shows a band that is narrowest where there are no observations. The shape depends on the assumption that the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is a line, which lets observations at every age inform the estimate at $a$. A method without that assumption, such as [local regression](../chapters/generalized-additive-models.llms.md#def-local-regression), needs observations near $a$.
 
 > **NOTE:**
 >
-> **Example 1.16 (A confidence band can be narrowest where there are no observations)** We remove the babies born at 38 or 39 weeks, and refit the [regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) of birthweight on gestational age. [Figure 1.6](#fig-ci-narrowest-no-data) shows the new [fitted line](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) and its [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval):
+> **Example 1.17 (A confidence band can be narrowest where there are no observations)** We remove the babies born at 38 or 39 weeks, and refit the [regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) of birthweight on gestational age. [Figure 1.6](#fig-ci-narrowest-no-data) shows the new [fitted line](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) and its [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval):
 >
 > > **NOTE:**
 > >
@@ -1515,7 +1537,7 @@ The [number of observations](https://morrison-lab.github.io/sds/exploratory-desc
 
 > **NOTE:**
 >
-> **Example 1.17 (Confidence interval for the male-female birthweight difference at 40 weeks)**
+> **Example 1.18 (Confidence interval for the male-female birthweight difference at 40 weeks)**
 >
 > For the `birthweight` model with an [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction-term) (`bw_lm2`), this code applies [Theorem 1.6](#thm-ci-diff-means) to the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between males and females at 40 weeks, using the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). As a check, it refits the model with age centered at 40 weeks, where the `sex` coefficient equals this difference:
 >
@@ -1586,7 +1608,7 @@ The [number of observations](https://morrison-lab.github.io/sds/exploratory-desc
 
 > **NOTE:**
 >
-> **Example 1.18 (Difference in mean birthweight as a linear combination)** For the `birthweight` model with an interaction (`bw_lm2`), let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ be the covariate pattern for males and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ the pattern for females, both at 40 weeks. The code below computes $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, and compares $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ with the difference in the two predicted means:
+> **Example 1.19 (Difference in mean birthweight as a linear combination)** For the `birthweight` model with an interaction (`bw_lm2`), let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ be the covariate pattern for males and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ the pattern for females, both at 40 weeks. The code below computes $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, and compares $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ with the difference in the two predicted means:
 >
 > Show R code
 >
@@ -1682,7 +1704,7 @@ Compare [Equation 1.59](#eq-est-se-diff-means) with the formula for [inference 
 
 > **NOTE:**
 >
-> **Example 1.19 (Standard error of the difference between boys and girls at 40 weeks)**
+> **Example 1.20 (Standard error of the difference between boys and girls at 40 weeks)**
 >
 > For the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact), a boy and a girl who are both born at 40 weeks differ by $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1, 40, 40)}^{\top} - {(1, 0, 40, 0)}^{\top} = {(0, 1, 0, 40)}^{\top}$.
 >
@@ -1762,11 +1784,11 @@ In R, we can compute the CI for the difference in means by computing the predict
 >
 > A [linear regression model](../chapters/Linear-models-overview.llms.md) describes a whole [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) at each [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern), but a [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value) is one number. We use the mean of that distribution when we judge [predictions](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) by their [squared error](https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss). Among all the ways to [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) an outcome from the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), [the conditional mean has the smallest expected squared error](https://morrison-lab.github.io/pds/loss-risk.html#thm-best-predictor). The predicted value is our [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of that conditional mean.
 >
-> A different [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) can favor a different number, as [Example 1.20](#exm-mean-as-prediction) shows. For an outcome with a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal), half of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) lies on each side of the mean, and [the density is highest there](https://morrison-lab.github.io/pds/random-variables.html#thm-normal-density-max). So the mean, the middle value, and the most likely value give the same prediction.
+> A different [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) can favor a different number, as [Example 1.21](#exm-mean-as-prediction) shows. For an outcome with a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal), half of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) lies on each side of the mean, and [the density is highest there](https://morrison-lab.github.io/pds/random-variables.html#thm-normal-density-max). So the mean, the middle value, and the most likely value give the same prediction.
 
 > **NOTE:**
 >
-> **Example 1.20 (Predicting triglycerides with one number)**
+> **Example 1.21 (Predicting triglycerides with one number)**
 >
 > Show R code
 >
@@ -1909,7 +1931,7 @@ See Hogg et al. [\[4\]](#ref-hoggtanis2015) §7.6 (p. 340).
 
 > **NOTE:**
 >
-> **Example 1.21 (Simulated prediction errors average about zero)** To see [Theorem 1.9](#thm-prediction-error-mean) at work, we treat the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) as the truth. We [simulate](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study) the whole process 10,000 times: generate new [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set) with the same babies’ ages and sexes, refit the model, [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) the birthweight of a new boy born at 40 weeks, and compare the [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) with a birthweight generated for that boy.
+> **Example 1.22 (Simulated prediction errors average about zero)** To see [Theorem 1.9](#thm-prediction-error-mean) at work, we treat the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) as the truth. We [simulate](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study) the whole process 10,000 times: generate new [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set) with the same babies’ ages and sexes, refit the model, [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) the birthweight of a new boy born at 40 weeks, and compare the [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) with a birthweight generated for that boy.
 >
 > Show R code
 >
@@ -1996,7 +2018,7 @@ See Hogg et al. [\[4\]](#ref-hoggtanis2015) §7.6 (p. 340).
 
 > **NOTE:**
 >
-> **Example 1.22 (Variance of the prediction error for one new baby)**
+> **Example 1.23 (Variance of the prediction error for one new baby)**
 >
 > Suppose we use the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) to [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) the birthweight of a new boy born at 40 weeks. We replace $\sigma^2$ in [Equation 1.65](#eq-prediction-var) with its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\sigma}^2$:
 >
@@ -2152,7 +2174,7 @@ $${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \hat{Y}^*
 
 > **NOTE:**
 >
-> **Example 1.23 (Prediction interval for one new baby)** For a new boy born at 40 weeks, we apply [Theorem 1.11](#thm-prediction-interval) to the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact), and compare the result with `predict(interval = "prediction")`.
+> **Example 1.24 (Prediction interval for one new baby)** For a new boy born at 40 weeks, we apply [Theorem 1.11](#thm-prediction-interval) to the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact), and compare the result with `predict(interval = "prediction")`.
 >
 > Show R code
 >
@@ -2172,7 +2194,7 @@ $${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \hat{Y}^*
 >
 > The [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value) is 3,211 g, the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) of the [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) is 194 g, and $t_{20}(0.975) = 2.09$. The 95% [prediction interval](https://morrison-lab.github.io/sds/prediction-intervals.html#def-prediction-interval) is therefore 2,806 to 3,616 g, the same as from [`predict()`](https://rdrr.io/r/stats/predict.html).
 >
-> This [prediction interval](https://morrison-lab.github.io/sds/prediction-intervals.html#def-prediction-interval) is for the birthweight of one baby. The 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the *[mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation)* birthweight of boys born at 40 weeks ([Example 1.11](#exm-ci-mean)) is much narrower. [Figure 1.9](#fig-prediction-interval-bw) compares the two.
+> This [prediction interval](https://morrison-lab.github.io/sds/prediction-intervals.html#def-prediction-interval) is for the birthweight of one baby. The 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the *[mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation)* birthweight of boys born at 40 weeks ([Example 1.12](#exm-ci-mean)) is much narrower. [Figure 1.9](#fig-prediction-interval-bw) compares the two.
 >
 > > **NOTE:**
 > >
@@ -2269,7 +2291,7 @@ A [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-val
 
 > **NOTE:**
 >
-> **Example 1.24 (Centered terms for two babies)**
+> **Example 1.25 (Centered terms for two babies)**
 >
 > Show R code
 >
@@ -2409,7 +2431,7 @@ A [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-val
 
 > **NOTE:**
 >
-> **Example 1.25 (The `terms` option of [`predict()`](https://rdrr.io/r/stats/predict.html))**
+> **Example 1.26 (The `terms` option of [`predict()`](https://rdrr.io/r/stats/predict.html))**
 >
 > In R, [`predict()`](https://rdrr.io/r/stats/predict.html) with `type = "terms"` returns the [centered terms](#def-centered-term). It stores the mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) in an attribute named `constant`:
 >

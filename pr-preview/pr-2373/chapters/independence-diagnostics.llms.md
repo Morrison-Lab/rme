@@ -16,7 +16,7 @@ Autocorrelated residuals in ordered data
 
 Published
 
-Last modified: 2027-01-01: 6:24:19 (UTC)
+Last modified: 2027-01-01: 6:55:56 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -499,11 +499,11 @@ The usual [standard error](https://morrison-lab.github.io/sds/estimation.html#de
 >
 > *Remark 3.1* (The usual standard error is often too small for data ordered by time).
 >
-> The size of the factor in [Theorem 3.1](#thm-slope-variance-ar1) depends on the signs of $\rho_1$ and of the [autocorrelations](#def-covariate-autocorrelation) $a_k$ of the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) at short lags:
+> The size of the factor in [Theorem 3.1](#thm-slope-variance-ar1) depends on the signs of $\rho_1$ and of the [autocorrelations](#def-covariate-autocorrelation) $a_k$ of the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate). The multiplier $\rho_1^k$ of $a_k$ shrinks as the lag grows, so the terms at short lags have the most effect:
 >
-> - **Both positive:** the factor is usually greater than 1, and the usual [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) is too small. [Confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) are then too narrow, and [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) are too small [\[6, p. 94\]](#ref-james2021islr2e). This case is common in [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) ordered by time, where the covariate often has a trend.
+> - **Both positive at short lags:** the terms at short lags raise the factor. If they outweigh any negative terms at longer lags, then the factor is greater than 1, and the usual [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) is too small. [Confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) are then too narrow, and [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) are too small [\[6, p. 94\]](#ref-james2021islr2e). [Data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) ordered by time often have positively [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation) [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) [\[6, p. 95\]](#ref-james2021islr2e), and a covariate that rises steadily has positive autocorrelations at short lags, as in [Example 3.2](#exm-covariate-autocorrelation-nile).
 > - **No autocorrelation of the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean):** $\rho_1$ is 0, so the factor is 1.
-> - **Opposite signs:** the factor can be less than 1.
+> - **Opposite signs at lag 1:** the term at lag 1 is negative and reduces the factor. If the negative terms outweigh the positive ones, then the factor is less than 1, and the usual standard error is too large.
 
 # 4 The Breusch-Godfrey test
 

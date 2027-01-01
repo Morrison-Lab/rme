@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 6:24:19 (UTC)
+Last modified: 2027-01-01: 6:55:56 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1584,7 +1584,7 @@ A variable can improve the fit of a model and still distort the effect that we w
 >
 > **Example 2.2 (Adding blackouts improves the fit and halves the temperature effect)**
 >
-> We [simulate](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study) 1,000 days of [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) that follow the blackout part of [Figure 2.1](#fig-dag-heat-deaths). One unit of temperature raises the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) by 1 directly, and by another 1 through blackouts, so the total effect of temperature is 2. [Table 2.1](#tbl-mediator-improves-fit) compares two [linear models](../chapters/Linear-models-overview.llms.md#def-lm-general-form).
+> We [simulate](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study) 1,000 days of [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) that follow the blackout part of [Figure 2.1](#fig-dag-heat-deaths). One unit of temperature raises the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) by 1 directly, and by another 1 through blackouts, so the total effect of temperature is 2. [Table 2.1](#tbl-mediator-improves-fit) compares two [linear models](../chapters/Linear-models-overview.llms.md#def-lm-general-form), both [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols).
 >
 > > **NOTE:**
 > >
