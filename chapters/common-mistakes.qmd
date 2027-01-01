@@ -93,7 +93,7 @@ See <https://github.com/yihui/printr/issues/41>
 
 # LaTeX
 
-- don't use `align*` or `align*` in quarto; only `aligned`
+- don't use `align` or `align*` in quarto; only `aligned`
 
 Double superscript issues: <https://www.overleaf.com/learn/latex/Errors/Double_superscript>
 
