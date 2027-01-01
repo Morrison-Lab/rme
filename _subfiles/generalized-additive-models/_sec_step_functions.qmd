@@ -48,24 +48,38 @@ The fit is piecewise-constant --- a staircase rather than a curve.
   Easy to put in a table.
 - **No assumption about within-bin shape.**
   Step functions don't impose linearity, monotonicity, or any other within-bin relationship --- they just average.
-- **Robust to outliers in $X$.**
-  Extreme $X$ values pull only the outermost bin's mean.
+- **Extreme values of $\Predvar$ have a local effect.**
+  An [observation](@sds:def-observation) with an extreme $\predvar$ changes only the [mean](@sds:def-sample-mean) of its own outermost [bin](@sds:def-bin).
+- **Familiar categories.**
+  Step functions are easy to understand, <!-- check-avoided-words: allow: the cited page says that these transformations are easy to understand -->
+  especially when the bins are defined by familiar clinical [cutpoints](#def-cutpoint)
+  [@vittinghoff2e, p. 115].
 
 ## Limitations
 
 - **Discontinuous fit.**
   Step functions can't represent a smooth relationship: the fitted curve jumps at each cutpoint, which is almost never the right scientific model for a continuous exposure.
 - **Bin choice is arbitrary.**
-  Different cutpoint sets produce different fits, and there is no statistically principled way to pick cutpoints from the data without invalidating inference.
+  Different [cutpoints](#def-cutpoint) produce different fits.
+  Choosing the cutpoint that gives the strongest association in the [data](@sds:def-data-set)
+  leads to serious [bias](@sds:def-bias) [@royston2006dichotomizing]
+  and to many [false positives](@sds:def-false-positive) (@exm-cutpoint-from-data). <!-- check-forward-crossrefs: allow: the example comes right after this list -->
 - **Power loss.**
-  Within each bin, all variation in $X$ is treated as noise.
-  Compared with a smooth fit that exploits the continuous structure, step functions waste information about where in the bin each observation falls.
+  Within each bin, all variation in $\Predvar$ becomes part of the [noise](@sds:def-noise),
+  so a step function wastes the information about where in the bin each [observation](@sds:def-observation) falls.
+  Cutting a [predictor](#def-predictors) into only two groups can lose considerable [power](@sds:def-power)
+  [@royston2006dichotomizing].
 - **Effective parameter count.**
   A step function with $K$ cutpoints uses $K$ parameters beyond the intercept.
   For a meaningful fit, $K$ has to be large enough to resolve the underlying shape --- but every extra cutpoint adds a parameter to estimate.
 
 Step functions are most useful when bin boundaries are **substantively meaningful** (e.g. clinical BMI categories) and the goal is to communicate effects in those familiar categories rather than to estimate a smooth dose-response curve.
-For pure curve estimation, splines almost always do better.
+When the predictor has no natural breakpoints,
+a step function can miss a trend inside a bin [@james2021islr2e, p. 294].
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generalized-additive-models/_exm-cutpoint-from-data.qmd >}}
 
 ## Step functions in R
 

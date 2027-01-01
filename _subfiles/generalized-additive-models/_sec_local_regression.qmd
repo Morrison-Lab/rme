@@ -63,7 +63,9 @@ title-only slide. -->
   Inference for the entire function (e.g. "is this exposure associated with outcome at all") needs special tooling.
 - **Hard to extend to many predictors.**
   With $p$ predictors, the local neighborhood is in $p$-dimensional space, and the curse of dimensionality bites hard: even for moderate $p$, "the nearest fraction $s$ of the data" is geometrically nothing like local.
-  LOESS is rarely used with more than 2--4 predictors.
+  Local regression can perform poorly when the number of [predictors](#def-predictors) is much larger than 3 or 4,
+  because few [observations](@sds:def-observation) are close to the point of interest
+  [@james2021islr2e, p. 306].
 - **Bandwidth selection.**
   Just like the smoothing parameter $\l$ in smoothing splines, $s$ has to be chosen.
   Cross-validation works but is slower.
