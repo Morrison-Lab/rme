@@ -193,6 +193,10 @@
     {
      "page": "mcmc-diagnostics",
      "title": "Checking MCMC Output"
+    },
+    {
+     "page": "bayesian-examples",
+     "title": "Fitting Models with JAGS"
     }
    ]
   },
@@ -868,6 +872,16 @@
    "title": "PRESS shortcut: each left-out error is the residual divided by one minus the leverage",
    "external": false,
    "position": 6
+  },
+  {
+   "id": "rme/bayesian-examples#prp-zeros-trick",
+   "site": "rme",
+   "page": "bayesian-examples",
+   "div": "prp-zeros-trick",
+   "kind": "prp",
+   "title": "A Poisson variable is zero with a probability proportional to a chosen likelihood",
+   "external": false,
+   "position": 0
   },
   {
    "id": "rme/binary-outcome-associations#cor-equal-odds",

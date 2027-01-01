@@ -438,7 +438,7 @@ text-align: center;
 <p><span id="eq-count-covariate-vector"><span class="math display">\[
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, \dots, X_p)}^{\top} \in \mathbb{R}^p
 \tag{1}\]</span></span></p>
-<p>Count models typically use the <a href="../chapters/Intro-to-GLMs.html#def-link-function">log link</a>. Their <a href="../chapters/Intro-to-GLMs.html#def-inverse-link">inverse link function</a> is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function" class="cross-site-xref">exponential function</a>.</p>
+<p>Count models often use the <a href="../chapters/Intro-to-GLMs.html#def-link-function">log link</a>. Their <a href="../chapters/Intro-to-GLMs.html#def-inverse-link">inverse link function</a> is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function" class="cross-site-xref">exponential function</a>, so every value of the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> gives a positive mean <span class="citation" data-cites="dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[6, <span class="nocase">p.&nbsp;229</span>]</a></span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -452,7 +452,7 @@ text-align: center;
       }</style></aside></section><section class="slide level2"><div id="def-poisson-reg" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Poisson regression model)</strong></span> &nbsp;</p>
 <!-- local-definition-ok: restates the sds Poisson regression model with the coefficient and exposure notation this chapter uses (rme#1523) -->
-<p>Let <span class="math inline">\(Y\)</span> be a <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">count</a> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> a covariate vector, and <span class="math inline">\(T\)</span> the <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">exposure magnitude</a> (such as <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years" class="cross-site-xref">person-years</a> or observation time) over which the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">events</a> in <span class="math inline">\(Y\)</span> are counted. A <strong><a href="https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression" class="cross-site-xref">Poisson regression model</a></strong> assumes that, given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(T = t\)</span>, <span class="math inline">\(Y\)</span> has a <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson distribution</a> whose mean is the <a href="https://morrison-lab.github.io/pds/distributions.html#def-event-rate" class="cross-site-xref">event rate</a> <span class="math inline">\({\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> multiplied by the exposure magnitude <span class="math inline">\(t\)</span>, where the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> of the event rate is a <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> <span class="citation" data-cites="wikipedia_poisson_regression wiktionary_model"><a href="#/references" role="doc-biblioref" onclick="">[6]</a>, <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>:</p>
+<p>Let <span class="math inline">\(Y\)</span> be a <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">count</a> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> a covariate vector, and <span class="math inline">\(T\)</span> the <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">exposure magnitude</a> (such as <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years" class="cross-site-xref">person-years</a> or observation time) over which the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">events</a> in <span class="math inline">\(Y\)</span> are counted. A <strong><a href="https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression" class="cross-site-xref">Poisson regression model</a></strong> assumes that, given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(T = t\)</span>, <span class="math inline">\(Y\)</span> has a <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson distribution</a> whose mean is the <a href="https://morrison-lab.github.io/pds/distributions.html#def-event-rate" class="cross-site-xref">event rate</a> <span class="math inline">\({\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> multiplied by the exposure magnitude <span class="math inline">\(t\)</span>, where the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> of the event rate is a <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> <span class="citation" data-cites="wikipedia_poisson_regression wiktionary_model"><a href="#/references" role="doc-biblioref" onclick="">[7]</a>, <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>:</p>
 <p><span id="eq-log-rate-poisson"><span class="math display">\[
 {\operatorname{log}\mathopen{}\left\{{\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} = \beta_0 + \beta_1 x_1 + \dots + \beta_p x_p
 \tag{2}\]</span></span></p>
@@ -800,7 +800,7 @@ Table&nbsp;1: Exposure in Poisson and binomial models
 </section><section id="introduction-1" class="slide level2" data-number="3.1"><h2>
 <span class="header-section-number">3.1</span> Introduction</h2>
 <p>This example, from <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">Sec.&nbsp;8.3.1</span>]</a></span>, models <em>risky drug-use behavior</em> — needle sharing — among injection drug users (IDUs), a behavior of public-health interest because shared syringes can transmit blood-borne infections. We examine how needle-sharing frequency relates to participants’ age, sex, ethnicity, housing status (homelessness), drug-use patterns, HIV serostatus, sexual-abuse history, and hopelessness score; injection frequency reflects how often each participant has the opportunity to share a syringe.</p>
-<p>These data are a sample of injection drug users distributed with <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">Sec.&nbsp;8.3.1</span>]</a></span> via the <a href="https://regression.ucsf.edu/second-edition/data-examples-and-problems">UCSF companion website</a>; the original study is not documented in the textbook or the companion materials. One possible (though unconfirmed) source is <span class="citation" data-cites="tsui2009hcv">Tsui et al. <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>, a study of injection-drug-using participants in San Francisco co-authored by one of the textbook’s authors (E. Vittinghoff). There are <span class="math inline">\(n = 128\)</span> participants and 17 variables. Our outcome is <code>shared_syr</code>, the number of times a participant shared a syringe in the past 30 days.</p>
+<p>These data are a sample of injection drug users distributed with <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">Sec.&nbsp;8.3.1</span>]</a></span> via the <a href="https://regression.ucsf.edu/second-edition/data-examples-and-problems">UCSF companion website</a>; the original study is not documented in the textbook or the companion materials. One possible (though unconfirmed) source is <span class="citation" data-cites="tsui2009hcv">Tsui et al. <a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>, a study of injection-drug-using participants in San Francisco co-authored by one of the textbook’s authors (E. Vittinghoff). There are <span class="math inline">\(n = 128\)</span> participants and 17 variables. Our outcome is <code>shared_syr</code>, the number of times a participant shared a syringe in the past 30 days.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>dict <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
 <span id="cb4-2"><a aria-label="2"></a>  <span class="at">variable =</span> <span class="fu">names</span>(needles),</span>
 <span id="cb4-3"><a aria-label="3"></a>  <span class="at">description =</span> labelled<span class="sc">::</span><span class="fu">get_variable_labels</span>(needles) <span class="sc">|&gt;</span> </span>
@@ -908,23 +908,23 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
 </figcaption><div aria-describedby="tbl-needles-demographics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
-<div id="zbjiiiivdv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#zbjiiiivdv table {
+<div id="aamxcphszp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#aamxcphszp table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#zbjiiiivdv thead, #zbjiiiivdv tbody, #zbjiiiivdv tfoot, #zbjiiiivdv tr, #zbjiiiivdv td, #zbjiiiivdv th {
+#aamxcphszp thead, #aamxcphszp tbody, #aamxcphszp tfoot, #aamxcphszp tr, #aamxcphszp td, #aamxcphszp th {
   border-style: none;
 }
 
-#zbjiiiivdv p {
+#aamxcphszp p {
   margin: 0;
   padding: 0;
 }
 
-#zbjiiiivdv .gt_table {
+#aamxcphszp .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -950,12 +950,12 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-left-color: #D3D3D3;
 }
 
-#zbjiiiivdv .gt_caption {
+#aamxcphszp .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#zbjiiiivdv .gt_title {
+#aamxcphszp .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -967,7 +967,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-bottom-width: 0;
 }
 
-#zbjiiiivdv .gt_subtitle {
+#aamxcphszp .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -979,7 +979,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-top-width: 0;
 }
 
-#zbjiiiivdv .gt_heading {
+#aamxcphszp .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -991,13 +991,13 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-right-color: #D3D3D3;
 }
 
-#zbjiiiivdv .gt_bottom_border {
+#aamxcphszp .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#zbjiiiivdv .gt_col_headings {
+#aamxcphszp .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1012,7 +1012,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-right-color: #D3D3D3;
 }
 
-#zbjiiiivdv .gt_col_heading {
+#aamxcphszp .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1032,7 +1032,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   overflow-x: hidden;
 }
 
-#zbjiiiivdv .gt_column_spanner_outer {
+#aamxcphszp .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1044,15 +1044,15 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   padding-right: 4px;
 }
 
-#zbjiiiivdv .gt_column_spanner_outer:first-child {
+#aamxcphszp .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#zbjiiiivdv .gt_column_spanner_outer:last-child {
+#aamxcphszp .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#zbjiiiivdv .gt_column_spanner {
+#aamxcphszp .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1064,11 +1064,11 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   width: 100%;
 }
 
-#zbjiiiivdv .gt_spanner_row {
+#aamxcphszp .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#zbjiiiivdv .gt_group_heading {
+#aamxcphszp .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1094,7 +1094,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   text-align: left;
 }
 
-#zbjiiiivdv .gt_empty_group_heading {
+#aamxcphszp .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1109,15 +1109,15 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   vertical-align: middle;
 }
 
-#zbjiiiivdv .gt_from_md > :first-child {
+#aamxcphszp .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#zbjiiiivdv .gt_from_md > :last-child {
+#aamxcphszp .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#zbjiiiivdv .gt_row {
+#aamxcphszp .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1136,7 +1136,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   overflow-x: hidden;
 }
 
-#zbjiiiivdv .gt_stub {
+#aamxcphszp .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1149,7 +1149,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   padding-right: 5px;
 }
 
-#zbjiiiivdv .gt_stub_row_group {
+#aamxcphszp .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1163,15 +1163,15 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   vertical-align: top;
 }
 
-#zbjiiiivdv .gt_row_group_first td {
+#aamxcphszp .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#zbjiiiivdv .gt_row_group_first th {
+#aamxcphszp .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#zbjiiiivdv .gt_summary_row {
+#aamxcphszp .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1181,16 +1181,16 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   padding-right: 5px;
 }
 
-#zbjiiiivdv .gt_first_summary_row {
+#aamxcphszp .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#zbjiiiivdv .gt_first_summary_row.thick {
+#aamxcphszp .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#zbjiiiivdv .gt_last_summary_row {
+#aamxcphszp .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1200,7 +1200,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-bottom-color: #D3D3D3;
 }
 
-#zbjiiiivdv .gt_grand_summary_row {
+#aamxcphszp .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1210,7 +1210,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   padding-right: 5px;
 }
 
-#zbjiiiivdv .gt_first_grand_summary_row {
+#aamxcphszp .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1220,7 +1220,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-top-color: #D3D3D3;
 }
 
-#zbjiiiivdv .gt_last_grand_summary_row_top {
+#aamxcphszp .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1230,11 +1230,11 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-bottom-color: #D3D3D3;
 }
 
-#zbjiiiivdv .gt_striped {
+#aamxcphszp .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#zbjiiiivdv .gt_table_body {
+#aamxcphszp .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1243,7 +1243,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-bottom-color: #D3D3D3;
 }
 
-#zbjiiiivdv .gt_footnotes {
+#aamxcphszp .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1257,7 +1257,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-right-color: #D3D3D3;
 }
 
-#zbjiiiivdv .gt_footnote {
+#aamxcphszp .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1266,7 +1266,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   padding-right: 5px;
 }
 
-#zbjiiiivdv .gt_sourcenotes {
+#aamxcphszp .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1280,7 +1280,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-right-color: #D3D3D3;
 }
 
-#zbjiiiivdv .gt_sourcenote {
+#aamxcphszp .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1288,72 +1288,72 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   padding-right: 5px;
 }
 
-#zbjiiiivdv .gt_left {
+#aamxcphszp .gt_left {
   text-align: left;
 }
 
-#zbjiiiivdv .gt_center {
+#aamxcphszp .gt_center {
   text-align: center;
 }
 
-#zbjiiiivdv .gt_right {
+#aamxcphszp .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#zbjiiiivdv .gt_font_normal {
+#aamxcphszp .gt_font_normal {
   font-weight: normal;
 }
 
-#zbjiiiivdv .gt_font_bold {
+#aamxcphszp .gt_font_bold {
   font-weight: bold;
 }
 
-#zbjiiiivdv .gt_font_italic {
+#aamxcphszp .gt_font_italic {
   font-style: italic;
 }
 
-#zbjiiiivdv .gt_super {
+#aamxcphszp .gt_super {
   font-size: 65%;
 }
 
-#zbjiiiivdv .gt_footnote_marks {
+#aamxcphszp .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#zbjiiiivdv .gt_asterisk {
+#aamxcphszp .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#zbjiiiivdv .gt_indent_1 {
+#aamxcphszp .gt_indent_1 {
   text-indent: 5px;
 }
 
-#zbjiiiivdv .gt_indent_2 {
+#aamxcphszp .gt_indent_2 {
   text-indent: 10px;
 }
 
-#zbjiiiivdv .gt_indent_3 {
+#aamxcphszp .gt_indent_3 {
   text-indent: 15px;
 }
 
-#zbjiiiivdv .gt_indent_4 {
+#aamxcphszp .gt_indent_4 {
   text-indent: 20px;
 }
 
-#zbjiiiivdv .gt_indent_5 {
+#aamxcphszp .gt_indent_5 {
   text-indent: 25px;
 }
 
-#zbjiiiivdv .katex-display {
+#aamxcphszp .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#zbjiiiivdv div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#aamxcphszp div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2486,7 +2486,7 @@ d_i= \sum_{j=0}^{p} a_j x_{ij}
 </section><section class="slide level2"><div id="exm-pois-fitted-totals" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (Fitted totals for automobile insurance claims)</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares pairs of totals, which the R output prints -->
-<p>The <code>Insurance</code> data distributed with the <code>MASS</code> R package <span class="citation" data-cites="venables2002modern"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span> count the automobile insurance claims (<code>Claims</code>) among the policyholders (<code>Holders</code>) in each combination of <code>District</code> (4 levels), car <code>Group</code>, and driver <code>Age</code> (4 levels). We fit a Poisson regression model for the claim rate per policyholder, with district and age as categorical covariates and <span class="math inline">\({\operatorname{log}\mathopen{}\left\{\text{Holders}\right\}\mathclose{}}\)</span> as the offset:</p>
+<p>The <code>Insurance</code> data distributed with the <code>MASS</code> R package <span class="citation" data-cites="venables2002modern"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span> count the automobile insurance claims (<code>Claims</code>) among the policyholders (<code>Holders</code>) in each combination of <code>District</code> (4 levels), car <code>Group</code>, and driver <code>Age</code> (4 levels). We fit a Poisson regression model for the claim rate per policyholder, with district and age as categorical covariates and <span class="math inline">\({\operatorname{log}\mathopen{}\left\{\text{Holders}\right\}\mathclose{}}\)</span> as the offset:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a>ins <span class="ot">&lt;-</span> MASS<span class="sc">::</span>Insurance</span>
 <span id="cb18-2"><a aria-label="2"></a>ins<span class="sc">$</span>Age <span class="ot">&lt;-</span> <span class="fu">factor</span>(ins<span class="sc">$</span>Age, <span class="at">ordered =</span> <span class="cn">FALSE</span>)</span>
@@ -3380,7 +3380,7 @@ D_1 \mid(D_0 + D_1 = m) \sim \operatorname{Bin}(m, \pi),
 <p><span class="theorem-title"><strong>Definition 3 (Exact test for two rates)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: no-entry: Exact test for two rates -->
 <!-- wiktionary-link: allow: the cited article defines the p-value of the binomial test that this test applies to two counts -->
-<p>Let <span class="math inline">\(d_0\)</span> and <span class="math inline">\(d_1\)</span> be the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observed values</a> of the <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">counts</a> <span class="math inline">\(D_0\)</span> and <span class="math inline">\(D_1\)</span> in <a href="#/thm-pois-conditional-binomial" class="quarto-xref">Theorem&nbsp;6</a>, and let <span class="math inline">\(m\)</span> be their <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> <span class="math inline">\(d_0 + d_1\)</span>. Let <span class="math inline">\(q(d)\)</span> be the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of <span class="math inline">\(d\)</span> successes in a <a href="https://morrison-lab.github.io/pds/distributions.html#def-binomial" class="cross-site-xref">binomial distribution</a> with <span class="math inline">\(m\)</span> trials and success probability <span class="math inline">\(T_1 / (T_0 + T_1)\)</span>. The <strong>exact test for two rates</strong> is the <a href="https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests" class="cross-site-xref">test</a> of the <a href="https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis" class="cross-site-xref">null hypothesis</a> <span class="math inline">\(\text{ϙ}_{{\lambda}}= 1\)</span> with this <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-value</a> <span class="math inline">\(p\)</span>, the sum of the probabilities of all counts that are no more probable than <span class="math inline">\(d_1\)</span> <span class="citation" data-cites="wikipedia_binomial_test"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>:</p>
+<p>Let <span class="math inline">\(d_0\)</span> and <span class="math inline">\(d_1\)</span> be the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observed values</a> of the <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">counts</a> <span class="math inline">\(D_0\)</span> and <span class="math inline">\(D_1\)</span> in <a href="#/thm-pois-conditional-binomial" class="quarto-xref">Theorem&nbsp;6</a>, and let <span class="math inline">\(m\)</span> be their <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> <span class="math inline">\(d_0 + d_1\)</span>. Let <span class="math inline">\(q(d)\)</span> be the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of <span class="math inline">\(d\)</span> successes in a <a href="https://morrison-lab.github.io/pds/distributions.html#def-binomial" class="cross-site-xref">binomial distribution</a> with <span class="math inline">\(m\)</span> trials and success probability <span class="math inline">\(T_1 / (T_0 + T_1)\)</span>. The <strong>exact test for two rates</strong> is the <a href="https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests" class="cross-site-xref">test</a> of the <a href="https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis" class="cross-site-xref">null hypothesis</a> <span class="math inline">\(\text{ϙ}_{{\lambda}}= 1\)</span> with this <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-value</a> <span class="math inline">\(p\)</span>, the sum of the probabilities of all counts that are no more probable than <span class="math inline">\(d_1\)</span> <span class="citation" data-cites="wikipedia_binomial_test"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>:</p>
 <p><span id="eq-exact-rate-test"><span class="math display">\[
 p \stackrel{\text{def}}{=}\sum_{d \in \mathopen{}\left\{0, \ldots, m\right\}\mathclose{} \,:\, q(d) \le q(d_1)} q(d)
 \tag{70}\]</span></span></p>
@@ -3542,7 +3542,7 @@ Table&nbsp;10: <a href="#/def-rate-ratio-patterns">Rate ratio</a> for smoking at
 <p><span id="eq-pois-pearson-residual"><span class="math display">\[
 r_i \stackrel{\text{def}}{=}\frac{y_i - \hat{\mu}_i}{\sqrt{\hat{\mu}_i}}
 \tag{72}\]</span></span></p>
-<p>where <span class="math inline">\(\hat{\mu}_i\)</span> is the <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted value</a> of observation <span class="math inline">\(i\)</span>, which this page also calls <span class="math inline">\(\hat{y}_i\)</span> <span class="citation" data-cites="dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[11, <span class="nocase">Sec.&nbsp;8.3.2</span>]</a></span>.</p>
+<p>where <span class="math inline">\(\hat{\mu}_i\)</span> is the <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted value</a> of observation <span class="math inline">\(i\)</span>, which this page also calls <span class="math inline">\(\hat{y}_i\)</span> <span class="citation" data-cites="dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[6, <span class="nocase">Sec.&nbsp;8.3.2</span>]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-pois-pearson-denominator" class="proof remark">
 <p><span class="proof-title"><em>Remark 9</em> (The Pearson residual does not account for leverage). </span>The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator" class="cross-site-xref">denominator</a> in <a href="#/eq-pois-pearson-residual" class="quarto-xref">Equation&nbsp;72</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> of the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(Y_i\)</span>, not of the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residual</a> <span class="math inline">\(y_i - \hat{\mu}_i\)</span>. The residual varies less than the outcome, because fitting the model pulls <span class="math inline">\(\hat{\mu}_i\)</span> toward <span class="math inline">\(y_i\)</span>. That pull is stronger for <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> with a higher <a href="../chapters/multiple-logistic-regression.html#def-leverage-glm">leverage</a>. <a href="#/def-pois-std-pearson-residual">Standardized Pearson residuals</a> correct for it. <!-- check-forward-crossrefs: allow: the next section defines them --></p>
@@ -4009,7 +4009,7 @@ Figure&nbsp;13: <a href="../chapters/Intro-to-GLMs.html#def-pearson-residual-glm
 <span id="cb51-3"><a aria-label="3"></a>needles_small <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">fitted</span>(glm1) <span class="sc">&lt;</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The <a href="https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist" class="cross-site-xref">chi-squared distribution</a> of the two <a href="https://morrison-lab.github.io/sds/inference.html#def-test-statistic" class="cross-site-xref">statistics</a> in <a href="#/tbl-doctors-gof" class="quarto-xref">Table&nbsp;11</a> is an approximation, so their <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-values</a> are approximate too. The approximation is likely to be poor if <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted</a> <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">counts</a> are less than 1 <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">Sec.&nbsp;7.5</span>]</a></span>. In the British doctors <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, the smallest fitted count is 6.8 deaths in the model with one <a href="#/def-rate-ratio-patterns">rate ratio</a>, and 3.4 in the other. Both are well over 1. A stricter guideline asks for observed counts of at least 3 in every group <span class="citation" data-cites="dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[11, <span class="nocase">Sec.&nbsp;7.5</span>]</a></span>, and one group has only 2 deaths, so we read these p-values as rough ones. In the needle-sharing model, 46 of the 109 participants have a fitted count under 1, because each <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> there is one person and not a group. So we do not read a p-value from the <a href="../chapters/linear-models-fit-and-selection.html#def-deviance">deviance</a> of that model. Its <a href="../chapters/Intro-to-GLMs.html#def-pearson-residual-glm">Pearson residuals</a> in <a href="#/exm-needle-sharing-dx" class="quarto-xref">Example&nbsp;18</a> still show that it fits badly.</p>
+<p>The <a href="https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist" class="cross-site-xref">chi-squared distribution</a> of the two <a href="https://morrison-lab.github.io/sds/inference.html#def-test-statistic" class="cross-site-xref">statistics</a> in <a href="#/tbl-doctors-gof" class="quarto-xref">Table&nbsp;11</a> is an approximation, so their <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-values</a> are approximate too. The approximation is likely to be poor if <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted</a> <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">counts</a> are less than 1 <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">Sec.&nbsp;7.5</span>]</a></span>. In the British doctors <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, the smallest fitted count is 6.8 deaths in the model with one <a href="#/def-rate-ratio-patterns">rate ratio</a>, and 3.4 in the other. Both are well over 1. A stricter guideline asks for observed counts of at least 3 in every group <span class="citation" data-cites="dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[6, <span class="nocase">Sec.&nbsp;7.5</span>]</a></span>, and one group has only 2 deaths, so we read these p-values as rough ones. In the needle-sharing model, 46 of the 109 participants have a fitted count under 1, because each <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> there is one person and not a group. So we do not read a p-value from the <a href="../chapters/linear-models-fit-and-selection.html#def-deviance">deviance</a> of that model. Its <a href="../chapters/Intro-to-GLMs.html#def-pearson-residual-glm">Pearson residuals</a> in <a href="#/exm-needle-sharing-dx" class="quarto-xref">Example&nbsp;18</a> still show that it fits badly.</p>
 </div>
 </section></section><section><section id="more-on-count-regression" class="title-slide slide level1 center" data-number="7"><h1>
 <span class="header-section-number">7</span> More on count regression</h1>
@@ -4019,7 +4019,7 @@ Figure&nbsp;13: <a href="../chapters/Intro-to-GLMs.html#def-pearson-residual-glm
 </ul></section></section><section><section id="exercises" class="title-slide slide level1 unnumbered center"><h1>Exercises</h1>
 
 </section><section class="slide level2"><div id="exr-prac-glm-interp" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 8 (Interpreting Poisson regression coefficients)</strong></span> (adapted from <span class="citation" data-cites="dunn2018generalized">Dunn and Smyth <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>, Chapter 5, and <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, Chapter 9)</p>
+<p><span class="theorem-title"><strong>Exercise 8 (Interpreting Poisson regression coefficients)</strong></span> (adapted from <span class="citation" data-cites="dunn2018generalized">Dunn and Smyth <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>, Chapter 5, and <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, Chapter 9)</p>
 <p>Consider a <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson</a> log-linear model for the expected number of events <span class="math inline">\(\mu_i\)</span>: <!-- check-term-links: allow: ordinary English in an exercise statement --></p>
 <p><span id="eq-prac-glm-interp-model"><span class="math display">\[
 {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} = \beta_0 + \beta_1 x_i,
@@ -4128,7 +4128,7 @@ Figure&nbsp;13: <a href="../chapters/Intro-to-GLMs.html#def-pearson-residual-glm
 <p>The estimated rate ratio is <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{0.5\right\}\mathclose{}} \approx 1.65\)</span>, meaning the group with <span class="math inline">\(x_i = 1\)</span> has about 65% more events on average. <!-- check-term-links: allow: ordinary English in an exercise statement --></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-glm-score" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 12 (Score equations for a Poisson GLM)</strong></span> (adapted from <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, Chapter 4, and <span class="citation" data-cites="dunn2018generalized">Dunn and Smyth <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>, Chapter 4)</p>
+<p><span class="theorem-title"><strong>Exercise 12 (Score equations for a Poisson GLM)</strong></span> (adapted from <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, Chapter 4, and <span class="citation" data-cites="dunn2018generalized">Dunn and Smyth <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>, Chapter 4)</p>
 <p>Consider the Poisson log-linear model <span class="math inline">\({\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} = \beta_0 + \beta_1 x_i\)</span>, with <span class="math inline">\(Y_i \mid x_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i)\)</span>.</p>
 <p>Derive the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> <span class="math inline">\(\ell(\beta_0, \beta_1; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>.</p>
 </div>
@@ -4244,32 +4244,32 @@ Figure&nbsp;13: <a href="../chapters/Intro-to-GLMs.html#def-pearson-residual-glm
 <div class="csl-right-inline">R. McElreath, <span>“Statistical rethinking 2026.”</span> Lecture videos, YouTube, 2026. Available: <a href="https://github.com/rmcelreath/stat_rethinking_2026">https://github.com/rmcelreath/stat_rethinking_2026</a>
 </div>
 </div>
-<div id="ref-wikipedia_poisson_regression" class="csl-entry" role="listitem">
+<div id="ref-dunn2018generalized" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[6] </div>
+<div class="csl-right-inline">P. K. Dunn and G. K. Smyth, <em>Generalized linear models with examples in <span>R</span></em>, vol. 53. Springer, 2018. Available: <a href="https://link.springer.com/book/10.1007/978-1-4419-0118-7">https://link.springer.com/book/10.1007/978-1-4419-0118-7</a>
+</div>
+</div>
+<div id="ref-wikipedia_poisson_regression" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Poisson regression — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Poisson_regression">https://en.wikipedia.org/wiki/Poisson_regression</a>
 </div>
 </div>
 <div id="ref-wiktionary_model" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[7] </div>
+<div class="csl-left-margin">[8] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Model — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/model">https://en.wiktionary.org/wiki/model</a>
 </div>
 </div>
 <div id="ref-tsui2009hcv" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[8] </div>
+<div class="csl-left-margin">[9] </div>
 <div class="csl-right-inline">J. I. Tsui, E. Vittinghoff, J. A. Hahn, J. L. Evans, P. J. Davidson, and K. Page, <span>“Risk behaviors after hepatitis <span>C</span> virus seroconversion in young injection drug users in <span>San Francisco</span>,”</span> <em>Drug and Alcohol Dependence</em>, vol. 105, no. 1–2, pp. 160–163, 2009, doi: <a href="https://doi.org/10.1016/j.drugalcdep.2009.05.022">10.1016/j.drugalcdep.2009.05.022</a>.</div>
 </div>
 <div id="ref-venables2002modern" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[9] </div>
+<div class="csl-left-margin">[10] </div>
 <div class="csl-right-inline">W. N. Venables and B. D. Ripley, <em>Modern applied statistics with <span>S</span></em>, 4th ed. New York: Springer, 2002. doi: <a href="https://doi.org/10.1007/978-0-387-21706-2">10.1007/978-0-387-21706-2</a>.</div>
 </div>
 <div id="ref-wikipedia_binomial_test" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[10] </div>
-<div class="csl-right-inline">Wikipedia contributors, <span>“Binomial test — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Binomial_test">https://en.wikipedia.org/wiki/Binomial_test</a>
-</div>
-</div>
-<div id="ref-dunn2018generalized" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[11] </div>
-<div class="csl-right-inline">P. K. Dunn and G. K. Smyth, <em>Generalized linear models with examples in <span>R</span></em>, vol. 53. Springer, 2018. Available: <a href="https://link.springer.com/book/10.1007/978-1-4419-0118-7">https://link.springer.com/book/10.1007/978-1-4419-0118-7</a>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Binomial test — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Binomial_test">https://en.wikipedia.org/wiki/Binomial_test</a>
 </div>
 </div>
 <div id="ref-wiktionary_sign_function" class="csl-entry" role="listitem">

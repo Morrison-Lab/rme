@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 3:32:12 (UTC)
+Last modified: 2027-01-01: 4:44:31 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2910,12 +2910,68 @@ Later, the [Parametric Survival Models](../chapters/parametric-survival-models.l
 
 ## 5.2 Other Parametric Survival Distributions
 
-- Any [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) on $[0,\infty)$ can be a survival distribution, but the most useful ones are all skew right.
-- The most frequently used generalization of the exponential is the [Weibull](https://morrison-lab.github.io/pds/distributions.html#sec-weibull).
-- Other common choices are the gamma, log-normal, log-logistic, Gompertz, inverse Gaussian, and Pareto.
+- Any [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) on $[0,\infty)$ can be a [survival](#def-surv-fn) [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution).
+- The long tail of a survival distribution can be on the right, as for the times in remission in [Example 2.1](#exm-time-to-event), or on the left, as for the ages at death in [Example 5.5](#exm-us-age-death-skew).
+- The [Weibull](https://morrison-lab.github.io/pds/distributions.html#sec-weibull) is a generalization of the [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential). It is the most widely used parametric survival model [\[15, p. 304\]](#ref-kleinbaum2012survival).
+- Other distributions for [survival times](#def-time-to-event) are the [gamma](https://morrison-lab.github.io/pds/distributions.html#def-gamma), [log-normal](#def-lognormal), [log-logistic](#def-loglogistic), Gompertz, inverse Gaussian, and Pareto [\[4, p. 37\]](#ref-klein2003survival).
 - Most of what we do going forward is non-parametric or semi-parametric, but sometimes these parametric distributions provide a useful approach.
 
-[Example 5.5](#exm-surv-dist-weibull), [Example 5.6](#exm-surv-dist-lognormal), [Example 5.7](#exm-surv-dist-loglogistic), and [Example 5.8](#exm-surv-dist-gamma) work out the survival and [hazard functions](#def-hazard) of four of these distributions. They all have a [median](#def-median-survival) of 5 years, so the figures can compare each one with the same [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential).
+> **NOTE:**
+>
+> **Example 5.5 (Ages at death in the US in 2004 are skewed to the left)** As in [Example 4.16](#exm-hazard-ratio-us-sex), we use the 2004 US death [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) as the [hazards](#def-hazard) of a hypothetical [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population), here of females. The `survexp.us` table in the `survival` package gives one rate for each year of age [\[26\]](#ref-therneau2026survival). Let ${\mathbb{h}}_a$ be the rate for age $a$, and use it as the hazard at every time between ages $a$ and $a + 1$. Then the [survival function](#def-surv-fn) at each whole age $a \ge 0$ is:
+>
+> $$\mathbb{S}(a) = {\operatorname{exp}\mathopen{}\left\{-\sum_{k=0}^{a - 1} {\mathbb{h}}_k\right\}\mathclose{}}
+> \tag{5.15}$$
+>
+> At age 0 the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) has no terms, and everyone is alive.
+>
+> The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of death between ages $a$ and $a + 1$ comes from subtracting one value of the survival function from another:
+>
+> $${\Pr\mathopen{}\left(T \in [a, a + 1)\right)\mathclose{}} = \mathbb{S}(a) - \mathbb{S}(a + 1)
+> \tag{5.16}$$
+>
+> [Figure 5.3](#fig-us-age-death-skew) shows these probabilities.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > female_hazards <- 365.25 * survival::survexp.us[, "female", "2004"]
+> > age_deaths <- tibble::tibble(age = 0:109, hazard = female_hazards) |>
+> >   dplyr::mutate(
+> >     surv_end = exp(-cumsum(hazard)),
+> >     surv_start = dplyr::lag(surv_end, default = 1),
+> >     prob = surv_start - surv_end
+> >   )
+> > ggplot2::ggplot(age_deaths) +
+> >   ggplot2::aes(x = age, y = 100 * prob) +
+> >   ggplot2::geom_col(fill = "#0072B2") +
+> >   ggplot2::labs(
+> >     x = "Age at death (years)",
+> >     y = "Percentage of females"
+> >   )
+> > ```
+> >
+> > [![Bar chart of the percentage of females who die at each year of age from 0 to 109. Apart from a small bar at age 0, the bars are close to 0 until about age 50, climb to a peak in the late eighties, and fall to 0 by about age 105. The long tail is on the left.](intro-to-survival-analysis_files/figure-revealjs/us-age-death-skew-plot-1.png)](intro-to-survival-analysis_files/figure-revealjs/us-age-death-skew-plot-1.png "Figure 5.3: Probability of death at each year of age, in percent, for females with the 2004 US death rates.")
+> >
+> > Figure 5.3: [Probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of death at each year of age, in [percent](https://morrison-lab.github.io/mds/algebra-basics.html#def-percent), for females with the 2004 US death [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate).
+>
+> Show R code
+>
+> ``` downlit
+> # count each death at the middle of its year of age
+> age_death_summary <- age_deaths |>
+>   dplyr::summarize(
+>     mean = weighted.mean(age + 0.5, prob),
+>     median = approx(1 - surv_start, age, xout = 0.5)$y
+>   )
+> age_death_summary
+> ```
+>
+> Most of the deaths happen after age 75, and the long tail of earlier deaths is on the left. The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) age at death is 79.9 years, which is less than the [median](#def-median-survival), 83.2 years. In [Example 2.1](#exm-time-to-event), the long tail is on the right, and the mean is more than the median.
+
+[Example 5.6](#exm-surv-dist-weibull), [Example 5.7](#exm-surv-dist-lognormal), [Example 5.8](#exm-surv-dist-loglogistic), and [Example 5.9](#exm-surv-dist-gamma) work out the survival and [hazard functions](#def-hazard) of four of these distributions. They all have a [median](#def-median-survival) of 5 years, so the figures can compare each one with the same [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential).
 
 Show R code
 
@@ -2966,7 +3022,7 @@ plot_surv_dist <- function(surv, haz, name) {
 
 > **NOTE:**
 >
-> **Example 5.5 (A Weibull distribution has a hazard that rises steadily)** Suppose the time to an event, $T$ years, has a [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull) with shape 2 and [median](#def-median-survival) 5. Its [survival function](#def-surv-fn) is $\mathbb{S}(t) = \text{e}^{-c t^2}$ for some $c > 0$. The definition’s $\lambda$ is $c$ here, and its shape $\alpha$ is 2. The median gives $c$:
+> **Example 5.6 (A Weibull distribution has a hazard that rises steadily)** Suppose the time to an event, $T$ years, has a [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull) with shape 2 and [median](#def-median-survival) 5. Its [survival function](#def-surv-fn) is $\mathbb{S}(t) = \text{e}^{-c t^2}$ for some $c > 0$. The definition’s $\lambda$ is $c$ here, and its shape $\alpha$ is 2. The median gives $c$:
 >
 > $$\begin{aligned}
 > \mathbb{S}(5) &= \frac{1}{2}
@@ -2979,7 +3035,7 @@ plot_surv_dist <- function(surv, haz, name) {
 > \\ &\quad \text{(divide by 25)}
 > \\ &\approx 0.0277
 > \end{aligned}
-> \tag{5.15}$$
+> \tag{5.17}$$
 >
 > [The hazard follows from the survival function](#thm-h-logS):
 >
@@ -2992,9 +3048,9 @@ plot_surv_dist <- function(surv, haz, name) {
 > \\ &\quad \text{(power rule)}
 > \\ &\approx 0.0555 \, t
 > \end{aligned}
-> \tag{5.16}$$
+> \tag{5.18}$$
 >
-> The hazard is a straight line through 0, as [Figure 5.3](#fig-surv-dist-weibull) shows: the longer someone has gone without the event, the higher their hazard is.
+> The hazard is a straight line through 0, as [Figure 5.4](#fig-surv-dist-weibull) shows: the longer someone has gone without the event, the higher their hazard is.
 >
 > The [parametric survival chapter](../chapters/parametric-survival-models.llms.md) writes a [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) [survival function](#def-surv-fn) as $\text{e}^{-(\lambda t)^p}$. In that form, this [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) has $p = 2$ and $\lambda = \sqrt{c} \approx 0.167$.
 >
@@ -3011,19 +3067,19 @@ plot_surv_dist <- function(surv, haz, name) {
 > > )
 > > ```
 > >
-> > [![Two panels over 0 to 15 years. The Weibull survival curve is higher than the exponential curve before 5 years and lower after. The Weibull hazard is a rising line that starts at 0; the exponential hazard is flat at 0.139.](intro-to-survival-analysis_files/figure-revealjs/surv-dist-weibull-plot-1.png)](intro-to-survival-analysis_files/figure-revealjs/surv-dist-weibull-plot-1.png "Figure 5.3: Survival and hazard of the Weibull distribution in Example 5.5, and of the exponential distribution with the same median. The dotted line is the median, 5 years.")
+> > [![Two panels over 0 to 15 years. The Weibull survival curve is higher than the exponential curve before 5 years and lower after. The Weibull hazard is a rising line that starts at 0; the exponential hazard is flat at 0.139.](intro-to-survival-analysis_files/figure-revealjs/surv-dist-weibull-plot-1.png)](intro-to-survival-analysis_files/figure-revealjs/surv-dist-weibull-plot-1.png "Figure 5.4: Survival and hazard of the Weibull distribution in Example 5.6, and of the exponential distribution with the same median. The dotted line is the median, 5 years.")
 > >
-> > Figure 5.3: [Survival](#def-surv-fn) and [hazard](#def-hazard) of the [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull) in [Example 5.5](#exm-surv-dist-weibull), and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival). The dotted line is the median, 5 years.
+> > Figure 5.4: [Survival](#def-surv-fn) and [hazard](#def-hazard) of the [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull) in [Example 5.6](#exm-surv-dist-weibull), and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival). The dotted line is the median, 5 years.
 
 > **NOTE:**
 >
-> **Definition 5.1 (Log-normal distribution)** A positive [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ has a **log-normal distribution** if its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) has a [Gaussian (normal) distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [\[4, Sec. 2.5\]](#ref-klein2003survival), [\[26\]](#ref-wiktionary_log-normal_distribution):
+> **Definition 5.1 (Log-normal distribution)** A positive [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ has a **log-normal distribution** if its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) has a [Gaussian (normal) distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [\[4, Sec. 2.5\]](#ref-klein2003survival), [\[27\]](#ref-wiktionary_log-normal_distribution):
 >
-> $${\operatorname{log}\mathopen{}\left\{T\right\}\mathclose{}} \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}} \tag{5.17}$$
+> $${\operatorname{log}\mathopen{}\left\{T\right\}\mathclose{}} \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}} \tag{5.19}$$
 
 > **NOTE:**
 >
-> **Example 5.6 (A log-normal distribution has a hazard that rises and then falls)** Suppose the time $T$, in years, has a [log-normal distribution](#def-lognormal) with $\mu= {\operatorname{log}\mathopen{}\left\{5\right\}\mathclose{}}$ and $\sigma= 1$. Let $\Phi$ be the [CDF](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-cdf) of the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal). The [survival function](#def-surv-fn) is:
+> **Example 5.7 (A log-normal distribution has a hazard that rises and then falls)** Suppose the time $T$, in years, has a [log-normal distribution](#def-lognormal) with $\mu= {\operatorname{log}\mathopen{}\left\{5\right\}\mathclose{}}$ and $\sigma= 1$. Let $\Phi$ be the [CDF](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-cdf) of the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal). The [survival function](#def-surv-fn) is:
 >
 > $$\begin{aligned}
 > \mathbb{S}(t) &= {\Pr\mathopen{}\left(T > t\right)\mathclose{}}
@@ -3039,9 +3095,9 @@ plot_surv_dist <- function(surv, haz, name) {
 > \\ &= 1 - \Phi\mathopen{}\left({\operatorname{log}\mathopen{}\left\{t/5\right\}\mathclose{}}\right)\mathclose{}
 > \\ &\quad \text{(difference of logarithms)}
 > \end{aligned}
-> \tag{5.18}$$
+> \tag{5.20}$$
 >
-> The [median](#def-median-survival) is 5 years, because $\mathbb{S}(5) = 1 - \Phi(0) = 1/2$. [The hazard is the density divided by the survival function](#thm-hazard-dens-surv). That [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) has no simpler form here, but R can compute both parts. [Figure 5.4](#fig-surv-dist-lognormal) shows that the hazard starts at 0, peaks at about 3.1 years, and then falls: in this [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), those who get past the early years have a smaller and smaller hazard.
+> The [median](#def-median-survival) is 5 years, because $\mathbb{S}(5) = 1 - \Phi(0) = 1/2$. [The hazard is the density divided by the survival function](#thm-hazard-dens-surv). That [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) has no simpler form here, but R can compute both parts. [Figure 5.5](#fig-surv-dist-lognormal) shows that the hazard starts at 0, peaks at about 3.1 years, and then falls: in this [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), those who get past the early years have a smaller and smaller hazard.
 >
 > > **NOTE:**
 > >
@@ -3057,19 +3113,19 @@ plot_surv_dist <- function(surv, haz, name) {
 > > plot_surv_dist(lognormal_surv, lognormal_haz, name = "Log-normal")
 > > ```
 > >
-> > [![Two panels over 0 to 15 years. The log-normal survival curve stays close to the exponential curve and crosses it at 5 years and again near 12 years. The log-normal hazard rises quickly from 0 to a peak and then falls slowly; the exponential hazard is flat at 0.139.](intro-to-survival-analysis_files/figure-revealjs/surv-dist-lognormal-plot-1.png)](intro-to-survival-analysis_files/figure-revealjs/surv-dist-lognormal-plot-1.png "Figure 5.4: Survival and hazard of the log-normal distribution in Example 5.6, and of the exponential distribution with the same median. The dotted line is the median, 5 years.")
+> > [![Two panels over 0 to 15 years. The log-normal survival curve stays close to the exponential curve and crosses it at 5 years and again near 12 years. The log-normal hazard rises quickly from 0 to a peak and then falls slowly; the exponential hazard is flat at 0.139.](intro-to-survival-analysis_files/figure-revealjs/surv-dist-lognormal-plot-1.png)](intro-to-survival-analysis_files/figure-revealjs/surv-dist-lognormal-plot-1.png "Figure 5.5: Survival and hazard of the log-normal distribution in Example 5.7, and of the exponential distribution with the same median. The dotted line is the median, 5 years.")
 > >
-> > Figure 5.4: [Survival](#def-surv-fn) and [hazard](#def-hazard) of the [log-normal distribution](#def-lognormal) in [Example 5.6](#exm-surv-dist-lognormal), and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival). The dotted line is the median, 5 years.
+> > Figure 5.5: [Survival](#def-surv-fn) and [hazard](#def-hazard) of the [log-normal distribution](#def-lognormal) in [Example 5.7](#exm-surv-dist-lognormal), and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival). The dotted line is the median, 5 years.
 
 > **NOTE:**
 >
 > **Definition 5.2 (Log-logistic distribution)** A positive [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ has a **log-logistic distribution** with [median](#def-median-survival) $m > 0$ and shape $\alpha > 0$ if its [survival function](#def-surv-fn) is [\[4, Sec. 2.5\]](#ref-klein2003survival):
 >
-> $$\mathbb{S}(t) \stackrel{\text{def}}{=}\frac{1}{1 + (t/m)^{\alpha}}, \quad t \ge 0 \tag{5.19}$$
+> $$\mathbb{S}(t) \stackrel{\text{def}}{=}\frac{1}{1 + (t/m)^{\alpha}}, \quad t \ge 0 \tag{5.21}$$
 
 > **NOTE:**
 >
-> **Example 5.7 (A log-logistic distribution can have its highest hazard at the median)** Suppose the time $T$, in years, has a [log-logistic distribution](#def-loglogistic) with [median](#def-median-survival) $m = 5$ and shape $\alpha = 2$. Its [survival function](#def-surv-fn) is:
+> **Example 5.8 (A log-logistic distribution can have its highest hazard at the median)** Suppose the time $T$, in years, has a [log-logistic distribution](#def-loglogistic) with [median](#def-median-survival) $m = 5$ and shape $\alpha = 2$. Its [survival function](#def-surv-fn) is:
 >
 > $$\begin{aligned}
 > \mathbb{S}(t) &= \frac{1}{1 + (t/5)^2}
@@ -3077,7 +3133,7 @@ plot_surv_dist <- function(surv, haz, name) {
 > \\ &= \frac{25}{25 + t^2}
 > \\ &\quad \text{(multiply the top and bottom by 25)}
 > \end{aligned}
-> \tag{5.20}$$
+> \tag{5.22}$$
 >
 > [The hazard follows from the survival function](#thm-h-logS):
 >
@@ -3091,7 +3147,7 @@ plot_surv_dist <- function(surv, haz, name) {
 > \\ &= \frac{2t}{25 + t^2}
 > \\ &\quad \text{(chain rule)}
 > \end{aligned}
-> \tag{5.21}$$
+> \tag{5.23}$$
 >
 > Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) shows where the hazard peaks:
 >
@@ -3103,9 +3159,9 @@ plot_surv_dist <- function(surv, haz, name) {
 > \\ &= \frac{50 - 2t^2}{(25 + t^2)^2}
 > \\ &\quad \text{(collect terms)}
 > \end{aligned}
-> \tag{5.22}$$
+> \tag{5.24}$$
 >
-> The derivative is positive before 5 years, zero at 5 years, and negative after 5 years. So the hazard peaks at 5 years, where ${\mathbb{h}}(5) = 10/50 = 0.2$ events per year, as [Figure 5.5](#fig-surv-dist-loglogistic) shows.
+> The derivative is positive before 5 years, zero at 5 years, and negative after 5 years. So the hazard peaks at 5 years, where ${\mathbb{h}}(5) = 10/50 = 0.2$ events per year, as [Figure 5.6](#fig-surv-dist-loglogistic) shows.
 >
 > > **NOTE:**
 > >
@@ -3119,13 +3175,13 @@ plot_surv_dist <- function(surv, haz, name) {
 > > )
 > > ```
 > >
-> > [![Two panels over 0 to 15 years. The log-logistic survival curve is higher than the exponential curve before 5 years and slightly lower for some years after. The log-logistic hazard rises from 0 to 0.2 at 5 years and then falls; the exponential hazard is flat at 0.139.](intro-to-survival-analysis_files/figure-revealjs/surv-dist-loglogistic-plot-1.png)](intro-to-survival-analysis_files/figure-revealjs/surv-dist-loglogistic-plot-1.png "Figure 5.5: Survival and hazard of the log-logistic distribution in Example 5.7, and of the exponential distribution with the same median. The dotted line is the median, 5 years.")
+> > [![Two panels over 0 to 15 years. The log-logistic survival curve is higher than the exponential curve before 5 years and slightly lower for some years after. The log-logistic hazard rises from 0 to 0.2 at 5 years and then falls; the exponential hazard is flat at 0.139.](intro-to-survival-analysis_files/figure-revealjs/surv-dist-loglogistic-plot-1.png)](intro-to-survival-analysis_files/figure-revealjs/surv-dist-loglogistic-plot-1.png "Figure 5.6: Survival and hazard of the log-logistic distribution in Example 5.8, and of the exponential distribution with the same median. The dotted line is the median, 5 years.")
 > >
-> > Figure 5.5: [Survival](#def-surv-fn) and [hazard](#def-hazard) of the [log-logistic distribution](#def-loglogistic) in [Example 5.7](#exm-surv-dist-loglogistic), and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival). The dotted line is the median, 5 years.
+> > Figure 5.6: [Survival](#def-surv-fn) and [hazard](#def-hazard) of the [log-logistic distribution](#def-loglogistic) in [Example 5.8](#exm-surv-dist-loglogistic), and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival). The dotted line is the median, 5 years.
 
 > **NOTE:**
 >
-> **Example 5.8 (A gamma distribution has a hazard that levels off)** Suppose the time $T$, in years, has a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) with shape 2 and rate $c > 0$, so its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) is $\mathbb{f}(t) = c^2 t \text{e}^{-ct}$ for $t > 0$. Its [survival function](#def-surv-fn) is:
+> **Example 5.9 (A gamma distribution has a hazard that levels off)** Suppose the time $T$, in years, has a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) with shape 2 and rate $c > 0$, so its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) is $\mathbb{f}(t) = c^2 t \text{e}^{-ct}$ for $t > 0$. Its [survival function](#def-surv-fn) is:
 >
 > $$\begin{aligned}
 > \mathbb{S}(t) &= \int_t^{\infty} c^2 u \text{e}^{-cu} \, du
@@ -3139,7 +3195,7 @@ plot_surv_dist <- function(surv, haz, name) {
 > \\ &= (1 + ct) \text{e}^{-ct}
 > \\ &\quad \text{(factor out } \text{e}^{-ct} \text{)}
 > \end{aligned}
-> \tag{5.23}$$
+> \tag{5.25}$$
 >
 > [The hazard is the density divided by the survival function](#thm-hazard-dens-surv):
 >
@@ -3149,9 +3205,9 @@ plot_surv_dist <- function(surv, haz, name) {
 > \\ &= \frac{c^2 t}{1 + ct}
 > \\ &\quad \text{(divide top and bottom by } \text{e}^{-ct} \text{)}
 > \end{aligned}
-> \tag{5.24}$$
+> \tag{5.26}$$
 >
-> A [median](#def-median-survival) of 5 years needs $(1 + 5c) \text{e}^{-5c} = 1/2$. This equation has no solution in closed form; R gives $c =$ `qgamma(0.5, shape = 2) / 5` $\approx 0.336$. As $t$ grows, the 1 in the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) matters less and less, and the hazard levels off at $c^2 t / (ct) = c$, as [Figure 5.6](#fig-surv-dist-gamma) shows.
+> A [median](#def-median-survival) of 5 years needs $(1 + 5c) \text{e}^{-5c} = 1/2$. This equation has no solution in closed form; R gives $c =$ `qgamma(0.5, shape = 2) / 5` $\approx 0.336$. As $t$ grows, the 1 in the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) matters less and less, and the hazard levels off at $c^2 t / (ct) = c$, as [Figure 5.7](#fig-surv-dist-gamma) shows.
 >
 > > **NOTE:**
 > >
@@ -3166,13 +3222,13 @@ plot_surv_dist <- function(surv, haz, name) {
 > > )
 > > ```
 > >
-> > [![Two panels over 0 to 15 years. The gamma survival curve is higher than the exponential curve before 5 years and lower after. The gamma hazard rises from 0 and bends over toward 0.336; the exponential hazard is flat at 0.139.](intro-to-survival-analysis_files/figure-revealjs/surv-dist-gamma-plot-1.png)](intro-to-survival-analysis_files/figure-revealjs/surv-dist-gamma-plot-1.png "Figure 5.6: Survival and hazard of the gamma distribution in Example 5.8, and of the exponential distribution with the same median. The dotted line is the median, 5 years.")
+> > [![Two panels over 0 to 15 years. The gamma survival curve is higher than the exponential curve before 5 years and lower after. The gamma hazard rises from 0 and bends over toward 0.336; the exponential hazard is flat at 0.139.](intro-to-survival-analysis_files/figure-revealjs/surv-dist-gamma-plot-1.png)](intro-to-survival-analysis_files/figure-revealjs/surv-dist-gamma-plot-1.png "Figure 5.7: Survival and hazard of the gamma distribution in Example 5.9, and of the exponential distribution with the same median. The dotted line is the median, 5 years.")
 > >
-> > Figure 5.6: [Survival](#def-surv-fn) and [hazard](#def-hazard) of the [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) in [Example 5.8](#exm-surv-dist-gamma), and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival). The dotted line is the median, 5 years.
+> > Figure 5.7: [Survival](#def-surv-fn) and [hazard](#def-hazard) of the [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) in [Example 5.9](#exm-surv-dist-gamma), and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival). The dotted line is the median, 5 years.
 
 > **NOTE:**
 >
-> **Example 5.9 (Distributions with the same median can differ in their tails)** [Figure 5.7](#fig-surv-dist-compare) and [Table 5.1](#tbl-surv-dist-compare) put the five [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) together. All of them have a [median](#def-median-survival) of 5 years, but the chance of getting past 10 years runs from 6% for the [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) to 25% for the [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential). All five chances are 50% at 5 years, so the order at 10 years depends on the area under each [hazard](#def-hazard) between 5 and 10 years. That area is largest for the [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull), whose hazard keeps rising, and smallest for the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), whose hazard stays at 0.139.
+> **Example 5.10 (Distributions with the same median can differ in their tails)** [Figure 5.8](#fig-surv-dist-compare) and [Table 5.1](#tbl-surv-dist-compare) put the five [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) together. All of them have a [median](#def-median-survival) of 5 years, but the chance of getting past 10 years runs from 6% for the [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) to 25% for the [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential). All five chances are 50% at 5 years, so the order at 10 years depends on the area under each [hazard](#def-hazard) between 5 and 10 years. That area is largest for the [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull), whose hazard keeps rising, and smallest for the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), whose hazard stays at 0.139.
 >
 > > **NOTE:**
 > >
@@ -3204,9 +3260,9 @@ plot_surv_dist <- function(surv, haz, name) {
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Hazards of five distributions over 0 to 15 years. The exponential hazard is flat. The Weibull hazard is a rising line. The gamma hazard rises and bends over. The log-logistic hazard rises to 0.2 at 5 years and then falls. The log-normal hazard peaks earlier and falls slowly.](intro-to-survival-analysis_files/figure-revealjs/surv-dist-compare-plot-1.png)](intro-to-survival-analysis_files/figure-revealjs/surv-dist-compare-plot-1.png "Figure 5.7: Hazards of five distributions that all have a median of 5 years.")
+> > [![Hazards of five distributions over 0 to 15 years. The exponential hazard is flat. The Weibull hazard is a rising line. The gamma hazard rises and bends over. The log-logistic hazard rises to 0.2 at 5 years and then falls. The log-normal hazard peaks earlier and falls slowly.](intro-to-survival-analysis_files/figure-revealjs/surv-dist-compare-plot-1.png)](intro-to-survival-analysis_files/figure-revealjs/surv-dist-compare-plot-1.png "Figure 5.8: Hazards of five distributions that all have a median of 5 years.")
 > >
-> > Figure 5.7: [Hazards](#def-hazard) of five [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that all have a [median](#def-median-survival) of 5 years.
+> > Figure 5.8: [Hazards](#def-hazard) of five [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that all have a [median](#def-median-survival) of 5 years.
 >
 > > **NOTE:**
 > >
@@ -3349,6 +3405,10 @@ M. A. Hernán and J. M. Robins, *Causal inference: What if*. Chapman & Hall/CRC,
 Wiktionary contributors, “Discrete-time — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/discrete-time>
 
 \[26\]
+
+T. M. Therneau, *A package for survival analysis in R*. 2026. Available: <https://CRAN.R-project.org/package=survival>
+
+\[27\]
 
 Wiktionary contributors, “Log-normal distribution — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/log-normal_distribution>
 
