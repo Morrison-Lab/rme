@@ -5,7 +5,7 @@
 <!-- no-graph: a ratio of two numbers; the worked examples later in this chapter compute it for specific groups -->
 
 The **[risk ratio](@sds:def-risk-ratio)** of two [probabilities](@pds:def-probability), $\prob_1$ compared to $\prob_2$,
-is the [ratio](@mds:def-ratio) of their values [@wikipedia_risk_ratio],
+is the [ratio](@mds:def-ratio) of their values [@wikipedia_relative_risk],
 where $\prob_2$ is not 0:
 
 $$
