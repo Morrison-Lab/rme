@@ -1,0 +1,25 @@
+:::{#thm-ci-exp-coef}
+
+#### Exponentiating an interval for a coefficient keeps its coverage
+
+Let $\sb{\cilo, \ciup}$ be a [confidence interval](@sds:def-confidence-interval)
+for $\coef{k}$,
+where $\coef{k}$ is a [coefficient](#def-linear-predictor).
+[Exponentiating](@mds:def-exponential-function) this [interval](@mcs:def-interval) keeps its [coverage](@sds:def-coverage-probability):
+the interval between the [exponentials](@mds:def-exponential-function) of its [endpoints](@mcs:def-interval)
+covers $\expf{\coef{k}}$
+as often as $\sb{\cilo, \ciup}$ covers $\coef{k}$:
+
+$$\Prf{\expf{\coef{k}} \in \sb{\expf{\cilo}, \expf{\ciup}}} = \Prf{\coef{k} \in \sb{\cilo, \ciup}}$$ {#eq-ci-exp-coef-coverage}
+
+:::
+
+::: proof
+
+The [exponential function](@mds:def-exponential-function) is strictly increasing, <!-- check-term-links: allow: strict monotonicity, not a strict inequality -->
+so $\expf{\coef{k}}$ is between $\expf{\cilo}$ and $\expf{\ciup}$
+[if and only if](@mcs:def-biconditional) $\coef{k}$ is between $\cilo$ and $\ciup$.
+The two [events](@pds:def-event) in @eq-ci-exp-coef-coverage are therefore the same event,
+which has one [probability](@pds:def-probability).
+
+:::

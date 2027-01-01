@@ -1,0 +1,29 @@
+:::{#exm-beetles-wald-ci}
+
+#### Wald interval for the beetle dose coefficient, by hand
+
+<!-- no-figure: the example computes the ends of two intervals -->
+
+For the `beetles` [logistic regression model](#def-logistic-regression) (`beetles_glm_ungrouped`),
+this code computes the 95% [Wald confidence interval](@sds:def-wald-ci) for the [coefficient](#def-linear-predictor) of dose,
+and then [exponentiates](@mds:def-exponential-function) its [endpoints](@mcs:def-interval) as in @thm-ci-exp-coef:
+
+```{r}
+#| label: beetles-wald-ci-by-hand
+#| code-fold: show
+dose_coef <- coef(beetles_glm_ungrouped)[["dose"]]
+dose_se <- vcov(beetles_glm_ungrouped)["dose", "dose"] |> sqrt()
+dose_lower <- dose_coef - 1.96 * dose_se
+dose_upper <- dose_coef + 1.96 * dose_se
+or_lower <- exp(dose_lower)
+or_upper <- exp(dose_upper)
+c(lower = dose_lower, upper = dose_upper)
+c(lower = or_lower, upper = or_upper)
+```
+
+The exponentiated endpoints are very large.
+They compare the [odds](#def-odds) of death at two doses that are one unit apart,
+but the doses in the experiment run only from `r min(beetles$dose) |> round(2)` to `r max(beetles$dose) |> round(2)`.
+A comparison of two doses between these values, as in @exm-ci-OR, is more useful. <!-- check-forward-crossrefs: allow: a later example makes the comparison that this one cannot -->
+
+:::
