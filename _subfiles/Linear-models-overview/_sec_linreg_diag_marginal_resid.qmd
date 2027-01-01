@@ -38,8 +38,7 @@ bw <-
     resid_lm2 = resid(bw_lm2),
     resid_lm2_alt = weight - fitted_lm2,
     std_resid_lm2 = rstandard(bw_lm2),
-    std_resid_lm2_alt =
-      resid_lm2 / (sigma(bw_lm2) * sqrt(1 - h_ii))
+    std_resid_lm2_alt = resid_lm2 / (sigma(bw_lm2) * sqrt(1 - h_ii))
   )
 
 bw |>

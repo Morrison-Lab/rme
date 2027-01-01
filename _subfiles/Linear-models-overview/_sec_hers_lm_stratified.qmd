@@ -46,7 +46,8 @@ hers_lm_strat |>
   )
 ```
 
-Stratified [regression](#def-regression-model) [estimates](@sds:def-estimate) for `hers` [data](@sds:def-data-set) ([Model @eq-hers-strat]), with 95% [confidence intervals](@sds:def-confidence-interval)
+Stratified regression estimates for `hers` data ([Model @eq-hers-strat])
+with 95% [confidence intervals](@sds:def-confidence-interval)
 
 :::
 
@@ -74,7 +75,8 @@ hers_lm_statins_interact |>
   )
 ```
 
-[Regression](#def-regression-model) [parameter](@sds:def-population-parameter) [estimates](@sds:def-estimate) for [Model @eq-hers-strat-interact], with 95% [confidence intervals](@sds:def-confidence-interval)
+Regression parameter estimates for [Model @eq-hers-strat-interact]
+with 95% [confidence intervals](@sds:def-confidence-interval)
 
 :::
 

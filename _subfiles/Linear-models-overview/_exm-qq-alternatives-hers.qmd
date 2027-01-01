@@ -47,7 +47,14 @@ and any departure from the [Gaussian](@pds:def-normal) curve is easier to trust.
 #| code-fold: true
 #| fig-width: 8
 #| fig-height: 3.8
-#| fig-alt: "Three panels. In the first, the empirical CDF of the standardized residuals almost covers the Gaussian CDF. In the second, the density of the standardized residuals is higher than the Gaussian density, peaks slightly left of 0, and has a thin right tail out to about 6.5. In the third, the points of the QQ plot follow the line between about -2 and 2 and rise far above it on the right, up to about 6.5 where the line is near 3.5."
+#| fig-alt: >-
+#|   Three panels. In the first, the empirical CDF of the standardized
+#|   residuals almost covers the Gaussian CDF. In the second, the density of
+#|   the standardized residuals is higher than the Gaussian density, peaks
+#|   slightly left of 0, and has a thin right tail out to about 6.5. In the
+#|   third, the points of the QQ plot follow the line between about -2 and 2
+#|   and rise far above it on the right, up to about 6.5 where the line is
+#|   near 3.5.
 grid <- seq(-4, 7, by = 0.02)
 curve_panels <- both_curves(hers_resid, set = 0)
 normal_panels <- normal_curves(hers_resid)

@@ -72,7 +72,11 @@ confint(hers_ht_users)[2, ]
 
 ```{r}
 #| label: hers-lincom-plot
-#| fig-alt: "Two point estimates with confidence interval bars, both below a dashed line at zero. The estimate for participants who do not use statins is farther below zero than the estimate for statin users, and its interval is narrower."
+#| fig-alt: >-
+#|   Two point estimates with confidence interval bars, both below a dashed
+#|   line at zero. The estimate for participants who do not use statins is
+#|   farther below zero than the estimate for statin users, and its interval
+#|   is narrower.
 dplyr::bind_rows(
   "No statins" = c(coef(hers_ht)[2], confint(hers_ht)[2, ]) |>
     setNames(c("est", "lower", "upper")),
