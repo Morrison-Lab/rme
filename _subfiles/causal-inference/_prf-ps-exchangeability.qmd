@@ -1,5 +1,4 @@
-<!-- check-literal-math-letters: ignore-file -->
-<!-- The chapter writes the confounders as L and the propensity score as e, and neither has a macro yet. -->
+<!-- check-literal-math-letters: ignore-file: e is this chapter's letter for the propensity score, which has no macro -->
 
 ::: proof
 As in the proof of @thm-ps-balances,
@@ -8,20 +7,20 @@ Given the [potential outcomes](#def-potential-outcomes) and the score:
 
 $$
 \ba
-&\condPr{\Trtvar = 1}{\Outvar(0), \Outvar(1), e(\vec{L})}
+&\condPr{\Trtvar = 1}{\Outvar(0), \Outvar(1), e(\vAdjcov)}
 \\
-&= \condE{\condPr{\Trtvar = 1}{\Outvar(0), \Outvar(1), \vec{L}}}{\Outvar(0), \Outvar(1), e(\vec{L})}
-\\ &\quad \text{(law of iterated expectations; $e(\vec{L})$ is a function of $\vec{L}$)} \\
-&= \condE{\condPr{\Trtvar = 1}{\vec{L}}}{\Outvar(0), \Outvar(1), e(\vec{L})}
-\\ &\quad \text{(exchangeability given $\vec{L}$)} \\
-&= \condE{e(\vec{L})}{\Outvar(0), \Outvar(1), e(\vec{L})}
+&= \condE{\condPr{\Trtvar = 1}{\Outvar(0), \Outvar(1), \vAdjcov}}{\Outvar(0), \Outvar(1), e(\vAdjcov)}
+\\ &\quad \text{(law of iterated expectations; $e(\vAdjcov)$ is a function of $\vAdjcov$)} \\
+&= \condE{\condPr{\Trtvar = 1}{\vAdjcov}}{\Outvar(0), \Outvar(1), e(\vAdjcov)}
+\\ &\quad \text{(exchangeability given $\vAdjcov$)} \\
+&= \condE{e(\vAdjcov)}{\Outvar(0), \Outvar(1), e(\vAdjcov)}
 \\ &\quad \text{(definition of the propensity score)} \\
-&= e(\vec{L})
-\\ &\quad \text{($e(\vec{L})$ is known, given itself)}
+&= e(\vAdjcov)
+\\ &\quad \text{($e(\vAdjcov)$ is known, given itself)}
 \ea
 $$ {#eq-ps-given-outcomes}
 
 By @eq-ps-given-score,
-the probability of treatment given the score alone is also $e(\vec{L})$,
+the probability of treatment given the score alone is also $e(\vAdjcov)$,
 so the two are equal.
 :::

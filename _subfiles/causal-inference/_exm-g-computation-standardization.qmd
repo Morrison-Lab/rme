@@ -1,4 +1,3 @@
-<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates, and it has no macro -->
 :::{#exm-g-computation-standardization}
 #### Weighting the age groups by hand
 

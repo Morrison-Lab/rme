@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates and e for the propensity score, and neither has a macro -->
+<!-- check-literal-math-letters: ignore-file: e is this chapter's letter for the propensity score, which has no macro -->
 
 :::{#exm-pseudo-population-balance}
 #### Non-severe patients in the severity example

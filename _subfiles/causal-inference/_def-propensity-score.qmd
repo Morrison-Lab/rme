@@ -1,12 +1,12 @@
-<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates and e for the propensity score, and neither has a macro -->
+<!-- check-literal-math-letters: ignore-file: e is this chapter's letter for the propensity score, which has no macro -->
 
 :::{#def-propensity-score}
 #### Propensity score
 
-The **propensity score** is the [conditional probability](@pds:def-conditional-prob) $e(\vec{L})$ of [treatment](@pds:def-exposure),
+The **propensity score** is the [conditional probability](@pds:def-conditional-prob) $e(\vAdjcov)$ of [treatment](@pds:def-exposure),
 given the [observed](@pds:def-realization) [covariates](#def-predictors)
 [@hernan2020causal, p. 103; @wikipedia_propensity_score]:
 
-$$e(\vec{L}) \eqdef \condPr{\Trtvar = 1}{\vec{L}}$$ {#eq-def-propensity-score}
+$$e(\vAdjcov) \eqdef \condPr{\Trtvar = 1}{\vAdjcov}$$ {#eq-def-propensity-score}
 
 :::
