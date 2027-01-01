@@ -16,7 +16,7 @@
 
 ::: notes
 The relationship between a [probability](@pds:def-probability) and its [odds](#def-odds) in @eq-odds-prob
-is a core component of [logistic regression models](@sds:def-logistic-regression).
+is a central part of [logistic regression models](#def-logistic-regression). <!-- check-forward-crossrefs: allow: this note looks ahead to the page on models for binary outcomes -->
 We give the [expression](@mcs:def-expression) on the right side its own name and symbol,
 so that we can refer to it concisely.
 :::

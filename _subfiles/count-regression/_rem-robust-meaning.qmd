@@ -8,9 +8,9 @@ instead of scaling the variance formula the model supplied.
 Its validity therefore does not depend on that variance function
 being the right one,
 only on the mean model being approximately correct,
-and on the observations being [independent](@pds:def-indpt)
-[@vittinghoff2e, §4.7.3.6 for linear regression;
-@vittinghoff2e, §8.3.1 for the generalized linear model case].
+and on the observations being [independent](@pds:def-indpt).
+@vittinghoff2e say so for [linear regression](@sds:def-linear-regression) [p. 122]
+and for [generalized linear models](#def-glm) [p. 317].
 The [quasipoisson](#def-quasipoisson) scaling has no such guarantee:
 its single $\eth$ is [estimated](@sds:def-estimate) under the assumption of proportionality.
 :::

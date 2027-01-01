@@ -87,7 +87,7 @@ $$
 $$ {#eq-zinf-variance}
 
 <!-- hybrid-ok: the closing argument states each inequality in words and in symbols so that the overdispersion conclusion follows from them -->
-The [logistic model](@sds:def-logistic-regression) puts $\probs$ strictly between 0 and 1,
+The [logistic model](#def-logistic-regression) puts $\probs$ strictly between 0 and 1,
 since $\expit$ never attains its limits,
 and $\mean_0 = t \expf{\eta(\vx)} > 0$ whenever $t > 0$.
 Then $1 + \probs\mean_0 > 1$, so

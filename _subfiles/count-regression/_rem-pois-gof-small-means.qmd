@@ -11,11 +11,11 @@ needles_small <- sum(fitted(glm1) < 1)
 The [chi-squared distribution](@sds:def-chi-square-dist) of the two [statistics](@sds:def-test-statistic) in @tbl-doctors-gof is an approximation,
 so their [p-values](@sds:def-p-value) are approximate too.
 The approximation is likely to be poor
-if [fitted](#def-fitted-value) [counts](@sds:def-count) are less than 1 [@dobson4e, §7.5].
+if [fitted](#def-fitted-value) [counts](@sds:def-count) are less than 1 [@dobson4e, p. 163].
 In the British doctors [data](@sds:def-data-set), the smallest fitted count is `r round(smallest_one, 1)` deaths in the model with one [rate ratio](#def-rate-ratio-patterns),
 and `r round(smallest_age, 1)` in the other.
 Both are well over 1.
-A stricter guideline asks for observed counts of at least 3 in every group [@dunn2018generalized, §7.5],
+A stricter guideline asks for [observed](@pds:def-realization) counts of at least 3 in every group [@dunn2018generalized, p. 277],
 and one group has only `r min(doctors$deaths)` deaths,
 so we read these p-values as rough ones.
 In the needle-sharing model, `r needles_small` of the `r nobs(glm1)` participants have a fitted count under 1,

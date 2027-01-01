@@ -114,15 +114,19 @@ for both continuous and [categorical predictors](@sds:def-categorical-var)
 
 {{< slidebreak >}}
 
+{{< include _subfiles/logistic-regression/_def-odds-multiplier.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-odds-multiplier.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/logistic-regression/_cor-odds-multiplier.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/logistic-regression/_exm-cor-odds-multiplier.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/logistic-regression/_rem-odds-multiplier-name.qmd >}}
 
 ## Logistic regression in case-control studies {#sec-logistic-case-control}
 

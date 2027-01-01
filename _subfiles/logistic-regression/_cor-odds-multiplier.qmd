@@ -4,9 +4,9 @@
 
 The [odds](#def-odds) at [covariate pattern](@sds:def-covariate-pattern) $\vx$
 are the odds at $\vxs$
-times the [exponential](@mds:def-exponential-function) of $\diffvx \cdot \vb$:
+times the [odds multiplier](#def-odds-multiplier) of $\diffvx$:
 
-$$\odds(\vx) = \odds(\vxs) \cdot \expf{\diffvx \cdot \vb}$${#eq-odds-multiplier}
+$$\odds(\vx) = \odds(\vxs) \cdot \oddsfactorf{\diffvx}$${#eq-odds-multiplier}
 
 :::
 
@@ -25,6 +25,9 @@ $$
 \\
 &= \odds(\vxs) \cdot \expf{\diffvx \cdot \vb}
 && \text{(odds ratio in a logistic model)}
+\\
+&= \odds(\vxs) \cdot \oddsfactorf{\diffvx}
+&& \text{(definition of the odds multiplier)}
 \ea
 $$ {#eq-odds-multiplier-proof}
 
