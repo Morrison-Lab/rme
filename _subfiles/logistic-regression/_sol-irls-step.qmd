@@ -3,7 +3,8 @@
 
 <!-- local-definition-ok: this unit moves here from sds, whose logistic inference page then redirects here (Morrison-Lab/sds#711) -->
 
-**Weights.** The [linear predictor](#def-linear-predictor) is 0 [for every](@mcs:def-universal-quantifier) patient,
+**Weights.**
+The [linear predictor](#def-linear-predictor) is 0 [for every](@mcs:def-universal-quantifier) patient,
 so every [probability](@pds:def-probability) is $\expitf{0} = 1/2$,
 and every weight is $(1/2)(1/2) = 1/4$.
 The [working response](#def-irls) of patient $i$ is
@@ -18,7 +19,8 @@ $$ {#eq-irls-step-working}
 
 It is 2 for a patient who recovered and $-2$ for a patient who did not.
 
-**New guess.** All weights are equal,
+**New guess.**
+All weights are equal,
 so the new guess is the [least squares line](@sds:def-ols) through the working responses.
 The model has two [coefficients](#def-linear-predictor) and two groups of patients,
 so the least squares line passes through the [mean](@sds:def-sample-mean) of each group.
