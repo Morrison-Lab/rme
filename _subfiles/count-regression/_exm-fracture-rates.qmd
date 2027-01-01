@@ -31,7 +31,7 @@ fracture_rates <- fracture_data |>
 fracture_rates
 ```
 
-The data hold `r format(nrow(fracture_data), big.mark = ",")` such women.
+The [data](@sds:def-data-set) hold `r format(nrow(fracture_data), big.mark = ",")` such women.
 @fig-fracture-rates shows fewer fractures per 100 [person-years](@mds:def-person-years) with the drug for the low-risk women
 and nearly equal [rates](@pds:def-event-rate) for the high-risk women.
 

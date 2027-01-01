@@ -3,7 +3,7 @@
 
 <!-- no-figure: the example is two subtractions -->
 
-We multiply each [difference in](@mds:def-signed-difference) [rates](@pds:def-event-rate) from @exm-fracture-rates by 100 women and by their average years of follow-up.
+We multiply each [difference in](@mds:def-signed-difference) [rates](@pds:def-event-rate) from @exm-fracture-rates by 100 women and by their average years of [follow-up](@mds:def-follow-up).
 [The variance of a Poisson count equals its mean](@pds:thm-poisson-properties),
 so we [estimate](@sds:def-estimate) the [variance](@pds:def-variance) of each rate by its [count](@sds:def-count) divided by the [square](@mds:def-square) of its [person-years](@mds:def-person-years).
 The two rates come from different women,
