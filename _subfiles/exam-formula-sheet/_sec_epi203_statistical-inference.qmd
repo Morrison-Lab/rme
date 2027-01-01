@@ -15,23 +15,23 @@ $$\defEInf$$
 
 $$\thmADistMLE$$
 
-For one parameter $\theta_k$:
+For one [parameter](@sds:def-population-parameter) $\th_k$:
 
 $$
-\text{CI}_{1-\alpha}(\theta_k)
+\text{CI}_{1-\siglevel}(\th_k)
 =
 \sb{
 \eth_k
 \pm
 \za
-\HSE{\eth_k}
+\eSEf{\eth_k}
 }
-$$
+$$ {#eq-formula-wald-interval}
 
 $$
 Z_k
 \eqdef
-\frac{\eth_k-\theta_{k,0}}{\HSE{\eth_k}}
+\frac{\eth_k-\th_{k,0}}{\eSEf{\eth_k}}
 $$ {#eq-formula-wald-statistic}
 
 Under the [null hypothesis](@sds:def-null-hypothesis) $H_0:\th_k=\th_{k,0}$:

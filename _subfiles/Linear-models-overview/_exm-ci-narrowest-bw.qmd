@@ -31,7 +31,7 @@ For sex $s$, with $\nobs_s$ babies, average age $\samplemean{a}{s}$, and [center
 the [estimated standard error](@sds:def-estimated-standard-error) is therefore:
 
 $$
-\HSE{\emean_s(a)}
+\eSEf{\emean_s(a)}
 = \es \sqrt{\frac{1}{\nobs_s} + \frac{\sqf{a - \samplemean{a}{s}}}{S_{AA}^{(s)}}}
 $$ {#eq-se-fitted-by-sex}
 

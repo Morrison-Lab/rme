@@ -14,10 +14,17 @@ where the [noise](@sds:def-noise) $\noise^* \sim \ndist{0, \ss}$ is [independent
 By its definition, the [predicted value](#def-predicted-value) of $\Outvar^*$ is the [estimated](@sds:def-estimate) [mean](@pds:def-expectation) at $\vxs$:
 
 $$
-\hat{\Outvar}^* = \emean(\vxs) = \tp{(\vxs)}\evb
+\ba
+\eOutvar^*
+&\eqdef \emean(\vxs) % <!-- check-informal-definitions: allow: this recalls the linked definition of a predicted value -->
+&& \text{(definition of the predicted value)}
+\\
+&= \tp{(\vxs)}\evb
+&& \text{(mean of the linear model, at } \evb \text{)}
+\ea
 $$ {#eq-new-predicted-value}
 
-We base the [prediction interval](@sds:def-prediction-interval) on the **[prediction error](@pds:def-prediction-error)** $\Outvar^* - \hat{\Outvar}^*$, <!-- check-term-links: allow: "base" is a verb here -->
+We base the [prediction interval](@sds:def-prediction-interval) on the **[prediction error](@pds:def-prediction-error)** $\Outvar^* - \eOutvar^*$, <!-- check-term-links: allow: "base" is a verb here -->
 so we first find its [mean](@pds:def-expectation) and [variance](@pds:def-variance).
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_prediction_notes.qmd >}}
@@ -54,9 +61,9 @@ The [standard error](@sds:def-SE) of the [prediction error](@pds:def-prediction-
 
 $$
 \ba
-&\SE{\Outvar^* - \hat{\Outvar}^*}
+&\SE{\Outvar^* - \eOutvar^*}
 \\
-&= \sqrt{\condVar{\Outvar^* - \hat{\Outvar}^*}{\mX}}
+&= \sqrt{\condVar{\Outvar^* - \eOutvar^*}{\mX}}
 && \text{(definition of the standard error)}
 \\
 &= \sqrt{\ss + \ss\,\bform{\inv{\stprod{\mX}}}{(\vxs)}{\vxs}}
@@ -77,7 +84,7 @@ Replacing $\s$ with the residual standard error $\es$ <!-- check-term-links: all
 gives the [estimated standard error](@sds:def-estimated-standard-error):
 
 $$
-\HSE{\Outvar^* - \hat{\Outvar}^*}
+\eSEf{\Outvar^* - \eOutvar^*}
 = \es\sqrt{1 + \bform{\inv{\stprod{\mX}}}{(\vxs)}{\vxs}}
 $$ {#eq-prediction-se}
 
