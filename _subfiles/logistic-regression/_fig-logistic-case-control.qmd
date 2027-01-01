@@ -7,32 +7,70 @@
 #|   Two almost parallel rising lines of the fitted log-odds of coronary
 #|   heart disease against age, from 39 to 59 years. The line for the
 #|   case-control sample lies about 2.3 above the line for the whole cohort.
+#|   A shaded band surrounds each line, and the two bands do not overlap.
 ages <- tibble::tibble(age = 39:59) |>
   dplyr::mutate(age_45 = age - 45)
+predicted_cohort <- predict(
+  fit_cohort,
+  newdata = ages,
+  se.fit = TRUE
+)
+predicted_cc <- predict(
+  fit_cc,
+  newdata = ages,
+  se.fit = TRUE
+)
 lines_cohort <- ages |>
   dplyr::mutate(
     fit = "Whole cohort",
-    logodds = predict(fit_cohort, newdata = ages)
+    logodds = predicted_cohort$fit,
+    se = predicted_cohort$se.fit
   )
 lines_cc <- ages |>
   dplyr::mutate(
     fit = "Case-control sample",
-    logodds = predict(fit_cc, newdata = ages)
+    logodds = predicted_cc$fit,
+    se = predicted_cc$se.fit
   )
+z_value <- qnorm(0.975)
+age_label <- "Age (years)"
+logodds_label <- "Fitted log-odds of CHD"
+fit_label <- "Men in the fit"
 dplyr::bind_rows(lines_cohort, lines_cc) |>
+  dplyr::mutate(
+    lower = logodds - z_value * se,
+    upper = logodds + z_value * se
+  ) |>
   ggplot2::ggplot() +
-  ggplot2::aes(x = age, y = logodds, color = fit, linetype = fit) +
+  ggplot2::aes(
+    x = age,
+    y = logodds,
+    color = fit,
+    fill = fit,
+    linetype = fit
+  ) +
+  ggplot2::geom_ribbon(
+    ggplot2::aes(
+      ymin = lower,
+      ymax = upper
+    ),
+    alpha = 0.2,
+    color = NA
+  ) +
   ggplot2::geom_line(linewidth = 1) +
   ggplot2::labs(
-    x = "Age (years)",
-    y = "Fitted log-odds of CHD",
-    color = "Men in the fit",
-    linetype = "Men in the fit"
+    x = age_label,
+    y = logodds_label,
+    color = fit_label,
+    fill = fit_label,
+    linetype = fit_label
   )
 ```
 
 [Fitted log-odds](#def-logodds) of coronary heart disease (CHD) by age,
-in the whole WCGS cohort and in a case-control [sample](@sds:def-sample) from it.
+in the whole WCGS cohort and in a case-control [sample](@sds:def-sample) from it,
+with pointwise 95% [confidence bands](@sds:def-confidence-interval).
+At each age, a band is the [confidence interval](@sds:def-confidence-interval) for the [log-odds](#def-logodds) at that age alone.
 The sampling moves the line up and leaves its [slope](@mds:def-slope) almost the same.
 
 :::
