@@ -134,5 +134,5 @@ stopifnot(
   it keeps every predictor that is ranked as more important,
   whatever their p-values.
 
-So Allen--Cady selection does not make false positives rare in either case.
+So Allen--Cady selection does not make false positives rare at either correlation.
 :::::

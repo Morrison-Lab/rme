@@ -23,6 +23,6 @@ there is a single pre-specified deletion sequence,
 and selection stops at the first retained variable
 [@vittinghoff2e, p. 420].
 In contrast, conventional [backward selection](@lds:def-backward-selection)
-considers *all* remaining [predictors](#def-predictors) at each step.
+considers *all* remaining [predictors](#def-predictors) at each [step](@pds:def-step).
 
 :::
