@@ -24,7 +24,7 @@ then we cannot validly estimate
 prevalence differences,
 or [prevalence ratios](#def-prevalence-ratio). <!-- check-forward-crossrefs: allow: this list only names them -->
 We can validly estimate the prevalence *[odds](#def-odds)* [ratio](@mds:def-ratio)
-if the chance of being sampled depends on only one of these variables:
+if the chance of being [sampled](@sds:def-sample) depends on only one of these variables:
 the [outcome](#def-outcome), as in a [case-control study](#sec-CC-studies),
 or the [exposure](@pds:def-exposure).
 If that chance depends on both variables,
