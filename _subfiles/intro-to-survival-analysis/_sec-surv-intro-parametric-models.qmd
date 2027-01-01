@@ -46,7 +46,7 @@ as for the times in remission in @exm-time-to-event,
 or on the left, as for the ages at death in @exm-us-age-death-skew.
 -   The [Weibull](@pds:sec-weibull) is a generalization of the [exponential](@pds:def-exponential).
 It is the most widely used parametric survival model [@kleinbaum2012survival, p. 304].
--   Other distributions for survival times are the [gamma](@pds:def-gamma),
+-   Other distributions for [survival times](#def-time-to-event) are the [gamma](@pds:def-gamma),
 [log-normal](#def-lognormal), [log-logistic](#def-loglogistic), <!-- check-forward-crossrefs: allow: this list names the distributions that the rest of this section defines -->
 Gompertz, inverse Gaussian, and Pareto <!-- check-term-links: allow: the inverse Gaussian distribution is a different family from the Gaussian distribution -->
 [@klein2003survival, p. 37].
