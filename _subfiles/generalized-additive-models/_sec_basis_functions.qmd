@@ -1,5 +1,5 @@
 ::: notes
-Adapted from @james2021islr2e [§7.3] and @wood2017generalized [§4].
+Adapted from @james2021islr2e [pp. 294--295] and @wood2017generalized [Ch. 4].
 :::
 
 Polynomial regression and step-function regression look very different, but they share a common structure: both replace $X$ with a fixed set of **transformations** of $X$, then fit a linear regression in those transformations.

@@ -1,5 +1,5 @@
 ::: notes
-Adapted from @james2021islr2e [§7] and @wood2017generalized [§1].
+Adapted from @james2021islr2e [Ch. 7] and @wood2017generalized [Ch. 1].
 :::
 
 So far, most [regression models](#def-regression-model) in this book have assumed

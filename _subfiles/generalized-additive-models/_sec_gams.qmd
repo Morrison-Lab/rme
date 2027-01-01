@@ -1,5 +1,5 @@
 ::: notes
-Adapted from @james2021islr2e [§7.7] and @wood2017generalized [§4--7].
+Adapted from @james2021islr2e [pp. 306--311] and @wood2017generalized [Ch. 4--7].
 :::
 
 We're now ready to assemble the [generalized additive model](#def-gam).

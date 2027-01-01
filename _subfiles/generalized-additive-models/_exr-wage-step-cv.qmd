@@ -66,9 +66,9 @@ The [bins](@sds:def-bin) are $K + 1$ [intervals](@mcs:def-interval) of equal wid
 over the [range of](@pds:def-range) `age`,
 which is what `cut()` makes in R and what `pd.cut()` makes in Python,
 so both tabs try the same cut-points.
-Equal-width bins follow the step-function lab in @james2021islr2e [§7.8.1].
-[Quantile](@sds:def-sample-quantile) bins (`pd.qcut()`) or cut-points chosen by hand are the alternatives;
-neither is needed here,
+Equal-width bins follow the step-function lab in @james2021islr2e [p. 316].
+[Quantile](@sds:def-sample-quantile) bins (`pd.qcut()`) or cut-points chosen by hand would also work.
+Neither is needed here,
 because [cross-validation](@sds:def-kfold) chooses only how many bins to use, from $K = 1$ to $9$ cut-points.
 
 ```{python}

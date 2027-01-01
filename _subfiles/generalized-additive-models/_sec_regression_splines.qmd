@@ -1,5 +1,5 @@
 ::: notes
-Adapted from @james2021islr2e [§7.4] and @wood2017generalized [§5].
+Adapted from @james2021islr2e [pp. 295--301] and @wood2017generalized [Ch. 5].
 :::
 
 A [regression spline](@lds:def-regression-spline) is a [piecewise polynomial](@lds:def-piecewise-polynomial)

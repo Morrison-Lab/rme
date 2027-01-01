@@ -1,5 +1,5 @@
 ::: notes
-Adapted from @james2021islr2e [§7.6].
+Adapted from @james2021islr2e [pp. 304--306].
 :::
 
 **Local regression**, also called **LOESS** (LOcally Estimated

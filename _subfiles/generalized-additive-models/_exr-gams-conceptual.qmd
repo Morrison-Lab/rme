@@ -1,5 +1,5 @@
 ::: notes
-Exercises adapted from @james2021islr2e [§7.9] and @hastie2009esl2e [§9.1].
+Exercises adapted from @james2021islr2e [pp. 321--322] and @hastie2009esl2e [§9.1].
 :::
 
 {{< slidebreak >}}
