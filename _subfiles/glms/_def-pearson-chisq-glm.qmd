@@ -1,7 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: X^2 and r_i are the cited textbooks' symbols for the statistic and the residual -->
 :::{#def-pearson-chisq-glm}
 #### Pearson chi-squared statistic
 
-The **Pearson chi-squared statistic** of a generalized linear model (@def-pearson-residual-glm) is
-$X^2 \eqdef \sum_{i=1}^n r_i^2$
-[@dunn2018generalized, Chapters 7 and 8].
+<!-- wiktionary-link: allow: Pearson is a person's name, and the cited textbook defines the whole phrase -->
+<!-- local-definition-ok: this one sums over single observations; the logistic regression page's sums over covariate patterns -->
+
+The **Pearson chi-squared statistic** $X^2$ of a [generalized linear model](#def-glm)
+is the [sum](@mds:def-summation) of the [squared](@mds:def-square) [Pearson residuals](#def-pearson-residual-glm) $r_i$
+of its $\nobs$ [observations](@sds:def-observation)
+[@dunn2018generalized, pp. 255, 299]:
+
+$$
+X^2 \eqdef \sumto{i}{\nobs} r_i^2
+$$ {#eq-pearson-chisq-glm}
 :::
