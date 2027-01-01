@@ -1,5 +1,3 @@
-<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
-
 ::: {#exm-bic-weights}
 #### Eight models for the carbohydrate data
 
