@@ -15,7 +15,7 @@ $$
 $$ {#eq-edf-sensitivity-one}
 
 The [sum](@mds:def-summation) of the partial derivatives in @eq-edf-sensitivity-one
-is the [effective degrees of freedom](#def-effective-degrees-of-freedom) $\text{EDF}(\l)$:
+is the [effective degrees of freedom](#def-effective-degrees-of-freedom) $\effdff{\l}$:
 
 $$
 \ba
@@ -24,8 +24,8 @@ $$
 && \text{(each partial derivative)}
 \\ &= \trf{\matr{S}_\l}
 && \text{(definition of the trace)}
-\\ &= \text{EDF}(\l)
-&& \text{(definition of } \text{EDF}(\l)\text{)}
+\\ &= \effdff{\l}
+&& \text{(definition of } \effdff{\l}\text{)}
 \ea
 $$ {#eq-edf-sensitivity-sum}
 :::

@@ -6,9 +6,9 @@
 The EDF interpolates smoothly between two endpoints.
 For the **full smoothing-spline model** (intercept + smooth term), EDF ranges from:
 
-- $\text{EDF} \approx 2$ when $\l$ is large (model is essentially linear,
+- $\effdff{\l} \approx 2$ when $\l$ is large (model is essentially linear,
   i.e. 2 parameters: intercept + slope).
-- $\text{EDF} \approx n$ when $\l \to 0$ (model interpolates every data
+- $\effdff{\l} \approx \nobs$ when $\l \to 0$ (the model interpolates every [data](@sds:def-data-set)
   [point](@lads:def-real-coordinate-space)),
   if the $\predvari$ are all different.
   With repeated values, the largest possible EDF is the number of distinct $\predvari$.
