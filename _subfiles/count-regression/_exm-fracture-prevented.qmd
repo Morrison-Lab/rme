@@ -1,0 +1,40 @@
+:::{#exm-fracture-prevented}
+#### Fractures prevented per 100 women
+
+<!-- no-figure: the example is two subtractions -->
+
+The women were followed for 3.8 years on average [@vittinghoff2e, {Section 8.3.3}].
+We multiply each [difference](@mds:def-signed-difference) in [rates](@pds:def-event-rate) from @exm-fracture-rates by 3.8 years and by 100 women:
+
+```{r}
+#| code-fold: show
+years_followed <- 3.8
+fracture_differences <- fracture_rates |>
+  dplyr::summarize(
+    .by = fall_risk,
+    difference = rate[2] - rate[1],
+    se_difference = sqrt(sum(se^2))
+  ) |>
+  dplyr::mutate(
+    per_hundred = 100 * years_followed * difference,
+    margin = 100 * years_followed * z_95 * se_difference,
+    low = per_hundred - margin,
+    high = per_hundred + margin
+  ) |>
+  dplyr::select(fall_risk, per_hundred, low, high)
+fracture_differences
+```
+
+```{r}
+#| include: false
+difference_low <- fracture_differences |> dplyr::filter(fall_risk == "Low")
+difference_high <- fracture_differences |> dplyr::filter(fall_risk == "High")
+```
+
+At low fall risk, the drug prevented about `r sprintf("%.1f", -difference_low$per_hundred)` fractures per 100 women.
+At high fall risk, the estimate is `r sprintf("%.1f", difference_high$per_hundred)` more fractures per 100 women,
+but the 95% [confidence interval](@sds:def-confidence-interval) runs from `r sprintf("%.1f", -difference_high$low)` fewer to `r sprintf("%.1f", difference_high$high)` more.
+That interval holds the low-risk estimate,
+so the high-risk women may have gained as much from the drug.
+
+:::

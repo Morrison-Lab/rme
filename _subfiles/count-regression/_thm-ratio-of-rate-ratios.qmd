@@ -1,0 +1,19 @@
+:::{#thm-ratio-of-rate-ratios}
+#### The interaction coefficient compares two rate ratios
+
+Let $t = 1$ for treatment and $t = 0$ for control,
+and let $g \in \cb{0, 1}$ number two subgroups.
+Suppose that the [rate](@pds:def-event-rate) $\rate(t, g)$ follows a [Poisson regression](#def-poisson-reg) with an [interaction term](#def-interaction-term):
+
+$$
+\logf{\rate(t, g)} = \regcoef_0 + \regcoef_T t + \regcoef_G g + \regcoef_I t g
+$$ {#eq-subgroup-interaction}
+
+Then the [exponential](@mds:def-exponential-function) of the [interaction coefficient](#def-interaction-coefficient) is the [rate ratio](#def-rate-ratio-patterns) for treatment in subgroup 1
+divided by the rate ratio for treatment in subgroup 0:
+
+$$
+\expf{\regcoef_I} = \frac{\rateratio(1, 1 : 0, 1)}{\rateratio(1, 0 : 0, 0)}
+$$ {#eq-ratio-of-rate-ratios}
+
+:::

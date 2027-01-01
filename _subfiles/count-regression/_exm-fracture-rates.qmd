@@ -1,0 +1,96 @@
+:::{#exm-fracture-rates}
+#### Fracture rates in the Fracture Intervention Trial
+
+The Fracture Intervention Trial assigned 6,369 postmenopausal women to alendronate,
+a drug that increases bone density, or to a placebo.
+Its analysis counted each woman's fractures outside the spine.
+A timed walking test split the women into those with a low and those with a high risk of falling.
+We copy the four fracture [rates](@pds:def-event-rate) per [person-year](@mds:def-person-years) and their [standard errors](@sds:def-SE)
+from the fitted [Poisson regression](#def-poisson-reg) in @vittinghoff2e [{Table 8.6}].
+These standard errors do not assume that the variance of a count equals its mean.
+
+```{r}
+#| code-fold: show
+z_95 <- qnorm(0.975)
+fracture_rates <- tibble::tribble(
+  ~fall_risk, ~treatment, ~rate, ~se,
+  "Low", "Placebo", 0.0418150, 0.0022419,
+  "Low", "Alendronate", 0.0340865, 0.0020225,
+  "High", "Placebo", 0.0509974, 0.0056819,
+  "High", "Alendronate", 0.0521462, 0.0055934
+) |>
+  dplyr::mutate(
+    fall_risk = factor(fall_risk, levels = c("Low", "High")),
+    treatment = factor(treatment, levels = c("Placebo", "Alendronate")),
+    se_log = se / rate
+  )
+```
+
+::: {#fig-fracture-rates}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Estimated fractures per 100 person-years in four groups of women, with 95% confidence intervals. At low fall risk, the rate is 4.2 with placebo and 3.4 with alendronate, and the two short intervals overlap slightly. At high fall risk, the rates are 5.1 and 5.2, and both intervals are more than twice as wide."
+fracture_rates |>
+  dplyr::mutate(
+    margin = z_95 * se_log,
+    per_hundred = 100 * rate,
+    low = per_hundred * exp(-margin),
+    high = per_hundred * exp(margin)
+  ) |>
+  labelled::set_variable_labels(
+    fall_risk = "Risk of falling",
+    per_hundred = "Fractures per 100 person-years",
+    treatment = "Treatment"
+  ) |>
+  ggplot() +
+  aes(
+    x = fall_risk,
+    y = per_hundred,
+    ymin = low,
+    ymax = high,
+    color = treatment,
+    shape = treatment
+  ) +
+  geom_pointrange(position = position_dodge(width = 0.3)) +
+  expand_limits(y = 0) +
+  theme(legend.position = "bottom")
+```
+
+Estimated fracture [rates](@pds:def-event-rate) outside the spine in the Fracture Intervention Trial,
+with 95% [confidence intervals](@sds:def-confidence-interval),
+by risk of falling and treatment [@vittinghoff2e, {Table 8.6}]
+
+:::
+
+```{r}
+#| code-fold: show
+fracture_ratios <- fracture_rates |>
+  dplyr::summarize(
+    .by = fall_risk,
+    log_ratio = log(rate[2] / rate[1]),
+    se_log_ratio = sqrt(sum(se_log^2))
+  ) |>
+  dplyr::mutate(
+    ratio = exp(log_ratio),
+    low = exp(log_ratio - z_95 * se_log_ratio),
+    high = exp(log_ratio + z_95 * se_log_ratio),
+    p_value = 2 * pnorm(-abs(log_ratio / se_log_ratio))
+  )
+fracture_ratios
+```
+
+```{r}
+#| include: false
+ratio_low <- fracture_ratios |> dplyr::filter(fall_risk == "Low")
+ratio_high <- fracture_ratios |> dplyr::filter(fall_risk == "High")
+```
+
+At low fall risk, the [rate ratio](#def-rate-ratio-patterns) for alendronate against placebo is `r sprintf("%.2f", ratio_low$ratio)`,
+with 95% confidence interval `r sprintf("%.2f", ratio_low$low)` to `r sprintf("%.2f", ratio_low$high)`.
+At high fall risk, it is `r sprintf("%.2f", ratio_high$ratio)`,
+with interval `r sprintf("%.2f", ratio_high$low)` to `r sprintf("%.2f", ratio_high$high)`.
+So the first ratio is [statistically significant](@sds:def-statistically-significant) at the 5% [level](@sds:def-significance-level),
+and the second is not.
+
+:::

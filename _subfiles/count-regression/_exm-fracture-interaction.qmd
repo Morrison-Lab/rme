@@ -1,0 +1,35 @@
+:::{#exm-fracture-interaction}
+#### Does the drug work less well at high fall risk?
+
+<!-- no-figure: the example is one test statistic computed from four published rates -->
+
+Let $g = 1$ for the high-risk women in @exm-fracture-rates.
+By @thm-ratio-of-rate-ratios,
+the [interaction coefficient](#def-interaction-coefficient) is the [difference](@mds:def-signed-difference) of the two log [rate ratios](#def-rate-ratio-patterns).
+The two subgroups hold different women,
+so the two [estimates](@sds:def-estimate) are [independent](@pds:def-indpt)
+and their [variances](@pds:def-variance) add:
+
+```{r}
+#| code-fold: show
+fracture_interaction <- tibble::tibble(
+  estimate = ratio_high$log_ratio - ratio_low$log_ratio,
+  se = sqrt(ratio_high$se_log_ratio^2 + ratio_low$se_log_ratio^2)
+) |>
+  dplyr::mutate(
+    ratio_of_ratios = exp(estimate),
+    low = exp(estimate - z_95 * se),
+    high = exp(estimate + z_95 * se),
+    z = estimate / se,
+    p_value = 2 * pnorm(-abs(z))
+  )
+fracture_interaction
+```
+
+The rate ratio at high fall risk is estimated to be `r sprintf("%.2f", fracture_interaction$ratio_of_ratios)` times the one at low fall risk.
+The 95% [confidence interval](@sds:def-confidence-interval) runs from `r sprintf("%.2f", fracture_interaction$low)` to `r sprintf("%.2f", fracture_interaction$high)`,
+and the [p-value](@sds:def-p-value) is `r sprintf("%.2f", fracture_interaction$p_value)`.
+@vittinghoff2e [{Table 8.7}] report the same numbers from the fitted interaction model.
+So the trial gives little evidence that the drug's effect depends on the risk of falling.
+
+:::
