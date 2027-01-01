@@ -45,10 +45,10 @@ $$
 \ba
 \frac{1}{\groupsize{a}}\sumover{i : \Trtvar_i = a}\abs{\eprobf{a, z_i} - \teal{\probf{a, z_i}}}
 &\le \tfrac{B}{4}\,\norm{\eb - \b^*}
-&& \text{[Lipschitz bound]}
+\\ &\quad \text{[Lipschitz bound]}
 \\
 &\inprob 0
-&& \text{[consistency of } \eb \text{]}
+\\ &\quad \text{[consistency of } \eb \text{]}
 \ea
 $$ {#eq-subgroup-pm-error}
 
