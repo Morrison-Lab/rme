@@ -38,6 +38,10 @@ filters:
   - filters/pdf-breakable-code.lua
   - filters/pdf-fit-math.lua
   - latex-macros/citations/numeric-citations.lua
+  # Last, once every slide break is resolved: drops the breaks that would make
+  # a blank slide.
+  - path: _extensions/Morrison-Lab/qwx/drop-blank-slides.lua
+    at: post-quarto
 
 # Numbered citations: `[@key]` prints `[n]`, in-text `@key` prints `Author [n]`.
 # Shared with the other lab notes sites; see latex-macros/citations/README.md.
