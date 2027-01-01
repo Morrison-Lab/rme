@@ -13,7 +13,8 @@ $$
 $$ {#eq-bic-weights}
 
 <!-- Dobson and Barnett (4e, p. 340) print the factor -0.5 outside the exponential, where it has no effect.
-That version would favor the models with the largest BIC, so the formula here keeps the factor inside. -->
+That version would favor the models with the largest BIC.
+So the formula here keeps the factor inside. -->
 
 Here $\text{BIC}_k$ is the criterion of model $M_k$, one of the $K$ candidates.
 The code of @exm-bic-weights subtracts the smallest BIC from every BIC first.
