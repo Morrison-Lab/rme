@@ -1,0 +1,75 @@
+::::{#exm-needles-offset-check}
+#### The needle-sharing data do not settle whether injections belong in an offset
+
+<!-- no-figure: the table holds two intervals, which a figure would only repeat -->
+
+An [offset](@pds:def-offset) for the number of injections assumes
+that the [coefficient](#def-linear-predictor) of [log](@mds:def-natural-log) injections is 1.
+To check that assumption,
+we add log injections to the needle-sharing models as a [covariate](@sds:def-covariate)
+and [estimate](@sds:def-estimate) its coefficient.
+We leave out the participant with no injections,
+because 0 has no [logarithm](@mds:def-natural-log).
+
+::: {#tbl-needles-offset-check}
+
+```{r}
+#| code-fold: true
+injection_term <- "log(nivdu)"
+add_injections <- . ~ . + log(nivdu)
+needles_injecting <- needles |> dplyr::filter(nivdu > 0)
+pois_injections <- glm1 |> update(add_injections, data = needles_injecting)
+nb_injections <- glm1_nb |> update(add_injections, data = needles_injecting)
+stopifnot(
+  pois_injections$converged,
+  nb_injections$fit$convergence == 0,
+  nb_injections$sdr$pdHess
+)
+
+pois_estimates <- coef(pois_injections)
+pois_covariance <- sandwich::sandwich(pois_injections)
+nb_estimates <- glmmTMB::fixef(nb_injections)$cond
+nb_covariance <- vcov(nb_injections)$cond
+injection_estimates <- c(
+  pois_estimates[[injection_term]],
+  nb_estimates[[injection_term]]
+)
+injection_variances <- c(
+  pois_covariance[injection_term, injection_term],
+  nb_covariance[injection_term, injection_term]
+)
+injection_standard_errors <- sqrt(injection_variances)
+model_names <- c("Poisson, robust", "Negative binomial")
+critical_value <- qnorm(0.975)
+injection_check <- tibble::tibble(
+  Model = model_names,
+  Coefficient = injection_estimates,
+  `Standard error` = injection_standard_errors,
+  `Lower limit` = Coefficient - critical_value * `Standard error`,
+  `Upper limit` = Coefficient + critical_value * `Standard error`
+)
+knitr::kable(injection_check, digits = 2)
+```
+
+[Coefficient](#def-linear-predictor) of [log](@mds:def-natural-log) injections in two models for the number of shared syringes, with its 95% [confidence interval](@sds:def-confidence-interval)
+
+:::
+
+In @tbl-needles-offset-check,
+both estimates are below 1.
+An offset fits
+only if 1 is a plausible value,
+and the two models disagree about that:
+
+- **[Poisson model](#def-poisson-reg) with [robust standard errors](#def-robust-se)**:
+  the [interval](@sds:def-confidence-interval) leaves out 1,
+  so this model is not compatible with the offset.
+- **[Negative binomial model](#def-nb-reg)**:
+  the interval includes 1,
+  so this model is compatible with the offset.
+
+The [data](@sds:def-data-set) therefore do not decide between keeping the offset and dropping it.
+Our reason for leaving injections out is causal:
+the number of injections is a [mediator](#def-mediator). <!-- check-forward-crossrefs: allow: the exercise page explains a mediator in words; the link gives the formal definition -->
+
+::::

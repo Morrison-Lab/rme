@@ -1,0 +1,14 @@
+:::{#rem-offset-or-mediator}
+#### Ask whether the exposure of interest can change the denominator
+
+Before we use a variable as an [offset](@pds:def-offset),
+we recommend asking
+whether the [exposure](@pds:def-exposure) of interest can change it:
+
+- **No**: the study design sets the variable, as with planned [follow-up](@mds:def-follow-up) time or the area surveyed.
+  An offset compares [rates](@pds:def-event-rate).
+- **Yes**: the variable is a [mediator](#def-mediator), such as the number of injections in this study. <!-- check-forward-crossrefs: allow: the exercise page explains a mediator in words; the link gives the formal definition -->
+  An offset compares shared syringes *per injection*,
+  which leaves out the effect of homelessness on the number of injections.
+
+:::

@@ -446,32 +446,29 @@ Why not use `nivdu` as an [offset](@pds:def-offset) here?
 :::{#sol-nivdu-offset}
 We avoid an offset here for two reasons:
 
-- **`nivdu` is a [mediator](causal-inference.qmd#def-mediator), not an exposure window.**
-An offset is appropriate when its variable is a known denominator ---
-person-time or population at risk --- that is external to the causal
-question. Injection frequency is instead on the causal path from
-homelessness to sharing (@fig-needles-dag): being homeless can raise
-sharing partly by raising how often a person injects. Conditioning on it
-(whether as an offset or as a covariate) would block that path and estimate
-only a partial effect. We want the *total* effect of homelessness on
-needle-sharing.
-- **It imposes an untested proportionality assumption.**
-Fixing the `log(nivdu)` coefficient at 1 assumes sharing scales
-one-for-one with injecting, which the data need not support.
+- **`nivdu` is a [mediator](#def-mediator), not a [follow-up](@mds:def-follow-up) time.** <!-- check-forward-crossrefs: allow: the exercise page explains a mediator in words; the link gives the formal definition -->
+  Homelessness can raise sharing partly by raising how often a person injects (@fig-needles-dag).
+  If the model includes `nivdu`, as an offset or as a [covariate](@sds:def-covariate),
+  we [estimate](@sds:def-estimate) only the part of the effect that does not go through injecting.
+  We want the *total* effect of homelessness on needle sharing. <!-- check-term-links: allow: a total effect includes every causal path; it is not a sum -->
+- **An offset assumes proportionality.**
+  We use an offset
+  when we know "by construction"
+  that the [coefficient](#def-linear-predictor) of its [logarithm](@mds:def-natural-log) is exactly 1
+  [@vittinghoff2e, p. 311].
+  Following a participant for half a year instead of a year halves the [expected count](@sds:def-expected-count),
+  so follow-up time qualifies.
+  Nothing in the design of this study makes the number of shared syringes [proportional](@mds:def-proportional) to the number of injections.
+  @exm-needles-offset-check checks that assumption with the [data](@sds:def-data-set). <!-- check-forward-crossrefs: allow: the check needs robust standard errors, which a later chapter defines -->
 :::
 
 Vittinghoff's analysis uses neither an offset nor `nivdu` as a covariate.
 
-::: {.callout-tip title="Rule of thumb"}
-An offset's exposure is usually something fixed by the *study design* ---
-person-time of follow-up, population at risk, area surveyed, number of
-trials --- a known denominator that remains *exogenous* to the question
-(not caused by the predictors of interest).
-When the candidate denominator is instead something the participants
-*did*, and the predictors also influence it (here, how often they inject),
-it is a mediator rather than an exposure window, and we model the count
-directly instead of dividing by it.
-:::
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-offset-or-mediator.qmd >}}
+
+{{< slidebreak >}}
 
 We adjust for the measured covariates to control the confounding they carry
 in @fig-needles-dag --- demographic (`age`, `sex`, `ethn`),
