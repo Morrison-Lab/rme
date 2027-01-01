@@ -16,7 +16,7 @@ Stepwise, criterion-based, and penalized methods
 
 Published
 
-Last modified: 2027-01-01: 7:08:40 (UTC)
+Last modified: 2027-01-01: 7:49:37 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1130,7 +1130,7 @@ Penalized [regression](../chapters/Intro-to-GLMs.llms.md#def-regression-model) [
 The [tuning parameter](https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter) $\lambda$ controls the strength of the penalty:
 
 - $\lambda = 0$: no penalty, so $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_0$ is the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) ([ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) for a Gaussian linear model).
-- Large $\lambda$: every penalized [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is exactly zero. [Theorem 4.2](#thm-lasso-all-zero) says how large $\lambda$ has to be.
+- Large $\lambda$: every penalized [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is exactly zero. For a model with no [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), [Theorem 4.2](#thm-lasso-all-zero) says how large $\lambda$ has to be.
 - $\lambda$ between these two: some coefficients may be exactly zero, which drops their [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) from the model.
 
 [Cross-validation](../chapters/predictor-selection.llms.md#def-kfold) is one way to choose $\lambda$ [\[5, p. 250\]](#ref-james2021islr2e).

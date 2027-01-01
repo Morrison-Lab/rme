@@ -16,7 +16,7 @@ Poisson regression and variations
 
 Published
 
-Last modified: 2027-01-01: 7:08:40 (UTC)
+Last modified: 2027-01-01: 7:49:37 (UTC)
 
 # Acknowledgements
 
@@ -139,7 +139,7 @@ Count models often use the [log link](../chapters/Intro-to-GLMs.llms.md#def-link
 >
 > **Definition 1.1 (Poisson regression model)**
 >
-> Let $Y$ be a [count](https://morrison-lab.github.io/sds/data.html#def-count) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ a covariate vector, and $T$ the [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) (such as [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) or observation time) over which the [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) in $Y$ are counted. A **[Poisson regression model](https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression)** assumes that, given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $T = t$, $Y$ has a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) whose mean is the [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) ${\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ multiplied by the exposure magnitude $t$, where the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the event rate is a [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [\[7\]](#ref-wikipedia_poisson_regression), [\[8\]](#ref-wiktionary_model):
+> Let $Y$ be a [count](https://morrison-lab.github.io/sds/data.html#def-count) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ a covariate vector, and $T$ the [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) (such as [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) or observation time) over which the [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) in $Y$ are counted. A **Poisson regression model** assumes that, given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $T = t$, $Y$ has a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) whose mean is the [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) ${\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ multiplied by the exposure magnitude $t$, where the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the event rate is a [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [\[7\]](#ref-wikipedia_poisson_regression), [\[8\]](#ref-wiktionary_model):
 >
 > $${\operatorname{log}\mathopen{}\left\{{\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} = \beta_0 + \beta_1 x_1 + \dots + \beta_p x_p
 > \tag{1.2}$$
@@ -299,7 +299,7 @@ So Poisson regression coefficients are naturally interpreted through rate ratios
 >
 > **Definition 2.1 (Rate ratio between covariate patterns)**
 >
-> In a model for the [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) ${\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ as a function of the covariate pattern $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, the **[rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio)** comparing covariate pattern $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to covariate pattern $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is
+> In a model for the [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) ${\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ as a function of the covariate pattern $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, the **[rate ratio](../chapters/study-designs.llms.md#def-rate-ratio)** comparing covariate pattern $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to covariate pattern $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is
 >
 > $$\text{ϙ}_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{{\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{{\lambda}(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} \tag{2.2}$$
 
@@ -950,7 +950,7 @@ pred_grid$upper <- exp(pred_link$fit + 1.96 * pred_link$se.fit)
 
 ## 3.4 Interpreting the coefficients
 
-For a [Poisson regression model](#def-poisson-reg), [Theorem 2.1](#thm-poisson-rate-ratio) turns each [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) into a [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of [expected counts](https://morrison-lab.github.io/pds/expectation.html#def-expectation). Vittinghoff et al. [\[2\]](#ref-vittinghoff2e) calls this ratio an [incidence rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio) (IRR). ${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}$ is the ratio for two participants who [differ by](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) one unit in $x_j$ and have the same values of the other [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate).
+For a [Poisson regression model](#def-poisson-reg), [Theorem 2.1](#thm-poisson-rate-ratio) turns each [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) into a [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of [expected counts](https://morrison-lab.github.io/pds/expectation.html#def-expectation). Vittinghoff et al. [\[2\]](#ref-vittinghoff2e) calls this ratio an [incidence rate ratio](../chapters/study-designs.llms.md#def-rate-ratio) (IRR). ${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}$ is the ratio for two participants who [differ by](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) one unit in $x_j$ and have the same values of the other [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate).
 
 The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) that matters most here is the ratio for homelessness. The other coefficients adjust for [confounding](../chapters/causal-inference.llms.md#def-confounding-obs), and their ratios are not effects of separate interest. The model leaves out the [mediator](../chapters/causal-inference.llms.md#def-mediator) `nivdu`, so the ratio for homelessness describes the whole effect of homelessness, including the part that acts through how often a person injects.
 
@@ -1560,7 +1560,7 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
 > \end{aligned}
 > \tag{4.34}$$
 >
-> [Exponentiating](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) both [endpoints](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) gives a 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio):
+> [Exponentiating](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) both [endpoints](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) gives a 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [rate ratio](../chapters/study-designs.llms.md#def-rate-ratio):
 >
 > $$\mathopen{}\left[{\operatorname{exp}\mathopen{}\left\{-0.066\right\}\mathclose{}}, {\operatorname{exp}\mathopen{}\left\{1.452\right\}\mathclose{}}\right]\mathclose{} \approx \mathopen{}\left[0.94, 4.27\right]\mathclose{}
 > \tag{4.35}$$
@@ -1608,7 +1608,7 @@ and compare $z$ (one-sided) or $|z|$ (two-sided) to the tails of the [standard G
 > $$2 \cdot {\Pr\mathopen{}\left(Z > 1.79\right)\mathclose{}} \approx 0.073
 > \tag{4.38}$$
 >
-> At the 5% [level](https://morrison-lab.github.io/sds/inference.html#def-significance-level), these [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) do not reject equal [event rates](https://morrison-lab.github.io/pds/distributions.html#def-event-rate). The 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio) in [Example 4.4](#exm-pois-two-group-ci) agrees, because it includes 1.
+> At the 5% [level](https://morrison-lab.github.io/sds/inference.html#def-significance-level), these [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) do not reject equal [event rates](https://morrison-lab.github.io/pds/distributions.html#def-event-rate). The 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [rate ratio](../chapters/study-designs.llms.md#def-rate-ratio) in [Example 4.4](#exm-pois-two-group-ci) agrees, because it includes 1.
 >
 > R reports the same [statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and p-value:
 >
@@ -2814,7 +2814,7 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 > \end{aligned}
 > \tag{7.4}$$
 >
-> So ${\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}$ is the **[rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio)** (or count ratio): the multiplicative factor by which the expected count changes when $x_i$ increases from 0 to 1.
+> So ${\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}$ is the **[rate ratio](../chapters/study-designs.llms.md#def-rate-ratio)** (or count ratio): the multiplicative factor by which the expected count changes when $x_i$ increases from 0 to 1.
 >
 > If $\beta_1 > 0$, the group with $x_i = 1$ has a higher expected count.
 

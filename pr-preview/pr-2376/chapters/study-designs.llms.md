@@ -16,7 +16,7 @@ What case-control and cross-sectional studies can estimate
 
 Published
 
-Last modified: 2027-01-01: 7:08:40 (UTC)
+Last modified: 2027-01-01: 7:49:37 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -554,6 +554,30 @@ The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) in the 
 
 > **NOTE:**
 >
+> **Definition 2.4 (Rate ratio)**
+>
+> The **rate ratio** of two [event rates](https://morrison-lab.github.io/pds/distributions.html#def-event-rate), ${\lambda}_1$ compared to ${\lambda}_0$, is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of their values [\[9\]](#ref-wikipedia_rate_ratio), where ${\lambda}_0$ is not 0:
+>
+> $$\text{ϙ}_{{\lambda}}\stackrel{\text{def}}{=}\frac{{\lambda}_1}{{\lambda}_0}
+> \tag{2.15}$$
+
+> **NOTE:**
+>
+> **Example 2.6 (Coronary heart disease rates by behavior type)**
+>
+> In [Table 2.1](#tbl-wcgs-cohort), the men with Type A behavior had 178 [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) in 11,370 [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years), an [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) of 15.7 per 1,000 person-years. The men with Type B behavior had 79 events in 11,806 person-years, an estimated rate of 6.7 per 1,000 person-years. The estimated [rate ratio](#def-rate-ratio) comparing Type A with Type B is
+>
+> $$\begin{aligned}
+> \frac{\hat{{\lambda}}_1}{\hat{{\lambda}}_0}
+> &= \frac{178 / 11{,}370}{79 / 11{,}806}
+> && \text{(divide events by person-years)} \\
+> &\approx 2.34.
+> && \text{(divide)}
+> \end{aligned}
+> \tag{2.16}$$
+
+> **NOTE:**
+>
 > **Exercise 2.2 (Comparing exposure odds after incidence-density sampling)** With [incidence-density sampling](#def-incidence-density-sampling), which measure of association equals the exposure [odds](../chapters/binary-outcome-associations.llms.md#def-odds) in the [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) divided by the exposure odds in the [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control)?
 
 > **NOTE:**
@@ -562,10 +586,10 @@ The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) in the 
 
 > **NOTE:**
 >
-> **Theorem 2.3 (Incidence-density sampling gives the rate ratio)** Suppose that a cohort has $d_1$ exposed [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) and $d_0$ unexposed cases, and that its exposed and unexposed members spend $T_1$ and $T_0$ [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk). Then the exposure [odds](../chapters/binary-outcome-associations.llms.md#def-odds) in the cases, divided by the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of exposed to unexposed [person-time](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years), equals the [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio):
+> **Theorem 2.3 (Incidence-density sampling gives the rate ratio)** Suppose that a cohort has $d_1$ exposed [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) and $d_0$ unexposed cases, and that its exposed and unexposed members spend $T_1$ and $T_0$ [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk). Then the exposure [odds](../chapters/binary-outcome-associations.llms.md#def-odds) in the cases, divided by the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of exposed to unexposed [person-time](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years), equals the [rate ratio](#def-rate-ratio):
 >
 > $$\frac{d_1 / d_0}{T_1 / T_0} = \frac{d_1 / T_1}{d_0 / T_0}
-> \tag{2.15}$$
+> \tag{2.17}$$
 
 > **NOTE:**
 >
@@ -578,11 +602,11 @@ The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) in the 
 > \\ &= \frac{d_1 / T_1}{d_0 / T_0}
 > && \text{(multiplying is dividing by the inverse)}
 > \end{aligned}
-> \tag{2.16}$$
+> \tag{2.18}$$
 
 > **NOTE:**
 >
-> **Example 2.6 (Incidence-density sampling in the WCGS)**
+> **Example 2.7 (Incidence-density sampling in the WCGS)**
 >
 > Suppose that the [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) are a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of the [person-time](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) in [Table 2.1](#tbl-wcgs-cohort). On average, the controls have the same split between Type A and Type B as the cohort’s [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years), so the study [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate):
 >
@@ -593,28 +617,28 @@ The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) in the 
 > \\ &= 2.34
 > && \text{(divide)}
 > \end{aligned}
-> \tag{2.17}$$
+> \tag{2.19}$$
 >
-> By [Theorem 2.3](#thm-incidence-density-sampling), this [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is the [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio) for CHD, comparing Type A with Type B behavior.
+> By [Theorem 2.3](#thm-incidence-density-sampling), this [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is the [rate ratio](#def-rate-ratio) for CHD, comparing Type A with Type B behavior.
 
 ## 2.4 Reporting the right measure
 
 > **NOTE:**
 >
-> **Theorem 2.4 (The rate ratio lies between the risk ratio and the odds ratio)** Suppose that exposed people develop the disease at the constant [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) ${\lambda}_1$, and that unexposed people develop it at a smaller, positive constant [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}_0$. Everyone is followed until they develop the disease or a period of length $t$ ends. Let $\pi_1$ and $\pi_0$ be the two [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) over that period, and let $\omega_1$ and $\omega_0$ be the two [odds](../chapters/binary-outcome-associations.llms.md#def-odds). Then the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) is less than the [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio), which is less than the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR):
+> **Theorem 2.4 (The rate ratio lies between the risk ratio and the odds ratio)** Suppose that exposed people develop the disease at the constant [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) ${\lambda}_1$, and that unexposed people develop it at a smaller, positive constant [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}_0$. Everyone is followed until they develop the disease or a period of length $t$ ends. Let $\pi_1$ and $\pi_0$ be the two [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) over that period, and let $\omega_1$ and $\omega_0$ be the two [odds](../chapters/binary-outcome-associations.llms.md#def-odds). Then the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) is less than the [rate ratio](#def-rate-ratio), which is less than the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR):
 >
 > $$\begin{aligned}
 > \frac{\pi_1}{\pi_0} &< \frac{{\lambda}_1}{{\lambda}_0}
 > \\ \frac{{\lambda}_1}{{\lambda}_0} &< \frac{\omega_1}{\omega_0}
 > \end{aligned}
-> \tag{2.18}$$
+> \tag{2.20}$$
 
 > **NOTE:**
 >
 > *Proof*. Let $j$ be 1 for exposed people and 0 for unexposed people. With a constant [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate), the time until the disease has an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), so the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) is:
 >
 > $$\pi_j = 1 - {\operatorname{exp}\mathopen{}\left\{-{\lambda}_j t\right\}\mathclose{}}
-> \tag{2.19}$$
+> \tag{2.21}$$
 >
 > The larger [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) therefore gives the larger risk. We solve for the rate times the length of the period:
 >
@@ -628,7 +652,7 @@ The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) in the 
 > \\ {\lambda}_j t &= -{\operatorname{log}\mathopen{}\left\{1 - \pi_j\right\}\mathclose{}}
 > && \text{(multiply by } -1 \text{)}
 > \end{aligned}
-> \tag{2.20}$$
+> \tag{2.22}$$
 >
 > The [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule) gives the [derivative of](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $-{\operatorname{log}\mathopen{}\left\{1 - \pi_j u\right\}\mathclose{}}$ with respect to $u$, which is $\pi_j / (1 - \pi_j u)$. The [integral of a derivative](https://morrison-lab.github.io/mds/calculus-ftc.html#cor-ftc-integral-of-deriv) is the net change of the function:
 >
@@ -641,12 +665,12 @@ The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) in the 
 > \\ &= {\lambda}_j t
 > && \text{(the rate from the risk)}
 > \end{aligned}
-> \tag{2.21}$$
+> \tag{2.23}$$
 >
-> **The [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) is less than the [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio).** Divide [Equation 2.21](#eq-prf-three-ratios-integral) by the risk:
+> **The [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) is less than the [rate ratio](#def-rate-ratio).** Divide [Equation 2.23](#eq-prf-three-ratios-integral) by the risk:
 >
 > $$\frac{{\lambda}_j t}{\pi_j} = \int_0^1 \frac{1}{1 - \pi_j u} \, du
-> \tag{2.22}$$
+> \tag{2.24}$$
 >
 > For each $u$ greater than 0, the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) $1 - \pi_j u$ is smaller for the larger risk $\pi_1$, so the integral is larger:
 >
@@ -656,12 +680,12 @@ The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) in the 
 > \\ \frac{{\lambda}_1}{{\lambda}_0} &> \frac{\pi_1}{\pi_0}
 > && \text{(multiply by } \pi_1 / ({\lambda}_0 t) \text{)}
 > \end{aligned}
-> \tag{2.23}$$
+> \tag{2.25}$$
 >
-> **The rate ratio is less than the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR).** The [odds](../chapters/binary-outcome-associations.llms.md#def-odds) are $\omega_j = \pi_j / (1 - \pi_j)$. Multiply [Equation 2.22](#eq-prf-three-ratios-per-risk) by $1 - \pi_j$:
+> **The rate ratio is less than the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR).** The [odds](../chapters/binary-outcome-associations.llms.md#def-odds) are $\omega_j = \pi_j / (1 - \pi_j)$. Multiply [Equation 2.24](#eq-prf-three-ratios-per-risk) by $1 - \pi_j$:
 >
 > $$\frac{{\lambda}_j t}{\omega_j} = \int_0^1 \frac{1 - \pi_j}{1 - \pi_j u} \, du
-> \tag{2.24}$$
+> \tag{2.26}$$
 >
 > The [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) inside that integral, turned upside down, is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of two terms:
 >
@@ -674,9 +698,9 @@ The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) in the 
 > \\ &= \frac{1 - \pi_j u}{1 - \pi_j}
 > && \text{(} {-u} + u = 0 \text{)}
 > \end{aligned}
-> \tag{2.25}$$
+> \tag{2.27}$$
 >
-> For each $u$ less than 1, the left side of [Equation 2.25](#eq-prf-three-ratios-flip) is larger for the larger risk $\pi_1$. The fraction inside the integral is therefore smaller for $\pi_1$, and so is the integral:
+> For each $u$ less than 1, the left side of [Equation 2.27](#eq-prf-three-ratios-flip) is larger for the larger risk $\pi_1$. The fraction inside the integral is therefore smaller for $\pi_1$, and so is the integral:
 >
 > $$\begin{aligned}
 > \frac{{\lambda}_1 t}{\omega_1} &< \frac{{\lambda}_0 t}{\omega_0}
@@ -684,11 +708,11 @@ The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) in the 
 > \\ \frac{{\lambda}_1}{{\lambda}_0} &< \frac{\omega_1}{\omega_0}
 > && \text{(multiply by } \omega_1 / ({\lambda}_0 t) \text{)}
 > \end{aligned}
-> \tag{2.26}$$
+> \tag{2.28}$$
 
 > **NOTE:**
 >
-> **Example 2.7 (The three measures move apart when the disease is common)** In the WCGS, the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) (2.37), [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) (2.22), and [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio) (2.34) are close to each other, because only 8% of the men developed CHD.
+> **Example 2.8 (The three measures move apart when the disease is common)** In the WCGS, the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) (2.37), [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) (2.22), and [rate ratio](#def-rate-ratio) (2.34) are close to each other, because only 8% of the men developed CHD.
 >
 > [Figure 2.1](#fig-three-ratios) shows what happens for a more common disease. Here the exposure always doubles the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi), each group has a constant [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate), and everyone is followed until they develop the disease or the period ends.
 >
@@ -742,7 +766,7 @@ The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) in the 
 > >
 > > [![Three curves against the risk in the unexposed group, from 1% to 45%. All start near 2 on the left. The risk ratio stays flat at 2. The rate ratio rises slowly to about 4. The odds ratio rises fastest, passing 10 near the right edge.](study-designs_files/figure-html/three-ratios-plot-1.png)](study-designs_files/figure-html/three-ratios-plot-1.png "Figure 2.1: The odds ratio, rate ratio, and risk ratio for an exposure that doubles the risk, by the risk in the unexposed group. The legend names the control sampling that estimates each measure. ")
 > >
-> > Figure 2.1: The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR), [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio), and [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) for an exposure that doubles the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi), by the risk in the unexposed group. The legend names the [control](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) sampling that [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) each measure.
+> > Figure 2.1: The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR), [rate ratio](#def-rate-ratio), and [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) for an exposure that doubles the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi), by the risk in the unexposed group. The legend names the [control](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) sampling that [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) each measure.
 >
 > The curve for the rate ratio lies between the other two curves, as [Theorem 2.4](#thm-three-ratios-order) says. When the risk in the unexposed group is 1%, the odds ratio is 2.02 and the rate ratio is 2.01. When that risk is 40%, the odds ratio is 6 and the rate ratio is 3.2, although the risk ratio is still 2.
 
@@ -750,7 +774,7 @@ The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) in the 
 >
 > *Remark 2.2* (Logistic regression doesn’t always give a disease odds ratio). We can analyze any of these studies with [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression), using case or [control](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) as the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome). The exponentiated [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the exposure is then the exposure [odds](../chapters/binary-outcome-associations.llms.md#def-odds) in the [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) divided by the exposure odds in the controls. Its interpretation depends on how the controls were chosen: for a [case-cohort sample](#def-case-cohort), it is a [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) and not a [disease odds ratio](../chapters/binary-outcome-associations.llms.md#def-disease-OR) [\[5\]](#ref-labrecque2021casecontrol).
 >
-> Labrecque et al. [\[5\]](#ref-labrecque2021casecontrol) reviewed 20 highly cited [case-control studies](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study): 19 of them reported an [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR), but only 4 used a design that [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) one, while 13 used a design that estimates a [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio).
+> Labrecque et al. [\[5\]](#ref-labrecque2021casecontrol) reviewed 20 highly cited [case-control studies](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study): 19 of them reported an [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR), but only 4 used a design that [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) one, while 13 used a design that estimates a [rate ratio](#def-rate-ratio).
 
 > **NOTE:**
 >
@@ -766,7 +790,7 @@ The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) in the 
 
 > **TIP:**
 >
-> David Rocke’s [Epi 204 lecture on 20 April 2021](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-20.mp4) covers this topic ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture7ConditionalLikelihood.pdf)) [\[9\]](#ref-rocke2021epi204).
+> David Rocke’s [Epi 204 lecture on 20 April 2021](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-20.mp4) covers this topic ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture7ConditionalLikelihood.pdf)) [\[10\]](#ref-rocke2021epi204).
 
 Investigators can choose [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) who match a particular [case](https://morrison-lab.github.io/sds/categorical-tests.html#def-case), for example in age or in the hospital that treated them. If the matching variables are [confounders](../chapters/causal-inference.llms.md#def-confounder), comparing each case with its own controls removes their [confounding](../chapters/causal-inference.llms.md#def-confounding-obs) [\[8, pp. 171–172\]](#ref-vittinghoff2e).
 
@@ -779,13 +803,13 @@ The analysis has to take the matching into account. An ordinary [logistic regres
 
 > **NOTE:**
 >
-> **Definition 2.4 (Matched set)**
+> **Definition 2.5 (Matched set)**
 >
-> A **matched set** is a case together with the [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) who were chosen for that case because they have the same values of some variables [\[10\]](#ref-wiktionary_matched), [\[11\]](#ref-wiktionary_set).
+> A **matched set** is a case together with the [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) who were chosen for that case because they have the same values of some variables [\[11\]](#ref-wiktionary_matched), [\[12\]](#ref-wiktionary_set).
 
 > **NOTE:**
 >
-> **Example 2.8 (Secondary infertility after abortion)** Trichopoulos et al. [\[12\]](#ref-trichopoulos1976induced) studied women in Athens with secondary infertility. For each case, the investigators looked for two healthy [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) from the same hospital with the same age, parity, and level of education. The R dataset `infert` has the [matched sets](#def-matched-set). [Table 2.2](#tbl-matched-sets) shows the first two of them.
+> **Example 2.9 (Secondary infertility after abortion)** Trichopoulos et al. [\[13\]](#ref-trichopoulos1976induced) studied women in Athens with secondary infertility. For each case, the investigators looked for two healthy [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) from the same hospital with the same age, parity, and level of education. The R dataset `infert` has the [matched sets](#def-matched-set). [Table 2.2](#tbl-matched-sets) shows the first two of them.
 >
 > > **NOTE:**
 > >
@@ -820,12 +844,12 @@ The analysis has to take the matching into account. An ordinary [logistic regres
 
 > **NOTE:**
 >
-> **Definition 2.5 (Logistic model for matched sets)** Let $Y_{sj}$ be 1 if person $j$ in [matched set](#def-matched-set) $s$ is a case, and 0 otherwise. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sj}$ be that person’s [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector), and let $\pi_{sj} \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(Y_{sj} = 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sj}\right)\mathclose{}}$.
+> **Definition 2.6 (Logistic model for matched sets)** Let $Y_{sj}$ be 1 if person $j$ in [matched set](#def-matched-set) $s$ is a case, and 0 otherwise. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sj}$ be that person’s [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector), and let $\pi_{sj} \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(Y_{sj} = 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sj}\right)\mathclose{}}$.
 >
-> The **logistic model for matched sets** gives each set its own [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) $\alpha_s$, and uses the same [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ in every set [\[10\]](#ref-wiktionary_matched), [\[13\]](#ref-wiktionary_logistic), [\[14\]](#ref-wiktionary_model), [\[15\]](#ref-wiktionary_sets):
+> The **logistic model for matched sets** gives each set its own [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) $\alpha_s$, and uses the same [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ in every set [\[11\]](#ref-wiktionary_matched), [\[14\]](#ref-wiktionary_logistic), [\[15\]](#ref-wiktionary_model), [\[16\]](#ref-wiktionary_sets):
 >
 > $${\operatorname{logit}\mathopen{}\left\{\pi_{sj}\right\}\mathclose{}} = \alpha_s + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sj} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-> \tag{2.27}$$
+> \tag{2.29}$$
 >
 > The [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), given the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors).
 
@@ -850,7 +874,7 @@ The analysis has to take the matching into account. An ordinary [logistic regres
 >
 > $${\Pr\mathopen{}\left(Y_{sk} = 1 \mid\sum_{j=1}^{m} Y_{sj} = 1\right)\mathclose{}}
 > = \frac{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sk} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{\sum_{j=1}^{m} {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sj} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
-> \tag{2.28}$$
+> \tag{2.30}$$
 
 > **NOTE:**
 >
@@ -867,7 +891,7 @@ The analysis has to take the matching into account. An ordinary [logistic regres
 > &= \omega_k C
 > \\ &\quad \text{(definition of } C \text{)}
 > \end{aligned}
-> \tag{2.29}$$
+> \tag{2.31}$$
 >
 > Exactly one person is a case with probability $\sum_{j=1}^{m} \omega_j C$, the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of these probabilities over the people in the set. So:
 >
@@ -891,34 +915,34 @@ The analysis has to take the matching into account. An ordinary [logistic regres
 > &= \frac{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sk} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{\sum_{j=1}^{m} {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sj} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
 > \\ &\quad \text{(divide top and bottom by } {\operatorname{exp}\mathopen{}\left\{\alpha_s\right\}\mathclose{}} \text{)}
 > \end{aligned}
-> \tag{2.30}$$
+> \tag{2.32}$$
 
 > **NOTE:**
 >
-> **Example 2.9 (A set with one exposed person)** A [matched set](#def-matched-set) has one exposed person and two unexposed people. Suppose that exposure multiplies the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of being a case by 4. By [Theorem 2.5](#thm-matched-set-prob), the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the exposed person is the case is $4 / (4 + 1 + 1) = 2/3$. The probability is the same in a set of young women and in a set of older women, even if the two sets have very different [intercept terms](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept).
+> **Example 2.10 (A set with one exposed person)** A [matched set](#def-matched-set) has one exposed person and two unexposed people. Suppose that exposure multiplies the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of being a case by 4. By [Theorem 2.5](#thm-matched-set-prob), the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the exposed person is the case is $4 / (4 + 1 + 1) = 2/3$. The probability is the same in a set of young women and in a set of older women, even if the two sets have very different [intercept terms](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept).
 
 > **NOTE:**
 >
-> **Definition 2.6 (Conditional likelihood for matched sets)** Suppose that there are $n$ [matched sets](#def-matched-set), that set $s$ has $m_s$ people, and that person $k_s$ is its case. The **conditional likelihood** for matched sets is the product of their [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) from [Theorem 2.5](#thm-matched-set-prob):
+> **Definition 2.7 (Conditional likelihood for matched sets)** Suppose that there are $n$ [matched sets](#def-matched-set), that set $s$ has $m_s$ people, and that person $k_s$ is its case. The **conditional likelihood** for matched sets is the product of their [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) from [Theorem 2.5](#thm-matched-set-prob):
 >
 > $${\mathcal{L}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}} \stackrel{\text{def}}{=}\prod_{s=1}^{n} \frac{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{s k_s} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{\sum_{j=1}^{m_s} {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sj} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
-> \tag{2.31}$$
+> \tag{2.33}$$
 >
 > Each [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is over the $m_s$ people in set $s$.
 
 > **NOTE:**
 >
-> **Definition 2.7 (Conditional logistic regression)**
+> **Definition 2.8 (Conditional logistic regression)**
 >
-> **Conditional logistic regression** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ in the [logistic model for matched sets](#def-set-logistic) by the value that maximizes the [conditional likelihood](#def-matched-conditional-lik) [\[16\]](#ref-wikipedia_conditional_logistic_regression).
+> **Conditional logistic regression** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ in the [logistic model for matched sets](#def-set-logistic) by the value that maximizes the [conditional likelihood](#def-matched-conditional-lik) [\[17\]](#ref-wikipedia_conditional_logistic_regression).
 
 > **NOTE:**
 >
-> *Remark 2.3* (The set intercept terms are a problem for maximum likelihood). An [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) for each set would mean 83 of them for only 248 women in [Example 2.8](#exm-matched-set). A larger study would have more women, but each new set would also bring a new intercept term. We don’t want to know the intercept terms themselves. [Conditional logistic regression](#def-conditional-logistic) removes them from the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik).
+> *Remark 2.3* (The set intercept terms are a problem for maximum likelihood). An [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) for each set would mean 83 of them for only 248 women in [Example 2.9](#exm-matched-set). A larger study would have more women, but each new set would also bring a new intercept term. We don’t want to know the intercept terms themselves. [Conditional logistic regression](#def-conditional-logistic) removes them from the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik).
 
 > **NOTE:**
 >
-> **Example 2.10 (Two ways to fit the infertility study)** We fit the infertility [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of [Example 2.8](#exm-matched-set) in two ways: by [conditional logistic regression](#def-conditional-logistic) with [`survival::clogit()`](https://rdrr.io/pkg/survival/man/clogit.html), and by ordinary [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) with one [indicator variable](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for each set.
+> **Example 2.11 (Two ways to fit the infertility study)** We fit the infertility [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of [Example 2.9](#exm-matched-set) in two ways: by [conditional logistic regression](#def-conditional-logistic) with [`survival::clogit()`](https://rdrr.io/pkg/survival/man/clogit.html), and by ordinary [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) with one [indicator variable](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for each set.
 >
 > Show R code
 >
@@ -992,7 +1016,7 @@ The analysis has to take the matching into account. An ordinary [logistic regres
 > **Theorem 2.6 (The conditional odds ratio for matched pairs is a ratio of discordant pairs)** Suppose that every [matched set](#def-matched-set) has one case and one [control](https://morrison-lab.github.io/sds/categorical-tests.html#def-control), and that the only [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) is a binary exposure. Let $a$ be the number of pairs in which only the case is exposed, and let $b$ be the number in which only the control is exposed. If both numbers are positive, the [conditional logistic regression](#def-conditional-logistic) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is their [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio):
 >
 > $${\operatorname{exp}\mathopen{}\left\{\hat{\beta}\right\}\mathclose{}} = \frac{a}{b}
-> \tag{2.32}$$
+> \tag{2.34}$$
 
 > **NOTE:**
 >
@@ -1009,12 +1033,12 @@ The analysis has to take the matching into account. An ordinary [logistic regres
 > &= a \beta- (a + b) {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}} + 1\right\}\mathclose{}} + c
 > \\ &\quad \text{(collect terms)}
 > \end{aligned}
-> \tag{2.33}$$
+> \tag{2.35}$$
 >
 > Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is:
 >
 > $$\ell'(\beta) = a - (a + b) \frac{{\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}} + 1}
-> \tag{2.34}$$
+> \tag{2.36}$$
 >
 > Setting the derivative to 0 gives:
 >
@@ -1029,13 +1053,13 @@ The analysis has to take the matching into account. An ordinary [logistic regres
 > \\
 > {\operatorname{exp}\mathopen{}\left\{\hat{\beta}\right\}\mathclose{}} &= \frac{a}{b} && \text{(divide by } b \text{)}
 > \end{aligned}
-> \tag{2.35}$$
+> \tag{2.37}$$
 >
-> In [Equation 2.34](#eq-matched-pairs-score), ${\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}} / ({\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}} + 1)$ increases with $\beta$, so the derivative decreases with $\beta$. The [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is therefore [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave), and the solution is its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum).
+> In [Equation 2.36](#eq-matched-pairs-score), ${\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}} / ({\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}} + 1)$ increases with $\beta$, so the derivative decreases with $\beta$. The [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is therefore [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave), and the solution is its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum).
 
 > **NOTE:**
 >
-> **Example 2.11 (Pairs from the infertility study)** We keep each case and the first of her [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control), and compare women who had any spontaneous abortion with women who had none:
+> **Example 2.12 (Pairs from the infertility study)** We keep each case and the first of her [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control), and compare women who had any spontaneous abortion with women who had none:
 >
 > Show R code
 >
@@ -1067,7 +1091,7 @@ The analysis has to take the matching into account. An ordinary [logistic regres
 > **Theorem 2.7 (With one intercept term per pair, the estimated odds ratio is the square of the conditional estimate)** Take the [matched sets](#def-matched-set) and the binary [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) of [Theorem 2.6](#thm-matched-pairs-or), with the same positive numbers $a$ and $b$. Fit the [logistic model for matched sets](#def-set-logistic) by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), with one [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) $\hat{\alpha}_s$ for each pair. The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) ${\operatorname{exp}\mathopen{}\left\{\hat{\beta}\right\}\mathclose{}}$ of the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the [conditional logistic regression](#def-conditional-logistic) estimate $a / b$:
 >
 > $${\operatorname{exp}\mathopen{}\left\{\hat{\beta}\right\}\mathclose{}} = {\mathopen{}\left(\frac{a}{b}\right)\mathclose{}}^2
-> \tag{2.36}$$
+> \tag{2.38}$$
 
 > **NOTE:**
 >
@@ -1079,7 +1103,7 @@ The analysis has to take the matching into account. An ordinary [logistic regres
 > \\
 > &= y- {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} && \text{(expit function)}
 > \end{aligned}
-> \tag{2.37}$$
+> \tag{2.39}$$
 >
 > One minus the [expit](../chapters/binary-outcome-associations.llms.md#def-expit) of $\eta$ is the expit of $-\eta$. The third line multiplies the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) and the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) by ${\operatorname{exp}\mathopen{}\left\{-\eta\right\}\mathclose{}}$:
 >
@@ -1093,11 +1117,11 @@ The analysis has to take the matching into account. An ordinary [logistic regres
 > \\
 > &= {\operatorname{expit}\mathopen{}\left\{-\eta\right\}\mathclose{}} && \text{(expit function)}
 > \end{aligned}
-> \tag{2.38}$$
+> \tag{2.40}$$
 >
-> The [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) for the intercept term of a pair adds [Equation 2.37](#eq-prf-set-indicator-person) over its two members. One member is a [case](https://morrison-lab.github.io/sds/categorical-tests.html#def-case), so the two outcomes add up to 1.
+> The [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) for the intercept term of a pair adds [Equation 2.39](#eq-prf-set-indicator-person) over its two members. One member is a [case](https://morrison-lab.github.io/sds/categorical-tests.html#def-case), so the two outcomes add up to 1.
 >
-> - **If one member is exposed:** the log-odds are $\hat{\alpha}_s + \hat{\beta}$ for the exposed member and $\hat{\alpha}_s$ for the other member. The score equation and [Equation 2.38](#eq-prf-set-indicator-negative) give:
+> - **If one member is exposed:** the log-odds are $\hat{\alpha}_s + \hat{\beta}$ for the exposed member and $\hat{\alpha}_s$ for the other member. The score equation and [Equation 2.40](#eq-prf-set-indicator-negative) give:
 >
 > $$\begin{aligned}
 > 1 - {\operatorname{expit}\mathopen{}\left\{\hat{\alpha}_s + \hat{\beta}\right\}\mathclose{}} - {\operatorname{expit}\mathopen{}\left\{\hat{\alpha}_s\right\}\mathclose{}} &= 0 && \text{(score equation)}
@@ -1112,13 +1136,13 @@ The analysis has to take the matching into account. An ordinary [logistic regres
 > \\
 > \hat{\alpha}_s &= -\frac{\hat{\beta}}{2} && \text{(divide by 2)}
 > \end{aligned}
-> \tag{2.39}$$
+> \tag{2.41}$$
 >
 > - **If both members have the same [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure):** they have the same log-odds. The score equation says that their two equal [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) add up to 1, so each is $1/2$.
 >
-> According to [Equation 2.39](#eq-prf-set-indicator-intercept), the log-odds of the exposed member are $-\hat{\beta}/2 + \hat{\beta}$, which equals $\hat{\beta}/2$.
+> According to [Equation 2.41](#eq-prf-set-indicator-intercept), the log-odds of the exposed member are $-\hat{\beta}/2 + \hat{\beta}$, which equals $\hat{\beta}/2$.
 >
-> The score equation for $\beta$ adds [Equation 2.37](#eq-prf-set-indicator-person) over the exposed people:
+> The score equation for $\beta$ adds [Equation 2.39](#eq-prf-set-indicator-person) over the exposed people:
 >
 > - **If only the case is exposed:** the pair adds $1 - {\operatorname{expit}\mathopen{}\left\{\hat{\beta}/2\right\}\mathclose{}}$.
 > - **If only the [control](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) is exposed:** the pair adds $-{\operatorname{expit}\mathopen{}\left\{\hat{\beta}/2\right\}\mathclose{}}$.
@@ -1137,7 +1161,7 @@ The analysis has to take the matching into account. An ordinary [logistic regres
 > \\
 > {\operatorname{expit}\mathopen{}\left\{\frac{\hat{\beta}}{2}\right\}\mathclose{}} &= \frac{a}{a + b} && \text{(divide by } a + b \text{)}
 > \end{aligned}
-> \tag{2.40}$$
+> \tag{2.42}$$
 >
 > The [odds](../chapters/binary-outcome-associations.llms.md#def-odds) for the probability $a / (a + b)$ are $a / b$, because its [complement](https://morrison-lab.github.io/pds/probability-basics.html#def-complement) has probability $b / (a + b)$. The odds are also the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the log-odds:
 >
@@ -1148,13 +1172,13 @@ The analysis has to take the matching into account. An ordinary [logistic regres
 > \\
 > {\operatorname{exp}\mathopen{}\left\{\hat{\beta}\right\}\mathclose{}} &= {\mathopen{}\left(\frac{a}{b}\right)\mathclose{}}^2 && \text{(add the exponents)}
 > \end{aligned}
-> \tag{2.41}$$
+> \tag{2.43}$$
 >
-> According to [Corollary: Derivative of expit](../chapters/logistic-regression.llms.md#cor-deriv-expit), the [derivative of](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) [Equation 2.37](#eq-prf-set-indicator-person) is $-{\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} \mathopen{}\left(1 - {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}\right)\mathclose{}$, which is negative. Each person’s term is therefore [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave) in $\eta$, and $\eta$ is a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the [intercept terms](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) and $\beta$. The log-likelihood is therefore concave in them too, so the solution is its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum).
+> According to [Corollary: Derivative of expit](../chapters/logistic-regression.llms.md#cor-deriv-expit), the [derivative of](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) [Equation 2.39](#eq-prf-set-indicator-person) is $-{\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} \mathopen{}\left(1 - {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}\right)\mathclose{}$, which is negative. Each person’s term is therefore [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave) in $\eta$, and $\eta$ is a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the [intercept terms](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) and $\beta$. The log-likelihood is therefore concave in them too, so the solution is its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum).
 
 > **NOTE:**
 >
-> **Example 2.12 (Set indicators for the infertility pairs)** Kleinbaum and Klein [\[17, p. 398\]](#ref-kleinbaum2010logistic) state [Theorem 2.7](#thm-set-indicator-or) without a proof. We fit [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) with an [indicator variable](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for each pair in [Example 2.11](#exm-matched-pairs-or), and compare it with [`clogit()`](https://rdrr.io/pkg/survival/man/clogit.html):
+> **Example 2.13 (Set indicators for the infertility pairs)** Kleinbaum and Klein [\[18, p. 398\]](#ref-kleinbaum2010logistic) state [Theorem 2.7](#thm-set-indicator-or) without a proof. We fit [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) with an [indicator variable](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for each pair in [Example 2.12](#exm-matched-pairs-or), and compare it with [`clogit()`](https://rdrr.io/pkg/survival/man/clogit.html):
 >
 > > **NOTE:**
 > >
@@ -1191,15 +1215,15 @@ The analysis has to take the matching into account. An ordinary [logistic regres
 > >
 > > Table 2.3: [Conditional logistic regression](#def-conditional-logistic) and [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) with an [indicator variable](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for each set, [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to one [control](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) per [case](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) from the infertility study.
 >
-> In [Table 2.3](#tbl-set-indicator-or), the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) from the [set indicators](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) is 22.6, which is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of 38/8. The estimated [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) is twice as large as the one from [`clogit()`](https://rdrr.io/pkg/survival/man/clogit.html). A larger study would not remove this problem: [Equation 2.36](#eq-set-indicator-or) depends only on the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of $a$ to $b$.
+> In [Table 2.3](#tbl-set-indicator-or), the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) from the [set indicators](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) is 22.6, which is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of 38/8. The estimated [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) is twice as large as the one from [`clogit()`](https://rdrr.io/pkg/survival/man/clogit.html). A larger study would not remove this problem: [Equation 2.38](#eq-set-indicator-or) depends only on the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of $a$ to $b$.
 
 > **NOTE:**
 >
 > *Remark 2.4* (Links to the Cox model, and limits of matching).
 >
-> The [conditional likelihood](#def-matched-conditional-lik) has the form of a [Cox partial likelihood](../chapters/exam-formula-sheet.llms.md#def-ph-partial-lik): a [matched set](#def-matched-set) plays the role of a [risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set), and its case plays the role of the person who fails. The [`clogit()`](https://rdrr.io/pkg/survival/man/clogit.html) function uses this fact. It fits a stratified [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) in which each set is a stratum [\[18\]](#ref-therneau2024survival).
+> The [conditional likelihood](#def-matched-conditional-lik) has the form of a [Cox partial likelihood](../chapters/exam-formula-sheet.llms.md#def-ph-partial-lik): a [matched set](#def-matched-set) plays the role of a [risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set), and its case plays the role of the person who fails. The [`clogit()`](https://rdrr.io/pkg/survival/man/clogit.html) function uses this fact. It fits a stratified [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) in which each set is a stratum [\[19\]](#ref-therneau2024survival).
 >
-> A matching variable has the same value for everyone in a set, so its term cancels in [Equation 2.28](#eq-matched-set-prob) just as the [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) does. A matched study therefore can’t [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the association between a matching variable and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome).
+> A matching variable has the same value for everyone in a set, so its term cancels in [Equation 2.30](#eq-matched-set-prob) just as the [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) does. A matched study therefore can’t [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the association between a matching variable and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome).
 
 # 3 Cross-sectional studies
 
@@ -1211,7 +1235,7 @@ Only [some cross-sectional samples](../chapters/binary-outcome-associations.llms
 
 > **NOTE:**
 >
-> **Definition 3.1 (Prevalence ratio)** The **prevalence ratio** compares the [prevalence](https://morrison-lab.github.io/sds/classification.html#def-prevalence) of a disease in the exposed and unexposed groups [\[19\]](#ref-wiktionary_prevalence), [\[20\]](#ref-wiktionary_ratio):
+> **Definition 3.1 (Prevalence ratio)** The **prevalence ratio** compares the [prevalence](https://morrison-lab.github.io/sds/classification.html#def-prevalence) of a disease in the exposed and unexposed groups [\[20\]](#ref-wiktionary_prevalence), [\[21\]](#ref-wiktionary_ratio):
 >
 > $${\text{ϙ}_{\pi}\mathopen{}\left(E, \neg E\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{{{\Pr\mathopen{}\left(S \mid E\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(S \mid\neg E\right)\mathclose{}}}}
 > \tag{3.1}$$
@@ -1336,7 +1360,7 @@ Only [some cross-sectional samples](../chapters/binary-outcome-associations.llms
 
 > **NOTE:**
 >
-> **Corollary 3.1 (The prevalence odds ratio is the rate ratio times the ratio of the mean durations)** Suppose that the conditions of [Theorem 3.1](#thm-prevalence-odds) hold among exposed people and among unexposed people. Let $\lambda_1$ and $\lambda_0$ be the [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) of new [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) in the two groups, and let $m_1$ and $m_0$ be the mean durations of the disease. Let $E$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) being exposed and let $S$ denote having the disease. The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) for having the disease is the [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio) times the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the mean durations:
+> **Corollary 3.1 (The prevalence odds ratio is the rate ratio times the ratio of the mean durations)** Suppose that the conditions of [Theorem 3.1](#thm-prevalence-odds) hold among exposed people and among unexposed people. Let $\lambda_1$ and $\lambda_0$ be the [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) of new [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) in the two groups, and let $m_1$ and $m_0$ be the mean durations of the disease. Let $E$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) being exposed and let $S$ denote having the disease. The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) for having the disease is the [rate ratio](#def-rate-ratio) times the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the mean durations:
 >
 > $$\frac{\omega(S \mid E)}{\omega(S \mid\neg E)} = \frac{\lambda_1}{\lambda_0} \cdot\frac{m_1}{m_0}
 > \tag{3.8}$$
@@ -1362,7 +1386,7 @@ Only [some cross-sectional samples](../chapters/binary-outcome-associations.llms
 > $$\frac{60 / 340}{60 / 540} = 1.59
 > \tag{3.10}$$
 >
-> Suppose that the conditions of [Corollary 3.1](#cor-prevalence-odds-ratio) hold. The survey doesn’t record how long the disease lasts, so the [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio) depends on what we assume about the mean durations:
+> Suppose that the conditions of [Corollary 3.1](#cor-prevalence-odds-ratio) hold. The survey doesn’t record how long the disease lasts, so the [rate ratio](#def-rate-ratio) depends on what we assume about the mean durations:
 >
 > - **If the disease lasts equally long in both groups:** the rate ratio is also 1.59.
 > - **If it lasts 1.5 times as long in smokers:** the rate ratio is 1.59 divided by 1.5, which is 1.06. Smokers and nonsmokers then get the disease at nearly the same [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate), and the odds ratio comes mostly from the longer duration.
@@ -1380,7 +1404,7 @@ Only [some cross-sectional samples](../chapters/binary-outcome-associations.llms
 > The prevalence ratio is close to a [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) only under extra assumptions:
 >
 > - *The conditions of [Theorem 3.1](#thm-prevalence-odds) hold in each group.* In particular, prevalence is stable over time.
-> - *The mean duration is the same in both groups.* The durations then cancel in [Equation 3.8](#eq-prevalence-odds-ratio), so the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the prevalence [odds](../chapters/binary-outcome-associations.llms.md#def-odds) equals the [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio).
+> - *The mean duration is the same in both groups.* The durations then cancel in [Equation 3.8](#eq-prevalence-odds-ratio), so the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the prevalence [odds](../chapters/binary-outcome-associations.llms.md#def-odds) equals the [rate ratio](#def-rate-ratio).
 > - *The disease is rare in both groups.* [Odds ratios are close to ratios of probabilities](../chapters/binary-outcome-associations.llms.md#thm-rare-disease-or-rr) for rare [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event). [Figure 2.1](#fig-three-ratios) shows that rate ratios are also close to risk ratios when the risks are small.
 > - *The exposure came before the disease.* In a cross-sectional study, the disease may have changed the exposure instead.
 
@@ -1420,49 +1444,53 @@ E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression 
 
 \[9\]
 
-D. M. Rocke, “Epi 204 lecture notes, Spring 2021.” University of California, Davis, 2021. Available: <https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-Spring-2021.html>
+Wikipedia contributors, “Rate ratio — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Rate_ratio>
 
 \[10\]
 
-Wiktionary contributors, “Matched — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/matched>
+D. M. Rocke, “Epi 204 lecture notes, Spring 2021.” University of California, Davis, 2021. Available: <https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-Spring-2021.html>
 
 \[11\]
 
-Wiktionary contributors, “Set — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/set>
+Wiktionary contributors, “Matched — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/matched>
 
 \[12\]
 
-D. Trichopoulos, N. Handanos, J. Danezis, A. Kalandidi, and V. Kalapothaki, “Induced abortion and secondary infertility,” *BJOG: An International Journal of Obstetrics & Gynaecology*, vol. 83, no. 8, pp. 645–650, 1976, doi: [10.1111/j.1471-0528.1976.tb00904.x](https://doi.org/10.1111/j.1471-0528.1976.tb00904.x).
+Wiktionary contributors, “Set — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/set>
 
 \[13\]
 
-Wiktionary contributors, “Logistic — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/logistic>
+D. Trichopoulos, N. Handanos, J. Danezis, A. Kalandidi, and V. Kalapothaki, “Induced abortion and secondary infertility,” *BJOG: An International Journal of Obstetrics & Gynaecology*, vol. 83, no. 8, pp. 645–650, 1976, doi: [10.1111/j.1471-0528.1976.tb00904.x](https://doi.org/10.1111/j.1471-0528.1976.tb00904.x).
 
 \[14\]
 
-Wiktionary contributors, “Model — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/model>
+Wiktionary contributors, “Logistic — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/logistic>
 
 \[15\]
 
-Wiktionary contributors, “Sets — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/sets>
+Wiktionary contributors, “Model — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/model>
 
 \[16\]
 
-Wikipedia contributors, “Conditional logistic regression — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Conditional_logistic_regression>
+Wiktionary contributors, “Sets — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/sets>
 
 \[17\]
 
-D. G. Kleinbaum and M. Klein, *Logistic regression: A self-learning text*, 3rd ed. Springer, 2010. Available: <https://link.springer.com/book/10.1007/978-1-4419-1742-3>
+Wikipedia contributors, “Conditional logistic regression — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Conditional_logistic_regression>
 
 \[18\]
 
-T. M. Therneau, *survival: Survival analysis*. 2024. Available: <https://CRAN.R-project.org/package=survival>
+D. G. Kleinbaum and M. Klein, *Logistic regression: A self-learning text*, 3rd ed. Springer, 2010. Available: <https://link.springer.com/book/10.1007/978-1-4419-1742-3>
 
 \[19\]
 
-Wiktionary contributors, “Prevalence — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/prevalence>
+T. M. Therneau, *survival: Survival analysis*. 2024. Available: <https://CRAN.R-project.org/package=survival>
 
 \[20\]
+
+Wiktionary contributors, “Prevalence — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/prevalence>
+
+\[21\]
 
 Wiktionary contributors, “Ratio — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/ratio>
 

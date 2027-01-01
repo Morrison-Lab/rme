@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 7:08:40 (UTC)
+Last modified: 2027-01-01: 7:49:37 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -424,7 +424,7 @@ The two naive approaches in [Example: Six patients followed for relapse](../chap
 
 For a [time-to-event variable](#def-time-to-event) $T$ with a [continuous distribution](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv), the [probability density function](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\mathbb{f}(t)$ is defined as usual.
 
-In most models for [time-to-event variables](#def-time-to-event), this [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) is 0 at every negative time $t$, that is, $\mathbb{f}(t) = 0$ for $t < 0$. In other words, the [support](https://morrison-lab.github.io/mds/indicator-functions.html#def-support) of $T$ is typically $[0, \infty)$.
+A [time-to-event variable](#def-time-to-event) is never negative, so its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) is 0 at every negative time: $\mathbb{f}(t) = 0$ for $t < 0$. In other words, the [support](https://morrison-lab.github.io/mds/indicator-functions.html#def-support) of $T$ lies inside $[0, \infty)$.
 
 > **NOTE:**
 >

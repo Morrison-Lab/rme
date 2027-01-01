@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 7:08:40 (UTC)
+Last modified: 2027-01-01: 7:49:37 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -282,7 +282,7 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 >
 > **Definition 2.1 (Modified Poisson regression)**
 >
-> **Modified Poisson regression** fits a [Poisson regression model](https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression) to a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var), and reports robust (“sandwich”) [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) instead of the ones that assume a [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) [\[2\]](#ref-zou2004modified), [\[3\]](#ref-wikipedia_poisson_regression).
+> **Modified Poisson regression** is an [estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimator) method that fits a [Poisson regression model](../chapters/count-regression.llms.md#def-poisson-reg) to a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var), and reports robust (“sandwich”) [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) instead of the ones that assume a [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) [\[2\]](#ref-zou2004modified), [\[3\]](#ref-wikipedia_poisson_regression).
 
 > **NOTE:**
 >
@@ -345,7 +345,7 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 > rr_models
 > ```
 >
-> In [Figure 2.1](#fig-modified-poisson-wcgs), the three [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) agree to two digits. The [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) risk ratio is 0.136 from the [Poisson model](https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression), and 0.130 from the modified Poisson model. The log-binomial model gives 0.130.
+> In [Figure 2.1](#fig-modified-poisson-wcgs), the three [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) agree to two digits. The [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) risk ratio is 0.136 from the [Poisson model](../chapters/count-regression.llms.md#def-poisson-reg), and 0.130 from the modified Poisson model. The log-binomial model gives 0.130.
 >
 > > **NOTE:**
 > >
@@ -369,7 +369,7 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 
 > **NOTE:**
 >
-> **Theorem 2.1 (The Poisson variance of a log risk ratio is the log-binomial variance plus 1 over each group size)** There are two groups of people, group 1 and group 0. Suppose that a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) between people, and that group $g$ has ${n_{g}}$ people. Suppose that $s_g$ people in group $g$ have the [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event), and that each group has people with the event and people without it. Fit a [log-binomial model](#def-log-binomial-model) and a [Poisson regression model](https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression) with the group as the only [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors). Both models [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the same [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) $\hat{\pi}_g = s_g / {n_{g}}$ in each group. Let $V_{\text{B}}$ and $V_{\text{P}}$ be the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) from the log-binomial model and from the [Poisson model](https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression). The [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) variance $V_{\text{P}}$ is the log-binomial variance $V_{\text{B}}$ plus 1 divided by the size of each group:
+> **Theorem 2.1 (The Poisson variance of a log risk ratio is the log-binomial variance plus 1 over each group size)** There are two groups of people, group 1 and group 0. Suppose that a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) between people, and that group $g$ has ${n_{g}}$ people. Suppose that $s_g$ people in group $g$ have the [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event), and that each group has people with the event and people without it. Fit a [log-binomial model](#def-log-binomial-model) and a [Poisson regression model](../chapters/count-regression.llms.md#def-poisson-reg) with the group as the only [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors). Both models [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the same [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) $\hat{\pi}_g = s_g / {n_{g}}$ in each group. Let $V_{\text{B}}$ and $V_{\text{P}}$ be the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) from the log-binomial model and from the [Poisson model](../chapters/count-regression.llms.md#def-poisson-reg). The [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) variance $V_{\text{P}}$ is the log-binomial variance $V_{\text{B}}$ plus 1 divided by the size of each group:
 >
 > $$V_{\text{P}} = V_{\text{B}} + \frac{1}{{n_{1}}} + \frac{1}{{n_{0}}} \tag{2.1}$$
 
@@ -377,7 +377,7 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 >
 > *Proof*. Let $\eta_g$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) in group $g$. Each group has its own $\eta_g$, so each group can be [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) alone.
 >
-> The [Poisson model](https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression) comes first. A person with [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y$ adds $y\eta_g - {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{y!\right\}\mathclose{}}$ to the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik). The last term is 0, because $y$ is 0 or 1. Add over the ${n_{g}}$ people:
+> The [Poisson model](../chapters/count-regression.llms.md#def-poisson-reg) comes first. A person with [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y$ adds $y\eta_g - {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{y!\right\}\mathclose{}}$ to the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik). The last term is 0, because $y$ is 0 or 1. Add over the ${n_{g}}$ people:
 >
 > $$\ell_{\text{P}}(\eta_g) = s_g \eta_g - {n_{g}} {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}} \tag{2.2}$$
 >
@@ -580,7 +580,7 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 > \end{aligned}
 > \tag{2.14}$$
 >
-> [Theorem: The robust variance of a two-group log rate ratio is a sum of one term per group](../chapters/overdispersion-excess-zeros.llms.md#thm-robust-two-group) gives the [robust variance](../chapters/overdispersion-excess-zeros.llms.md#def-sandwich-variance) of a [Poisson model](https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression) with two groups. Its proof is in the later chapter [Overdispersion and Excess Zeros](../chapters/overdispersion-excess-zeros.llms.md). The sum of the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) in group $g$ is $s_g$, so each group adds $S_g / s_g^2$:
+> [Theorem: The robust variance of a two-group log rate ratio is a sum of one term per group](../chapters/overdispersion-excess-zeros.llms.md#thm-robust-two-group) gives the [robust variance](../chapters/overdispersion-excess-zeros.llms.md#def-sandwich-variance) of a [Poisson model](../chapters/count-regression.llms.md#def-poisson-reg) with two groups. Its proof is in the later chapter [Overdispersion and Excess Zeros](../chapters/overdispersion-excess-zeros.llms.md). The sum of the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) in group $g$ is $s_g$, so each group adds $S_g / s_g^2$:
 >
 > $$\begin{aligned}
 > V_{\text{R}}
