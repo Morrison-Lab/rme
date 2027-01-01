@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 2:36:26 (UTC)
+Last modified: 2027-01-01: 3:32:12 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2487,7 +2487,7 @@ The diagnostics suggest that the [hazard-ratio](../chapters/intro-to-survival-an
 
 > **NOTE:**
 >
-> **Theorem 1.6 (The hazard ratio between strata is the ratio of their baseline hazards times a constant)** In a [stratified Cox model](#def-stratified-cox), the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) between [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ in [stratum](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum) $z$ and covariate pattern $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ in stratum $z^*$ is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two [baseline hazards](../chapters/proportional-hazards-models.llms.md#def-base-hazard) times a factor that does not depend on time:
+> **Theorem 1.6 (The hazard ratio between strata is the ratio of their baseline hazards times a constant)** In a [stratified Cox model](#def-stratified-cox), the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) between [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ in [stratum](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum) $z$ and covariate pattern $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ in stratum $z^*$ is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two [baseline hazards](../chapters/proportional-hazards-models.llms.md#def-base-hazard) times a factor that does not depend on time:
 >
 > $$\text{ϙ}_{{\mathbb{h}}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, z : \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}, z^*) = \frac{{\mathbb{h}}_{0,z}(t)}{{\mathbb{h}}_{0,z^*}(t)} \cdot {\operatorname{exp}\mathopen{}\left\{{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
 > \tag{1.50}$$
@@ -2584,7 +2584,7 @@ The diagnostics suggest that the [hazard-ratio](../chapters/intro-to-survival-an
 
 > **NOTE:**
 >
-> **Corollary 1.1 (Hazards are proportional within a stratum)** In a [stratified Cox model](#def-stratified-cox), the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) between two [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) in the same [stratum](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum) does not depend on time or on the stratum. [Theorem 1.6](#thm-stratified-cox-hr) with $z^* = z$ gives:
+> **Corollary 1.1 (Hazards are proportional within a stratum)** In a [stratified Cox model](#def-stratified-cox), the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) between two [covariate patterns](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) in the same [stratum](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum) does not depend on time or on the stratum. [Theorem 1.6](#thm-stratified-cox-hr) with $z^* = z$ gives:
 >
 > $$\text{ϙ}_{{\mathbb{h}}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, z : \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}, z) = {\operatorname{exp}\mathopen{}\left\{{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
 > \tag{1.52}$$
@@ -3158,7 +3158,7 @@ A third approach keeps sex in the model, and lets its [hazard ratio](../chapters
 
 > **NOTE:**
 >
-> **Theorem 1.7 (A covariate-by-time interaction makes the hazard ratio depend on time)** Suppose a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) has an [interaction](#def-ph-time-interaction) between the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) $x_j$ and a function of time, $g(t)$. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be two [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) that differ only in $x_j$, with $x_j = x^*_j + 1$. Then the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) between them depends on time through $g(t)$:
+> **Theorem 1.7 (A covariate-by-time interaction makes the hazard ratio depend on time)** Suppose a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) has an [interaction](#def-ph-time-interaction) between the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) $x_j$ and a function of time, $g(t)$. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be two [covariate patterns](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) that differ only in $x_j$, with $x_j = x^*_j + 1$. Then the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) between them depends on time through $g(t)$:
 >
 > $$\text{ϙ}_{{\mathbb{h}}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\beta_j + \gamma \cdot g(t)\right\}\mathclose{}}
 > \tag{1.56}$$

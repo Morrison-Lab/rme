@@ -16,7 +16,7 @@ Choosing which variables to include in a regression model
 
 Published
 
-Last modified: 2027-01-01: 2:36:26 (UTC)
+Last modified: 2027-01-01: 3:32:12 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1575,7 +1575,7 @@ In the WCGS study, the exposure of interest is Type A behavior pattern (`dibpat`
 >
 > Table 4.1: 10% change-in-estimate rule applied to the WCGS data. The Type A coefficient from the full model is compared with coefficients from models that drop one confounder at a time. A percentage change exceeding 10% indicates meaningful confounding.
 
-In this example, none of the individual confounders causes a \>10% change when dropped, so the rule calls none of them a meaningful confounder on its own. Comparing the unadjusted log-OR for Type A ($\approx$ 0.86) with the fully adjusted log-OR ($\approx$ 0.7) shows the effect of adjusting for the five [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) together. The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) changes by 24%. In practice, covariates with established biological relationships to the outcome (such as age, smoking, and blood pressure for CHD) are typically retained regardless of the change-in-estimate result, for reasons of face validity.
+In this example, none of the individual confounders causes a \>10% change when dropped, so the rule calls none of them a meaningful confounder on its own. Comparing the unadjusted log-OR for Type A ($\approx$ 0.86) with the fully adjusted log-OR ($\approx$ 0.7) shows the effect of adjusting for the five [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) together. The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) changes by 24%. In practice, covariates with established biological relationships to the outcome (such as age, smoking, and blood pressure for CHD) are typically retained regardless of the change-in-estimate result, for reasons of face validity [\[1, p. 408\]](#ref-vittinghoff2e).
 
 For further reading on model selection strategies in epidemiologic analyses, see Vittinghoff et al. [\[1, Ch. 10, pp. 395–429\]](#ref-vittinghoff2e), Kleinbaum and Klein [\[14, Ch. 6–8\]](#ref-kleinbaum2010logistic), and Rothman et al. [\[19, Ch. 21, section “Model Selection”\]](#ref-me4).
 
@@ -2007,19 +2007,19 @@ A causal diagram needs an arrow or a missing arrow between every pair of variabl
 
 ## 5.1 Identifying multiple important predictors
 
-When the goal is to identify *all* important predictors of an outcome (Goal 3, [Section 2.2](#sec-pred-sel-goals)), [confounding](../chapters/causal-inference.llms.md#def-confounding-obs) remains a primary concern for each predictor in turn, not just a single primary predictor of interest.
+When the goal is to identify *all* important predictors of an outcome (Goal 3, [Section 2.2](#sec-pred-sel-goals)), [confounding](../chapters/causal-inference.llms.md#def-confounding-obs) remains a primary concern for each predictor in turn, not only a single primary predictor of interest [\[1, p. 418\]](#ref-vittinghoff2e).
 
-This goal is the most challenging because:
+Choosing a model is harder for this goal than for a single [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) of primary interest, for three reasons [\[1, p. 418\]](#ref-vittinghoff2e):
 
 - [Overfitting](#def-overfitting) and false-positive results are a greater concern (many predictors, many opportunities for spurious findings).
 - Interactions among candidate predictors may be of interest, but systematically testing all possible interactions can easily produce false positives.
 - [Collinear](#def-collinearity) predictors may be difficult to disentangle.
 
-The same strategies recommended for Goal 2 (face validity, backward selection with liberal criterion) also apply here. However, cautious interpretation of novel and borderline findings becomes even more important.
+Some strategies for Goal 2 also apply here: we include the variables needed for face validity, and we use [backward selection](https://morrison-lab.github.io/lds/chapters/subset-selection.html#def-backward-selection) with a liberal criterion when the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) is too small for every candidate, or when the candidates are highly [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation) [\[1, pp. 418–419\]](#ref-vittinghoff2e). For this goal, any association in the final model may need an interpretation, so cautious interpretation matters more.
 
 ## 5.2 Allen–Cady modified backward selection
 
-A modified backward selection procedure due to Allen and Cady [\[27\]](#ref-AllenCady1982) limits false-positive findings while still allowing variable selection.
+A modified backward selection procedure due to Allen and Cady [\[27\]](#ref-AllenCady1982) aims to reduce [false-positive findings](https://morrison-lab.github.io/sds/classification.html#def-false-positive) while still removing some variables [\[1, p. 420\]](#ref-vittinghoff2e).
 
 The procedure works as follows:
 
@@ -2028,17 +2028,125 @@ The procedure works as follows:
 3.  Start with a model containing all variables in both sets.
 4.  Delete variables from the ranked set in order of **ascending importance** (least important first), stopping as soon as the first variable that meets the retention criterion is encountered.
 
-This procedure limits false positives because there is a single pre-specified deletion sequence, and selection stops at the first retained variable. In contrast, conventional backward selection considers *all* remaining predictors at each step, producing many more potential opportunities for false findings.
+This method makes [false positives](https://morrison-lab.github.io/sds/classification.html#def-false-positive) less likely because there is a single pre-specified deletion sequence, and selection stops at the first retained variable [\[1, p. 420\]](#ref-vittinghoff2e). In contrast, conventional [backward selection](https://morrison-lab.github.io/lds/chapters/subset-selection.html#def-backward-selection) considers *all* remaining [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) at each [step](https://morrison-lab.github.io/pds/probability-basics.html#def-step).
+
+> **NOTE:**
+>
+> **Example 5.1 (With correlated predictors, Allen–Cady selection gives fewer false positives than backward selection)**
+>
+> We [simulate](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study) many [data sets](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with 10 [candidate predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors). Any two [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) have the same [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation), either 0 or 0.5, and no predictor is associated with the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome). So a predictor in the final model with a [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) less than 0.05 is a [false positive](https://morrison-lab.github.io/sds/classification.html#def-false-positive). [Backward selection](https://morrison-lab.github.io/lds/chapters/subset-selection.html#def-backward-selection) and Allen–Cady selection both keep a predictor when its p-value is less than 0.2.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > n_data_sets <- 500
+> > n_observations <- 150
+> > n_candidates <- 10
+> > retention_level <- 0.2
+> > correlations <- c(0, 0.5)
+> >
+> > predictor_p_values <- function(predictors, outcome) {
+> >   fit_summary <- lm(outcome ~ predictors) |> summary()
+> >   fit_summary$coefficients[-1, "Pr(>|t|)"]
+> > }
+> >
+> > # The columns are in order of importance, with the least important one first.
+> > # Allen-Cady selection tests only the first column at each step.
+> > # Backward selection tests the column with the largest p-value.
+> > select_predictors <- function(predictors, outcome, allen_cady) {
+> >   p_values <- predictor_p_values(predictors, outcome)
+> >   tested <- if (allen_cady) 1 else which.max(p_values)
+> >   if (p_values[[tested]] < retention_level) {
+> >     return(p_values)
+> >   }
+> >   if (ncol(predictors) == 1) {
+> >     return(p_values[-tested])
+> >   }
+> >   predictors[, -tested, drop = FALSE] |>
+> >     select_predictors(outcome, allen_cady)
+> > }
+> >
+> > describe_model <- function(p_values) {
+> >   has_false_positive <- any(p_values < 0.05)
+> >   n_kept <- length(p_values)
+> >   tibble::tibble(has_false_positive, n_kept)
+> > }
+> >
+> > simulate_selection <- function(data_set_index, correlation) {
+> >   shared_part <- rnorm(n_observations)
+> >   own_part <- rnorm(n_observations * n_candidates) |>
+> >     matrix(ncol = n_candidates)
+> >   predictors <- sqrt(correlation) * shared_part +
+> >     sqrt(1 - correlation) * own_part
+> >   outcome <- rnorm(n_observations)
+> >   all_predictors <- predictor_p_values(predictors, outcome)
+> >   allen_cady <- select_predictors(predictors, outcome, allen_cady = TRUE)
+> >   backward <- select_predictors(predictors, outcome, allen_cady = FALSE)
+> >   final_p_values <- list(
+> >     "All 10 predictors" = all_predictors,
+> >     "Allen-Cady selection" = allen_cady,
+> >     "Backward selection" = backward
+> >   )
+> >   final_p_values |>
+> >     purrr::map(describe_model) |>
+> >     purrr::list_rbind(names_to = "model") |>
+> >     dplyr::mutate(correlation = correlation)
+> > }
+> >
+> > set.seed(204)
+> > data_set_indices <- seq_len(n_data_sets)
+> > selection_summary <- tidyr::expand_grid(
+> >   correlation = correlations,
+> >   data_set_index = data_set_indices
+> > ) |>
+> >   purrr::pmap(simulate_selection) |>
+> >   purrr::list_rbind() |>
+> >   dplyr::summarize(
+> >     false_positive_percent = 100 * mean(has_false_positive),
+> >     average_kept = mean(n_kept),
+> >     .by = c(correlation, model)
+> >   )
+> > selection_columns <- c(
+> >   "Correlation",
+> >   "Final model",
+> >   "False positive (%)",
+> >   "Average number kept"
+> > )
+> > selection_summary |>
+> >   knitr::kable(digits = 1, col.names = selection_columns)
+> > ```
+> >
+> > | Correlation | Final model          | False positive (%) | Average number kept |
+> > |------------:|:---------------------|-------------------:|--------------------:|
+> > |         0.0 | All 10 predictors    |               38.8 |                10.0 |
+> > |         0.0 | Allen-Cady selection |               40.4 |                 6.3 |
+> > |         0.0 | Backward selection   |               43.2 |                 2.1 |
+> > |         0.5 | All 10 predictors    |               35.0 |                10.0 |
+> > |         0.5 | Allen-Cady selection |               39.2 |                 6.3 |
+> > |         0.5 | Backward selection   |               55.0 |                 2.3 |
+> >
+> > Table 5.1: [Percent](https://morrison-lab.github.io/mds/algebra-basics.html#def-percent) of simulated [data sets](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with at least one [false positive](https://morrison-lab.github.io/sds/classification.html#def-false-positive), and average number of [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) in the final model, for three ways to build the model, in 500 data sets for each [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation), each with 150 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
+>
+> [Table 5.1](#tbl-allen-cady-false-positives) shows what Allen–Cady selection changes:
+>
+> - **False positives with correlation 0.5:** backward selection reports at least one in 55% of the data sets, and Allen–Cady selection in 39%. Without any selection, the percentage is 35%.
+> - **False positives with correlation 0:** the two percentages are closer, at 43% for backward selection and 40% for Allen–Cady selection.
+> - **Size of the final model with correlation 0.5:** Allen–Cady selection keeps 6.3 predictors on average, and backward selection keeps 2.3. When Allen–Cady selection stops, it keeps every predictor that is ranked as more important, whatever their p-values.
+>
+> So Allen–Cady selection does not make false positives rare at either correlation.
 
 ## 5.3 Cautious interpretation
 
-For Goal 3 analyses, we do **not** recommend using only predictors significant at $p < 0.05$: in small samples, even important predictors may fail to meet this threshold, and a parsimonious model may have substantial residual [confounding](../chapters/causal-inference.llms.md#def-confounding-obs).
+For Goal 3 analyses, we do **not** recommend using only [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) [significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) at $p < 0.05$. Such a model may leave substantial residual [confounding](../chapters/causal-inference.llms.md#def-confounding-obs), especially in a small [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) [\[1, p. 419\]](#ref-vittinghoff2e). An important predictor may also fail to meet this threshold in a small sample.
 
-Instead, the recommended approach is:
+Instead, we recommend this approach, adapted from Vittinghoff et al. [\[1, p. 419\]](#ref-vittinghoff2e):
 
 - Use a relatively **inclusive model** (liberal backward selection criterion: $p < 0.2$).
 - Interpret **novel, weak, and borderline significant** associations cautiously.
-- Report the **full list of candidate covariates** considered, including those ultimately excluded.
+- Report how the model was selected, and every [candidate covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) that was considered, including those ultimately excluded.
+- Do not correct the [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) for multiple comparisons, because in an exploratory analysis it is unclear how many comparisons to correct for.
 - Acknowledge inflated type-I error as a study limitation.
 
 ## 5.4 Example: risk factors for CHD in HERS

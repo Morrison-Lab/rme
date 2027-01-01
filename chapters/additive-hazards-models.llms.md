@@ -16,7 +16,7 @@ Comparing hazards by their difference
 
 Published
 
-Last modified: 2027-01-01: 2:36:26 (UTC)
+Last modified: 2027-01-01: 3:32:12 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -192,7 +192,7 @@ The examples with [data](https://morrison-lab.github.io/sds/model-validation.htm
 
 > **NOTE:**
 >
-> **Theorem 1.1 (The difference between two hazards is linear in the covariates)** Suppose an [additive hazards model](#def-additive-haz) holds, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be two [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern). Then the difference between their [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard) does not depend on $\beta_0(t)$:
+> **Theorem 1.1 (The difference between two hazards is linear in the covariates)** Suppose an [additive hazards model](#def-additive-haz) holds, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be two [covariate patterns](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern). Then the difference between their [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard) does not depend on $\beta_0(t)$:
 >
 > $${\mathbb{h}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - {\mathbb{h}}(t \mid\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}(t)
 > \tag{1.3}$$

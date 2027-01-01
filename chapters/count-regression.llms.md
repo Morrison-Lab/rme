@@ -16,7 +16,7 @@ Poisson regression and variations
 
 Published
 
-Last modified: 2027-01-01: 2:36:26 (UTC)
+Last modified: 2027-01-01: 3:32:12 (UTC)
 
 # Acknowledgements
 
@@ -1635,7 +1635,7 @@ See Dobson and Barnett [\[1, Ch. 9\]](#ref-dobson4e) and Vittinghoff et al. [\[2
 
 ## 4.4 Prediction
 
-Let $\hat{y}\stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right]\mathclose{}}$ be the [predicted](../chapters/Linear-models-overview.llms.md#def-predicted-value) [count](https://morrison-lab.github.io/sds/data.html#def-count) for [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $t$. Then:
+Let $\hat{y}\stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right]\mathclose{}}$ be the [predicted](../chapters/Linear-models-overview.llms.md#def-predicted-value) [count](https://morrison-lab.github.io/sds/data.html#def-count) for [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $t$. Then:
 
 $$\begin{aligned}
 \hat{y}
@@ -2339,7 +2339,7 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 
 > **NOTE:**
 >
-> *Remark 6.2* (Poisson regression uses the fitted means as leverage weights). For a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), the [leverage](../chapters/multiple-logistic-regression.llms.md#def-leverage-glm) uses [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) weights, and each leverage belongs to a [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern). In a [Poisson regression model](#def-poisson-reg), the weight of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ is its [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) $\hat{\mu}_i$. Each leverage here belongs to one observation.
+> *Remark 6.2* (Poisson regression uses the fitted means as leverage weights). For a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), the [leverage](../chapters/multiple-logistic-regression.llms.md#def-leverage-glm) uses [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) weights, and each leverage belongs to a [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern). In a [Poisson regression model](#def-poisson-reg), the weight of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ is its [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) $\hat{\mu}_i$. Each leverage here belongs to one observation.
 
 ### 6.1.4 Deviance residuals
 

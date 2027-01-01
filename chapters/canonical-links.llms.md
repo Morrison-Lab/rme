@@ -16,7 +16,7 @@ The link that each outcome distribution singles out
 
 Published
 
-Last modified: 2027-01-01: 2:36:26 (UTC)
+Last modified: 2027-01-01: 3:32:12 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -129,7 +129,7 @@ The [link functions](../chapters/Intro-to-GLMs.llms.md#def-link-function) listed
 > = {\operatorname{exp}\mathopen{}\left\{\frac{y\,\theta- b(\theta)}{\phi} + c(y, \phi)\right\}\mathclose{}}
 > \tag{1.1}$$
 >
-> for some functions $b(\cdot)$ and $c(\cdot, \cdot)$ [\[1, Ch. 3\]](#ref-dobson4e), [\[2, Ch. 5\]](#ref-dunn2018generalized).
+> for some functions $b(\cdot)$ and $c(\cdot, \cdot)$ [\[1, Ch. 3\]](#ref-dobson4e), [\[2, Ch. 5\]](#ref-dunn2018generalized). The distributions that share one $b(\cdot)$ and one $c(\cdot, \cdot)$ make up one exponential dispersion family, such as the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) family.
 
 > **NOTE:**
 >

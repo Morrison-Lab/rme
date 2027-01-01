@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 2:36:26 (UTC)
+Last modified: 2027-01-01: 3:32:12 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1467,7 +1467,7 @@ Compare with [Table 1.7](#tbl-model-corner-point).
 >
 > **Definition 2.1 (Deviance goodness-of-fit test (deviance test))**
 >
-> Suppose the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have $q$ distinct [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern), and our model has $p$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). Let $\ell(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ be the maximized [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of our model, and let $\ell_{\mathrm{sat}}$ be the maximized log-likelihood of the [saturated model](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model), which has one parameter per covariate pattern. The **deviance goodness-of-fit test**, also called the **deviance test**, uses the [deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) of our model as its [test statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) [\[5\]](#ref-wikipedia_deviance_statistics):
+> Suppose the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have $q$ distinct [covariate patterns](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern), and our model has $p$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). Let $\ell(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ be the maximized [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of our model, and let $\ell_{\mathrm{sat}}$ be the maximized log-likelihood of the [saturated model](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model), which has one parameter per covariate pattern. The **deviance goodness-of-fit test**, also called the **deviance test**, uses the [deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) of our model as its [test statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) [\[5\]](#ref-wikipedia_deviance_statistics):
 >
 > $$D \stackrel{\text{def}}{=}2{\mathopen{}\left(\ell_{\mathrm{sat}} - \ell(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}} \tag{2.1}$$
 >
@@ -1545,7 +1545,7 @@ If you have covariates measured on a continuous scale, you may not be able to us
 > >
 > > [![Two panels, one for each personality type, showing the risk of coronary heart disease against age from 39 to 59. Dots of different sizes scatter around a rising curve in each panel. The Type A curve is higher than the Type B curve at every age.](multiple-logistic-regression_files/figure-revealjs/deviance-test-wcgs-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/deviance-test-wcgs-plot-1.png "Figure 2.1: Risk of coronary heart disease in the WCGS data, by age and personality type. Each dot is the observed proportion for one covariate pattern, and the curves are the fitted values of the model.")
 > >
-> > Figure 2.1: [Risk](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) of coronary heart disease in the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), by age and personality type. Each dot is the observed [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) for one [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern), and the curves are the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) of the model.
+> > Figure 2.1: [Risk](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) of coronary heart disease in the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), by age and personality type. Each dot is the observed [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) for one [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern), and the curves are the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) of the model.
 >
 > [Figure 2.1](#fig-deviance-test-wcgs) compares the grouped data with the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model). The [deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) $D$ is large when the dots are far from the curves, and the larger dots matter more.
 >
@@ -1681,7 +1681,7 @@ The [deviance test](#def-deviance-test) needs grouped [data](https://morrison-la
 > > | Personality, age, and interaction | Grouped | 45.0 | 38 | 0.2 |
 > > | Personality, age, and interaction | Ungrouped | 1704.0 | 3150 | 1.0 |
 > >
-> > Table 2.1: [Deviances](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) of two [logistic regression models](../chapters/logistic-regression.llms.md#def-logistic-regression) for coronary heart disease in the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with the upper tail [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the $\chi^2$ distribution with the [residual degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) (df). The grouped data have one deviance term for each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern). The ungrouped data have one for each man.
+> > Table 2.1: [Deviances](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) of two [logistic regression models](../chapters/logistic-regression.llms.md#def-logistic-regression) for coronary heart disease in the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with the upper tail [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the $\chi^2$ distribution with the [residual degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) (df). The grouped data have one deviance term for each [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern). The ungrouped data have one for each man.
 >
 > The two printed numbers come from the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) alone. They equal the ungrouped [deviances](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) in [Table 2.1](#tbl-ungrouped-deviance-fitted), as [Theorem 2.1](#thm-ungrouped-deviance-fitted) says.
 >
@@ -2258,11 +2258,11 @@ $$\log\left[ \frac { P( \operatorname{chd} ) }{ 1 - P( \operatorname{chd} ) } \r
 >
 > [![Four panels: Pearson residuals against predicted values, Q-Q plot, scale-location, and residuals against leverage. In the first panel the residuals scatter between about -1.7 and 2.9 around a nearly flat smooth curve. In the Q-Q panel the points lie close to the reference line.](multiple-logistic-regression_files/figure-revealjs/resid-dx-wcgs-grouped-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/resid-dx-wcgs-grouped-plot-1.png "Figure 3.3: Diagnostic plots for the CHD model, fitted to data grouped by covariate pattern")
 >
-> Figure 3.3: Diagnostic plots for the CHD model, [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) grouped by [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern)
+> Figure 3.3: Diagnostic plots for the CHD model, [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) grouped by [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern)
 
 ## 3.2 (Response) residuals
 
-For [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$, with [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k$, in a model with $p$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), the [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) $\hat{\pi}_k$ of an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) is
+For [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $k$, with [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k$, in a model with $p$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), the [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) $\hat{\pi}_k$ of an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) is
 
 $$\begin{aligned}
 \hat{\pi}_k
@@ -2279,7 +2279,7 @@ $$\begin{aligned}
 >
 > **Definition 3.1 (Response residual)**
 >
-> Let ${\bar{y}}_k$ be the [observed proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) in [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$, and let $\hat{\pi}_k$ be the [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) in [Equation 3.1](#eq-pattern-fitted-prob). The **response residual** $\hat{\varepsilon}_k$ for pattern $k$ is their [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference):
+> Let ${\bar{y}}_k$ be the [observed proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) in [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $k$, and let $\hat{\pi}_k$ be the [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) in [Equation 3.1](#eq-pattern-fitted-prob). The **response residual** $\hat{\varepsilon}_k$ for pattern $k$ is their [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference):
 >
 > $$\hat{\varepsilon}_k \stackrel{\text{def}}{=}{\bar{y}}_k - \hat{\pi}_k \tag{3.2}$$
 
@@ -2351,7 +2351,7 @@ However, we might want to divide by the [standard error](https://morrison-lab.gi
 >
 > **Definition 3.2 (Pearson residual, chi-squared residual)**
 >
-> The **Pearson residual** $X_k$ for [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$, also called the **chi-squared residual**, is the pattern’s [response residual](#def-response-residual-logistic) ${\bar{y}}_k - \hat{\pi}_k$, divided by the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left({\bar{y}}_k\right)\mathclose{}}$ of the [observed proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) ${\bar{y}}_k$ [\[6, p. 166\]](#ref-dobson4e):
+> The **Pearson residual** $X_k$ for [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $k$, also called the **chi-squared residual**, is the pattern’s [response residual](#def-response-residual-logistic) ${\bar{y}}_k - \hat{\pi}_k$, divided by the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left({\bar{y}}_k\right)\mathclose{}}$ of the [observed proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) ${\bar{y}}_k$ [\[6, p. 166\]](#ref-dobson4e):
 >
 > $$X_k \stackrel{\text{def}}{=}\frac{{\bar{y}}_k - \hat{\pi}_k}{{\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left({\bar{y}}_k\right)\mathclose{}}},
 > \qquad
@@ -2374,7 +2374,7 @@ However, we might want to divide by the [standard error](https://morrison-lab.gi
 > >
 > > [![Pearson residuals against predicted values on the logit scale, from about -3.4 to -1.3. The residuals scatter between about -1.7 and 2.9 with similar spread throughout, and the smooth curve stays near zero.](multiple-logistic-regression_files/figure-revealjs/pearson-resid-wcgs-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/pearson-resid-wcgs-plot-1.png "Figure 3.5: Pearson residuals of the CHD model against its fitted values on the logit scale, with one dot per covariate pattern")
 > >
-> > Figure 3.5: [Pearson residuals](#def-pearson-residual) of the CHD model against its [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) on the [logit scale](../chapters/binary-outcome-associations.llms.md#def-logit-fn), with one dot per [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern)
+> > Figure 3.5: [Pearson residuals](#def-pearson-residual) of the CHD model against its [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) on the [logit scale](../chapters/binary-outcome-associations.llms.md#def-logit-fn), with one dot per [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern)
 >
 > In [Figure 3.5](#fig-pearson-resid-wcgs), the fan-shape is gone, and these [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) don’t show any obvious signs of model fit issues.
 
@@ -2608,7 +2608,7 @@ wcgs_resid_plot1 <-
 >
 > **Definition 3.3 (Pearson chi-squared statistic for covariate patterns)**
 >
-> Suppose the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have $q$ distinct [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern). The **Pearson chi-squared statistic** $X^2$ is a [test statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) for goodness of fit. It is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the patterns’ [Pearson residuals](#def-pearson-residual) $X_k$ [\[6, p. 166\]](#ref-dobson4e):
+> Suppose the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have $q$ distinct [covariate patterns](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern). The **Pearson chi-squared statistic** $X^2$ is a [test statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) for goodness of fit. It is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the patterns’ [Pearson residuals](#def-pearson-residual) $X_k$ [\[6, p. 166\]](#ref-dobson4e):
 >
 > $$X^2 \stackrel{\text{def}}{=}\sum_{k=1}^{q} {\mathopen{}\left(X_k\right)\mathclose{}}^{2} \tag{3.8}$$
 
@@ -2616,7 +2616,7 @@ Under the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#de
 
 $$X^2 \ \dot{\sim} \ \chi^2(q - p) \tag{3.9}$$
 
-where $p$ is the number of [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). The approximation needs enough [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern).
+where $p$ is the number of [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). The approximation needs enough [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in each [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern).
 
 > **NOTE:**
 >
@@ -2733,7 +2733,7 @@ where $p$ is the number of [coefficients](../chapters/Intro-to-GLMs.llms.md#def-
 >
 > **Definition 3.4 (Weighted hat matrix for a GLM)**
 >
-> Consider a [generalized linear model](../chapters/Intro-to-GLMs.llms.md#def-glm) that is [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to $q$ [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) and has $p$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). Let $\mathbf{X}$ be its [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix), with one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) for each pattern, and let $\mathbf{W}$ be a [diagonal matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix) with one weight for each pattern. For [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression), the weights are the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $n_k \hat{\pi}_k {\mathopen{}\left(1 - \hat{\pi}_k\right)\mathclose{}}$ of the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) [counts](https://morrison-lab.github.io/sds/data.html#def-count):
+> Consider a [generalized linear model](../chapters/Intro-to-GLMs.llms.md#def-glm) that is [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to $q$ [covariate patterns](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) and has $p$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). Let $\mathbf{X}$ be its [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix), with one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) for each pattern, and let $\mathbf{W}$ be a [diagonal matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix) with one weight for each pattern. For [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression), the weights are the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $n_k \hat{\pi}_k {\mathopen{}\left(1 - \hat{\pi}_k\right)\mathclose{}}$ of the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) [counts](https://morrison-lab.github.io/sds/data.html#def-count):
 >
 > $$\underbrace{\mathbf{W}}_{q \times q} \stackrel{\text{def}}{=}{\operatorname{diag}\mathopen{}\left(n_k \hat{\pi}_k {\mathopen{}\left(1 - \hat{\pi}_k\right)\mathclose{}}\right)\mathclose{}}
 > \tag{3.12}$$
@@ -2753,7 +2753,7 @@ where $p$ is the number of [coefficients](../chapters/Intro-to-GLMs.llms.md#def-
 >
 > **Definition 3.5 (Leverage for a GLM)**
 >
-> Let $\mathbf{H}$ be the [weighted hat matrix](#def-weighted-hat-matrix-glm). The **leverage** $h_{k}$ of [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$ is the $k$-th [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry) of $\mathbf{H}$:
+> Let $\mathbf{H}$ be the [weighted hat matrix](#def-weighted-hat-matrix-glm). The **leverage** $h_{k}$ of [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $k$ is the $k$-th [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry) of $\mathbf{H}$:
 >
 > $$h_{k} \stackrel{\text{def}}{=}\mathbf{H}_{kk} \tag{3.14}$$
 >
@@ -2769,7 +2769,7 @@ Especially for small [data sets](https://morrison-lab.github.io/sds/model-valida
 >
 > **Definition 3.6 (Standardized Pearson residual)**
 >
-> The **standardized Pearson residual** $r_{P_k}$ of [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$ is its [Pearson residual](#def-pearson-residual) $X_k$, corrected for its [leverage](#def-leverage-glm) $h_{k}$ [\[6, p. 166\]](#ref-dobson4e):
+> The **standardized Pearson residual** $r_{P_k}$ of [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $k$ is its [Pearson residual](#def-pearson-residual) $X_k$, corrected for its [leverage](#def-leverage-glm) $h_{k}$ [\[6, p. 166\]](#ref-dobson4e):
 >
 > $$r_{P_k} \stackrel{\text{def}}{=}\frac{X_k}{\sqrt{1 - h_{k}}} \tag{3.15}$$
 
@@ -2785,7 +2785,7 @@ Especially for small [data sets](https://morrison-lab.github.io/sds/model-valida
 >
 > **Definition 3.7 (Deviance residual)**
 >
-> Let $\ell_{\mathrm{sat}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k)$ be the part of the [saturated model](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model)’s maximized [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) $\ell_{\mathrm{sat}}$ that comes from [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$. Summing over the $q$ covariate patterns gives the whole log-likelihood:
+> Let $\ell_{\mathrm{sat}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k)$ be the part of the [saturated model](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model)’s maximized [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) $\ell_{\mathrm{sat}}$ that comes from [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $k$. Summing over the $q$ covariate patterns gives the whole log-likelihood:
 >
 > $$\ell_{\mathrm{sat}}\stackrel{\text{def}}{=}\sum_{k=1}^{q} \ell_{\mathrm{sat}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k) \tag{3.16}$$
 >
@@ -2796,14 +2796,14 @@ Especially for small [data sets](https://morrison-lab.github.io/sds/model-valida
 
 > **NOTE:**
 >
-> **Theorem 3.1 (The deviance residual is a Pearson residual with another probability in its standard error)** Suppose that [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$ of a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) has $n_k$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), with at least one [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) and at least one non-event. Let ${\bar{y}}_k$ be the [observed proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of events, and let $\hat{\pi}_k$ be the [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability). If ${\bar{y}}_k$ and $\hat{\pi}_k$ are not equal, then a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $c_k$ between them gives the [deviance residual](#def-deviance-residual-logistic) $d_k$:
+> **Theorem 3.1 (The deviance residual is a Pearson residual with another probability in its standard error)** Suppose that [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $k$ of a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) has $n_k$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), with at least one [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) and at least one non-event. Let ${\bar{y}}_k$ be the [observed proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of events, and let $\hat{\pi}_k$ be the [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability). If ${\bar{y}}_k$ and $\hat{\pi}_k$ are not equal, then a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $c_k$ between them gives the [deviance residual](#def-deviance-residual-logistic) $d_k$:
 >
 > $$d_k = \frac{{\bar{y}}_k - \hat{\pi}_k}{\sqrt{c_k \mathopen{}\left(1 - c_k\right)\mathclose{} / n_k}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 > \tag{3.18}$$
 
 > **NOTE:**
 >
-> *Proof*. [Covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$ has $y_k = n_k {\bar{y}}_k$ [events](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) and $n_k \mathopen{}\left(1 - {\bar{y}}_k\right)\mathclose{}$ non-events. The [saturated model](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model) gives the pattern the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\bar{y}}_k$. The [difference between](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) the two parts of the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is:
+> *Proof*. [Covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $k$ has $y_k = n_k {\bar{y}}_k$ [events](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) and $n_k \mathopen{}\left(1 - {\bar{y}}_k\right)\mathclose{}$ non-events. The [saturated model](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model) gives the pattern the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\bar{y}}_k$. The [difference between](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) the two parts of the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is:
 >
 > $$\begin{aligned}
 > &\ell_{\mathrm{sat}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k) - \ell(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k)
@@ -2876,7 +2876,7 @@ Especially for small [data sets](https://morrison-lab.github.io/sds/model-valida
 
 > **NOTE:**
 >
-> **Corollary 3.2 (The ratio of the deviance residual to the Pearson residual approaches 1 as the observed proportion approaches the predicted probability)** Under the conditions of [Theorem 3.1](#thm-deviance-pearson-resid), let $X_k$ be the [Pearson residual](#def-pearson-residual) of the [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern), and let $d_k$ be its [deviance residual](#def-deviance-residual-logistic). Their [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is:
+> **Corollary 3.2 (The ratio of the deviance residual to the Pearson residual approaches 1 as the observed proportion approaches the predicted probability)** Under the conditions of [Theorem 3.1](#thm-deviance-pearson-resid), let $X_k$ be the [Pearson residual](#def-pearson-residual) of the [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern), and let $d_k$ be its [deviance residual](#def-deviance-residual-logistic). Their [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is:
 >
 > $$\frac{d_k}{X_k} = \sqrt{\frac{\hat{\pi}_k \mathopen{}\left(1 - \hat{\pi}_k\right)\mathclose{}}{c_k \mathopen{}\left(1 - c_k\right)\mathclose{}}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 > \tag{3.24}$$
@@ -2907,7 +2907,7 @@ Especially for small [data sets](https://morrison-lab.github.io/sds/model-valida
 
 > **NOTE:**
 >
-> **Example 3.7 (Deviance and Pearson residuals of the grouped WCGS data)** [Figure 3.9](#fig-deviance-pearson-resid) compares the two [residuals](#def-deviance-residual-logistic) of our CHD model for each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern):
+> **Example 3.7 (Deviance and Pearson residuals of the grouped WCGS data)** [Figure 3.9](#fig-deviance-pearson-resid) compares the two [residuals](#def-deviance-residual-logistic) of our CHD model for each [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern):
 >
 > > **NOTE:**
 > >
@@ -2941,7 +2941,7 @@ Especially for small [data sets](https://morrison-lab.github.io/sds/model-valida
 > >
 > > [![Deviance residuals against Pearson residuals, both from about -2 to 3. The points lie close to the diagonal line near 0. At both ends the points fall below the line.](multiple-logistic-regression_files/figure-revealjs/deviance-pearson-resid-1.png)](multiple-logistic-regression_files/figure-revealjs/deviance-pearson-resid-1.png "Figure 3.9: Deviance residuals and Pearson residuals of the CHD model for the grouped WCGS data. Each point is one covariate pattern. The two residuals are equal on the line. The color shows whether the pattern has both events and non-events.")
 > >
-> > Figure 3.9: [Deviance residuals](#def-deviance-residual-logistic) and [Pearson residuals](#def-pearson-residual) of the CHD model for the grouped WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). Each [point](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-scatterplot) is one [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern). The two [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) are equal on the line. The color shows whether the pattern has both [events](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) and non-events.
+> > Figure 3.9: [Deviance residuals](#def-deviance-residual-logistic) and [Pearson residuals](#def-pearson-residual) of the CHD model for the grouped WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). Each [point](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-scatterplot) is one [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern). The two [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) are equal on the line. The color shows whether the pattern has both [events](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) and non-events.
 >
 > Most [points](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-scatterplot) are close to the line, where the two residuals are equal. We look at the pattern whose [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) in [Equation 3.24](#eq-deviance-pearson-ratio) is farthest from 1, among the patterns with both [events](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) and non-events:
 >
@@ -2968,7 +2968,7 @@ Especially for small [data sets](https://morrison-lab.github.io/sds/model-valida
 >
 > The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $c_k$ of [Theorem 3.1](#thm-deviance-pearson-resid) is between the [observed proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) (`p_chd`) and the [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) (`predicted`). The code stops if that is not true for every pattern in the comparison.
 
-If the model is correct, the [observed proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) and the [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) of a pattern both approach the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) as the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) grows. For large [sample sizes](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), the Pearson and [deviance residuals](#def-deviance-residual-logistic) will therefore be approximately the same, according to [Corollary 3.2](#cor-deviance-pearson-ratio). For small sample sizes, the deviance residuals from [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) with small sample sizes can be unreliable (high [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance)).
+If the model is correct, the [observed proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) and the [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) of a pattern both approach the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) as the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) grows. For large [sample sizes](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), the Pearson and [deviance residuals](#def-deviance-residual-logistic) will therefore be approximately the same, according to [Corollary 3.2](#cor-deviance-pearson-ratio). For small sample sizes, the deviance residuals from [covariate patterns](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) with small sample sizes can be unreliable (high [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance)).
 
 ### 3.4.2 Standardized deviance residuals
 
@@ -2978,7 +2978,7 @@ We can adjust the [deviance residual](#def-deviance-residual-logistic) for [leve
 >
 > **Definition 3.8 (Standardized deviance residual)**
 >
-> The **standardized deviance residual** $r_{D_k}$ of [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$ is its [deviance residual](#def-deviance-residual-logistic) $d_k$, corrected for its [leverage](#def-leverage-glm) $h_{k}$ [\[6, p. 166\]](#ref-dobson4e):
+> The **standardized deviance residual** $r_{D_k}$ of [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $k$ is its [deviance residual](#def-deviance-residual-logistic) $d_k$, corrected for its [leverage](#def-leverage-glm) $h_{k}$ [\[6, p. 166\]](#ref-dobson4e):
 >
 > $$r_{D_k} \stackrel{\text{def}}{=}\frac{d_k}{\sqrt{1 - h_{k}}} \tag{3.26}$$
 
@@ -2986,7 +2986,7 @@ We can adjust the [deviance residual](#def-deviance-residual-logistic) for [leve
 >
 > **Example 3.8 (Standardized residuals for the CHD model)**
 >
-> [Table 3.4](#tbl-standardized-resids-wcgs) lists the three [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) with the largest [leverage](#def-leverage-glm) in our CHD model:
+> [Table 3.4](#tbl-standardized-resids-wcgs) lists the three [covariate patterns](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) with the largest [leverage](#def-leverage-glm) in our CHD model:
 >
 > > **NOTE:**
 > >
@@ -3030,7 +3030,7 @@ We can adjust the [deviance residual](#def-deviance-residual-logistic) for [leve
 > > | Type A | 39 | 0.181 | 1.052 | 1.162 | 1.001 | 1.106 |
 > > | Type B | 40 | 0.174 | -0.883 | -0.971 | -0.950 | -1.045 |
 > >
-> > Table 3.4: [Leverages](#def-leverage-glm) and [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) of the three [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) with the largest leverage in the CHD model.
+> > Table 3.4: [Leverages](#def-leverage-glm) and [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) of the three [covariate patterns](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) with the largest leverage in the CHD model.
 >
 > The [leverages](#def-leverage-glm) are at most 0.19, so the correction makes a [residual](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) at most 10.8% larger in size.
 
@@ -3042,7 +3042,7 @@ Some of the [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html
 >
 > **Definition 3.9 (Cook’s distance for a GLM)**
 >
-> For a [generalized linear model](../chapters/Intro-to-GLMs.llms.md#def-glm) with $p$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), the **Cook’s distance** $D_k$ of [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$ measures how much that pattern influences the fit. It combines the pattern’s [standardized Pearson residual](#def-standardized-pearson-residual) $r_{P_k}$ and its [leverage](#def-leverage-glm) $h_{k}$:
+> For a [generalized linear model](../chapters/Intro-to-GLMs.llms.md#def-glm) with $p$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), the **Cook’s distance** $D_k$ of [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $k$ measures how much that pattern influences the fit. It combines the pattern’s [standardized Pearson residual](#def-standardized-pearson-residual) $r_{P_k}$ and its [leverage](#def-leverage-glm) $h_{k}$:
 >
 > $$D_k \stackrel{\text{def}}{=}\frac{{\mathopen{}\left(r_{P_k}\right)\mathclose{}}^{2}}{p} \cdot \frac{h_{k}}{1 - h_{k}} \tag{3.27}$$
 
@@ -3096,7 +3096,7 @@ Some of the [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html
 
 # 4 Diagnostics for individual-level data
 
-Single [response residuals](#def-response-residual-logistic) say little about the fit of a model when each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) has one yes-or-no [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome). A model with several numeric [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) usually has such patterns. [Means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) and smooth curves over many people still help, and so does the influence of one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) on the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor).
+Single [response residuals](#def-response-residual-logistic) say little about the fit of a model when each [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) has one yes-or-no [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome). A model with several numeric [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) usually has such patterns. [Means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) and smooth curves over many people still help, and so does the influence of one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) on the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor).
 
 Show R code
 
@@ -3211,7 +3211,7 @@ stopifnot(chd_individual$converged)
 > run_observed <- run_expected + sum(run$size * run$residual)
 > ```
 >
-> The model `chd_individual` has 6 [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) and 3142 men, and no two of them share a [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern). [Figure 4.1](#fig-binned-residuals-wcgs) sorts the men by [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability), and shows the [binned residuals](#def-binned-residual). We chose 40 [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) of about equal size, nearly 80 men each, because fewer bins could hide a trend and more would make each dot noisier.
+> The model `chd_individual` has 6 [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) and 3142 men, and no two of them share a [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern). [Figure 4.1](#fig-binned-residuals-wcgs) sorts the men by [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability), and shows the [binned residuals](#def-binned-residual). We chose 40 [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) of about equal size, nearly 80 men each, because fewer bins could hide a trend and more would make each dot noisier.
 >
 > > **NOTE:**
 > >
@@ -3485,7 +3485,7 @@ stopifnot(chd_individual$converged)
 
 The [goodness of fit](#sec-gof) section has the details. The symbols are:
 
-- $q$ is the number of distinct [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern).
+- $q$ is the number of distinct [covariate patterns](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern).
 - $p$ is the number of $\beta$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor).
 - $\ell_{\mathrm{sat}}$ is the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the [saturated model](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model).
 
@@ -3517,7 +3517,7 @@ by [Wilks’ theorem](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-wil
 
 ## Residual-based diagnostics
 
-We compute one [residual](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) for each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$ in the grouped [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The [leverage](#def-leverage-glm) of pattern $k$ is $h_{k}$.
+We compute one [residual](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) for each [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $k$ in the grouped [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The [leverage](#def-leverage-glm) of pattern $k$ is $h_{k}$.
 
 **[Response residual](#def-response-residual-logistic)**
 

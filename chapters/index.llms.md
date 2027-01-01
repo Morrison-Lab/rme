@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 2:36:26 (UTC)
+Last modified: 2027-01-01: 3:32:12 (UTC)
 
 # Preface
 
@@ -80,11 +80,10 @@ If you have already cloned the repository without the submodule, you can initial
 git submodule update --init --recursive
 ```
 
-3.  Install R package dependencies:
+3.  Install the R package versions that `renv.lock` lists:
 
 ``` downlit
-library(devtools)
-devtools::install_deps()
+renv::restore()
 ```
 
 4.  Render all output formats (HTML website, RevealJS slides, and PDF handouts):
@@ -410,7 +409,7 @@ These UC Davis courses cover related topics:
 
 ## License
 
-This book is licensed to you under [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License](http://creativecommons.org/licenses/by-nc-nd/4.0/).
+This book is licensed to you under [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License](https://creativecommons.org/licenses/by-nc-nd/4.0/).
 
 The code samples in this book are licensed under [Creative Commons CC0 1.0 Universal (CC0 1.0)](https://creativecommons.org/publicdomain/zero/1.0/), i.e. public domain.
 

@@ -2034,7 +2034,7 @@ Table&nbsp;6: 10% change-in-estimate rule applied to the WCGS data. The Type A c
 </div>
 </figure>
 </div>
-<p>In this example, none of the individual confounders causes a &gt;10% change when dropped, so the rule calls none of them a meaningful confounder on its own. Comparing the unadjusted log-OR for Type A (<span class="math inline">\(\approx\)</span> 0.86) with the fully adjusted log-OR (<span class="math inline">\(\approx\)</span> 0.7) shows the effect of adjusting for the five <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> together. The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> changes by 24%. In practice, covariates with established biological relationships to the outcome (such as age, smoking, and blood pressure for CHD) are typically retained regardless of the change-in-estimate result, for reasons of face validity.</p>
+<p>In this example, none of the individual confounders causes a &gt;10% change when dropped, so the rule calls none of them a meaningful confounder on its own. Comparing the unadjusted log-OR for Type A (<span class="math inline">\(\approx\)</span> 0.86) with the fully adjusted log-OR (<span class="math inline">\(\approx\)</span> 0.7) shows the effect of adjusting for the five <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> together. The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> changes by 24%. In practice, covariates with established biological relationships to the outcome (such as age, smoking, and blood pressure for CHD) are typically retained regardless of the change-in-estimate result, for reasons of face validity <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">p.&nbsp;408</span>]</a></span>.</p>
 <p>For further reading on model selection strategies in epidemiologic analyses, see <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">Ch. 10, pp.&nbsp;395–429</span>]</a></span>, <span class="citation" data-cites="kleinbaum2010logistic">Kleinbaum and Klein <a href="#/references" role="doc-biblioref" onclick="">[14, <span class="nocase">Ch. 6–8</span>]</a></span>, and <span class="citation" data-cites="me4">Rothman et al. <a href="#/references" role="doc-biblioref" onclick="">[19, <span class="nocase">Ch. 21, section <span>“Model Selection”</span></span>]</a></span>.</p>
 <h3 id="sec-pred-sel-10pct-elimination">Backward elimination with the 10% rule</h3>
 <p>When multiple covariates are candidates for removal, checking all possible subsets is often impractical. A practical alternative is a backward-elimination procedure guided jointly by the 10% rule and precision.</p>
@@ -2426,7 +2426,7 @@ Figure&nbsp;6: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 <p>There are still four reasons to include such covariates in the model <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">pp.&nbsp;416–418</span>]</a></span>:</p>
 <ul>
 <li>
-<strong><a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-precision" class="cross-site-xref">Precision</a>, for a <a href="https://morrison-lab.github.io/sds/data.html#def-continuous-var" class="cross-site-xref">continuous</a> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>:</strong> a covariate that strongly <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predicts</a> the outcome reduces the <a href="https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance" class="cross-site-xref">residual variance</a>. Randomization keeps the <a href="#/sec-pred-sel-vif">variance inflation factor</a> of treatment close to 1. <!-- check-forward-crossrefs: allow: names the factor in passing, and the corollary in the next lines needs it too --> <a href="#/cor-adjustment-precision" class="quarto-xref">Corollary&nbsp;2</a> states the condition for a smaller <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a>, <!-- check-forward-crossrefs: allow: the corollary needs the variance inflation factor, which is defined later --> and <a href="#/exm-adjustment-precision-hers" class="quarto-xref">Example&nbsp;28</a> has an example from HERS. <!-- check-forward-crossrefs: allow: the example uses the same corollary --> In a small trial, or with a covariate that predicts the outcome poorly, adjustment can make the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> effect less accurate.</li>
+<strong><a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-precision" class="cross-site-xref">Precision</a>, for a <a href="https://morrison-lab.github.io/sds/data.html#def-continuous-var" class="cross-site-xref">continuous</a> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>:</strong> a covariate that strongly <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predicts</a> the outcome reduces the <a href="https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance" class="cross-site-xref">residual variance</a>. Randomization keeps the <a href="#/sec-pred-sel-vif">variance inflation factor</a> of treatment close to 1. <!-- check-forward-crossrefs: allow: names the factor in passing, and the corollary in the next lines needs it too --> <a href="#/cor-adjustment-precision" class="quarto-xref">Corollary&nbsp;2</a> states the condition for a smaller <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a>, <!-- check-forward-crossrefs: allow: the corollary needs the variance inflation factor, which is defined later --> and <a href="#/exm-adjustment-precision-hers" class="quarto-xref">Example&nbsp;29</a> has an example from HERS. <!-- check-forward-crossrefs: allow: the example uses the same corollary --> In a small trial, or with a covariate that predicts the outcome poorly, adjustment can make the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> effect less accurate.</li>
 <li>
 <strong>A different <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimand" class="cross-site-xref">estimand</a>, for a <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var" class="cross-site-xref">binary</a> or <a href="../chapters/intro-to-survival-analysis.html#def-time-to-event">time-to-event outcome</a>:</strong> <!-- check-forward-crossrefs: allow: names the outcome type; the survival chapters define it --> the <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> given a covariate is not the odds ratio without it. According to <a href="../chapters/odds-ratio-alternatives.html#cor-marginal-or-closer">Corollary: The marginal odds ratio is closer to 1 than a constant conditional odds ratio</a>, the second one is closer to 1 if the first one is constant and the covariate predicts the outcome. The two odds ratios are unequal even without confounding, as <a href="../chapters/odds-ratio-alternatives.html#exm-or-noncollapsible">Example: Equal odds ratios in two strata, and a smaller one in the population</a> shows for a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a> with a randomized <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">exposure</a>. <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">Hazard ratios</a> also move toward 1 <!-- check-forward-crossrefs: allow: names the survival version of the same point --> when a <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> omits a strong <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a>. <!-- check-forward-crossrefs: allow: names the survival version of the same point --> In a trial of zidovudine for HIV infection, the estimated reduction in the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> of AIDS or death was 49% without the CD4 <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">count</a> at the start of the trial, <!-- check-forward-crossrefs: allow: names the survival version of the same point --> and 54% with it <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">pp.&nbsp;248–249</span>]</a></span>.</li>
 <li>
@@ -2590,7 +2590,7 @@ Figure&nbsp;7: <a href="../chapters/binary-outcome-associations.html#def-OR">Odd
 
 </section><section id="sec-pred-sel-multiple" class="slide level2" data-number="5.1"><h2>
 <span class="header-section-number">5.1</span> Identifying multiple important predictors</h2>
-<aside class="notes"><p>When the goal is to identify <em>all</em> important predictors of an outcome (Goal 3, <a href="#/sec-pred-sel-goals" class="quarto-xref">Section&nbsp;2.2</a>), <a href="../chapters/causal-inference.html#def-confounding-obs">confounding</a> remains a primary concern for each predictor in turn, not just a single primary predictor of interest.</p>
+<aside class="notes"><p>When the goal is to identify <em>all</em> important predictors of an outcome (Goal 3, <a href="#/sec-pred-sel-goals" class="quarto-xref">Section&nbsp;2.2</a>), <a href="../chapters/causal-inference.html#def-confounding-obs">confounding</a> remains a primary concern for each predictor in turn, not only a single primary predictor of interest <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">p.&nbsp;418</span>]</a></span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2601,7 +2601,7 @@ Figure&nbsp;7: <a href="../chapters/binary-outcome-associations.html#def-OR">Odd
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><p>This goal is the most challenging because:</p>
+      }</style></aside><p>Choosing a model is harder for this goal than for a single <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> of primary interest, for three reasons <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">p.&nbsp;418</span>]</a></span>:</p>
 <ul>
 <li>
 <a href="#/def-overfitting">Overfitting</a> and false-positive results are a greater concern (many predictors, many opportunities for spurious findings).</li>
@@ -2609,10 +2609,10 @@ Figure&nbsp;7: <a href="../chapters/binary-outcome-associations.html#def-OR">Odd
 <li>
 <a href="#/def-collinearity">Collinear</a> predictors may be difficult to disentangle.</li>
 </ul>
-<p>The same strategies recommended for Goal 2 (face validity, backward selection with liberal criterion) also apply here. However, cautious interpretation of novel and borderline findings becomes even more important.</p>
+<p>Some strategies for Goal 2 also apply here: we include the variables needed for face validity, and we use <a href="https://morrison-lab.github.io/lds/chapters/subset-selection.html#def-backward-selection" class="cross-site-xref">backward selection</a> with a liberal criterion when the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">sample</a> is too small for every candidate, or when the candidates are highly <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlated</a> <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">pp.&nbsp;418–419</span>]</a></span>. For this goal, any association in the final model may need an interpretation, so cautious interpretation matters more.</p>
 </section><section id="sec-pred-sel-allen-cady" class="slide level2 scrollable" data-number="5.2"><h2>
 <span class="header-section-number">5.2</span> Allen–Cady modified backward selection</h2>
-<p>A modified backward selection procedure due to Allen and Cady <span class="citation" data-cites="AllenCady1982"><a href="#/references" role="doc-biblioref" onclick="">[27]</a></span> limits false-positive findings while still allowing variable selection.</p>
+<p>A modified backward selection procedure due to Allen and Cady <span class="citation" data-cites="AllenCady1982"><a href="#/references" role="doc-biblioref" onclick="">[27]</a></span> aims to reduce <a href="https://morrison-lab.github.io/sds/classification.html#def-false-positive" class="cross-site-xref">false-positive findings</a> while still removing some variables <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">p.&nbsp;420</span>]</a></span>.</p>
 <p>The procedure works as follows:</p>
 <ol type="1">
 <li>
@@ -2622,7 +2622,7 @@ Figure&nbsp;7: <a href="../chapters/binary-outcome-associations.html#def-OR">Odd
 <li>Start with a model containing all variables in both sets.</li>
 <li>Delete variables from the ranked set in order of <strong>ascending importance</strong> (least important first), stopping as soon as the first variable that meets the retention criterion is encountered.</li>
 </ol>
-<aside class="notes"><p>This procedure limits false positives because there is a single pre-specified deletion sequence, and selection stops at the first retained variable. In contrast, conventional backward selection considers <em>all</em> remaining predictors at each step, producing many more potential opportunities for false findings.</p>
+<aside class="notes"><p>This method makes <a href="https://morrison-lab.github.io/sds/classification.html#def-false-positive" class="cross-site-xref">false positives</a> less likely because there is a single pre-specified deletion sequence, and selection stops at the first retained variable <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">p.&nbsp;420</span>]</a></span>. In contrast, conventional <a href="https://morrison-lab.github.io/lds/chapters/subset-selection.html#def-backward-selection" class="cross-site-xref">backward selection</a> considers <em>all</em> remaining <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> at each <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-step" class="cross-site-xref">step</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2633,14 +2633,168 @@ Figure&nbsp;7: <a href="../chapters/binary-outcome-associations.html#def-OR">Odd
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside></section><section id="sec-pred-sel-cautious-interp" class="slide level2" data-number="5.3"><h2>
+      }</style></aside></section><section class="slide level2"><div id="exm-allen-cady-false-positives" class="theorem example">
+<p><span class="theorem-title"><strong>Example 24 (With correlated predictors, Allen–Cady selection gives fewer false positives than backward selection)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares two numbers for each of three procedures, and the table shows them -->
+<p>We <a href="https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study" class="cross-site-xref">simulate</a> many <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data sets</a> with 10 <a href="../chapters/Intro-to-GLMs.html#def-predictors">candidate predictors</a>. Any two <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> have the same <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a>, either 0 or 0.5, and no predictor is associated with the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>. So a predictor in the final model with a <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-value</a> less than 0.05 is a <a href="https://morrison-lab.github.io/sds/classification.html#def-false-positive" class="cross-site-xref">false positive</a>. <a href="https://morrison-lab.github.io/lds/chapters/subset-selection.html#def-backward-selection" class="cross-site-xref">Backward selection</a> and Allen–Cady selection both keep a predictor when its p-value is less than 0.2.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a>n_data_sets <span class="ot">&lt;-</span> <span class="dv">500</span></span>
+<span id="cb28-2"><a aria-label="2"></a>n_observations <span class="ot">&lt;-</span> <span class="dv">150</span></span>
+<span id="cb28-3"><a aria-label="3"></a>n_candidates <span class="ot">&lt;-</span> <span class="dv">10</span></span>
+<span id="cb28-4"><a aria-label="4"></a>retention_level <span class="ot">&lt;-</span> <span class="fl">0.2</span></span>
+<span id="cb28-5"><a aria-label="5"></a>correlations <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>)</span>
+<span id="cb28-6"><a aria-label="6"></a></span>
+<span id="cb28-7"><a aria-label="7"></a>predictor_p_values <span class="ot">&lt;-</span> <span class="cf">function</span>(predictors, outcome) {</span>
+<span id="cb28-8"><a aria-label="8"></a>  fit_summary <span class="ot">&lt;-</span> <span class="fu">lm</span>(outcome <span class="sc">~</span> predictors) <span class="sc">|&gt;</span> <span class="fu">summary</span>()</span>
+<span id="cb28-9"><a aria-label="9"></a>  fit_summary<span class="sc">$</span>coefficients[<span class="sc">-</span><span class="dv">1</span>, <span class="st">"Pr(&gt;|t|)"</span>]</span>
+<span id="cb28-10"><a aria-label="10"></a>}</span>
+<span id="cb28-11"><a aria-label="11"></a></span>
+<span id="cb28-12"><a aria-label="12"></a><span class="co"># The columns are in order of importance, with the least important one first.</span></span>
+<span id="cb28-13"><a aria-label="13"></a><span class="co"># Allen-Cady selection tests only the first column at each step.</span></span>
+<span id="cb28-14"><a aria-label="14"></a><span class="co"># Backward selection tests the column with the largest p-value.</span></span>
+<span id="cb28-15"><a aria-label="15"></a>select_predictors <span class="ot">&lt;-</span> <span class="cf">function</span>(predictors, outcome, allen_cady) {</span>
+<span id="cb28-16"><a aria-label="16"></a>  p_values <span class="ot">&lt;-</span> <span class="fu">predictor_p_values</span>(predictors, outcome)</span>
+<span id="cb28-17"><a aria-label="17"></a>  tested <span class="ot">&lt;-</span> <span class="cf">if</span> (allen_cady) <span class="dv">1</span> <span class="cf">else</span> <span class="fu">which.max</span>(p_values)</span>
+<span id="cb28-18"><a aria-label="18"></a>  <span class="cf">if</span> (p_values[[tested]] <span class="sc">&lt;</span> retention_level) {</span>
+<span id="cb28-19"><a aria-label="19"></a>    <span class="fu">return</span>(p_values)</span>
+<span id="cb28-20"><a aria-label="20"></a>  }</span>
+<span id="cb28-21"><a aria-label="21"></a>  <span class="cf">if</span> (<span class="fu">ncol</span>(predictors) <span class="sc">==</span> <span class="dv">1</span>) {</span>
+<span id="cb28-22"><a aria-label="22"></a>    <span class="fu">return</span>(p_values[<span class="sc">-</span>tested])</span>
+<span id="cb28-23"><a aria-label="23"></a>  }</span>
+<span id="cb28-24"><a aria-label="24"></a>  predictors[, <span class="sc">-</span>tested, drop <span class="ot">=</span> <span class="cn">FALSE</span>] <span class="sc">|&gt;</span></span>
+<span id="cb28-25"><a aria-label="25"></a>    <span class="fu">select_predictors</span>(outcome, allen_cady)</span>
+<span id="cb28-26"><a aria-label="26"></a>}</span>
+<span id="cb28-27"><a aria-label="27"></a></span>
+<span id="cb28-28"><a aria-label="28"></a>describe_model <span class="ot">&lt;-</span> <span class="cf">function</span>(p_values) {</span>
+<span id="cb28-29"><a aria-label="29"></a>  has_false_positive <span class="ot">&lt;-</span> <span class="fu">any</span>(p_values <span class="sc">&lt;</span> <span class="fl">0.05</span>)</span>
+<span id="cb28-30"><a aria-label="30"></a>  n_kept <span class="ot">&lt;-</span> <span class="fu">length</span>(p_values)</span>
+<span id="cb28-31"><a aria-label="31"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(has_false_positive, n_kept)</span>
+<span id="cb28-32"><a aria-label="32"></a>}</span>
+<span id="cb28-33"><a aria-label="33"></a></span>
+<span id="cb28-34"><a aria-label="34"></a>simulate_selection <span class="ot">&lt;-</span> <span class="cf">function</span>(data_set_index, correlation) {</span>
+<span id="cb28-35"><a aria-label="35"></a>  shared_part <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n_observations)</span>
+<span id="cb28-36"><a aria-label="36"></a>  own_part <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n_observations <span class="sc">*</span> n_candidates) <span class="sc">|&gt;</span></span>
+<span id="cb28-37"><a aria-label="37"></a>    <span class="fu">matrix</span>(<span class="at">ncol =</span> n_candidates)</span>
+<span id="cb28-38"><a aria-label="38"></a>  predictors <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(correlation) <span class="sc">*</span> shared_part <span class="sc">+</span></span>
+<span id="cb28-39"><a aria-label="39"></a>    <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">-</span> correlation) <span class="sc">*</span> own_part</span>
+<span id="cb28-40"><a aria-label="40"></a>  outcome <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n_observations)</span>
+<span id="cb28-41"><a aria-label="41"></a>  all_predictors <span class="ot">&lt;-</span> <span class="fu">predictor_p_values</span>(predictors, outcome)</span>
+<span id="cb28-42"><a aria-label="42"></a>  allen_cady <span class="ot">&lt;-</span> <span class="fu">select_predictors</span>(predictors, outcome, <span class="at">allen_cady =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb28-43"><a aria-label="43"></a>  backward <span class="ot">&lt;-</span> <span class="fu">select_predictors</span>(predictors, outcome, <span class="at">allen_cady =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb28-44"><a aria-label="44"></a>  final_p_values <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb28-45"><a aria-label="45"></a>    <span class="st">"All 10 predictors"</span> <span class="ot">=</span> all_predictors,</span>
+<span id="cb28-46"><a aria-label="46"></a>    <span class="st">"Allen-Cady selection"</span> <span class="ot">=</span> allen_cady,</span>
+<span id="cb28-47"><a aria-label="47"></a>    <span class="st">"Backward selection"</span> <span class="ot">=</span> backward</span>
+<span id="cb28-48"><a aria-label="48"></a>  )</span>
+<span id="cb28-49"><a aria-label="49"></a>  final_p_values <span class="sc">|&gt;</span></span>
+<span id="cb28-50"><a aria-label="50"></a>    purrr<span class="sc">::</span><span class="fu">map</span>(describe_model) <span class="sc">|&gt;</span></span>
+<span id="cb28-51"><a aria-label="51"></a>    purrr<span class="sc">::</span><span class="fu">list_rbind</span>(<span class="at">names_to =</span> <span class="st">"model"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb28-52"><a aria-label="52"></a>    dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">correlation =</span> correlation)</span>
+<span id="cb28-53"><a aria-label="53"></a>}</span>
+<span id="cb28-54"><a aria-label="54"></a></span>
+<span id="cb28-55"><a aria-label="55"></a><span class="fu">set.seed</span>(<span class="dv">204</span>)</span>
+<span id="cb28-56"><a aria-label="56"></a>data_set_indices <span class="ot">&lt;-</span> <span class="fu">seq_len</span>(n_data_sets)</span>
+<span id="cb28-57"><a aria-label="57"></a>selection_summary <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
+<span id="cb28-58"><a aria-label="58"></a>  <span class="at">correlation =</span> correlations,</span>
+<span id="cb28-59"><a aria-label="59"></a>  <span class="at">data_set_index =</span> data_set_indices</span>
+<span id="cb28-60"><a aria-label="60"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb28-61"><a aria-label="61"></a>  purrr<span class="sc">::</span><span class="fu">pmap</span>(simulate_selection) <span class="sc">|&gt;</span></span>
+<span id="cb28-62"><a aria-label="62"></a>  purrr<span class="sc">::</span><span class="fu">list_rbind</span>() <span class="sc">|&gt;</span></span>
+<span id="cb28-63"><a aria-label="63"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb28-64"><a aria-label="64"></a>    <span class="at">false_positive_percent =</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(has_false_positive),</span>
+<span id="cb28-65"><a aria-label="65"></a>    <span class="at">average_kept =</span> <span class="fu">mean</span>(n_kept),</span>
+<span id="cb28-66"><a aria-label="66"></a>    <span class="at">.by =</span> <span class="fu">c</span>(correlation, model)</span>
+<span id="cb28-67"><a aria-label="67"></a>  )</span>
+<span id="cb28-68"><a aria-label="68"></a>selection_columns <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb28-69"><a aria-label="69"></a>  <span class="st">"Correlation"</span>,</span>
+<span id="cb28-70"><a aria-label="70"></a>  <span class="st">"Final model"</span>,</span>
+<span id="cb28-71"><a aria-label="71"></a>  <span class="st">"False positive (%)"</span>,</span>
+<span id="cb28-72"><a aria-label="72"></a>  <span class="st">"Average number kept"</span></span>
+<span id="cb28-73"><a aria-label="73"></a>)</span>
+<span id="cb28-74"><a aria-label="74"></a>selection_summary <span class="sc">|&gt;</span></span>
+<span id="cb28-75"><a aria-label="75"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">1</span>, <span class="at">col.names =</span> selection_columns)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="tbl-allen-cady-false-positives" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-allen-cady-false-positives-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;10: <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-percent" class="cross-site-xref">Percent</a> of simulated <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data sets</a> with at least one <a href="https://morrison-lab.github.io/sds/classification.html#def-false-positive" class="cross-site-xref">false positive</a>, and average number of <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> in the final model, for three ways to build the model, in 500 data sets for each <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a>, each with 150 <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a>
+</figcaption><div aria-describedby="tbl-allen-cady-false-positives-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 29%">
+<col style="width: 26%">
+<col style="width: 27%">
+</colgroup>
+<thead><tr class="header">
+<th style="text-align: right;">Correlation</th>
+<th style="text-align: left;">Final model</th>
+<th style="text-align: right;">False positive (%)</th>
+<th style="text-align: right;">Average number kept</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0.0</td>
+<td style="text-align: left;">All 10 predictors</td>
+<td style="text-align: right;">38.8</td>
+<td style="text-align: right;">10.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.0</td>
+<td style="text-align: left;">Allen-Cady selection</td>
+<td style="text-align: right;">40.4</td>
+<td style="text-align: right;">6.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0.0</td>
+<td style="text-align: left;">Backward selection</td>
+<td style="text-align: right;">43.2</td>
+<td style="text-align: right;">2.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.5</td>
+<td style="text-align: left;">All 10 predictors</td>
+<td style="text-align: right;">35.0</td>
+<td style="text-align: right;">10.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0.5</td>
+<td style="text-align: left;">Allen-Cady selection</td>
+<td style="text-align: right;">39.2</td>
+<td style="text-align: right;">6.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.5</td>
+<td style="text-align: left;">Backward selection</td>
+<td style="text-align: right;">55.0</td>
+<td style="text-align: right;">2.3</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p><a href="#/tbl-allen-cady-false-positives" class="quarto-xref">Table&nbsp;10</a> shows what Allen–Cady selection changes:</p>
+<ul>
+<li>
+<strong>False positives with correlation 0.5:</strong> backward selection reports at least one in 55% of the data sets, and Allen–Cady selection in 39%. Without any selection, the percentage is 35%.</li>
+<li>
+<strong>False positives with correlation 0:</strong> the two percentages are closer, at 43% for backward selection and 40% for Allen–Cady selection.</li>
+<li>
+<strong>Size of the final model with correlation 0.5:</strong> Allen–Cady selection keeps 6.3 predictors on average, and backward selection keeps 2.3. When Allen–Cady selection stops, it keeps every predictor that is ranked as more important, whatever their p-values.</li>
+</ul>
+<p>So Allen–Cady selection does not make false positives rare at either correlation.</p>
+</div>
+</section><section id="sec-pred-sel-cautious-interp" class="slide level2" data-number="5.3"><h2>
 <span class="header-section-number">5.3</span> Cautious interpretation</h2>
-<p>For Goal 3 analyses, we do <strong>not</strong> recommend using only predictors significant at <span class="math inline">\(p &lt; 0.05\)</span>: in small samples, even important predictors may fail to meet this threshold, and a parsimonious model may have substantial residual <a href="../chapters/causal-inference.html#def-confounding-obs">confounding</a>.</p>
-<p>Instead, the recommended approach is:</p>
+<p>For Goal 3 analyses, we do <strong>not</strong> recommend using only <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> <a href="https://morrison-lab.github.io/sds/inference.html#def-statistically-significant" class="cross-site-xref">significant</a> at <span class="math inline">\(p &lt; 0.05\)</span>. Such a model may leave substantial residual <a href="../chapters/causal-inference.html#def-confounding-obs">confounding</a>, <!-- check-term-links: allow: "residual confounding" is confounding that remains, not a residual of a model --> especially in a small <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">sample</a> <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">p.&nbsp;419</span>]</a></span>. An important predictor may also fail to meet this threshold in a small sample.</p>
+<p>Instead, we recommend this approach, adapted from <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">p.&nbsp;419</span>]</a></span>: <!-- check-redundant-citations: allow: the list needs its own source, because our sentence about important predictors comes between the two citations --></p>
 <ul>
 <li>Use a relatively <strong>inclusive model</strong> (liberal backward selection criterion: <span class="math inline">\(p &lt; 0.2\)</span>).</li>
 <li>Interpret <strong>novel, weak, and borderline significant</strong> associations cautiously.</li>
-<li>Report the <strong>full list of candidate covariates</strong> considered, including those ultimately excluded.</li>
+<li>Report how the model was selected, and every <a href="../chapters/Intro-to-GLMs.html#def-predictors">candidate covariate</a> that was considered, including those ultimately excluded.</li>
+<li>Do not correct the <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-values</a> for multiple comparisons, because in an exploratory analysis it is unclear how many comparisons to correct for.</li>
 <li>Acknowledge inflated type-I error as a study limitation.</li>
 </ul></section><section id="sec-pred-sel-chd-risk-factors" class="slide level2" data-number="5.4"><h2>
 <span class="header-section-number">5.4</span> Example: risk factors for CHD in HERS</h2>
@@ -2679,26 +2833,26 @@ Figure&nbsp;7: <a href="../chapters/binary-outcome-associations.html#def-OR">Odd
 \tag{41}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-vif-hers" class="theorem example">
-<p><span class="theorem-title"><strong>Example 24 (Body mass index and waist circumference)</strong></span> Suppose we model LDL cholesterol in the HERS <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> using body mass index (BMI), waist circumference, and age. In <a href="#/fig-vif-hers" class="quarto-xref">Figure&nbsp;8</a>, women with a larger waist circumference tend to have a higher BMI.</p>
+<p><span class="theorem-title"><strong>Example 25 (Body mass index and waist circumference)</strong></span> Suppose we model LDL cholesterol in the HERS <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> using body mass index (BMI), waist circumference, and age. In <a href="#/fig-vif-hers" class="quarto-xref">Figure&nbsp;8</a>, women with a larger waist circumference tend to have a higher BMI.</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a>hers_waist <span class="ot">&lt;-</span> hers_ldl <span class="sc">|&gt;</span></span>
-<span id="cb28-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(BMI), <span class="sc">!</span><span class="fu">is.na</span>(waist))</span>
-<span id="cb28-3"><a aria-label="3"></a>bmi_on_others <span class="ot">&lt;-</span> <span class="fu">lm</span>(BMI <span class="sc">~</span> waist <span class="sc">+</span> age, <span class="at">data =</span> hers_waist)</span>
-<span id="cb28-4"><a aria-label="4"></a>bmi_r2 <span class="ot">&lt;-</span> <span class="fu">summary</span>(bmi_on_others)<span class="sc">$</span>r.squared</span>
-<span id="cb28-5"><a aria-label="5"></a>bmi_vif <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> bmi_r2)</span>
-<span id="cb28-6"><a aria-label="6"></a></span>
-<span id="cb28-7"><a aria-label="7"></a>ldl_waist <span class="ot">&lt;-</span> <span class="fu">lm</span>(LDL <span class="sc">~</span> BMI <span class="sc">+</span> waist <span class="sc">+</span> age, <span class="at">data =</span> hers_waist)</span>
-<span id="cb28-8"><a aria-label="8"></a><span class="fu">stopifnot</span>(<span class="fu">all.equal</span>(car<span class="sc">::</span><span class="fu">vif</span>(ldl_waist)[[<span class="st">"BMI"</span>]], bmi_vif))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a>hers_waist <span class="ot">&lt;-</span> hers_ldl <span class="sc">|&gt;</span></span>
+<span id="cb29-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(BMI), <span class="sc">!</span><span class="fu">is.na</span>(waist))</span>
+<span id="cb29-3"><a aria-label="3"></a>bmi_on_others <span class="ot">&lt;-</span> <span class="fu">lm</span>(BMI <span class="sc">~</span> waist <span class="sc">+</span> age, <span class="at">data =</span> hers_waist)</span>
+<span id="cb29-4"><a aria-label="4"></a>bmi_r2 <span class="ot">&lt;-</span> <span class="fu">summary</span>(bmi_on_others)<span class="sc">$</span>r.squared</span>
+<span id="cb29-5"><a aria-label="5"></a>bmi_vif <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> bmi_r2)</span>
+<span id="cb29-6"><a aria-label="6"></a></span>
+<span id="cb29-7"><a aria-label="7"></a>ldl_waist <span class="ot">&lt;-</span> <span class="fu">lm</span>(LDL <span class="sc">~</span> BMI <span class="sc">+</span> waist <span class="sc">+</span> age, <span class="at">data =</span> hers_waist)</span>
+<span id="cb29-8"><a aria-label="8"></a><span class="fu">stopifnot</span>(<span class="fu">all.equal</span>(car<span class="sc">::</span><span class="fu">vif</span>(ldl_waist)[[<span class="st">"BMI"</span>]], bmi_vif))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The regression of BMI on the other two <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> has <span class="math inline">\(R^2 = 0.7072\)</span>. By <a href="#/eq-vif" class="quarto-xref">Equation&nbsp;41</a>, the <a href="#/def-vif">variance inflation factor</a> of BMI is <span class="math inline">\(1 / (1 - 0.7072) = 3.42\)</span>. The <code><a href="https://rdrr.io/pkg/car/man/vif.html">car::vif()</a></code> function computes the same number.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(hers_waist) <span class="sc">+</span></span>
-<span id="cb29-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> waist, <span class="at">y =</span> BMI) <span class="sc">+</span></span>
-<span id="cb29-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb29-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb29-5"><a aria-label="5"></a>    <span class="at">x =</span> <span class="st">"Waist circumference (cm)"</span>,</span>
-<span id="cb29-6"><a aria-label="6"></a>    <span class="at">y =</span> <span class="st">"Body mass index (kg per square meter)"</span></span>
-<span id="cb29-7"><a aria-label="7"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(hers_waist) <span class="sc">+</span></span>
+<span id="cb30-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> waist, <span class="at">y =</span> BMI) <span class="sc">+</span></span>
+<span id="cb30-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb30-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb30-5"><a aria-label="5"></a>    <span class="at">x =</span> <span class="st">"Waist circumference (cm)"</span>,</span>
+<span id="cb30-6"><a aria-label="6"></a>    <span class="at">y =</span> <span class="st">"Body mass index (kg per square meter)"</span></span>
+<span id="cb30-7"><a aria-label="7"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-vif-hers" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-vif-hers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;8: Body mass index increases with waist circumference in the HERS <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>.
@@ -2716,21 +2870,21 @@ Figure&nbsp;8: Body mass index increases with waist circumference in the HERS <a
 </div>
 </div>
 </section><section class="slide level2"><div id="exm-vif-low" class="theorem example">
-<p><span class="theorem-title"><strong>Example 25 (Seven predictors with little collinearity)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 26 (Seven predictors with little collinearity)</strong></span> &nbsp;</p>
 <!-- no-figure: seven nearly equal values are easier to read in the table -->
 <!-- removed-content-ok: the stepwise section is on its own page now, so the example states its model here -->
-<p>Consider a linear model for LDL cholesterol in the HERS <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> with seven <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a>: hormone therapy, age, body mass index, diabetes, smoking, statins, and systolic blood pressure. The <a href="../chapters/automated-predictor-selection.html#stepwise-regression">stepwise regression</a> example starts from the same model. <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection --> <a href="#/tbl-vif-low" class="quarto-xref">Table&nbsp;10</a> lists their <a href="#/def-vif">variance inflation factors</a>.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a>full_model_ldl <span class="ot">&lt;-</span> <span class="fu">lm</span>(</span>
-<span id="cb30-2"><a aria-label="2"></a>  LDL <span class="sc">~</span> HT <span class="sc">+</span> age <span class="sc">+</span> BMI <span class="sc">+</span> diabetes <span class="sc">+</span> smoking <span class="sc">+</span> statins <span class="sc">+</span> SBP,</span>
-<span id="cb30-3"><a aria-label="3"></a>  <span class="at">data =</span> hers_ldl</span>
-<span id="cb30-4"><a aria-label="4"></a>)</span>
-<span id="cb30-5"><a aria-label="5"></a>ldl_vifs <span class="ot">&lt;-</span> car<span class="sc">::</span><span class="fu">vif</span>(full_model_ldl)</span>
-<span id="cb30-6"><a aria-label="6"></a>tibble<span class="sc">::</span><span class="fu">enframe</span>(ldl_vifs, <span class="at">name =</span> <span class="st">"Predictor"</span>, <span class="at">value =</span> <span class="st">"VIF"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb30-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(dplyr<span class="sc">::</span><span class="fu">desc</span>(VIF)) <span class="sc">|&gt;</span></span>
-<span id="cb30-8"><a aria-label="8"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Consider a linear model for LDL cholesterol in the HERS <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> with seven <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a>: hormone therapy, age, body mass index, diabetes, smoking, statins, and systolic blood pressure. The <a href="../chapters/automated-predictor-selection.html#stepwise-regression">stepwise regression</a> example starts from the same model. <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection --> <a href="#/tbl-vif-low" class="quarto-xref">Table&nbsp;11</a> lists their <a href="#/def-vif">variance inflation factors</a>.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a>full_model_ldl <span class="ot">&lt;-</span> <span class="fu">lm</span>(</span>
+<span id="cb31-2"><a aria-label="2"></a>  LDL <span class="sc">~</span> HT <span class="sc">+</span> age <span class="sc">+</span> BMI <span class="sc">+</span> diabetes <span class="sc">+</span> smoking <span class="sc">+</span> statins <span class="sc">+</span> SBP,</span>
+<span id="cb31-3"><a aria-label="3"></a>  <span class="at">data =</span> hers_ldl</span>
+<span id="cb31-4"><a aria-label="4"></a>)</span>
+<span id="cb31-5"><a aria-label="5"></a>ldl_vifs <span class="ot">&lt;-</span> car<span class="sc">::</span><span class="fu">vif</span>(full_model_ldl)</span>
+<span id="cb31-6"><a aria-label="6"></a>tibble<span class="sc">::</span><span class="fu">enframe</span>(ldl_vifs, <span class="at">name =</span> <span class="st">"Predictor"</span>, <span class="at">value =</span> <span class="st">"VIF"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb31-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(dplyr<span class="sc">::</span><span class="fu">desc</span>(VIF)) <span class="sc">|&gt;</span></span>
+<span id="cb31-8"><a aria-label="8"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-vif-low" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-vif-low-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;10: All seven <a href="#/def-vif">variance inflation factors</a> are close to 1.
+Table&nbsp;11: All seven <a href="#/def-vif">variance inflation factors</a> are close to 1.
 </figcaption><div aria-describedby="tbl-vif-low-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -2860,7 +3014,7 @@ Table&nbsp;10: All seven <a href="#/def-vif">variance inflation factors</a> are 
 \tag{48}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-vif-toy" class="theorem example">
-<p><span class="theorem-title"><strong>Example 26 (Variance inflation and standard error inflation)</strong></span> Suppose a <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression model</a> has two <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a>, <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span>, with <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-pearson-r" class="cross-site-xref">sample correlation</a> <span class="math inline">\(r = 0.95\)</span>. Regressing <span class="math inline">\(x_1\)</span> on <span class="math inline">\(x_2\)</span> gives <span class="math inline">\(R_1^2 = r^2 = 0.95^2 = 0.9025\)</span>. The <a href="#/def-vif">variance inflation factor</a> of <span class="math inline">\(x_1\)</span> is:</p>
+<p><span class="theorem-title"><strong>Example 27 (Variance inflation and standard error inflation)</strong></span> Suppose a <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression model</a> has two <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a>, <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span>, with <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-pearson-r" class="cross-site-xref">sample correlation</a> <span class="math inline">\(r = 0.95\)</span>. Regressing <span class="math inline">\(x_1\)</span> on <span class="math inline">\(x_2\)</span> gives <span class="math inline">\(R_1^2 = r^2 = 0.95^2 = 0.9025\)</span>. The <a href="#/def-vif">variance inflation factor</a> of <span class="math inline">\(x_1\)</span> is:</p>
 <p><span id="eq-vif-toy"><span class="math display">\[
 \begin{aligned}
 \text{VIF}_1
@@ -2871,19 +3025,19 @@ Table&nbsp;10: All seven <a href="#/def-vif">variance inflation factors</a> are 
 \end{aligned}
 \tag{49}\]</span></span></p>
 <p>By <a href="#/thm-vif-variance" class="quarto-xref">Theorem&nbsp;6</a>, the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <span class="math inline">\(\hat{\beta}_1\)</span> is 10.26 times what it would be if the two predictors were <a href="https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated" class="cross-site-xref">uncorrelated</a>, so that <span class="math inline">\(R_1^2 = 0\)</span>. The <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> of <span class="math inline">\(\hat{\beta}_1\)</span> is <span class="math inline">\(\sqrt{10.26} \approx 3.20\)</span> times as large. <a href="#/fig-vif-curve" class="quarto-xref">Figure&nbsp;9</a> shows that the standard error increases slowly at first, and steeply when the <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> is near 1.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a>se_multiplier <span class="ot">&lt;-</span> <span class="cf">function</span>(r) <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> r<span class="sc">^</span><span class="dv">2</span>))</span>
-<span id="cb31-2"><a aria-label="2"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb31-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_function</span>(<span class="at">fun =</span> se_multiplier, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.97</span>)) <span class="sc">+</span></span>
-<span id="cb31-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">annotate</span>(</span>
-<span id="cb31-5"><a aria-label="5"></a>    <span class="st">"point"</span>,</span>
-<span id="cb31-6"><a aria-label="6"></a>    <span class="at">x =</span> <span class="fl">0.95</span>, <span class="at">y =</span> <span class="fu">se_multiplier</span>(<span class="fl">0.95</span>),</span>
-<span id="cb31-7"><a aria-label="7"></a>    <span class="at">color =</span> <span class="st">"#D55E00"</span>, <span class="at">size =</span> <span class="dv">3</span></span>
-<span id="cb31-8"><a aria-label="8"></a>  ) <span class="sc">+</span></span>
-<span id="cb31-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb31-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb31-11"><a aria-label="11"></a>    <span class="at">x =</span> <span class="st">"Correlation between the two predictors"</span>,</span>
-<span id="cb31-12"><a aria-label="12"></a>    <span class="at">y =</span> <span class="st">"Standard error multiplier"</span></span>
-<span id="cb31-13"><a aria-label="13"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a>se_multiplier <span class="ot">&lt;-</span> <span class="cf">function</span>(r) <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> r<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb32-2"><a aria-label="2"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb32-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_function</span>(<span class="at">fun =</span> se_multiplier, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.97</span>)) <span class="sc">+</span></span>
+<span id="cb32-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">annotate</span>(</span>
+<span id="cb32-5"><a aria-label="5"></a>    <span class="st">"point"</span>,</span>
+<span id="cb32-6"><a aria-label="6"></a>    <span class="at">x =</span> <span class="fl">0.95</span>, <span class="at">y =</span> <span class="fu">se_multiplier</span>(<span class="fl">0.95</span>),</span>
+<span id="cb32-7"><a aria-label="7"></a>    <span class="at">color =</span> <span class="st">"#D55E00"</span>, <span class="at">size =</span> <span class="dv">3</span></span>
+<span id="cb32-8"><a aria-label="8"></a>  ) <span class="sc">+</span></span>
+<span id="cb32-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb32-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb32-11"><a aria-label="11"></a>    <span class="at">x =</span> <span class="st">"Correlation between the two predictors"</span>,</span>
+<span id="cb32-12"><a aria-label="12"></a>    <span class="at">y =</span> <span class="st">"Standard error multiplier"</span></span>
+<span id="cb32-13"><a aria-label="13"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-vif-curve" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-vif-curve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;9: The <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> grows with the <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> between two <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a>. The dot marks a correlation of 0.95.
@@ -2901,38 +3055,38 @@ Figure&nbsp;9: The <a href="https://morrison-lab.github.io/sds/estimation.html#d
 </div>
 </div>
 </section><section class="slide level2"><div id="exm-vif-se-hers" class="theorem example">
-<p><span class="theorem-title"><strong>Example 27 (Standard error of the BMI coefficient, with and without waist circumference)</strong></span> We continue <a href="#/exm-vif-hers" class="quarto-xref">Example&nbsp;24</a>. We fit the model for LDL cholesterol again, without waist circumference. Then we compute the <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> of the BMI <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> in each model from <a href="#/thm-vif-variance" class="quarto-xref">Theorem&nbsp;6</a>.</p>
+<p><span class="theorem-title"><strong>Example 28 (Standard error of the BMI coefficient, with and without waist circumference)</strong></span> We continue <a href="#/exm-vif-hers" class="quarto-xref">Example&nbsp;25</a>. We fit the model for LDL cholesterol again, without waist circumference. Then we compute the <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> of the BMI <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> in each model from <a href="#/thm-vif-variance" class="quarto-xref">Theorem&nbsp;6</a>.</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a>ldl_no_waist <span class="ot">&lt;-</span> <span class="fu">lm</span>(LDL <span class="sc">~</span> BMI <span class="sc">+</span> age, <span class="at">data =</span> hers_waist)</span>
-<span id="cb32-2"><a aria-label="2"></a>bmi_ss <span class="ot">&lt;-</span> <span class="fu">sum</span>((hers_waist<span class="sc">$</span>BMI <span class="sc">-</span> <span class="fu">mean</span>(hers_waist<span class="sc">$</span>BMI))<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb32-3"><a aria-label="3"></a>bmi_se <span class="ot">&lt;-</span> <span class="cf">function</span>(model) {</span>
-<span id="cb32-4"><a aria-label="4"></a>  <span class="fu">sigma</span>(model) <span class="sc">/</span> <span class="fu">sqrt</span>(bmi_ss) <span class="sc">*</span> <span class="fu">sqrt</span>(car<span class="sc">::</span><span class="fu">vif</span>(model)[[<span class="st">"BMI"</span>]])</span>
-<span id="cb32-5"><a aria-label="5"></a>}</span>
-<span id="cb32-6"><a aria-label="6"></a>se_no_waist <span class="ot">&lt;-</span> <span class="fu">bmi_se</span>(ldl_no_waist)</span>
-<span id="cb32-7"><a aria-label="7"></a>se_waist <span class="ot">&lt;-</span> <span class="fu">bmi_se</span>(ldl_waist)</span>
-<span id="cb32-8"><a aria-label="8"></a><span class="fu">stopifnot</span>(</span>
-<span id="cb32-9"><a aria-label="9"></a>  <span class="fu">all.equal</span>(se_no_waist, <span class="fu">sqrt</span>(<span class="fu">vcov</span>(ldl_no_waist)[<span class="st">"BMI"</span>, <span class="st">"BMI"</span>])),</span>
-<span id="cb32-10"><a aria-label="10"></a>  <span class="fu">all.equal</span>(se_waist, <span class="fu">sqrt</span>(<span class="fu">vcov</span>(ldl_waist)[<span class="st">"BMI"</span>, <span class="st">"BMI"</span>]))</span>
-<span id="cb32-11"><a aria-label="11"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-label="1"></a>ldl_no_waist <span class="ot">&lt;-</span> <span class="fu">lm</span>(LDL <span class="sc">~</span> BMI <span class="sc">+</span> age, <span class="at">data =</span> hers_waist)</span>
+<span id="cb33-2"><a aria-label="2"></a>bmi_ss <span class="ot">&lt;-</span> <span class="fu">sum</span>((hers_waist<span class="sc">$</span>BMI <span class="sc">-</span> <span class="fu">mean</span>(hers_waist<span class="sc">$</span>BMI))<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb33-3"><a aria-label="3"></a>bmi_se <span class="ot">&lt;-</span> <span class="cf">function</span>(model) {</span>
+<span id="cb33-4"><a aria-label="4"></a>  <span class="fu">sigma</span>(model) <span class="sc">/</span> <span class="fu">sqrt</span>(bmi_ss) <span class="sc">*</span> <span class="fu">sqrt</span>(car<span class="sc">::</span><span class="fu">vif</span>(model)[[<span class="st">"BMI"</span>]])</span>
+<span id="cb33-5"><a aria-label="5"></a>}</span>
+<span id="cb33-6"><a aria-label="6"></a>se_no_waist <span class="ot">&lt;-</span> <span class="fu">bmi_se</span>(ldl_no_waist)</span>
+<span id="cb33-7"><a aria-label="7"></a>se_waist <span class="ot">&lt;-</span> <span class="fu">bmi_se</span>(ldl_waist)</span>
+<span id="cb33-8"><a aria-label="8"></a><span class="fu">stopifnot</span>(</span>
+<span id="cb33-9"><a aria-label="9"></a>  <span class="fu">all.equal</span>(se_no_waist, <span class="fu">sqrt</span>(<span class="fu">vcov</span>(ldl_no_waist)[<span class="st">"BMI"</span>, <span class="st">"BMI"</span>])),</span>
+<span id="cb33-10"><a aria-label="10"></a>  <span class="fu">all.equal</span>(se_waist, <span class="fu">sqrt</span>(<span class="fu">vcov</span>(ldl_waist)[<span class="st">"BMI"</span>, <span class="st">"BMI"</span>]))</span>
+<span id="cb33-11"><a aria-label="11"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Both standard errors match those from <code><a href="https://rdrr.io/r/stats/lm.html">lm()</a></code>. Without waist circumference, the standard error is 0.132. With it, the standard error is 0.241, which is 1.82 times as large. <a href="#/fig-vif-se-hers" class="quarto-xref">Figure&nbsp;10</a> shows the wider <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a>.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-label="1"></a>bmi_intervals <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
-<span id="cb33-2"><a aria-label="2"></a>  <span class="st">"BMI and age"</span> <span class="ot">=</span> broom<span class="sc">::</span><span class="fu">tidy</span>(ldl_no_waist, <span class="at">conf.int =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb33-3"><a aria-label="3"></a>  <span class="st">"BMI, age, and waist"</span> <span class="ot">=</span> broom<span class="sc">::</span><span class="fu">tidy</span>(ldl_waist, <span class="at">conf.int =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb33-4"><a aria-label="4"></a>  <span class="at">.id =</span> <span class="st">"model"</span></span>
-<span id="cb33-5"><a aria-label="5"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb33-6"><a aria-label="6"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"BMI"</span>)</span>
-<span id="cb33-7"><a aria-label="7"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(bmi_intervals) <span class="sc">+</span></span>
-<span id="cb33-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> estimate, <span class="at">y =</span> model) <span class="sc">+</span></span>
-<span id="cb33-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_pointrange</span>(</span>
-<span id="cb33-10"><a aria-label="10"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xmin =</span> conf.low, <span class="at">xmax =</span> conf.high)</span>
-<span id="cb33-11"><a aria-label="11"></a>  ) <span class="sc">+</span></span>
-<span id="cb33-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">expand_limits</span>(<span class="at">x =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb33-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb33-14"><a aria-label="14"></a>    <span class="at">x =</span> <span class="st">"BMI coefficient (mg/dL per kg per square meter)"</span>,</span>
-<span id="cb33-15"><a aria-label="15"></a>    <span class="at">y =</span> <span class="st">"Predictors in the model"</span></span>
-<span id="cb33-16"><a aria-label="16"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a>bmi_intervals <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
+<span id="cb34-2"><a aria-label="2"></a>  <span class="st">"BMI and age"</span> <span class="ot">=</span> broom<span class="sc">::</span><span class="fu">tidy</span>(ldl_no_waist, <span class="at">conf.int =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb34-3"><a aria-label="3"></a>  <span class="st">"BMI, age, and waist"</span> <span class="ot">=</span> broom<span class="sc">::</span><span class="fu">tidy</span>(ldl_waist, <span class="at">conf.int =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb34-4"><a aria-label="4"></a>  <span class="at">.id =</span> <span class="st">"model"</span></span>
+<span id="cb34-5"><a aria-label="5"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb34-6"><a aria-label="6"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"BMI"</span>)</span>
+<span id="cb34-7"><a aria-label="7"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(bmi_intervals) <span class="sc">+</span></span>
+<span id="cb34-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> estimate, <span class="at">y =</span> model) <span class="sc">+</span></span>
+<span id="cb34-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_pointrange</span>(</span>
+<span id="cb34-10"><a aria-label="10"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xmin =</span> conf.low, <span class="at">xmax =</span> conf.high)</span>
+<span id="cb34-11"><a aria-label="11"></a>  ) <span class="sc">+</span></span>
+<span id="cb34-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">expand_limits</span>(<span class="at">x =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb34-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb34-14"><a aria-label="14"></a>    <span class="at">x =</span> <span class="st">"BMI coefficient (mg/dL per kg per square meter)"</span>,</span>
+<span id="cb34-15"><a aria-label="15"></a>    <span class="at">y =</span> <span class="st">"Predictors in the model"</span></span>
+<span id="cb34-16"><a aria-label="16"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-vif-se-hers" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-vif-se-hers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;10: The <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> for the BMI <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> is wider when waist circumference is in the model.
@@ -2989,52 +3143,52 @@ Figure&nbsp;10: The <a href="https://morrison-lab.github.io/sds/inference.html#d
 <p><span class="proof-title"><em>Proof</em>. </span>Both <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error" class="cross-site-xref">estimated standard errors</a> are positive. The second one is therefore smaller exactly when the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of their <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squares</a> in <a href="#/eq-adjusted-se-ratio" class="quarto-xref">Equation&nbsp;50</a> is less than 1. That ratio is <span class="math inline">\(\text{VIF}\)</span> multiplied by <span class="math inline">\(\hat{\sigma}_a^2 / \hat{\sigma}_u^2\)</span>. Dividing both sides of the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality" class="cross-site-xref">inequality</a> by the positive number <span class="math inline">\(\hat{\sigma}_a^2 / \hat{\sigma}_u^2\)</span> gives <a href="#/eq-adjustment-precision" class="quarto-xref">Equation&nbsp;53</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-adjustment-precision-hers" class="theorem example">
-<p><span class="theorem-title"><strong>Example 28 (Adjusting the effect of hormone therapy on LDL cholesterol for the baseline value)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 29 (Adjusting the effect of hormone therapy on LDL cholesterol for the baseline value)</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares two fits of one model, which its table shows -->
 <p>HERS assigned women to hormone therapy or placebo <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice" class="cross-site-xref">at random</a>. The <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> is LDL cholesterol after one year. A strong <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> of that outcome is the LDL cholesterol measured before <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">treatment</a> started. We fit the model with and without this earlier value:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a>hers_year1 <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">drop_na</span>(hers_ldl, LDL1)</span>
-<span id="cb34-2"><a aria-label="2"></a>ldl1_unadjusted <span class="ot">&lt;-</span> <span class="fu">lm</span>(LDL1 <span class="sc">~</span> HT, <span class="at">data =</span> hers_year1)</span>
-<span id="cb34-3"><a aria-label="3"></a>ldl1_adjusted <span class="ot">&lt;-</span> <span class="fu">lm</span>(LDL1 <span class="sc">~</span> HT <span class="sc">+</span> LDL, <span class="at">data =</span> hers_year1)</span>
-<span id="cb34-4"><a aria-label="4"></a></span>
-<span id="cb34-5"><a aria-label="5"></a>variance_ratio <span class="ot">&lt;-</span> (<span class="fu">sigma</span>(ldl1_adjusted) <span class="sc">/</span> <span class="fu">sigma</span>(ldl1_unadjusted))<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb34-6"><a aria-label="6"></a>ht_vif <span class="ot">&lt;-</span> car<span class="sc">::</span><span class="fu">vif</span>(ldl1_adjusted)[[<span class="st">"HT"</span>]]</span>
-<span id="cb34-7"><a aria-label="7"></a>squared_se_ratio <span class="ot">&lt;-</span> variance_ratio <span class="sc">*</span> ht_vif</span>
-<span id="cb34-8"><a aria-label="8"></a>squared_se_ratio</span>
-<span id="cb34-9"><a aria-label="9"></a><span class="co">#&gt; [1] 0.634447</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a>hers_year1 <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">drop_na</span>(hers_ldl, LDL1)</span>
+<span id="cb35-2"><a aria-label="2"></a>ldl1_unadjusted <span class="ot">&lt;-</span> <span class="fu">lm</span>(LDL1 <span class="sc">~</span> HT, <span class="at">data =</span> hers_year1)</span>
+<span id="cb35-3"><a aria-label="3"></a>ldl1_adjusted <span class="ot">&lt;-</span> <span class="fu">lm</span>(LDL1 <span class="sc">~</span> HT <span class="sc">+</span> LDL, <span class="at">data =</span> hers_year1)</span>
+<span id="cb35-4"><a aria-label="4"></a></span>
+<span id="cb35-5"><a aria-label="5"></a>variance_ratio <span class="ot">&lt;-</span> (<span class="fu">sigma</span>(ldl1_adjusted) <span class="sc">/</span> <span class="fu">sigma</span>(ldl1_unadjusted))<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb35-6"><a aria-label="6"></a>ht_vif <span class="ot">&lt;-</span> car<span class="sc">::</span><span class="fu">vif</span>(ldl1_adjusted)[[<span class="st">"HT"</span>]]</span>
+<span id="cb35-7"><a aria-label="7"></a>squared_se_ratio <span class="ot">&lt;-</span> variance_ratio <span class="sc">*</span> ht_vif</span>
+<span id="cb35-8"><a aria-label="8"></a>squared_se_ratio</span>
+<span id="cb35-9"><a aria-label="9"></a><span class="co">#&gt; [1] 0.634447</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a>ht_fits <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb35-2"><a aria-label="2"></a>  <span class="at">Unadjusted =</span> ldl1_unadjusted,</span>
-<span id="cb35-3"><a aria-label="3"></a>  <span class="at">Adjusted =</span> ldl1_adjusted</span>
-<span id="cb35-4"><a aria-label="4"></a>)</span>
-<span id="cb35-5"><a aria-label="5"></a>ht_sigma <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">map_dbl</span>(ht_fits, sigma)</span>
-<span id="cb35-6"><a aria-label="6"></a>ht_headings <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb35-7"><a aria-label="7"></a>  <span class="st">"Model"</span>,</span>
-<span id="cb35-8"><a aria-label="8"></a>  <span class="st">"Difference for hormone therapy (mg/dL)"</span>,</span>
-<span id="cb35-9"><a aria-label="9"></a>  <span class="st">"Standard error (mg/dL)"</span>,</span>
-<span id="cb35-10"><a aria-label="10"></a>  <span class="st">"Residual standard deviation (mg/dL)"</span></span>
-<span id="cb35-11"><a aria-label="11"></a>)</span>
-<span id="cb35-12"><a aria-label="12"></a>ht_format <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">nsmall =</span> <span class="dv">2</span>)</span>
-<span id="cb35-13"><a aria-label="13"></a>ht_rows <span class="ot">&lt;-</span> ht_fits <span class="sc">|&gt;</span></span>
-<span id="cb35-14"><a aria-label="14"></a>  purrr<span class="sc">::</span><span class="fu">map</span>(broom<span class="sc">::</span>tidy) <span class="sc">|&gt;</span></span>
-<span id="cb35-15"><a aria-label="15"></a>  dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(<span class="at">.id =</span> <span class="st">"model"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb35-16"><a aria-label="16"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"HTHT"</span>)</span>
-<span id="cb35-17"><a aria-label="17"></a>ht_se <span class="ot">&lt;-</span> ht_rows<span class="sc">$</span>std.error</span>
-<span id="cb35-18"><a aria-label="18"></a>se_ratio <span class="ot">&lt;-</span> ht_se[<span class="dv">2</span>] <span class="sc">/</span> ht_se[<span class="dv">1</span>]</span>
-<span id="cb35-19"><a aria-label="19"></a><span class="fu">stopifnot</span>(<span class="fu">abs</span>(se_ratio<span class="sc">^</span><span class="dv">2</span> <span class="sc">-</span> squared_se_ratio) <span class="sc">&lt;</span> <span class="fl">1e-8</span>)</span>
-<span id="cb35-20"><a aria-label="20"></a></span>
-<span id="cb35-21"><a aria-label="21"></a>ht_rows <span class="sc">|&gt;</span></span>
-<span id="cb35-22"><a aria-label="22"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">residual_sd =</span> ht_sigma) <span class="sc">|&gt;</span></span>
-<span id="cb35-23"><a aria-label="23"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(model, estimate, std.error, residual_sd) <span class="sc">|&gt;</span></span>
-<span id="cb35-24"><a aria-label="24"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
-<span id="cb35-25"><a aria-label="25"></a>    <span class="at">digits =</span> <span class="dv">2</span>,</span>
-<span id="cb35-26"><a aria-label="26"></a>    <span class="at">col.names =</span> ht_headings,</span>
-<span id="cb35-27"><a aria-label="27"></a>    <span class="at">format.args =</span> ht_format</span>
-<span id="cb35-28"><a aria-label="28"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a aria-label="1"></a>ht_fits <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb36-2"><a aria-label="2"></a>  <span class="at">Unadjusted =</span> ldl1_unadjusted,</span>
+<span id="cb36-3"><a aria-label="3"></a>  <span class="at">Adjusted =</span> ldl1_adjusted</span>
+<span id="cb36-4"><a aria-label="4"></a>)</span>
+<span id="cb36-5"><a aria-label="5"></a>ht_sigma <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">map_dbl</span>(ht_fits, sigma)</span>
+<span id="cb36-6"><a aria-label="6"></a>ht_headings <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb36-7"><a aria-label="7"></a>  <span class="st">"Model"</span>,</span>
+<span id="cb36-8"><a aria-label="8"></a>  <span class="st">"Difference for hormone therapy (mg/dL)"</span>,</span>
+<span id="cb36-9"><a aria-label="9"></a>  <span class="st">"Standard error (mg/dL)"</span>,</span>
+<span id="cb36-10"><a aria-label="10"></a>  <span class="st">"Residual standard deviation (mg/dL)"</span></span>
+<span id="cb36-11"><a aria-label="11"></a>)</span>
+<span id="cb36-12"><a aria-label="12"></a>ht_format <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">nsmall =</span> <span class="dv">2</span>)</span>
+<span id="cb36-13"><a aria-label="13"></a>ht_rows <span class="ot">&lt;-</span> ht_fits <span class="sc">|&gt;</span></span>
+<span id="cb36-14"><a aria-label="14"></a>  purrr<span class="sc">::</span><span class="fu">map</span>(broom<span class="sc">::</span>tidy) <span class="sc">|&gt;</span></span>
+<span id="cb36-15"><a aria-label="15"></a>  dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(<span class="at">.id =</span> <span class="st">"model"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb36-16"><a aria-label="16"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"HTHT"</span>)</span>
+<span id="cb36-17"><a aria-label="17"></a>ht_se <span class="ot">&lt;-</span> ht_rows<span class="sc">$</span>std.error</span>
+<span id="cb36-18"><a aria-label="18"></a>se_ratio <span class="ot">&lt;-</span> ht_se[<span class="dv">2</span>] <span class="sc">/</span> ht_se[<span class="dv">1</span>]</span>
+<span id="cb36-19"><a aria-label="19"></a><span class="fu">stopifnot</span>(<span class="fu">abs</span>(se_ratio<span class="sc">^</span><span class="dv">2</span> <span class="sc">-</span> squared_se_ratio) <span class="sc">&lt;</span> <span class="fl">1e-8</span>)</span>
+<span id="cb36-20"><a aria-label="20"></a></span>
+<span id="cb36-21"><a aria-label="21"></a>ht_rows <span class="sc">|&gt;</span></span>
+<span id="cb36-22"><a aria-label="22"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">residual_sd =</span> ht_sigma) <span class="sc">|&gt;</span></span>
+<span id="cb36-23"><a aria-label="23"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(model, estimate, std.error, residual_sd) <span class="sc">|&gt;</span></span>
+<span id="cb36-24"><a aria-label="24"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb36-25"><a aria-label="25"></a>    <span class="at">digits =</span> <span class="dv">2</span>,</span>
+<span id="cb36-26"><a aria-label="26"></a>    <span class="at">col.names =</span> ht_headings,</span>
+<span id="cb36-27"><a aria-label="27"></a>    <span class="at">format.args =</span> ht_format</span>
+<span id="cb36-28"><a aria-label="28"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-adjustment-precision-hers" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-adjustment-precision-hers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;11: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference in</a> mean LDL cholesterol after one year between the hormone therapy and placebo groups (HERS), with and without adjustment for baseline LDL cholesterol. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
+Table&nbsp;12: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference in</a> mean LDL cholesterol after one year between the hormone therapy and placebo groups (HERS), with and without adjustment for baseline LDL cholesterol. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
 </figcaption><div aria-describedby="tbl-adjustment-precision-hers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -3071,7 +3225,7 @@ Table&nbsp;11: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 </div>
 </figure>
 </div>
-<p>In <a href="#/tbl-adjustment-precision-hers" class="quarto-xref">Table&nbsp;11</a>, the two <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> are close. The <a href="#/def-vif">variance inflation factor</a> of treatment is 1.00002. It is close to 1 because the earlier LDL value is almost <a href="https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated" class="cross-site-xref">uncorrelated</a> with treatment. The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error" class="cross-site-xref">residual variance</a> with adjustment is 0.63 times the one without it. According to <a href="#/thm-adjusted-se-ratio" class="quarto-xref">Theorem&nbsp;7</a>, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squared</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> is also multiplied by 0.63. Without adjustment, the trial would need about 1.6 times as many women for the same <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-precision" class="cross-site-xref">precision</a>.</p>
+<p>In <a href="#/tbl-adjustment-precision-hers" class="quarto-xref">Table&nbsp;12</a>, the two <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> are close. The <a href="#/def-vif">variance inflation factor</a> of treatment is 1.00002. It is close to 1 because the earlier LDL value is almost <a href="https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated" class="cross-site-xref">uncorrelated</a> with treatment. The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error" class="cross-site-xref">residual variance</a> with adjustment is 0.63 times the one without it. According to <a href="#/thm-adjusted-se-ratio" class="quarto-xref">Theorem&nbsp;7</a>, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squared</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> is also multiplied by 0.63. Without adjustment, the trial would need about 1.6 times as many women for the same <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-precision" class="cross-site-xref">precision</a>.</p>
 </div>
 </section><section id="sec-pred-sel-collinear-adjustment" class="slide level2" data-number="6.3"><h2>
 <span class="header-section-number">6.3</span> Collinearity among the adjustment variables</h2>
@@ -3158,7 +3312,7 @@ c + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphant
 <p>The <span class="math inline">\(2 \times 2\)</span> matrix is <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix" class="cross-site-xref">invertible</a>, because adding <span class="math inline">\(b z_{i1} + a\)</span> to <span class="math inline">\(r_i\)</span> recovers <span class="math inline">\(z_{i2}\)</span>. <a href="#/thm-recode-adjustment" class="quarto-xref">Theorem&nbsp;8</a> then gives <a href="#/eq-collinear-adjustment" class="quarto-xref">Equation&nbsp;59</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-collinear-adjustment-hers" class="theorem example">
-<p><span class="theorem-title"><strong>Example 29 (Difference in HDL cholesterol by diabetes, adjusting for a quadratic function of BMI)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 30 (Difference in HDL cholesterol by diabetes, adjusting for a quadratic function of BMI)</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares three fits of one model, which its table shows -->
 <p><span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">p.&nbsp;422</span>]</a></span> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference in</a> mean HDL cholesterol between women with and without diabetes in the HERS <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>. They adjust for body mass index (BMI) and <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squared</a> BMI. We fit their model with three choices for the two adjustment variables:</p>
 <ul>
@@ -3167,69 +3321,69 @@ c + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphant
 <li>BMI and the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a> of squared BMI after a <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression" class="cross-site-xref">regression</a> on BMI</li>
 </ul>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a aria-label="1"></a>hers_bmi <span class="ot">&lt;-</span> hers <span class="sc">|&gt;</span></span>
-<span id="cb36-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(HDL), <span class="sc">!</span><span class="fu">is.na</span>(BMI)) <span class="sc">|&gt;</span></span>
-<span id="cb36-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb36-4"><a aria-label="4"></a>    <span class="at">bmi_square =</span> BMI<span class="sc">^</span><span class="dv">2</span>,</span>
-<span id="cb36-5"><a aria-label="5"></a>    <span class="at">bmi_centered =</span> BMI <span class="sc">-</span> <span class="fu">mean</span>(BMI),</span>
-<span id="cb36-6"><a aria-label="6"></a>    <span class="at">centered_square =</span> bmi_centered<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb36-7"><a aria-label="7"></a>  )</span>
-<span id="cb36-8"><a aria-label="8"></a>square_on_bmi <span class="ot">&lt;-</span> <span class="fu">lm</span>(bmi_square <span class="sc">~</span> BMI, <span class="at">data =</span> hers_bmi)</span>
-<span id="cb36-9"><a aria-label="9"></a>hers_bmi<span class="sc">$</span>square_residual <span class="ot">&lt;-</span> <span class="fu">residuals</span>(square_on_bmi)</span>
-<span id="cb36-10"><a aria-label="10"></a></span>
-<span id="cb36-11"><a aria-label="11"></a>fit_original <span class="ot">&lt;-</span> <span class="fu">lm</span>(</span>
-<span id="cb36-12"><a aria-label="12"></a>  HDL <span class="sc">~</span> diabetes <span class="sc">+</span> BMI <span class="sc">+</span> bmi_square,</span>
-<span id="cb36-13"><a aria-label="13"></a>  <span class="at">data =</span> hers_bmi</span>
-<span id="cb36-14"><a aria-label="14"></a>)</span>
-<span id="cb36-15"><a aria-label="15"></a>fit_centered <span class="ot">&lt;-</span> <span class="fu">lm</span>(</span>
-<span id="cb36-16"><a aria-label="16"></a>  HDL <span class="sc">~</span> diabetes <span class="sc">+</span> bmi_centered <span class="sc">+</span> centered_square,</span>
-<span id="cb36-17"><a aria-label="17"></a>  <span class="at">data =</span> hers_bmi</span>
-<span id="cb36-18"><a aria-label="18"></a>)</span>
-<span id="cb36-19"><a aria-label="19"></a>fit_residual <span class="ot">&lt;-</span> <span class="fu">lm</span>(</span>
-<span id="cb36-20"><a aria-label="20"></a>  HDL <span class="sc">~</span> diabetes <span class="sc">+</span> BMI <span class="sc">+</span> square_residual,</span>
-<span id="cb36-21"><a aria-label="21"></a>  <span class="at">data =</span> hers_bmi</span>
-<span id="cb36-22"><a aria-label="22"></a>)</span>
-<span id="cb36-23"><a aria-label="23"></a>diabetes_row <span class="ot">&lt;-</span> <span class="cf">function</span>(model) {</span>
-<span id="cb36-24"><a aria-label="24"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(broom<span class="sc">::</span><span class="fu">tidy</span>(model), term <span class="sc">==</span> <span class="st">"diabetes"</span>)</span>
-<span id="cb36-25"><a aria-label="25"></a>}</span>
-<span id="cb36-26"><a aria-label="26"></a>row_original <span class="ot">&lt;-</span> <span class="fu">diabetes_row</span>(fit_original)</span>
-<span id="cb36-27"><a aria-label="27"></a>row_centered <span class="ot">&lt;-</span> <span class="fu">diabetes_row</span>(fit_centered)</span>
-<span id="cb36-28"><a aria-label="28"></a>row_residual <span class="ot">&lt;-</span> <span class="fu">diabetes_row</span>(fit_residual)</span>
-<span id="cb36-29"><a aria-label="29"></a>diabetes_rows <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
-<span id="cb36-30"><a aria-label="30"></a>  row_original, row_centered, row_residual</span>
-<span id="cb36-31"><a aria-label="31"></a>)</span>
-<span id="cb36-32"><a aria-label="32"></a>same_centered <span class="ot">&lt;-</span> <span class="fu">all.equal</span>(row_centered, row_original)</span>
-<span id="cb36-33"><a aria-label="33"></a>same_residual <span class="ot">&lt;-</span> <span class="fu">all.equal</span>(row_residual, row_original)</span>
-<span id="cb36-34"><a aria-label="34"></a><span class="fu">stopifnot</span>(same_centered, same_residual)</span>
-<span id="cb36-35"><a aria-label="35"></a>cor_original <span class="ot">&lt;-</span> <span class="fu">cor</span>(hers_bmi<span class="sc">$</span>BMI, hers_bmi<span class="sc">$</span>bmi_square)</span>
-<span id="cb36-36"><a aria-label="36"></a>cor_centered <span class="ot">&lt;-</span> <span class="fu">cor</span>(hers_bmi<span class="sc">$</span>bmi_centered, hers_bmi<span class="sc">$</span>centered_square)</span>
-<span id="cb36-37"><a aria-label="37"></a>cor_residual <span class="ot">&lt;-</span> <span class="fu">cor</span>(hers_bmi<span class="sc">$</span>BMI, hers_bmi<span class="sc">$</span>square_residual) <span class="sc">|&gt;</span></span>
-<span id="cb36-38"><a aria-label="38"></a>  <span class="fu">abs</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a aria-label="1"></a>hers_bmi <span class="ot">&lt;-</span> hers <span class="sc">|&gt;</span></span>
+<span id="cb37-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(HDL), <span class="sc">!</span><span class="fu">is.na</span>(BMI)) <span class="sc">|&gt;</span></span>
+<span id="cb37-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb37-4"><a aria-label="4"></a>    <span class="at">bmi_square =</span> BMI<span class="sc">^</span><span class="dv">2</span>,</span>
+<span id="cb37-5"><a aria-label="5"></a>    <span class="at">bmi_centered =</span> BMI <span class="sc">-</span> <span class="fu">mean</span>(BMI),</span>
+<span id="cb37-6"><a aria-label="6"></a>    <span class="at">centered_square =</span> bmi_centered<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb37-7"><a aria-label="7"></a>  )</span>
+<span id="cb37-8"><a aria-label="8"></a>square_on_bmi <span class="ot">&lt;-</span> <span class="fu">lm</span>(bmi_square <span class="sc">~</span> BMI, <span class="at">data =</span> hers_bmi)</span>
+<span id="cb37-9"><a aria-label="9"></a>hers_bmi<span class="sc">$</span>square_residual <span class="ot">&lt;-</span> <span class="fu">residuals</span>(square_on_bmi)</span>
+<span id="cb37-10"><a aria-label="10"></a></span>
+<span id="cb37-11"><a aria-label="11"></a>fit_original <span class="ot">&lt;-</span> <span class="fu">lm</span>(</span>
+<span id="cb37-12"><a aria-label="12"></a>  HDL <span class="sc">~</span> diabetes <span class="sc">+</span> BMI <span class="sc">+</span> bmi_square,</span>
+<span id="cb37-13"><a aria-label="13"></a>  <span class="at">data =</span> hers_bmi</span>
+<span id="cb37-14"><a aria-label="14"></a>)</span>
+<span id="cb37-15"><a aria-label="15"></a>fit_centered <span class="ot">&lt;-</span> <span class="fu">lm</span>(</span>
+<span id="cb37-16"><a aria-label="16"></a>  HDL <span class="sc">~</span> diabetes <span class="sc">+</span> bmi_centered <span class="sc">+</span> centered_square,</span>
+<span id="cb37-17"><a aria-label="17"></a>  <span class="at">data =</span> hers_bmi</span>
+<span id="cb37-18"><a aria-label="18"></a>)</span>
+<span id="cb37-19"><a aria-label="19"></a>fit_residual <span class="ot">&lt;-</span> <span class="fu">lm</span>(</span>
+<span id="cb37-20"><a aria-label="20"></a>  HDL <span class="sc">~</span> diabetes <span class="sc">+</span> BMI <span class="sc">+</span> square_residual,</span>
+<span id="cb37-21"><a aria-label="21"></a>  <span class="at">data =</span> hers_bmi</span>
+<span id="cb37-22"><a aria-label="22"></a>)</span>
+<span id="cb37-23"><a aria-label="23"></a>diabetes_row <span class="ot">&lt;-</span> <span class="cf">function</span>(model) {</span>
+<span id="cb37-24"><a aria-label="24"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(broom<span class="sc">::</span><span class="fu">tidy</span>(model), term <span class="sc">==</span> <span class="st">"diabetes"</span>)</span>
+<span id="cb37-25"><a aria-label="25"></a>}</span>
+<span id="cb37-26"><a aria-label="26"></a>row_original <span class="ot">&lt;-</span> <span class="fu">diabetes_row</span>(fit_original)</span>
+<span id="cb37-27"><a aria-label="27"></a>row_centered <span class="ot">&lt;-</span> <span class="fu">diabetes_row</span>(fit_centered)</span>
+<span id="cb37-28"><a aria-label="28"></a>row_residual <span class="ot">&lt;-</span> <span class="fu">diabetes_row</span>(fit_residual)</span>
+<span id="cb37-29"><a aria-label="29"></a>diabetes_rows <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
+<span id="cb37-30"><a aria-label="30"></a>  row_original, row_centered, row_residual</span>
+<span id="cb37-31"><a aria-label="31"></a>)</span>
+<span id="cb37-32"><a aria-label="32"></a>same_centered <span class="ot">&lt;-</span> <span class="fu">all.equal</span>(row_centered, row_original)</span>
+<span id="cb37-33"><a aria-label="33"></a>same_residual <span class="ot">&lt;-</span> <span class="fu">all.equal</span>(row_residual, row_original)</span>
+<span id="cb37-34"><a aria-label="34"></a><span class="fu">stopifnot</span>(same_centered, same_residual)</span>
+<span id="cb37-35"><a aria-label="35"></a>cor_original <span class="ot">&lt;-</span> <span class="fu">cor</span>(hers_bmi<span class="sc">$</span>BMI, hers_bmi<span class="sc">$</span>bmi_square)</span>
+<span id="cb37-36"><a aria-label="36"></a>cor_centered <span class="ot">&lt;-</span> <span class="fu">cor</span>(hers_bmi<span class="sc">$</span>bmi_centered, hers_bmi<span class="sc">$</span>centered_square)</span>
+<span id="cb37-37"><a aria-label="37"></a>cor_residual <span class="ot">&lt;-</span> <span class="fu">cor</span>(hers_bmi<span class="sc">$</span>BMI, hers_bmi<span class="sc">$</span>square_residual) <span class="sc">|&gt;</span></span>
+<span id="cb37-38"><a aria-label="38"></a>  <span class="fu">abs</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>In <a href="#/tbl-collinear-adjustment-hers" class="quarto-xref">Table&nbsp;12</a>, the <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> between the two adjustment variables goes from 0.99 to 0.00. The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a> for diabetes is -3.14 mg/dL in all three models, and its <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error" class="cross-site-xref">estimated standard error</a> is 0.58 mg/dL in all three. <a href="#/thm-recode-adjustment" class="quarto-xref">Theorem&nbsp;8</a> explains the agreement for centered BMI, and <a href="#/cor-collinear-adjustment" class="quarto-xref">Corollary&nbsp;3</a> explains it for the residuals.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a aria-label="1"></a>adjustment_names <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb37-2"><a aria-label="2"></a>  <span class="st">"BMI and squared BMI"</span>,</span>
-<span id="cb37-3"><a aria-label="3"></a>  <span class="st">"Centered BMI and squared centered BMI"</span>,</span>
-<span id="cb37-4"><a aria-label="4"></a>  <span class="st">"BMI and the residuals of squared BMI"</span></span>
-<span id="cb37-5"><a aria-label="5"></a>)</span>
-<span id="cb37-6"><a aria-label="6"></a>adjustment_cors <span class="ot">&lt;-</span> <span class="fu">c</span>(cor_original, cor_centered, cor_residual)</span>
-<span id="cb37-7"><a aria-label="7"></a>adjustment_headings <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb37-8"><a aria-label="8"></a>  <span class="st">"Adjustment variables"</span>,</span>
-<span id="cb37-9"><a aria-label="9"></a>  <span class="st">"Correlation between them"</span>,</span>
-<span id="cb37-10"><a aria-label="10"></a>  <span class="st">"Difference for diabetes (mg/dL)"</span>,</span>
-<span id="cb37-11"><a aria-label="11"></a>  <span class="st">"Standard error (mg/dL)"</span></span>
-<span id="cb37-12"><a aria-label="12"></a>)</span>
-<span id="cb37-13"><a aria-label="13"></a>diabetes_rows <span class="sc">|&gt;</span></span>
-<span id="cb37-14"><a aria-label="14"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb37-15"><a aria-label="15"></a>    <span class="at">adjustment =</span> adjustment_names,</span>
-<span id="cb37-16"><a aria-label="16"></a>    <span class="at">correlation =</span> adjustment_cors</span>
-<span id="cb37-17"><a aria-label="17"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb37-18"><a aria-label="18"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(adjustment, correlation, estimate, std.error) <span class="sc">|&gt;</span></span>
-<span id="cb37-19"><a aria-label="19"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">2</span>, <span class="at">col.names =</span> adjustment_headings)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>In <a href="#/tbl-collinear-adjustment-hers" class="quarto-xref">Table&nbsp;13</a>, the <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> between the two adjustment variables goes from 0.99 to 0.00. The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a> for diabetes is -3.14 mg/dL in all three models, and its <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error" class="cross-site-xref">estimated standard error</a> is 0.58 mg/dL in all three. <a href="#/thm-recode-adjustment" class="quarto-xref">Theorem&nbsp;8</a> explains the agreement for centered BMI, and <a href="#/cor-collinear-adjustment" class="quarto-xref">Corollary&nbsp;3</a> explains it for the residuals.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a aria-label="1"></a>adjustment_names <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb38-2"><a aria-label="2"></a>  <span class="st">"BMI and squared BMI"</span>,</span>
+<span id="cb38-3"><a aria-label="3"></a>  <span class="st">"Centered BMI and squared centered BMI"</span>,</span>
+<span id="cb38-4"><a aria-label="4"></a>  <span class="st">"BMI and the residuals of squared BMI"</span></span>
+<span id="cb38-5"><a aria-label="5"></a>)</span>
+<span id="cb38-6"><a aria-label="6"></a>adjustment_cors <span class="ot">&lt;-</span> <span class="fu">c</span>(cor_original, cor_centered, cor_residual)</span>
+<span id="cb38-7"><a aria-label="7"></a>adjustment_headings <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb38-8"><a aria-label="8"></a>  <span class="st">"Adjustment variables"</span>,</span>
+<span id="cb38-9"><a aria-label="9"></a>  <span class="st">"Correlation between them"</span>,</span>
+<span id="cb38-10"><a aria-label="10"></a>  <span class="st">"Difference for diabetes (mg/dL)"</span>,</span>
+<span id="cb38-11"><a aria-label="11"></a>  <span class="st">"Standard error (mg/dL)"</span></span>
+<span id="cb38-12"><a aria-label="12"></a>)</span>
+<span id="cb38-13"><a aria-label="13"></a>diabetes_rows <span class="sc">|&gt;</span></span>
+<span id="cb38-14"><a aria-label="14"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb38-15"><a aria-label="15"></a>    <span class="at">adjustment =</span> adjustment_names,</span>
+<span id="cb38-16"><a aria-label="16"></a>    <span class="at">correlation =</span> adjustment_cors</span>
+<span id="cb38-17"><a aria-label="17"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb38-18"><a aria-label="18"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(adjustment, correlation, estimate, std.error) <span class="sc">|&gt;</span></span>
+<span id="cb38-19"><a aria-label="19"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">2</span>, <span class="at">col.names =</span> adjustment_headings)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-collinear-adjustment-hers" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-collinear-adjustment-hers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;12: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference in</a> mean HDL cholesterol between women with and without diabetes (HERS), for three choices of the two adjustment variables.
+Table&nbsp;13: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference in</a> mean HDL cholesterol between women with and without diabetes (HERS), for three choices of the two adjustment variables.
 </figcaption><div aria-describedby="tbl-collinear-adjustment-hers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -3304,7 +3458,7 @@ Table&nbsp;12: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 </ul>
 <p>If the answers show problems, make the criterion for staying in the model stricter, such as <span class="math inline">\(p &lt; 0.15\)</span> or <span class="math inline">\(p &lt; 0.10\)</span> in <a href="https://morrison-lab.github.io/lds/chapters/subset-selection.html#def-backward-selection" class="cross-site-xref">backward selection</a> <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">p.&nbsp;423</span>]</a></span>.</p>
 </section><section class="slide level2"><div id="exm-events-per-predictor" class="theorem example">
-<p><span class="theorem-title"><strong>Example 30 (A model with few events per predictor can still be stable)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 31 (A model with few events per predictor can still be stable)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is one published count, with no data to plot -->
 <p>A <a href="../chapters/intro-to-survival-analysis.html#def-time-to-event">time-to-event analysis</a> of the HERS cohort studied blood clots in the deep veins and lungs <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">p.&nbsp;423</span>]</a></span>. <!-- check-forward-crossrefs: allow: names the kind of analysis, whose details are not needed here --> There were 47 <a href="../chapters/Intro-to-GLMs.html#def-outcome-event">events</a>, and the final model had 11 <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a>:</p>
 <p><span id="eq-events-per-predictor"><span class="math display">\[\frac{47 \text{ events}}{11 \text{ predictors}} \approx 4.3 \text{ events per predictor} \tag{61}\]</span></span></p>
@@ -3320,7 +3474,7 @@ Table&nbsp;12: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 <p>The main alternatives to <a href="https://morrison-lab.github.io/lds/chapters/subset-selection.html#def-backward-selection" class="cross-site-xref">backward selection</a> are <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">pp.&nbsp;424–425</span>]</a></span>: <!-- check-term-links: allow: "alternatives" are other methods here, not alternative hypotheses --></p>
 <ul>
 <li><p><strong><a href="https://morrison-lab.github.io/lds/chapters/subset-selection.html#def-best-subset-selection" class="cross-site-xref">Best subsets</a></strong>: screens all possible <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset" class="cross-site-xref">subsets</a> of <a href="../chapters/Intro-to-GLMs.html#def-predictors">candidate predictors</a> and selects the model that <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum" class="cross-site-xref">minimizes</a> or <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximizes</a> a summary measure <!-- check-term-links: allow: a "summary measure" is a number that scores a model here, not a mathematical measure --> (adjusted <span class="math inline">\(R^2\)</span>, <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a>, or a cross-validated PE measure). Computationally intensive for large sets of predictors.</p></li>
-<li><p><strong><a href="https://morrison-lab.github.io/lds/chapters/subset-selection.html#def-forward-selection" class="cross-site-xref">Forward selection</a></strong>: starts with the model that has only the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a>, and adds predictors one at a time, each time the one that improves the model most. More prone to missing <a href="#/def-negative-confounding">negatively confounded</a> sets of variables (sets where no member appears important unless all are included), as in <a href="#/exm-negative-confounding-forward" class="quarto-xref">Example&nbsp;33</a>.</p></li>
+<li><p><strong><a href="https://morrison-lab.github.io/lds/chapters/subset-selection.html#def-forward-selection" class="cross-site-xref">Forward selection</a></strong>: starts with the model that has only the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a>, and adds predictors one at a time, each time the one that improves the model most. More prone to missing <a href="#/def-negative-confounding">negatively confounded</a> sets of variables (sets where no member appears important unless all are included), as in <a href="#/exm-negative-confounding-forward" class="quarto-xref">Example&nbsp;34</a>.</p></li>
 <li><p><strong><a href="https://morrison-lab.github.io/lds/chapters/subset-selection.html#def-mixed-selection" class="cross-site-xref">Stepwise selection</a></strong>: augments forward selection by also allowing previously added variables to be removed. Like forward selection, it finds a negatively confounded set only if at least one member meets the inclusion criterion without the others.</p></li>
 <li><p><strong>Bivariate screening</strong>: evaluates each candidate predictor in its own model. Either every predictor that meets the screening criterion goes into the final model, or the screening only shortens the list for one of the other methods. It finds a negatively confounded set only if every member meets the screening criterion alone.</p></li>
 </ul>
@@ -3335,29 +3489,29 @@ Table&nbsp;12: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 <p><span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">p.&nbsp;90</span>]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-negative-confounding-hers" class="theorem example">
-<p><span class="theorem-title"><strong>Example 31 (Diabetes and diastolic blood pressure in HERS)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 32 (Diabetes and diastolic blood pressure in HERS)</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares two numbers, which its table shows -->
-<p><a href="#/tbl-negative-confounding-hers" class="quarto-xref">Table&nbsp;13</a> has two <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression models</a> for diastolic blood pressure in the HERS <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">dataset</a>. Only the second model includes systolic blood pressure.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a aria-label="1"></a>hers_plain <span class="ot">&lt;-</span> haven<span class="sc">::</span><span class="fu">zap_labels</span>(rmb<span class="sc">::</span>hers)</span>
-<span id="cb38-2"><a aria-label="2"></a>fit_dbp_alone <span class="ot">&lt;-</span> <span class="fu">lm</span>(DBP <span class="sc">~</span> diabetes, <span class="at">data =</span> hers_plain)</span>
-<span id="cb38-3"><a aria-label="3"></a>fit_dbp_both <span class="ot">&lt;-</span> <span class="fu">lm</span>(DBP <span class="sc">~</span> diabetes <span class="sc">+</span> SBP, <span class="at">data =</span> hers_plain)</span>
-<span id="cb38-4"><a aria-label="4"></a>dbp_alone <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit_dbp_alone)</span>
-<span id="cb38-5"><a aria-label="5"></a>dbp_both <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit_dbp_both)</span>
-<span id="cb38-6"><a aria-label="6"></a>dbp_models <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb38-7"><a aria-label="7"></a>  <span class="st">"Without systolic pressure"</span> <span class="ot">=</span> fit_dbp_alone,</span>
-<span id="cb38-8"><a aria-label="8"></a>  <span class="st">"With systolic pressure"</span> <span class="ot">=</span> fit_dbp_both</span>
-<span id="cb38-9"><a aria-label="9"></a>)</span>
-<span id="cb38-10"><a aria-label="10"></a>dbp_slopes <span class="ot">&lt;-</span> dbp_models <span class="sc">|&gt;</span></span>
-<span id="cb38-11"><a aria-label="11"></a>  purrr<span class="sc">::</span><span class="fu">map</span>(broom<span class="sc">::</span>tidy) <span class="sc">|&gt;</span></span>
-<span id="cb38-12"><a aria-label="12"></a>  dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(<span class="at">.id =</span> <span class="st">"model"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb38-13"><a aria-label="13"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"diabetes"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb38-14"><a aria-label="14"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">p.value =</span> <span class="fu">format.pval</span>(p.value, <span class="at">digits =</span> <span class="dv">2</span>, <span class="at">eps =</span> <span class="fl">0.0001</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb38-15"><a aria-label="15"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(model, estimate, std.error, p.value)</span>
-<span id="cb38-16"><a aria-label="16"></a>dbp_slope_columns <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Model"</span>, <span class="st">"Slope of diabetes"</span>, <span class="st">"Standard error"</span>, <span class="st">"p-value"</span>)</span>
-<span id="cb38-17"><a aria-label="17"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(dbp_slopes, <span class="at">digits =</span> <span class="dv">2</span>, <span class="at">col.names =</span> dbp_slope_columns)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="#/tbl-negative-confounding-hers" class="quarto-xref">Table&nbsp;14</a> has two <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression models</a> for diastolic blood pressure in the HERS <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">dataset</a>. Only the second model includes systolic blood pressure.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a aria-label="1"></a>hers_plain <span class="ot">&lt;-</span> haven<span class="sc">::</span><span class="fu">zap_labels</span>(rmb<span class="sc">::</span>hers)</span>
+<span id="cb39-2"><a aria-label="2"></a>fit_dbp_alone <span class="ot">&lt;-</span> <span class="fu">lm</span>(DBP <span class="sc">~</span> diabetes, <span class="at">data =</span> hers_plain)</span>
+<span id="cb39-3"><a aria-label="3"></a>fit_dbp_both <span class="ot">&lt;-</span> <span class="fu">lm</span>(DBP <span class="sc">~</span> diabetes <span class="sc">+</span> SBP, <span class="at">data =</span> hers_plain)</span>
+<span id="cb39-4"><a aria-label="4"></a>dbp_alone <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit_dbp_alone)</span>
+<span id="cb39-5"><a aria-label="5"></a>dbp_both <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit_dbp_both)</span>
+<span id="cb39-6"><a aria-label="6"></a>dbp_models <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb39-7"><a aria-label="7"></a>  <span class="st">"Without systolic pressure"</span> <span class="ot">=</span> fit_dbp_alone,</span>
+<span id="cb39-8"><a aria-label="8"></a>  <span class="st">"With systolic pressure"</span> <span class="ot">=</span> fit_dbp_both</span>
+<span id="cb39-9"><a aria-label="9"></a>)</span>
+<span id="cb39-10"><a aria-label="10"></a>dbp_slopes <span class="ot">&lt;-</span> dbp_models <span class="sc">|&gt;</span></span>
+<span id="cb39-11"><a aria-label="11"></a>  purrr<span class="sc">::</span><span class="fu">map</span>(broom<span class="sc">::</span>tidy) <span class="sc">|&gt;</span></span>
+<span id="cb39-12"><a aria-label="12"></a>  dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(<span class="at">.id =</span> <span class="st">"model"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb39-13"><a aria-label="13"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"diabetes"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb39-14"><a aria-label="14"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">p.value =</span> <span class="fu">format.pval</span>(p.value, <span class="at">digits =</span> <span class="dv">2</span>, <span class="at">eps =</span> <span class="fl">0.0001</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb39-15"><a aria-label="15"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(model, estimate, std.error, p.value)</span>
+<span id="cb39-16"><a aria-label="16"></a>dbp_slope_columns <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Model"</span>, <span class="st">"Slope of diabetes"</span>, <span class="st">"Standard error"</span>, <span class="st">"p-value"</span>)</span>
+<span id="cb39-17"><a aria-label="17"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(dbp_slopes, <span class="at">digits =</span> <span class="dv">2</span>, <span class="at">col.names =</span> dbp_slope_columns)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-negative-confounding-hers" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-negative-confounding-hers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;13: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope" class="cross-site-xref">slope of</a> diabetes (yes or no) in two models for diastolic blood pressure in mmHg.
+Table&nbsp;14: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope" class="cross-site-xref">slope of</a> diabetes (yes or no) in two models for diastolic blood pressure in mmHg.
 </figcaption><div aria-describedby="tbl-negative-confounding-hers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -3478,7 +3632,7 @@ Table&nbsp;13: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 <p>The proof uses the <a href="https://morrison-lab.github.io/pds/fubini-tonelli.html#thm-lie" class="cross-site-xref">law of iterated expectations</a>, <a href="https://morrison-lab.github.io/pds/expectation.html#thm-linearity-expectation" class="cross-site-xref">linearity of expectation</a>, the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#thm-variance" class="cross-site-xref">simplified expression for variance</a>, and the <a href="https://morrison-lab.github.io/pds/covariance.html#thm-alt-cov" class="cross-site-xref">alternative formula for covariance</a>.</p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file --><div id="exm-unadjusted-slope" class="theorem example">
-<p><span class="theorem-title"><strong>Example 32 (Two correlated predictors with opposite slopes)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 33 (Two correlated predictors with opposite slopes)</strong></span> &nbsp;</p>
 <!-- no-figure: the example computes one number from three others -->
 <p>Suppose that two <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> <span class="math inline">\(X\)</span> and <span class="math inline">\(Z\)</span> each have <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> 1, and that their <a href="https://morrison-lab.github.io/pds/covariance.html#def-cov" class="cross-site-xref">covariance</a> is 0.9. Suppose also that their <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope" class="cross-site-xref">slopes</a> in the model with both are 1 and <span class="math inline">\(-1\)</span>. <a href="#/thm-unadjusted-slope" class="quarto-xref">Theorem&nbsp;9</a> gives the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope" class="cross-site-xref">slope of</a> <span class="math inline">\(X\)</span> alone:</p>
 <p><span id="eq-exm-unadjusted-slope"><span class="math display">\[
@@ -3519,43 +3673,43 @@ Table&nbsp;13: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 <p>The right side is at most 0, so the product <span class="math inline">\(\beta_{x} s\)</span> is negative. Two numbers with a negative product have opposite signs.</p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file --><div id="exm-negative-confounding-forward" class="theorem example">
-<p><span class="theorem-title"><strong>Example 33 (Forward selection misses two predictors that matter together)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 34 (Forward selection misses two predictors that matter together)</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares four pairs of numbers, which its table shows -->
-<p><a href="#/exm-unadjusted-slope" class="quarto-xref">Example&nbsp;32</a> has two <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> with <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope" class="cross-site-xref">slopes</a> 1 and <span class="math inline">\(-1\)</span> together, and 0.1 and <span class="math inline">\(-0.1\)</span> alone. Each slope and its shift have opposite signs, as <a href="#/cor-negative-confounding-signs" class="quarto-xref">Corollary&nbsp;4</a> says.</p>
-<p><a href="#/tbl-negative-confounding-forward" class="quarto-xref">Table&nbsp;14</a> has the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted models</a> for a constructed <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">sample</a> of 100 people. The sample has exactly the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variances</a>, the <a href="https://morrison-lab.github.io/pds/covariance.html#def-cov" class="cross-site-xref">covariance</a>, and the slopes of that example.</p>
+<p><a href="#/exm-unadjusted-slope" class="quarto-xref">Example&nbsp;33</a> has two <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> with <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope" class="cross-site-xref">slopes</a> 1 and <span class="math inline">\(-1\)</span> together, and 0.1 and <span class="math inline">\(-0.1\)</span> alone. Each slope and its shift have opposite signs, as <a href="#/cor-negative-confounding-signs" class="quarto-xref">Corollary&nbsp;4</a> says.</p>
+<p><a href="#/tbl-negative-confounding-forward" class="quarto-xref">Table&nbsp;15</a> has the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted models</a> for a constructed <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">sample</a> of 100 people. The sample has exactly the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variances</a>, the <a href="https://morrison-lab.github.io/pds/covariance.html#def-cov" class="cross-site-xref">covariance</a>, and the slopes of that example.</p>
 <!-- check-literal-math-letters: ignore-file -->
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a aria-label="1"></a>x_cov <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">x =</span> <span class="dv">1</span>, <span class="at">z =</span> <span class="fl">0.9</span>, <span class="at">y =</span> <span class="fl">0.1</span>)</span>
-<span id="cb39-2"><a aria-label="2"></a>z_cov <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">x =</span> <span class="fl">0.9</span>, <span class="at">z =</span> <span class="dv">1</span>, <span class="at">y =</span> <span class="sc">-</span><span class="fl">0.1</span>)</span>
-<span id="cb39-3"><a aria-label="3"></a>y_cov <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">x =</span> <span class="fl">0.1</span>, <span class="at">z =</span> <span class="sc">-</span><span class="fl">0.1</span>, <span class="at">y =</span> <span class="fl">1.2</span>)</span>
-<span id="cb39-4"><a aria-label="4"></a>pair_cov <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="at">x =</span> x_cov, <span class="at">z =</span> z_cov, <span class="at">y =</span> y_cov)</span>
-<span id="cb39-5"><a aria-label="5"></a>pair_means <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">z =</span> <span class="dv">0</span>, <span class="at">y =</span> <span class="dv">0</span>)</span>
-<span id="cb39-6"><a aria-label="6"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb39-7"><a aria-label="7"></a>pair_sample <span class="ot">&lt;-</span> MASS<span class="sc">::</span><span class="fu">mvrnorm</span>(</span>
-<span id="cb39-8"><a aria-label="8"></a>  <span class="at">n =</span> <span class="dv">100</span>, <span class="at">mu =</span> pair_means, <span class="at">Sigma =</span> pair_cov, <span class="at">empirical =</span> <span class="cn">TRUE</span></span>
-<span id="cb39-9"><a aria-label="9"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb39-10"><a aria-label="10"></a>  tibble<span class="sc">::</span><span class="fu">as_tibble</span>()</span>
-<span id="cb39-11"><a aria-label="11"></a>fit_first <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> x, <span class="at">data =</span> pair_sample)</span>
-<span id="cb39-12"><a aria-label="12"></a>fit_second <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> z, <span class="at">data =</span> pair_sample)</span>
-<span id="cb39-13"><a aria-label="13"></a>fit_pair <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> x <span class="sc">+</span> z, <span class="at">data =</span> pair_sample)</span>
-<span id="cb39-14"><a aria-label="14"></a>pair_models <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb39-15"><a aria-label="15"></a>  <span class="st">"First predictor alone"</span> <span class="ot">=</span> fit_first,</span>
-<span id="cb39-16"><a aria-label="16"></a>  <span class="st">"Second predictor alone"</span> <span class="ot">=</span> fit_second,</span>
-<span id="cb39-17"><a aria-label="17"></a>  <span class="st">"Both predictors"</span> <span class="ot">=</span> fit_pair</span>
-<span id="cb39-18"><a aria-label="18"></a>)</span>
-<span id="cb39-19"><a aria-label="19"></a>pair_slopes <span class="ot">&lt;-</span> pair_models <span class="sc">|&gt;</span></span>
-<span id="cb39-20"><a aria-label="20"></a>  purrr<span class="sc">::</span><span class="fu">map</span>(broom<span class="sc">::</span>tidy) <span class="sc">|&gt;</span></span>
-<span id="cb39-21"><a aria-label="21"></a>  dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(<span class="at">.id =</span> <span class="st">"model"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb39-22"><a aria-label="22"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(term <span class="sc">!=</span> <span class="st">"(Intercept)"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb39-23"><a aria-label="23"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb39-24"><a aria-label="24"></a>    <span class="at">term =</span> dplyr<span class="sc">::</span><span class="fu">recode</span>(term, <span class="at">x =</span> <span class="st">"First"</span>, <span class="at">z =</span> <span class="st">"Second"</span>),</span>
-<span id="cb39-25"><a aria-label="25"></a>    <span class="at">p.value =</span> <span class="fu">format.pval</span>(p.value, <span class="at">digits =</span> <span class="dv">1</span>, <span class="at">eps =</span> <span class="fl">0.0001</span>)</span>
-<span id="cb39-26"><a aria-label="26"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb39-27"><a aria-label="27"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(model, term, estimate, p.value)</span>
-<span id="cb39-28"><a aria-label="28"></a>pair_columns <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Model"</span>, <span class="st">"Predictor"</span>, <span class="st">"Slope"</span>, <span class="st">"p-value"</span>)</span>
-<span id="cb39-29"><a aria-label="29"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(pair_slopes, <span class="at">digits =</span> <span class="dv">2</span>, <span class="at">col.names =</span> pair_columns)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a aria-label="1"></a>x_cov <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">x =</span> <span class="dv">1</span>, <span class="at">z =</span> <span class="fl">0.9</span>, <span class="at">y =</span> <span class="fl">0.1</span>)</span>
+<span id="cb40-2"><a aria-label="2"></a>z_cov <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">x =</span> <span class="fl">0.9</span>, <span class="at">z =</span> <span class="dv">1</span>, <span class="at">y =</span> <span class="sc">-</span><span class="fl">0.1</span>)</span>
+<span id="cb40-3"><a aria-label="3"></a>y_cov <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">x =</span> <span class="fl">0.1</span>, <span class="at">z =</span> <span class="sc">-</span><span class="fl">0.1</span>, <span class="at">y =</span> <span class="fl">1.2</span>)</span>
+<span id="cb40-4"><a aria-label="4"></a>pair_cov <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="at">x =</span> x_cov, <span class="at">z =</span> z_cov, <span class="at">y =</span> y_cov)</span>
+<span id="cb40-5"><a aria-label="5"></a>pair_means <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">z =</span> <span class="dv">0</span>, <span class="at">y =</span> <span class="dv">0</span>)</span>
+<span id="cb40-6"><a aria-label="6"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb40-7"><a aria-label="7"></a>pair_sample <span class="ot">&lt;-</span> MASS<span class="sc">::</span><span class="fu">mvrnorm</span>(</span>
+<span id="cb40-8"><a aria-label="8"></a>  <span class="at">n =</span> <span class="dv">100</span>, <span class="at">mu =</span> pair_means, <span class="at">Sigma =</span> pair_cov, <span class="at">empirical =</span> <span class="cn">TRUE</span></span>
+<span id="cb40-9"><a aria-label="9"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb40-10"><a aria-label="10"></a>  tibble<span class="sc">::</span><span class="fu">as_tibble</span>()</span>
+<span id="cb40-11"><a aria-label="11"></a>fit_first <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> x, <span class="at">data =</span> pair_sample)</span>
+<span id="cb40-12"><a aria-label="12"></a>fit_second <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> z, <span class="at">data =</span> pair_sample)</span>
+<span id="cb40-13"><a aria-label="13"></a>fit_pair <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> x <span class="sc">+</span> z, <span class="at">data =</span> pair_sample)</span>
+<span id="cb40-14"><a aria-label="14"></a>pair_models <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb40-15"><a aria-label="15"></a>  <span class="st">"First predictor alone"</span> <span class="ot">=</span> fit_first,</span>
+<span id="cb40-16"><a aria-label="16"></a>  <span class="st">"Second predictor alone"</span> <span class="ot">=</span> fit_second,</span>
+<span id="cb40-17"><a aria-label="17"></a>  <span class="st">"Both predictors"</span> <span class="ot">=</span> fit_pair</span>
+<span id="cb40-18"><a aria-label="18"></a>)</span>
+<span id="cb40-19"><a aria-label="19"></a>pair_slopes <span class="ot">&lt;-</span> pair_models <span class="sc">|&gt;</span></span>
+<span id="cb40-20"><a aria-label="20"></a>  purrr<span class="sc">::</span><span class="fu">map</span>(broom<span class="sc">::</span>tidy) <span class="sc">|&gt;</span></span>
+<span id="cb40-21"><a aria-label="21"></a>  dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(<span class="at">.id =</span> <span class="st">"model"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb40-22"><a aria-label="22"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(term <span class="sc">!=</span> <span class="st">"(Intercept)"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb40-23"><a aria-label="23"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb40-24"><a aria-label="24"></a>    <span class="at">term =</span> dplyr<span class="sc">::</span><span class="fu">recode</span>(term, <span class="at">x =</span> <span class="st">"First"</span>, <span class="at">z =</span> <span class="st">"Second"</span>),</span>
+<span id="cb40-25"><a aria-label="25"></a>    <span class="at">p.value =</span> <span class="fu">format.pval</span>(p.value, <span class="at">digits =</span> <span class="dv">1</span>, <span class="at">eps =</span> <span class="fl">0.0001</span>)</span>
+<span id="cb40-26"><a aria-label="26"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb40-27"><a aria-label="27"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(model, term, estimate, p.value)</span>
+<span id="cb40-28"><a aria-label="28"></a>pair_columns <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Model"</span>, <span class="st">"Predictor"</span>, <span class="st">"Slope"</span>, <span class="st">"p-value"</span>)</span>
+<span id="cb40-29"><a aria-label="29"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(pair_slopes, <span class="at">digits =</span> <span class="dv">2</span>, <span class="at">col.names =</span> pair_columns)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-negative-confounding-forward" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-negative-confounding-forward-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;14: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope" class="cross-site-xref">slopes</a> of two <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> that matter together, in models with one or both of them.
+Table&nbsp;15: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope" class="cross-site-xref">slopes</a> of two <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> that matter together, in models with one or both of them.
 </figcaption><div aria-describedby="tbl-negative-confounding-forward-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -3617,82 +3771,82 @@ Table&nbsp;14: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 <span class="header-section-number">6.6</span> Missing values in automated selection</h2>
 <p>Automated selection uses only the participants with a value for every <a href="../chapters/Intro-to-GLMs.html#def-predictors">candidate predictor</a> <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">p.&nbsp;424</span>]</a></span>. These <a href="../chapters/incomplete-data.html#def-complete-case">complete cases</a> can be far fewer than the participants the final model could use, <!-- check-forward-crossrefs: allow: the sentence before this link says what a complete case is --> and they can <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">differ</a> from the others.</p>
 </section><section class="slide level2"><div id="exm-selection-missing-values" class="theorem example">
-<p><span class="theorem-title"><strong>Example 34 (Cholesterol and triglycerides, which selection drops, cost a third of the patients in the PBC study)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 35 (Cholesterol and triglycerides, which selection drops, cost a third of the patients in the PBC study)</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares two fits, which its table shows -->
 <p>A study of primary biliary cholangitis (PBC) recorded when its patients died <span class="citation" data-cites="dickson1989prognosis"><a href="#/references" role="doc-biblioref" onclick="">[33]</a></span>, and the <code>survival</code> package has its <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> <span class="citation" data-cites="therneau2026survival"><a href="#/references" role="doc-biblioref" onclick="">[15]</a></span>. We select <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> for a <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> of the time to death, <!-- check-forward-crossrefs: allow: the example needs only the coefficients and the number of patients of this model --> starting from nine candidates. The cholesterol and triglyceride values were measured only in the patients who joined the study’s randomized trial:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a aria-label="1"></a>pbc_patients <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">|&gt;</span></span>
-<span id="cb40-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">died =</span> <span class="fu">as.integer</span>(status <span class="sc">==</span> <span class="dv">2</span>))</span>
-<span id="cb40-3"><a aria-label="3"></a>pbc_complete <span class="ot">&lt;-</span> pbc_patients <span class="sc">|&gt;</span></span>
-<span id="cb40-4"><a aria-label="4"></a>  tidyr<span class="sc">::</span><span class="fu">drop_na</span>(</span>
-<span id="cb40-5"><a aria-label="5"></a>    age, sex, edema, bili, albumin, protime, chol, trig, platelet</span>
-<span id="cb40-6"><a aria-label="6"></a>  )</span>
-<span id="cb40-7"><a aria-label="7"></a>n_all <span class="ot">&lt;-</span> <span class="fu">nrow</span>(pbc_patients)</span>
-<span id="cb40-8"><a aria-label="8"></a>n_complete <span class="ot">&lt;-</span> <span class="fu">nrow</span>(pbc_complete)</span>
-<span id="cb40-9"><a aria-label="9"></a><span class="fu">c</span>(<span class="at">all =</span> n_all, <span class="at">complete =</span> n_complete)</span>
-<span id="cb40-10"><a aria-label="10"></a><span class="co">#&gt;      all complete </span></span>
-<span id="cb40-11"><a aria-label="11"></a><span class="co">#&gt;      418      278</span></span>
-<span id="cb40-12"><a aria-label="12"></a></span>
-<span id="cb40-13"><a aria-label="13"></a>candidates_fit <span class="ot">&lt;-</span> survival<span class="sc">::</span><span class="fu">coxph</span>(</span>
-<span id="cb40-14"><a aria-label="14"></a>  survival<span class="sc">::</span><span class="fu">Surv</span>(time, died) <span class="sc">~</span> age <span class="sc">+</span> sex <span class="sc">+</span> edema <span class="sc">+</span> <span class="fu">log</span>(bili) <span class="sc">+</span></span>
-<span id="cb40-15"><a aria-label="15"></a>    albumin <span class="sc">+</span> <span class="fu">log</span>(protime) <span class="sc">+</span> chol <span class="sc">+</span> trig <span class="sc">+</span> platelet,</span>
-<span id="cb40-16"><a aria-label="16"></a>  <span class="at">data =</span> pbc_complete</span>
-<span id="cb40-17"><a aria-label="17"></a>)</span>
-<span id="cb40-18"><a aria-label="18"></a>first_selection <span class="ot">&lt;-</span> MASS<span class="sc">::</span><span class="fu">stepAIC</span>(</span>
-<span id="cb40-19"><a aria-label="19"></a>  candidates_fit,</span>
-<span id="cb40-20"><a aria-label="20"></a>  <span class="at">direction =</span> <span class="st">"backward"</span>,</span>
-<span id="cb40-21"><a aria-label="21"></a>  <span class="at">trace =</span> <span class="cn">FALSE</span></span>
-<span id="cb40-22"><a aria-label="22"></a>)</span>
-<span id="cb40-23"><a aria-label="23"></a>first_selection<span class="sc">$</span>formula</span>
-<span id="cb40-24"><a aria-label="24"></a><span class="co">#&gt; survival::Surv(time, died) ~ age + sex + edema + log(bili) + </span></span>
-<span id="cb40-25"><a aria-label="25"></a><span class="co">#&gt;     albumin + log(protime)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a aria-label="1"></a>pbc_patients <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">|&gt;</span></span>
+<span id="cb41-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">died =</span> <span class="fu">as.integer</span>(status <span class="sc">==</span> <span class="dv">2</span>))</span>
+<span id="cb41-3"><a aria-label="3"></a>pbc_complete <span class="ot">&lt;-</span> pbc_patients <span class="sc">|&gt;</span></span>
+<span id="cb41-4"><a aria-label="4"></a>  tidyr<span class="sc">::</span><span class="fu">drop_na</span>(</span>
+<span id="cb41-5"><a aria-label="5"></a>    age, sex, edema, bili, albumin, protime, chol, trig, platelet</span>
+<span id="cb41-6"><a aria-label="6"></a>  )</span>
+<span id="cb41-7"><a aria-label="7"></a>n_all <span class="ot">&lt;-</span> <span class="fu">nrow</span>(pbc_patients)</span>
+<span id="cb41-8"><a aria-label="8"></a>n_complete <span class="ot">&lt;-</span> <span class="fu">nrow</span>(pbc_complete)</span>
+<span id="cb41-9"><a aria-label="9"></a><span class="fu">c</span>(<span class="at">all =</span> n_all, <span class="at">complete =</span> n_complete)</span>
+<span id="cb41-10"><a aria-label="10"></a><span class="co">#&gt;      all complete </span></span>
+<span id="cb41-11"><a aria-label="11"></a><span class="co">#&gt;      418      278</span></span>
+<span id="cb41-12"><a aria-label="12"></a></span>
+<span id="cb41-13"><a aria-label="13"></a>candidates_fit <span class="ot">&lt;-</span> survival<span class="sc">::</span><span class="fu">coxph</span>(</span>
+<span id="cb41-14"><a aria-label="14"></a>  survival<span class="sc">::</span><span class="fu">Surv</span>(time, died) <span class="sc">~</span> age <span class="sc">+</span> sex <span class="sc">+</span> edema <span class="sc">+</span> <span class="fu">log</span>(bili) <span class="sc">+</span></span>
+<span id="cb41-15"><a aria-label="15"></a>    albumin <span class="sc">+</span> <span class="fu">log</span>(protime) <span class="sc">+</span> chol <span class="sc">+</span> trig <span class="sc">+</span> platelet,</span>
+<span id="cb41-16"><a aria-label="16"></a>  <span class="at">data =</span> pbc_complete</span>
+<span id="cb41-17"><a aria-label="17"></a>)</span>
+<span id="cb41-18"><a aria-label="18"></a>first_selection <span class="ot">&lt;-</span> MASS<span class="sc">::</span><span class="fu">stepAIC</span>(</span>
+<span id="cb41-19"><a aria-label="19"></a>  candidates_fit,</span>
+<span id="cb41-20"><a aria-label="20"></a>  <span class="at">direction =</span> <span class="st">"backward"</span>,</span>
+<span id="cb41-21"><a aria-label="21"></a>  <span class="at">trace =</span> <span class="cn">FALSE</span></span>
+<span id="cb41-22"><a aria-label="22"></a>)</span>
+<span id="cb41-23"><a aria-label="23"></a>first_selection<span class="sc">$</span>formula</span>
+<span id="cb41-24"><a aria-label="24"></a><span class="co">#&gt; survival::Surv(time, died) ~ age + sex + edema + log(bili) + </span></span>
+<span id="cb41-25"><a aria-label="25"></a><span class="co">#&gt;     albumin + log(protime)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p><a href="https://morrison-lab.github.io/lds/chapters/subset-selection.html#def-backward-selection" class="cross-site-xref">Backward selection</a> by <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a> drops cholesterol, triglycerides, and platelets. The selected model does not use the variables with most of the missing values, so we can refit it with many more patients, and then repeat the selection:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a aria-label="1"></a>pbc_usable <span class="ot">&lt;-</span> pbc_patients <span class="sc">|&gt;</span></span>
-<span id="cb41-2"><a aria-label="2"></a>  tidyr<span class="sc">::</span><span class="fu">drop_na</span>(age, sex, edema, bili, albumin, protime)</span>
-<span id="cb41-3"><a aria-label="3"></a>refit <span class="ot">&lt;-</span> <span class="fu">update</span>(first_selection, <span class="at">data =</span> pbc_usable)</span>
-<span id="cb41-4"><a aria-label="4"></a>second_selection <span class="ot">&lt;-</span> MASS<span class="sc">::</span><span class="fu">stepAIC</span>(</span>
-<span id="cb41-5"><a aria-label="5"></a>  refit,</span>
-<span id="cb41-6"><a aria-label="6"></a>  <span class="at">direction =</span> <span class="st">"backward"</span>,</span>
-<span id="cb41-7"><a aria-label="7"></a>  <span class="at">trace =</span> <span class="cn">FALSE</span></span>
-<span id="cb41-8"><a aria-label="8"></a>)</span>
-<span id="cb41-9"><a aria-label="9"></a>second_selection<span class="sc">$</span>formula</span>
-<span id="cb41-10"><a aria-label="10"></a><span class="co">#&gt; survival::Surv(time, died) ~ age + edema + log(bili) + albumin + </span></span>
-<span id="cb41-11"><a aria-label="11"></a><span class="co">#&gt;     log(protime)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a aria-label="1"></a>pbc_usable <span class="ot">&lt;-</span> pbc_patients <span class="sc">|&gt;</span></span>
+<span id="cb42-2"><a aria-label="2"></a>  tidyr<span class="sc">::</span><span class="fu">drop_na</span>(age, sex, edema, bili, albumin, protime)</span>
+<span id="cb42-3"><a aria-label="3"></a>refit <span class="ot">&lt;-</span> <span class="fu">update</span>(first_selection, <span class="at">data =</span> pbc_usable)</span>
+<span id="cb42-4"><a aria-label="4"></a>second_selection <span class="ot">&lt;-</span> MASS<span class="sc">::</span><span class="fu">stepAIC</span>(</span>
+<span id="cb42-5"><a aria-label="5"></a>  refit,</span>
+<span id="cb42-6"><a aria-label="6"></a>  <span class="at">direction =</span> <span class="st">"backward"</span>,</span>
+<span id="cb42-7"><a aria-label="7"></a>  <span class="at">trace =</span> <span class="cn">FALSE</span></span>
+<span id="cb42-8"><a aria-label="8"></a>)</span>
+<span id="cb42-9"><a aria-label="9"></a>second_selection<span class="sc">$</span>formula</span>
+<span id="cb42-10"><a aria-label="10"></a><span class="co">#&gt; survival::Surv(time, died) ~ age + edema + log(bili) + albumin + </span></span>
+<span id="cb42-11"><a aria-label="11"></a><span class="co">#&gt;     log(protime)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a aria-label="1"></a>pbc_fits <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb42-2"><a aria-label="2"></a>  <span class="st">"First selection"</span> <span class="ot">=</span> first_selection,</span>
-<span id="cb42-3"><a aria-label="3"></a>  <span class="st">"Same model, refitted"</span> <span class="ot">=</span> refit</span>
-<span id="cb42-4"><a aria-label="4"></a>)</span>
-<span id="cb42-5"><a aria-label="5"></a>pbc_sizes <span class="ot">&lt;-</span> pbc_fits <span class="sc">|&gt;</span></span>
-<span id="cb42-6"><a aria-label="6"></a>  purrr<span class="sc">::</span><span class="fu">map</span>(broom<span class="sc">::</span>glance) <span class="sc">|&gt;</span></span>
-<span id="cb42-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(<span class="at">.id =</span> <span class="st">"model"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb42-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(model, n, nevent)</span>
-<span id="cb42-9"><a aria-label="9"></a>pbc_sex <span class="ot">&lt;-</span> pbc_fits <span class="sc">|&gt;</span></span>
-<span id="cb42-10"><a aria-label="10"></a>  purrr<span class="sc">::</span><span class="fu">map</span>(broom<span class="sc">::</span>tidy) <span class="sc">|&gt;</span></span>
-<span id="cb42-11"><a aria-label="11"></a>  dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(<span class="at">.id =</span> <span class="st">"model"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb42-12"><a aria-label="12"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"sexf"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb42-13"><a aria-label="13"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(model, estimate, std.error)</span>
-<span id="cb42-14"><a aria-label="14"></a>sex_ratio <span class="ot">&lt;-</span> pbc_sex<span class="sc">$</span>estimate[[<span class="dv">2</span>]] <span class="sc">/</span> pbc_sex<span class="sc">$</span>estimate[[<span class="dv">1</span>]]</span>
-<span id="cb42-15"><a aria-label="15"></a><span class="fu">stopifnot</span>(<span class="fu">nrow</span>(pbc_sex) <span class="sc">==</span> <span class="dv">2</span>, sex_ratio <span class="sc">&gt;</span> <span class="fl">0.45</span>, sex_ratio <span class="sc">&lt;</span> <span class="fl">0.6</span>)</span>
-<span id="cb42-16"><a aria-label="16"></a></span>
-<span id="cb42-17"><a aria-label="17"></a>missing_headings <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb42-18"><a aria-label="18"></a>  <span class="st">"Model"</span>,</span>
-<span id="cb42-19"><a aria-label="19"></a>  <span class="st">"Patients"</span>,</span>
-<span id="cb42-20"><a aria-label="20"></a>  <span class="st">"Deaths"</span>,</span>
-<span id="cb42-21"><a aria-label="21"></a>  <span class="st">"Coefficient of female sex"</span>,</span>
-<span id="cb42-22"><a aria-label="22"></a>  <span class="st">"Standard error"</span></span>
-<span id="cb42-23"><a aria-label="23"></a>)</span>
-<span id="cb42-24"><a aria-label="24"></a>missing_digits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">2</span>)</span>
-<span id="cb42-25"><a aria-label="25"></a>pbc_sizes <span class="sc">|&gt;</span></span>
-<span id="cb42-26"><a aria-label="26"></a>  dplyr<span class="sc">::</span><span class="fu">left_join</span>(pbc_sex, <span class="at">by =</span> <span class="st">"model"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb42-27"><a aria-label="27"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> missing_digits, <span class="at">col.names =</span> missing_headings)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a aria-label="1"></a>pbc_fits <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb43-2"><a aria-label="2"></a>  <span class="st">"First selection"</span> <span class="ot">=</span> first_selection,</span>
+<span id="cb43-3"><a aria-label="3"></a>  <span class="st">"Same model, refitted"</span> <span class="ot">=</span> refit</span>
+<span id="cb43-4"><a aria-label="4"></a>)</span>
+<span id="cb43-5"><a aria-label="5"></a>pbc_sizes <span class="ot">&lt;-</span> pbc_fits <span class="sc">|&gt;</span></span>
+<span id="cb43-6"><a aria-label="6"></a>  purrr<span class="sc">::</span><span class="fu">map</span>(broom<span class="sc">::</span>glance) <span class="sc">|&gt;</span></span>
+<span id="cb43-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(<span class="at">.id =</span> <span class="st">"model"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb43-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(model, n, nevent)</span>
+<span id="cb43-9"><a aria-label="9"></a>pbc_sex <span class="ot">&lt;-</span> pbc_fits <span class="sc">|&gt;</span></span>
+<span id="cb43-10"><a aria-label="10"></a>  purrr<span class="sc">::</span><span class="fu">map</span>(broom<span class="sc">::</span>tidy) <span class="sc">|&gt;</span></span>
+<span id="cb43-11"><a aria-label="11"></a>  dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(<span class="at">.id =</span> <span class="st">"model"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb43-12"><a aria-label="12"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"sexf"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb43-13"><a aria-label="13"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(model, estimate, std.error)</span>
+<span id="cb43-14"><a aria-label="14"></a>sex_ratio <span class="ot">&lt;-</span> pbc_sex<span class="sc">$</span>estimate[[<span class="dv">2</span>]] <span class="sc">/</span> pbc_sex<span class="sc">$</span>estimate[[<span class="dv">1</span>]]</span>
+<span id="cb43-15"><a aria-label="15"></a><span class="fu">stopifnot</span>(<span class="fu">nrow</span>(pbc_sex) <span class="sc">==</span> <span class="dv">2</span>, sex_ratio <span class="sc">&gt;</span> <span class="fl">0.45</span>, sex_ratio <span class="sc">&lt;</span> <span class="fl">0.6</span>)</span>
+<span id="cb43-16"><a aria-label="16"></a></span>
+<span id="cb43-17"><a aria-label="17"></a>missing_headings <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb43-18"><a aria-label="18"></a>  <span class="st">"Model"</span>,</span>
+<span id="cb43-19"><a aria-label="19"></a>  <span class="st">"Patients"</span>,</span>
+<span id="cb43-20"><a aria-label="20"></a>  <span class="st">"Deaths"</span>,</span>
+<span id="cb43-21"><a aria-label="21"></a>  <span class="st">"Coefficient of female sex"</span>,</span>
+<span id="cb43-22"><a aria-label="22"></a>  <span class="st">"Standard error"</span></span>
+<span id="cb43-23"><a aria-label="23"></a>)</span>
+<span id="cb43-24"><a aria-label="24"></a>missing_digits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">2</span>)</span>
+<span id="cb43-25"><a aria-label="25"></a>pbc_sizes <span class="sc">|&gt;</span></span>
+<span id="cb43-26"><a aria-label="26"></a>  dplyr<span class="sc">::</span><span class="fu">left_join</span>(pbc_sex, <span class="at">by =</span> <span class="st">"model"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb43-27"><a aria-label="27"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> missing_digits, <span class="at">col.names =</span> missing_headings)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-selection-missing-values" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-selection-missing-values-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;15: <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">Coefficient</a> of female sex in two fits of the selected <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> for the PBC study. <!-- check-forward-crossrefs: allow: the table needs only the coefficients and the number of patients of this model --> The first selection used the patients with a value for every one of the nine <a href="../chapters/Intro-to-GLMs.html#def-predictors">candidate predictors</a>. The refitted model used the patients with a value for the six <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> that the first selection kept.
+Table&nbsp;16: <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">Coefficient</a> of female sex in two fits of the selected <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> for the PBC study. <!-- check-forward-crossrefs: allow: the table needs only the coefficients and the number of patients of this model --> The first selection used the patients with a value for every one of the nine <a href="../chapters/Intro-to-GLMs.html#def-predictors">candidate predictors</a>. The refitted model used the patients with a value for the six <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> that the first selection kept.
 </figcaption><div aria-describedby="tbl-selection-missing-values-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -3733,7 +3887,7 @@ Table&nbsp;15: <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">Coe
 </div>
 </figure>
 </div>
-<p><a href="#/tbl-selection-missing-values" class="quarto-xref">Table&nbsp;15</a> shows what the missing values changed. With the extra patients, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated coefficient</a> of female sex is about half as large, and the second selection drops it, although the first selection kept it.</p>
+<p><a href="#/tbl-selection-missing-values" class="quarto-xref">Table&nbsp;16</a> shows what the missing values changed. With the extra patients, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated coefficient</a> of female sex is about half as large, and the second selection drops it, although the first selection kept it.</p>
 </div>
 </section><section id="sec-pred-sel-inference" class="slide level2" data-number="6.7"><h2>
 <span class="header-section-number">6.7</span> Model selection complicates inference</h2>
@@ -3761,7 +3915,7 @@ Table&nbsp;15: <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">Coe
 <p><span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">p.&nbsp;426</span>]</a></span>.</p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file --><div id="exm-testimation-bias" class="theorem example">
-<p><span class="theorem-title"><strong>Example 35 (A coefficient that is one standard error above 0)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 36 (A coefficient that is one standard error above 0)</strong></span> &nbsp;</p>
 <!-- no-figure: the example computes one number from three others -->
 <p>Suppose that the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> of a <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <span class="math inline">\(\hat{\beta}_{x}\)</span> has a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian distribution</a>. Suppose also that the true value <span class="math inline">\(\beta_{x}\)</span> is <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">one standard error</a> above 0. In units of the <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a>:</p>
 <p><span id="eq-exm-testimation-bias-model"><span class="math display">\[
@@ -3769,15 +3923,15 @@ Table&nbsp;15: <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">Coe
 \tag{73}\]</span></span></p>
 <p>The <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> stays in the model only if <span class="math inline">\(\hat{\beta}_{x}\)</span> is greater than 1.96. Such an estimate is <a href="https://morrison-lab.github.io/sds/inference.html#def-significance-level" class="cross-site-xref">significantly</a> greater than 0.</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a aria-label="1"></a>mean_if_kept <span class="ot">&lt;-</span> <span class="cf">function</span>(true_value, <span class="at">cutoff =</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>)) {</span>
-<span id="cb43-2"><a aria-label="2"></a>  weighted_density <span class="ot">&lt;-</span> <span class="cf">function</span>(b) b <span class="sc">*</span> <span class="fu">dnorm</span>(b, <span class="at">mean =</span> true_value)</span>
-<span id="cb43-3"><a aria-label="3"></a>  numerator <span class="ot">&lt;-</span> <span class="fu">integrate</span>(weighted_density, <span class="at">lower =</span> cutoff, <span class="at">upper =</span> <span class="cn">Inf</span>)</span>
-<span id="cb43-4"><a aria-label="4"></a>  prob_kept <span class="ot">&lt;-</span> <span class="fu">pnorm</span>(cutoff, <span class="at">mean =</span> true_value, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb43-5"><a aria-label="5"></a>  numerator<span class="sc">$</span>value <span class="sc">/</span> prob_kept</span>
-<span id="cb43-6"><a aria-label="6"></a>}</span>
-<span id="cb43-7"><a aria-label="7"></a>kept_one <span class="ot">&lt;-</span> <span class="fu">mean_if_kept</span>(<span class="dv">1</span>)</span>
-<span id="cb43-8"><a aria-label="8"></a>kept_one</span>
-<span id="cb43-9"><a aria-label="9"></a><span class="co">#&gt; [1] 2.49316</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a aria-label="1"></a>mean_if_kept <span class="ot">&lt;-</span> <span class="cf">function</span>(true_value, <span class="at">cutoff =</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>)) {</span>
+<span id="cb44-2"><a aria-label="2"></a>  weighted_density <span class="ot">&lt;-</span> <span class="cf">function</span>(b) b <span class="sc">*</span> <span class="fu">dnorm</span>(b, <span class="at">mean =</span> true_value)</span>
+<span id="cb44-3"><a aria-label="3"></a>  numerator <span class="ot">&lt;-</span> <span class="fu">integrate</span>(weighted_density, <span class="at">lower =</span> cutoff, <span class="at">upper =</span> <span class="cn">Inf</span>)</span>
+<span id="cb44-4"><a aria-label="4"></a>  prob_kept <span class="ot">&lt;-</span> <span class="fu">pnorm</span>(cutoff, <span class="at">mean =</span> true_value, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb44-5"><a aria-label="5"></a>  numerator<span class="sc">$</span>value <span class="sc">/</span> prob_kept</span>
+<span id="cb44-6"><a aria-label="6"></a>}</span>
+<span id="cb44-7"><a aria-label="7"></a>kept_one <span class="ot">&lt;-</span> <span class="fu">mean_if_kept</span>(<span class="dv">1</span>)</span>
+<span id="cb44-8"><a aria-label="8"></a>kept_one</span>
+<span id="cb44-9"><a aria-label="9"></a><span class="co">#&gt; [1] 2.49316</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> that pass this <a href="https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests" class="cross-site-xref">test</a> have the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> 2.49, although the true value is 1. The <a href="#/def-testimation-bias">testimation bias</a> is 1.49 standard errors. The reported coefficient is, on average, about 2.5 times the true one.</p>
@@ -3813,28 +3967,28 @@ Table&nbsp;15: <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">Coe
 <p>The second line of <a href="#/eq-prf-testimation-bias" class="quarto-xref">Equation&nbsp;76</a> uses the <a href="https://morrison-lab.github.io/pds/fubini-tonelli.html#thm-lie" class="cross-site-xref">law of iterated expectations</a>. The <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">mean</a> of the reported estimates is therefore greater than <span class="math inline">\(\theta\)</span>. The <a href="#/def-testimation-bias">testimation bias</a> is that mean minus <span class="math inline">\(\theta\)</span>. It is positive.</p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file --><div id="exm-testimation-bias-size" class="theorem example">
-<p><span class="theorem-title"><strong>Example 36 (Testimation bias for weak and strong predictors)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 37 (Testimation bias for weak and strong predictors)</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares four pairs of numbers, which its table shows -->
-<p><a href="#/tbl-testimation-bias-size" class="quarto-xref">Table&nbsp;16</a> repeats <a href="#/exm-testimation-bias" class="quarto-xref">Example&nbsp;35</a> for four true values of the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a>.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a aria-label="1"></a>reported <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">true_value =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>) <span class="sc">|&gt;</span></span>
-<span id="cb44-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb44-3"><a aria-label="3"></a>    <span class="at">prob_kept =</span> <span class="fu">pnorm</span>(<span class="fl">1.96</span>, <span class="at">mean =</span> true_value, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>),</span>
-<span id="cb44-4"><a aria-label="4"></a>    <span class="at">mean_kept =</span> purrr<span class="sc">::</span><span class="fu">map_dbl</span>(true_value, mean_if_kept),</span>
-<span id="cb44-5"><a aria-label="5"></a>    <span class="at">bias =</span> mean_kept <span class="sc">-</span> true_value,</span>
-<span id="cb44-6"><a aria-label="6"></a>    <span class="at">times_true =</span> mean_kept <span class="sc">/</span> true_value</span>
-<span id="cb44-7"><a aria-label="7"></a>  )</span>
-<span id="cb44-8"><a aria-label="8"></a><span class="fu">stopifnot</span>(reported<span class="sc">$</span>bias <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
-<span id="cb44-9"><a aria-label="9"></a>bias_change <span class="ot">&lt;-</span> <span class="fu">diff</span>(reported<span class="sc">$</span>bias)</span>
-<span id="cb44-10"><a aria-label="10"></a><span class="fu">stopifnot</span>(bias_change <span class="sc">&lt;</span> <span class="dv">0</span>)</span>
-<span id="cb44-11"><a aria-label="11"></a>reported_columns <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb44-12"><a aria-label="12"></a>  <span class="st">"True value"</span>, <span class="st">"Probability of a report"</span>, <span class="st">"Mean if reported"</span>,</span>
-<span id="cb44-13"><a aria-label="13"></a>  <span class="st">"Bias"</span>, <span class="st">"Mean / true value"</span></span>
-<span id="cb44-14"><a aria-label="14"></a>)</span>
-<span id="cb44-15"><a aria-label="15"></a>reported_digits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>)</span>
-<span id="cb44-16"><a aria-label="16"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(reported, <span class="at">digits =</span> reported_digits, <span class="at">col.names =</span> reported_columns)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="#/tbl-testimation-bias-size" class="quarto-xref">Table&nbsp;17</a> repeats <a href="#/exm-testimation-bias" class="quarto-xref">Example&nbsp;36</a> for four true values of the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a>.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a aria-label="1"></a>reported <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">true_value =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>) <span class="sc">|&gt;</span></span>
+<span id="cb45-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb45-3"><a aria-label="3"></a>    <span class="at">prob_kept =</span> <span class="fu">pnorm</span>(<span class="fl">1.96</span>, <span class="at">mean =</span> true_value, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb45-4"><a aria-label="4"></a>    <span class="at">mean_kept =</span> purrr<span class="sc">::</span><span class="fu">map_dbl</span>(true_value, mean_if_kept),</span>
+<span id="cb45-5"><a aria-label="5"></a>    <span class="at">bias =</span> mean_kept <span class="sc">-</span> true_value,</span>
+<span id="cb45-6"><a aria-label="6"></a>    <span class="at">times_true =</span> mean_kept <span class="sc">/</span> true_value</span>
+<span id="cb45-7"><a aria-label="7"></a>  )</span>
+<span id="cb45-8"><a aria-label="8"></a><span class="fu">stopifnot</span>(reported<span class="sc">$</span>bias <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb45-9"><a aria-label="9"></a>bias_change <span class="ot">&lt;-</span> <span class="fu">diff</span>(reported<span class="sc">$</span>bias)</span>
+<span id="cb45-10"><a aria-label="10"></a><span class="fu">stopifnot</span>(bias_change <span class="sc">&lt;</span> <span class="dv">0</span>)</span>
+<span id="cb45-11"><a aria-label="11"></a>reported_columns <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb45-12"><a aria-label="12"></a>  <span class="st">"True value"</span>, <span class="st">"Probability of a report"</span>, <span class="st">"Mean if reported"</span>,</span>
+<span id="cb45-13"><a aria-label="13"></a>  <span class="st">"Bias"</span>, <span class="st">"Mean / true value"</span></span>
+<span id="cb45-14"><a aria-label="14"></a>)</span>
+<span id="cb45-15"><a aria-label="15"></a>reported_digits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>)</span>
+<span id="cb45-16"><a aria-label="16"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(reported, <span class="at">digits =</span> reported_digits, <span class="at">col.names =</span> reported_columns)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-testimation-bias-size" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-testimation-bias-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;16: <a href="#/def-testimation-bias">Testimation bias</a> of an <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> with a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian distribution</a>. The estimate is reported only if it is greater than 1.96 <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a>. All values except the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> and the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> are in standard errors.
+Table&nbsp;17: <a href="#/def-testimation-bias">Testimation bias</a> of an <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> with a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian distribution</a>. The estimate is reported only if it is greater than 1.96 <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a>. All values except the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> and the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> are in standard errors.
 </figcaption><div aria-describedby="tbl-testimation-bias-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
