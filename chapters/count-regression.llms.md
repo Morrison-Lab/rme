@@ -16,7 +16,7 @@ Poisson regression and variations
 
 Published
 
-Last modified: 2027-01-01: 1:20:08 (UTC)
+Last modified: 2027-01-01: 2:36:26 (UTC)
 
 # Acknowledgements
 
@@ -804,14 +804,17 @@ Following Vittinghoff et al. [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e), we take *
 >
 > *Solution 3.1*. We avoid an offset here for two reasons:
 >
-> - **`nivdu` is a [mediator](../chapters/causal-inference.llms.md#def-mediator), not an exposure window.** An offset is appropriate when its variable is a known denominator — person-time or population at risk — that is external to the causal question. Injection frequency is instead on the causal path from homelessness to sharing ([Figure 3.1](#fig-needles-dag)): being homeless can raise sharing partly by raising how often a person injects. Conditioning on it (whether as an offset or as a covariate) would block that path and estimate only a partial effect. We want the *total* effect of homelessness on needle-sharing.
-> - **It imposes an untested proportionality assumption.** Fixing the `log(nivdu)` coefficient at 1 assumes sharing scales one-for-one with injecting, which the data need not support.
+> - **`nivdu` is a [mediator](../chapters/causal-inference.llms.md#def-mediator), not a [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time.** Homelessness can raise sharing partly by raising how often a person injects ([Figure 3.1](#fig-needles-dag)). If the model includes `nivdu`, as an offset or as a [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), we [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) only the part of the effect that does not go through injecting. We want the *total* effect of homelessness on needle sharing.
+> - **An offset assumes proportionality.** We use an offset when we know “by construction” that the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) is exactly 1 [\[2, p. 311\]](#ref-vittinghoff2e). Following a participant for half a year instead of a year halves the [expected count](https://morrison-lab.github.io/sds/categorical-tests.html#def-expected-count), so follow-up time qualifies. Nothing in the design of this study makes the number of shared syringes [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to the number of injections. [Example: The needle-sharing data do not settle whether injections belong in an offset](../chapters/overdispersion-excess-zeros.llms.md#exm-needles-offset-check) checks that assumption with the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 
 Vittinghoff’s analysis uses neither an offset nor `nivdu` as a covariate.
 
-> **TIP:**
+> **NOTE:**
 >
-> An offset’s exposure is usually something fixed by the *study design* — person-time of follow-up, population at risk, area surveyed, number of trials — a known denominator that remains *exogenous* to the question (not caused by the predictors of interest). When the candidate denominator is instead something the participants *did*, and the predictors also influence it (here, how often they inject), it is a mediator rather than an exposure window, and we model the count directly instead of dividing by it.
+> *Remark 3.1* (Ask whether the exposure of interest can change the denominator). Before we use a variable as an [offset](https://morrison-lab.github.io/pds/distributions.html#def-offset), we recommend asking whether the [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) of interest can change it:
+>
+> - **No**: the study design sets the variable, as with planned [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time or the area surveyed. An offset compares [rates](https://morrison-lab.github.io/pds/distributions.html#def-event-rate).
+> - **Yes**: the variable is a [mediator](../chapters/causal-inference.llms.md#def-mediator), such as the number of injections in this study. An offset compares shared syringes *per injection*, which leaves out the effect of homelessness on the number of injections.
 
 We adjust for the measured covariates to control the confounding they carry in [Figure 3.1](#fig-needles-dag) — demographic (`age`, `sex`, `ethn`), social (`polydrug`), serostatus (`hivstat`), and trauma/mental-health (`sexabuse`, hopelessness score `hplsns`) — using **main effects only**. We exclude the mediator `nivdu` (discussed in [Exercise 3.1](#exr-nivdu-offset)) and the depression indicator `dprsn_dx`, whose `1`/`5` coding is undocumented in the source data and so cannot be interpreted.
 

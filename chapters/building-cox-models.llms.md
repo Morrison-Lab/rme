@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 1:20:08 (UTC)
+Last modified: 2027-01-01: 2:36:26 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1704,7 +1704,14 @@ Substituting [Equation 1.36](#eq-martingale-cox-snell) into [Equation 1.35](#e
 $$r_i^D = {\operatorname{sign}\mathopen{}\left\{r_i^M\right\}\mathclose{}}\sqrt{-2\mathopen{}\left[r_i^M+\delta_i{\ln\mathopen{}\left(r_i^{CS}\right)\mathclose{}}\right]\mathclose{}}
 \tag{1.37}$$
 
-Deviance residuals are roughly centered on 0 with approximate [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) 1. By symmetrizing the skewed martingale residuals, they make it equally easy to identify unexpectedly early events (large positive $r^D_i$) and unexpectedly long survival (large negative $r^D_i$).
+The sign of a [deviance residual](#def-deviance-residual) shows the direction of the surprise:
+
+- **Positive**: the subject failed earlier than the model [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction).
+- **Negative**: the subject survived longer than the model predicts.
+
+The [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the deviance residuals is closer to [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) than that of the [martingale residuals](#def-martingale-residual) [\[4, p. 381\]](#ref-klein2003survival). A plot of the deviance residuals can therefore show both kinds of surprise.
+
+When [censoring](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) is light to moderate, the deviance residuals should look like Gaussian [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise). When censoring is heavy, many of them are close to 0 [\[4, p. 382\]](#ref-klein2003survival), as [Example 1.13](#exm-deviance-censoring) shows.
 
 > **NOTE:**
 >
@@ -1745,6 +1752,87 @@ Deviance residuals are roughly centered on 0 with approximate [standard deviatio
 >
 > A and D have [martingale residuals](#def-martingale-residual) of the same size, but D has the larger [deviance residual](#def-deviance-residual).
 
+> **NOTE:**
+>
+> **Example 1.13 (Heavy censoring puts most deviance residuals close to 0)** We [simulate](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study) 500 subjects from a [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model) with one [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate). Then we [censor](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) the same event times twice, once lightly and once heavily, and fit the correct model to each [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > set.seed(1)
+> > n_subjects <- 500
+> > censoring_rates <- c(Light = 0.3, Heavy = 15)
+> > censoring_levels <- names(censoring_rates)
+> > covariate <- rnorm(n_subjects)
+> > deviance_sim <-
+> >   tibble::tibble(covariate) |>
+> >   dplyr::mutate(
+> >     risk_score = exp(0.5 * covariate),
+> >     event_time = rexp(n_subjects, rate = risk_score),
+> >     unit_censoring_time = rexp(n_subjects)
+> >   ) |>
+> >   tidyr::expand_grid(censoring = censoring_levels) |>
+> >   dplyr::mutate(
+> >     censoring_time = unit_censoring_time / censoring_rates[censoring],
+> >     time = pmin(event_time, censoring_time),
+> >     failed = event_time <= censoring_time
+> >   )
+> > add_deviance <- function(patients) {
+> >   fit <- coxph(Surv(time, failed) ~ covariate, data = patients)
+> >   patients |>
+> >     dplyr::mutate(
+> >       linear_predictor = predict(fit),
+> >       deviance = residuals(fit, type = "deviance")
+> >     )
+> > }
+> > deviance_sim <- deviance_sim |>
+> >   split(~censoring) |>
+> >   purrr::map(add_deviance) |>
+> >   purrr::list_rbind()
+> > deviance_summary <- deviance_sim |>
+> >   dplyr::summarize(
+> >     .by = censoring,
+> >     `Percent censored` = 100 * mean(!failed),
+> >     `Standard deviation` = sd(deviance),
+> >     `Percent within 0.5 of 0` = 100 * mean(abs(deviance) < 0.5)
+> >   ) |>
+> >   dplyr::arrange(`Percent censored`) |>
+> >   dplyr::rename(Censoring = censoring)
+> > deviance_digits <- c(0, 0, 2, 0)
+> > knitr::kable(deviance_summary, digits = deviance_digits)
+> > ```
+> >
+> > | Censoring | Percent censored | Standard deviation | Percent within 0.5 of 0 |
+> > |:----------|-----------------:|-------------------:|------------------------:|
+> > | Light     |               26 |               1.13 |                      29 |
+> > | Heavy     |               94 |               0.61 |                      85 |
+> >
+> > Table 1.7: [Deviance residuals](#def-deviance-residual) of a correct model under light and heavy [censoring](../chapters/intro-to-survival-analysis.llms.md#def-right-censor).
+>
+> [Table 1.7](#tbl-deviance-censoring) summarizes the [deviance residuals](#def-deviance-residual), and [Figure 1.18](#fig-deviance-censoring) plots them. Both models are correct, so the cluster near 0 under heavy censoring does not show a lack of fit.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > library(ggplot2)
+> > deviance_sim |>
+> >   dplyr::mutate(censoring = factor(censoring, censoring_levels)) |>
+> >   ggplot() +
+> >   aes(x = linear_predictor, y = deviance) +
+> >   geom_hline(yintercept = 0, linetype = "dashed") +
+> >   geom_point(alpha = 0.4) +
+> >   facet_wrap(~censoring, labeller = label_both) +
+> >   labs(x = "Linear predictor", y = "Deviance residual")
+> > ```
+> >
+> > [![Two panels of deviance residuals against the linear predictor. Under light censoring, most points spread between about -2.5 and 3. Under heavy censoring, most points form a band just below 0, and the few failures are a separate group above 1.](building-cox-models_files/figure-revealjs/deviance-censoring-plot-1.png)](building-cox-models_files/figure-revealjs/deviance-censoring-plot-1.png "Figure 1.18: Deviance residuals against the linear predictor in Example 1.13.")
+> >
+> > Figure 1.18: [Deviance residuals](#def-deviance-residual) against the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) in [Example 1.13](#exm-deviance-censoring).
+
 ### 1.7.2 Computing residuals
 
 Show R code
@@ -1772,11 +1860,11 @@ hodg_preds <- predict(hodg_cox2) # linear predictor
 > plot_resid_lp(hodg_preds, hodg_mart, "Martingale residual")
 > ```
 >
-> [![Points of martingale residuals against the linear predictor, with a dashed line at zero. The residuals run from about -1.5 to 1.0. The points with the lowest linear predictors all lie just below zero.](building-cox-models_files/figure-revealjs/martingale-lp-plot-1.png)](building-cox-models_files/figure-revealjs/martingale-lp-plot-1.png "Figure 1.18: Martingale residuals of hodg_cox2 against its linear predictor")
+> [![Points of martingale residuals against the linear predictor, with a dashed line at zero. The residuals run from about -1.5 to 1.0. The points with the lowest linear predictors all lie just below zero.](building-cox-models_files/figure-revealjs/martingale-lp-plot-1.png)](building-cox-models_files/figure-revealjs/martingale-lp-plot-1.png "Figure 1.19: Martingale residuals of hodg_cox2 against its linear predictor")
 >
-> Figure 1.18: [Martingale residuals](#def-martingale-residual) of `hodg_cox2` against its [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor)
+> Figure 1.19: [Martingale residuals](#def-martingale-residual) of `hodg_cox2` against its [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor)
 
-In [Figure 1.18](#fig-martingale-lp), the largest three [martingale residuals](#def-martingale-residual) in order are [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) 1, 29, and 18.
+In [Figure 1.19](#fig-martingale-lp), the largest three [martingale residuals](#def-martingale-residual) in order are [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) 1, 29, and 18.
 
 > **NOTE:**
 >
@@ -1787,23 +1875,29 @@ In [Figure 1.18](#fig-martingale-lp), the largest three [martingale residuals](
 > plot_resid_lp(hodg_preds, hodg_dev, "Deviance residual")
 > ```
 >
-> [![Points of deviance residuals against the linear predictor, with a dashed line at zero. Most residuals lie between -1.4 and 1.8. Two points stand out, near 2.8 and 2.3.](building-cox-models_files/figure-revealjs/deviance-lp-plot-1.png)](building-cox-models_files/figure-revealjs/deviance-lp-plot-1.png "Figure 1.19: Deviance residuals of hodg_cox2 against its linear predictor")
+> [![Points of deviance residuals against the linear predictor, with a dashed line at zero. Most residuals lie between -1.4 and 1.8. Two points stand out, near 2.8 and 2.3.](building-cox-models_files/figure-revealjs/deviance-lp-plot-1.png)](building-cox-models_files/figure-revealjs/deviance-lp-plot-1.png "Figure 1.20: Deviance residuals of hodg_cox2 against its linear predictor")
 >
-> Figure 1.19: [Deviance residuals](#def-deviance-residual) of `hodg_cox2` against its [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor)
+> Figure 1.20: [Deviance residuals](#def-deviance-residual) of `hodg_cox2` against its [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor)
 
-The two largest [deviance residuals](#def-deviance-residual) in [Figure 1.19](#fig-deviance-lp) are observations 1 and 29. They are worth examining.
+The two largest [deviance residuals](#def-deviance-residual) in [Figure 1.20](#fig-deviance-lp) are observations 1 and 29. They are worth examining.
 
 ### 1.7.3 dfbeta
 
 The [dfbeta](../chapters/multiple-logistic-regression.llms.md#def-dfbeta) for subject $i$ is the change in the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ if subject $i$ were removed from the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). [`residuals()`](https://rdrr.io/r/stats/residuals.html) approximates that change with one [Newton](https://morrison-lab.github.io/sds/mle-data-examples.html#def-newton-raphson) step instead of a new fit [\[4, Sec. 11.6\]](#ref-klein2003survival):
 
-$$\text{dfbeta}_i \approx \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}- \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{(-i)}$$
+$$\text{dfbeta}_i \approx \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}- \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{(-i)}
+\tag{1.40}$$
 
-The [dfbetas](../chapters/multiple-logistic-regression.llms.md#def-dfbetas) divides each dfbeta by the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) of its [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor):
+The [dfbetas](../chapters/multiple-logistic-regression.llms.md#def-dfbetas) divides each dfbeta by the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) of its coefficient:
 
-$$\text{dfbetas}_{ik} = \text{dfbeta}_{ik} / {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}}$$
+$$\text{dfbetas}_{ik} = \frac{\text{dfbeta}_{ik}}{{\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}}}
+\tag{1.41}$$
 
-A useful rule of thumb is to examine the observations whose dfbeta values stand out from the rest — those whose removal would shift a coefficient the most — analogous to influence diagnostics such as [Cook’s distance](../chapters/linear-model-diagnostics.llms.md#def-cooks-distance) in linear regression.
+If a dfbeta is close to 0, the subject has little influence on that coefficient. A dfbeta far from 0 suggests a large influence [\[4, p. 385\]](#ref-klein2003survival).
+
+When we find an influential subject, we check the original data for recording errors, and we decide together with the clinician whether to delete that subject [\[4, p. 386\]](#ref-klein2003survival). We recommend reporting the fit with the subject and the fit without the subject.
+
+[Cook’s distance](../chapters/linear-model-diagnostics.llms.md#def-cooks-distance) has a similar purpose in [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression).
 
 > **NOTE:**
 >
@@ -1814,7 +1908,7 @@ A useful rule of thumb is to examine the observations whose dfbeta values stand 
 > $$\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}^U_j}_{p \times 1} \stackrel{\text{def}}{=}
 > \delta_j \underbrace{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j - {{\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}_{i(j)}}\right)\mathclose{}}}_{p \times 1}
 > - \sum_{i:\, t_i \le Y_j} \frac{{\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}{\hat{S}_i} \underbrace{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j - {{\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}_{i}}\right)\mathclose{}}}_{p \times 1}
-> \tag{1.40}$$
+> \tag{1.42}$$
 >
 > Here
 >
@@ -1828,7 +1922,7 @@ A useful rule of thumb is to examine the observations whose dfbeta values stand 
 
 > **NOTE:**
 >
-> **Example 1.13 (Score residuals for four subjects)**
+> **Example 1.14 (Score residuals for four subjects)**
 >
 > Show R code
 >
@@ -1841,7 +1935,7 @@ A useful rule of thumb is to examine the observations whose dfbeta values stand 
 > In [Example 1.2](#exm-schoenfeld-four), subject A is exposed and is the first to fail. The [Schoenfeld residual](#def-schoenfeld-residual) of A is 0.281, and A was [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) for one failure, A’s own. A’s share of the [risk-set score total](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-risk-set-score), ${\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_A\right)\mathclose{}} / \hat{S}_1$, is 2.56 / 7.12 = 0.360, so the [score residual](#def-score-residual) of A is
 >
 > $$0.281 - 0.360 \cdot 0.281 \approx 0.18
-> \tag{1.41}$$
+> \tag{1.43}$$
 >
 > The software gives all four, which [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) to 0:
 >
@@ -1861,7 +1955,7 @@ A useful rule of thumb is to examine the observations whose dfbeta values stand 
 >
 > $$\underbrace{\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}- \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{(-j)}}_{p \times 1} \approx
 > \underbrace{{\mathopen{}\left(-\ell''^*(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})\right)\mathclose{}}^{-1}}_{p \times p} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}^U_j}_{p \times 1}
-> \tag{1.42}$$
+> \tag{1.44}$$
 >
 > The [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) ${\mathopen{}\left(-\ell''^*(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})\right)\mathclose{}}^{-1}$ is the [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) that [`vcov()`](https://rdrr.io/r/stats/vcov.html) returns, and [`coxph()`](https://rdrr.io/pkg/survival/man/coxph.html) reports the right side as the [dfbeta](../chapters/multiple-logistic-regression.llms.md#def-dfbeta).
 
@@ -1886,7 +1980,7 @@ A useful rule of thumb is to examine the observations whose dfbeta values stand 
 > &= -{\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j - {{\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}_{i}}\right)\mathclose{}}
 > \\ &\quad \text{(factor out)}
 > \end{aligned}
-> \tag{1.43}$$
+> \tag{1.45}$$
 >
 > Divide by the [risk-set score total](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-risk-set-score) without $j$, and use the small share of subject $j$ in $\hat{S}_i$:
 >
@@ -1898,7 +1992,7 @@ A useful rule of thumb is to examine the observations whose dfbeta values stand 
 > &\approx -\frac{{\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}{\hat{S}_i} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j - {{\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}_{i}}\right)\mathclose{}}
 > \\ &\quad \text{(small share of the total)}
 > \end{aligned}
-> \tag{1.44}$$
+> \tag{1.46}$$
 >
 > The [partial score](../chapters/fitting-proportional-hazards-models.llms.md#thm-ph-partial-score) without $j$ has no term for $j$’s own failure, and it uses the risk-set covariate means without $j$ in the other terms. If $j$ fails, let $t_{i(j)}$ be that failure time. Each [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) runs over the failure times $t_i$ that meet the condition under its sum sign:
 >
@@ -1925,7 +2019,7 @@ A useful rule of thumb is to examine the observations whose dfbeta values stand 
 > &= -\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}^U_j
 > \\ &\quad \text{(} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\text{ solves the score equation)}
 > \end{aligned}
-> \tag{1.45}$$
+> \tag{1.47}$$
 >
 > One step of [Newton’s method](https://morrison-lab.github.io/sds/mle-data-examples.html#def-newton-raphson) from $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ toward the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) without $j$ is
 >
@@ -1940,13 +2034,13 @@ A useful rule of thumb is to examine the observations whose dfbeta values stand 
 > &\approx \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}- {\mathopen{}\left(-\ell''^*(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})\right)\mathclose{}}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}^U_j
 > \\ &\quad \text{(substitute the score without } j \text{)}
 > \end{aligned}
-> \tag{1.46}$$
+> \tag{1.48}$$
 >
-> Subtract both sides from $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ to get [Equation 1.42](#eq-dfbeta-score).
+> Subtract both sides from $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ to get [Equation 1.44](#eq-dfbeta-score).
 
 > **NOTE:**
 >
-> **Example 1.14 (Comparing dfbeta with models that leave one patient out)**
+> **Example 1.15 (Comparing dfbeta with models that leave one patient out)**
 >
 > Show R code
 >
@@ -2007,7 +2101,7 @@ A useful rule of thumb is to examine the observations whose dfbeta values stand 
 > )
 > ```
 >
-> In [Figure 1.20](#fig-dfbeta-refit), the [dfbeta](../chapters/multiple-logistic-regression.llms.md#def-dfbeta) values of `hodg_cox2` are close to the changes that we get by refitting the model without each patient, for most patients. Two patients show why the approximation can be too small:
+> In [Figure 1.21](#fig-dfbeta-refit), the [dfbeta](../chapters/multiple-logistic-regression.llms.md#def-dfbeta) values of `hodg_cox2` are close to the changes that we get by refitting the model without each patient, for most patients. Two patients show why the approximation can be too small:
 >
 > - Without patient 16, the long-wait [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) falls by 0.39, and the dfbeta is 0.20. Removing this patient changes the [partial Hessian](../chapters/fitting-proportional-hazards-models.llms.md#thm-ph-partial-hessian). With the [partial score](../chapters/fitting-proportional-hazards-models.llms.md#thm-ph-partial-score) recomputed without this patient, one step of [Newton’s method](https://morrison-lab.github.io/sds/mle-data-examples.html#def-newton-raphson) gives a fall of 0.23 with the old Hessian and 0.40 with the new one.
 > - Without patient 12, the Hodgkin’s disease coefficient falls by 0.14, and the dfbeta is 0.05. This patient was the first to fail, and has 56% of the [risk-set score total](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-risk-set-score) then. [Theorem 1.5](#thm-dfbeta-score) needs a small share.
@@ -2038,9 +2132,9 @@ A useful rule of thumb is to examine the observations whose dfbeta values stand 
 > >   )
 > > ```
 > >
-> > [![Five panels, one per coefficient, of the dfbeta against the change in the coefficient from refitting without one patient, with the line where the two are equal. Most points are near the line. The largest changes from refitting are farther from 0 than their dfbeta, such as 0.39 against 0.2 for the long-wait coefficient.](building-cox-models_files/figure-revealjs/dfbeta-refit-plot-1.png)](building-cox-models_files/figure-revealjs/dfbeta-refit-plot-1.png "Figure 1.20: dfbeta values of hodg_cox2 against the changes from refitting the model, for every patient except patient 15. The two values are equal on the dashed line.")
+> > [![Five panels, one per coefficient, of the dfbeta against the change in the coefficient from refitting without one patient, with the line where the two are equal. Most points are near the line. The largest changes from refitting are farther from 0 than their dfbeta, such as 0.39 against 0.2 for the long-wait coefficient.](building-cox-models_files/figure-revealjs/dfbeta-refit-plot-1.png)](building-cox-models_files/figure-revealjs/dfbeta-refit-plot-1.png "Figure 1.21: dfbeta values of hodg_cox2 against the changes from refitting the model, for every patient except patient 15. The two values are equal on the dashed line.")
 > >
-> > Figure 1.20: [dfbeta](../chapters/multiple-logistic-regression.llms.md#def-dfbeta) values of `hodg_cox2` against the changes from refitting the model, for every patient except patient 15. The two values are equal on the dashed line.
+> > Figure 1.21: [dfbeta](../chapters/multiple-logistic-regression.llms.md#def-dfbeta) values of `hodg_cox2` against the changes from refitting the model, for every patient except patient 15. The two values are equal on the dashed line.
 >
 > [Theorem 1.5](#thm-dfbeta-score) also assumes no ties, and two failures were on the same day. With ties, [`coxph()`](https://rdrr.io/pkg/survival/man/coxph.html) computes the [score residuals](#def-score-residual) with Efron’s correction.
 >
@@ -2068,11 +2162,11 @@ A useful rule of thumb is to examine the observations whose dfbeta values stand 
 > plot_dfbeta(hodg_dfb[, 1], "graft type")
 > ```
 >
-> [![Points of dfbeta against observation index, with a dashed line at zero. The values run from about -0.20, at observation 1, to about 0.15.](building-cox-models_files/figure-revealjs/dfbeta-gtype-plot-1.png)](building-cox-models_files/figure-revealjs/dfbeta-gtype-plot-1.png "Figure 1.21: dfbeta for graft type in hodg_cox2, by observation")
+> [![Points of dfbeta against observation index, with a dashed line at zero. The values run from about -0.20, at observation 1, to about 0.15.](building-cox-models_files/figure-revealjs/dfbeta-gtype-plot-1.png)](building-cox-models_files/figure-revealjs/dfbeta-gtype-plot-1.png "Figure 1.22: dfbeta for graft type in hodg_cox2, by observation")
 >
-> Figure 1.21: [dfbeta](../chapters/multiple-logistic-regression.llms.md#def-dfbeta) for graft type in `hodg_cox2`, by [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
+> Figure 1.22: [dfbeta](../chapters/multiple-logistic-regression.llms.md#def-dfbeta) for graft type in `hodg_cox2`, by [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
 
-The smallest [dfbeta](../chapters/multiple-logistic-regression.llms.md#def-dfbeta) in [Figure 1.21](#fig-dfbeta-gtype) is [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) 1.
+The smallest [dfbeta](../chapters/multiple-logistic-regression.llms.md#def-dfbeta) in [Figure 1.22](#fig-dfbeta-gtype) is [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) 1.
 
 #### Disease type
 
@@ -2085,11 +2179,11 @@ The smallest [dfbeta](../chapters/multiple-logistic-regression.llms.md#def-dfbet
 > plot_dfbeta(hodg_dfb[, 2], "disease type")
 > ```
 >
-> [![Points of dfbeta against observation index, with a dashed line at zero. Observations 1 and 16 lie near -0.3, and all others lie between about -0.13 and 0.17.](building-cox-models_files/figure-revealjs/dfbeta-dtype-plot-1.png)](building-cox-models_files/figure-revealjs/dfbeta-dtype-plot-1.png "Figure 1.22: dfbeta for disease type in hodg_cox2, by observation")
+> [![Points of dfbeta against observation index, with a dashed line at zero. Observations 1 and 16 lie near -0.3, and all others lie between about -0.13 and 0.17.](building-cox-models_files/figure-revealjs/dfbeta-dtype-plot-1.png)](building-cox-models_files/figure-revealjs/dfbeta-dtype-plot-1.png "Figure 1.23: dfbeta for disease type in hodg_cox2, by observation")
 >
-> Figure 1.22: [dfbeta](../chapters/multiple-logistic-regression.llms.md#def-dfbeta) for disease type in `hodg_cox2`, by [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
+> Figure 1.23: [dfbeta](../chapters/multiple-logistic-regression.llms.md#def-dfbeta) for disease type in `hodg_cox2`, by [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
 
-The smallest two values in [Figure 1.22](#fig-dfbeta-dtype) are [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) 1 and 16.
+The smallest two values in [Figure 1.23](#fig-dfbeta-dtype) are [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) 1 and 16.
 
 #### Karnofsky score
 
@@ -2102,11 +2196,11 @@ The smallest two values in [Figure 1.22](#fig-dfbeta-dtype) are [observations](
 > plot_dfbeta(hodg_dfb[, 3], "Karnofsky score")
 > ```
 >
-> [![Points of dfbeta against observation index, with a dashed line at zero. Observations 1 and 18 lie just above 0.005, three more lie near 0.004, and most others lie between -0.002 and 0.](building-cox-models_files/figure-revealjs/dfbeta-score-plot-1.png)](building-cox-models_files/figure-revealjs/dfbeta-score-plot-1.png "Figure 1.23: dfbeta for the Karnofsky score in hodg_cox2, by observation")
+> [![Points of dfbeta against observation index, with a dashed line at zero. Observations 1 and 18 lie just above 0.005, three more lie near 0.004, and most others lie between -0.002 and 0.](building-cox-models_files/figure-revealjs/dfbeta-score-plot-1.png)](building-cox-models_files/figure-revealjs/dfbeta-score-plot-1.png "Figure 1.24: dfbeta for the Karnofsky score in hodg_cox2, by observation")
 >
-> Figure 1.23: [dfbeta](../chapters/multiple-logistic-regression.llms.md#def-dfbeta) for the Karnofsky score in `hodg_cox2`, by [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
+> Figure 1.24: [dfbeta](../chapters/multiple-logistic-regression.llms.md#def-dfbeta) for the Karnofsky score in `hodg_cox2`, by [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
 
-The two highest values in [Figure 1.23](#fig-dfbeta-score) are [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) 1 and 18. The next three are observations 17, 29, and 19. The smallest value is observation 2.
+The two highest values in [Figure 1.24](#fig-dfbeta-score) are [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) 1 and 18. The next three are observations 17, 29, and 19. The smallest value is observation 2.
 
 #### Waiting time (dichotomized)
 
@@ -2119,11 +2213,11 @@ The two highest values in [Figure 1.23](#fig-dfbeta-score) are [observations](h
 > plot_dfbeta(hodg_dfb[, 4], "waiting time > 80 months")
 > ```
 >
-> [![Points of dfbeta against observation index. Observation 15 is near 0.48 and observation 16 is near 0.20. All others are between -0.21 and 0.09.](building-cox-models_files/figure-revealjs/dfbeta-wt2-plot-1.png)](building-cox-models_files/figure-revealjs/dfbeta-wt2-plot-1.png "Figure 1.24: dfbeta for waiting time over 80 months in hodg_cox2, by observation")
+> [![Points of dfbeta against observation index. Observation 15 is near 0.48 and observation 16 is near 0.20. All others are between -0.21 and 0.09.](building-cox-models_files/figure-revealjs/dfbeta-wt2-plot-1.png)](building-cox-models_files/figure-revealjs/dfbeta-wt2-plot-1.png "Figure 1.25: dfbeta for waiting time over 80 months in hodg_cox2, by observation")
 >
-> Figure 1.24: [dfbeta](../chapters/multiple-logistic-regression.llms.md#def-dfbeta) for waiting time over 80 months in `hodg_cox2`, by [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
+> Figure 1.25: [dfbeta](../chapters/multiple-logistic-regression.llms.md#def-dfbeta) for waiting time over 80 months in `hodg_cox2`, by [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
 
-The two large values of dfbeta for dichotomized waiting time are observations 15 and 16. They stand out in [Figure 1.24](#fig-dfbeta-wt2). This behavior may have to do with the discretization of waiting time.
+The two large values of dfbeta for dichotomized waiting time are observations 15 and 16. They stand out in [Figure 1.25](#fig-dfbeta-wt2). This behavior may have to do with the discretization of waiting time.
 
 #### Interaction: graft type and disease type
 
@@ -2136,13 +2230,13 @@ The two large values of dfbeta for dichotomized waiting time are observations 15
 > plot_dfbeta(hodg_dfb[, 5], "dtype:gtype")
 > ```
 >
-> [![Points of dfbeta against observation index, with a dashed line at zero. Observation 16 is near 0.32, observation 1 is near 0.25, and observation 35 is near -0.28.](building-cox-models_files/figure-revealjs/dfbeta-interaction-plot-1.png)](building-cox-models_files/figure-revealjs/dfbeta-interaction-plot-1.png "Figure 1.25: dfbeta for the interaction of disease type and graft type in hodg_cox2, by observation")
+> [![Points of dfbeta against observation index, with a dashed line at zero. Observation 16 is near 0.32, observation 1 is near 0.25, and observation 35 is near -0.28.](building-cox-models_files/figure-revealjs/dfbeta-interaction-plot-1.png)](building-cox-models_files/figure-revealjs/dfbeta-interaction-plot-1.png "Figure 1.26: dfbeta for the interaction of disease type and graft type in hodg_cox2, by observation")
 >
-> Figure 1.25: [dfbeta](../chapters/multiple-logistic-regression.llms.md#def-dfbeta) for the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) of disease type and graft type in `hodg_cox2`, by [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
+> Figure 1.26: [dfbeta](../chapters/multiple-logistic-regression.llms.md#def-dfbeta) for the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) of disease type and graft type in `hodg_cox2`, by [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
 
-The two largest values in [Figure 1.25](#fig-dfbeta-interaction) are [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) 1 and 16. The smallest value is observation 35.
+The two largest values in [Figure 1.26](#fig-dfbeta-interaction) are [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) 1 and 16. The smallest value is observation 35.
 
-[Table 1.7](#tbl-obs-to-examine) lists the observations that stand out in each diagnostic.
+[Table 1.8](#tbl-obs-to-examine) lists the observations that stand out in each diagnostic.
 
 > **NOTE:**
 >
@@ -2156,7 +2250,7 @@ The two largest values in [Figure 1.25](#fig-dfbeta-interaction) are [observati
 > | Waiting Time Influence     | 15, 16                  |
 > | Graft by Disease Influence | 1, 16, 35               |
 >
-> Table 1.7: [Observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) to examine, by [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) and influence.
+> Table 1.8: [Observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) to examine, by [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) and influence.
 
 The most important observations to examine seem to be 1, 15, 16, 18, and 29.
 
@@ -2229,7 +2323,7 @@ hodg2[c(1, 15, 16, 18, 29), ] |>
 - If hazards don’t look [proportional](../chapters/proportional-hazards-models.llms.md#def-pha), then we may need to use strata, between which the [base hazards](../chapters/proportional-hazards-models.llms.md#def-base-hazard) are permitted to be different. For this problem, the natural strata are the two diseases, because they could need to be managed differently anyway.
 - A main point that we want to be sure of is the relative risk difference by disease type and graft type.
 
-[Table 1.8](#tbl-hodg-cox2-lp) compares the four groups.
+[Table 1.9](#tbl-hodg-cox2-lp) compares the four groups.
 
 > **NOTE:**
 >
@@ -2262,7 +2356,7 @@ hodg2[c(1, 15, 16, 18, 29), ] |>
 > | Hodgkins     | Allogenic  |            2.327 |
 > | Hodgkins     | Autologous |            0.926 |
 >
-> Table 1.8: [Linear predictors](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) with dichotomized waiting time for each disease and graft type, at a short waiting time and a Karnofsky score of 0.
+> Table 1.9: [Linear predictors](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) with dichotomized waiting time for each disease and graft type, at a short waiting time and a Karnofsky score of 0.
 
 For non-Hodgkin’s, the allogenic graft has the smaller [estimated hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard), but this result is not [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) ($p =$ 0.26). For Hodgkin’s, the autologous graft has a much smaller estimated hazard.
 
@@ -2293,7 +2387,7 @@ print(hodg_cox2_zph)
 #> GLOBAL      13.01172  5 0.023
 ```
 
-[Figure 1.26](#fig-zph-hodg-cox2) plots the [scaled Schoenfeld residuals](#def-scaled-schoenfeld) behind this table:
+[Figure 1.27](#fig-zph-hodg-cox2) plots the [scaled Schoenfeld residuals](#def-scaled-schoenfeld) behind this table:
 
 > **NOTE:**
 >
@@ -2303,9 +2397,9 @@ print(hodg_cox2_zph)
 > ggcoxzph(hodg_cox2_zph)
 > ```
 >
-> [![Five panels of scaled residuals against time, each with a smooth curve between two dashed curves. The graft type curve rises, the interaction curve falls overall, and the disease type and score curves bend. The waiting time curve is nearly flat, and one of its points lies far above the rest.](building-cox-models_files/figure-revealjs/zph-hodg-cox2-plot-1.png)](building-cox-models_files/figure-revealjs/zph-hodg-cox2-plot-1.png "Figure 1.26: Scaled Schoenfeld residuals of hodg_cox2 against time, one panel per coefficient")
+> [![Five panels of scaled residuals against time, each with a smooth curve between two dashed curves. The graft type curve rises, the interaction curve falls overall, and the disease type and score curves bend. The waiting time curve is nearly flat, and one of its points lies far above the rest.](building-cox-models_files/figure-revealjs/zph-hodg-cox2-plot-1.png)](building-cox-models_files/figure-revealjs/zph-hodg-cox2-plot-1.png "Figure 1.27: Scaled Schoenfeld residuals of hodg_cox2 against time, one panel per coefficient")
 >
-> Figure 1.26: [Scaled Schoenfeld residuals](#def-scaled-schoenfeld) of `hodg_cox2` against time, one panel per [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor)
+> Figure 1.27: [Scaled Schoenfeld residuals](#def-scaled-schoenfeld) of `hodg_cox2` against time, one panel per [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor)
 
 ### 1.8.2 Strategy: stratify by disease type
 
@@ -2318,13 +2412,13 @@ The diagnostics suggest that the [hazard-ratio](../chapters/intro-to-survival-an
 > A **stratified Cox model** (also called a **stratified proportional hazards model**) is a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) in which each [stratum](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum) $z$ has its own [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard), ${\mathbb{h}}_{0,z}(t)$, and all strata share the same [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ [\[4, p. 308\]](#ref-klein2003survival):
 >
 > $${\mathbb{h}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, z) \stackrel{\text{def}}{=}{\mathbb{h}}_{0,z}(t) \cdot {\operatorname{exp}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-> \tag{1.47}$$
+> \tag{1.49}$$
 >
 > The model puts no restriction on how the baseline hazards of different strata relate to each other.
 
 > **NOTE:**
 >
-> **Example 1.15 (Lymphoma patients, stratified by disease)** We stratify the 43 lymphoma patients by disease type, $z$. The [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) are graft type, Karnofsky score, and waiting time. [Table 1.9](#tbl-stratified-cox) has the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
+> **Example 1.16 (Lymphoma patients, stratified by disease)** We stratify the 43 lymphoma patients by disease type, $z$. The [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) are graft type, Karnofsky score, and waiting time. [Table 1.10](#tbl-stratified-cox) has the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
 >
 > > **NOTE:**
 > >
@@ -2353,9 +2447,9 @@ The diagnostics suggest that the [hazard-ratio](../chapters/intro-to-survival-an
 > > | score           |      -0.057 |          0.013 |        0.945 | \<0.001 |
 > > | wt2long         |      -1.515 |          1.042 |        0.220 | 0.146   |
 > >
-> > Table 1.9: [Coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and [hazard ratios](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) from a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) of 43 lymphoma patients, stratified by disease.
+> > Table 1.10: [Coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and [hazard ratios](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) from a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) of 43 lymphoma patients, stratified by disease.
 >
-> The table has no row for disease type, because its effect is in the two [baseline hazards](../chapters/proportional-hazards-models.llms.md#def-base-hazard). [Figure 1.27](#fig-stratified-cox) shows the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) that the model [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) in each [stratum](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum), for patients with the same [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors).
+> The table has no row for disease type, because its effect is in the two [baseline hazards](../chapters/proportional-hazards-models.llms.md#def-base-hazard). [Figure 1.28](#fig-stratified-cox) shows the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) that the model [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) in each [stratum](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum), for patients with the same [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors).
 >
 > > **NOTE:**
 > >
@@ -2387,16 +2481,16 @@ The diagnostics suggest that the [hazard-ratio](../chapters/intro-to-survival-an
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Two step curves of estimated cumulative hazard against days since transplant. The Hodgkin's curve rises faster in the first 100 days and is then flat. The non-Hodgkin's curve rises more slowly, for more than 500 days.](building-cox-models_files/figure-revealjs/stratified-cox-curves-1.png)](building-cox-models_files/figure-revealjs/stratified-cox-curves-1.png "Figure 1.27: Estimated cumulative hazard of death or relapse for each disease, from a Cox model of 43 lymphoma patients, stratified by disease. Both curves are for an allogenic graft, a Karnofsky score of 90, and a short waiting time.")
+> > [![Two step curves of estimated cumulative hazard against days since transplant. The Hodgkin's curve rises faster in the first 100 days and is then flat. The non-Hodgkin's curve rises more slowly, for more than 500 days.](building-cox-models_files/figure-revealjs/stratified-cox-curves-1.png)](building-cox-models_files/figure-revealjs/stratified-cox-curves-1.png "Figure 1.28: Estimated cumulative hazard of death or relapse for each disease, from a Cox model of 43 lymphoma patients, stratified by disease. Both curves are for an allogenic graft, a Karnofsky score of 90, and a short waiting time.")
 > >
-> > Figure 1.27: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) of death or relapse for each disease, from a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) of 43 lymphoma patients, stratified by disease. Both curves are for an allogenic graft, a Karnofsky score of 90, and a short waiting time.
+> > Figure 1.28: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) of death or relapse for each disease, from a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) of 43 lymphoma patients, stratified by disease. Both curves are for an allogenic graft, a Karnofsky score of 90, and a short waiting time.
 
 > **NOTE:**
 >
 > **Theorem 1.6 (The hazard ratio between strata is the ratio of their baseline hazards times a constant)** In a [stratified Cox model](#def-stratified-cox), the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) between [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ in [stratum](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum) $z$ and covariate pattern $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ in stratum $z^*$ is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two [baseline hazards](../chapters/proportional-hazards-models.llms.md#def-base-hazard) times a factor that does not depend on time:
 >
 > $$\text{ϙ}_{{\mathbb{h}}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, z : \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}, z^*) = \frac{{\mathbb{h}}_{0,z}(t)}{{\mathbb{h}}_{0,z^*}(t)} \cdot {\operatorname{exp}\mathopen{}\left\{{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-> \tag{1.48}$$
+> \tag{1.50}$$
 
 > **NOTE:**
 >
@@ -2413,11 +2507,11 @@ The diagnostics suggest that the [hazard-ratio](../chapters/intro-to-survival-an
 > \\ &= \frac{{\mathbb{h}}_{0,z}(t)}{{\mathbb{h}}_{0,z^*}(t)} \cdot {\operatorname{exp}\mathopen{}\left\{{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
 > \\ &\quad \text{(factor out the coefficients)}
 > \end{aligned}
-> \tag{1.49}$$
+> \tag{1.51}$$
 
 > **NOTE:**
 >
-> **Example 1.16 (Hazard ratio between two diseases in two periods)**
+> **Example 1.17 (Hazard ratio between two diseases in two periods)**
 >
 > Show R code
 >
@@ -2448,9 +2542,9 @@ The diagnostics suggest that the [hazard-ratio](../chapters/intro-to-survival-an
 > hodg_period_hr
 > ```
 >
-> We compare two patients with the same [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) and different diseases. The second factor in [Equation 1.48](#eq-stratified-cox-hr) is then 1. The [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) is therefore the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two [baseline hazards](../chapters/proportional-hazards-models.llms.md#def-base-hazard).
+> We compare two patients with the same [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) and different diseases. The second factor in [Equation 1.50](#eq-stratified-cox-hr) is then 1. The [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) is therefore the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two [baseline hazards](../chapters/proportional-hazards-models.llms.md#def-base-hazard).
 >
-> The [slope of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) each curve in [Figure 1.27](#fig-stratified-cox) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) in that [stratum](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum). [Figure 1.28](#fig-stratified-cox-hr) shows its average over two periods. In the first 90 days, the Hodgkin’s hazard is 2.1 times the non-Hodgkin’s hazard. From then to day 365, it is only 0.8 times as large.
+> The [slope of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) each curve in [Figure 1.28](#fig-stratified-cox) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) in that [stratum](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum). [Figure 1.29](#fig-stratified-cox-hr) shows its average over two periods. In the first 90 days, the Hodgkin’s hazard is 2.1 times the non-Hodgkin’s hazard. From then to day 365, it is only 0.8 times as large.
 >
 > > **NOTE:**
 > >
@@ -2482,9 +2576,9 @@ The diagnostics suggest that the [hazard-ratio](../chapters/intro-to-survival-an
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Two horizontal lines per period, showing the average estimated hazard. In the first 90 days the Hodgkin's line is about twice as high. After day 90 both lines are much lower and the Hodgkin's line is below.](building-cox-models_files/figure-revealjs/stratified-cox-period-plot-1.png)](building-cox-models_files/figure-revealjs/stratified-cox-period-plot-1.png "Figure 1.28: Average hazard of death or relapse before and after day 90, for each disease, estimated from a Cox model of 43 lymphoma patients, stratified by disease. Both lines are for an allogenic graft, a Karnofsky score of 90, and a short waiting time.")
+> > [![Two horizontal lines per period, showing the average estimated hazard. In the first 90 days the Hodgkin's line is about twice as high. After day 90 both lines are much lower and the Hodgkin's line is below.](building-cox-models_files/figure-revealjs/stratified-cox-period-plot-1.png)](building-cox-models_files/figure-revealjs/stratified-cox-period-plot-1.png "Figure 1.29: Average hazard of death or relapse before and after day 90, for each disease, estimated from a Cox model of 43 lymphoma patients, stratified by disease. Both lines are for an allogenic graft, a Karnofsky score of 90, and a short waiting time.")
 > >
-> > Figure 1.28: Average [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) of death or relapse before and after day 90, for each disease, [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) of 43 lymphoma patients, stratified by disease. Both lines are for an allogenic graft, a Karnofsky score of 90, and a short waiting time.
+> > Figure 1.29: Average [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) of death or relapse before and after day 90, for each disease, [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) of 43 lymphoma patients, stratified by disease. Both lines are for an allogenic graft, a Karnofsky score of 90, and a short waiting time.
 >
 > An unstratified [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) with the same [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) and disease type would give one [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) for both periods.
 
@@ -2493,7 +2587,7 @@ The diagnostics suggest that the [hazard-ratio](../chapters/intro-to-survival-an
 > **Corollary 1.1 (Hazards are proportional within a stratum)** In a [stratified Cox model](#def-stratified-cox), the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) between two [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) in the same [stratum](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum) does not depend on time or on the stratum. [Theorem 1.6](#thm-stratified-cox-hr) with $z^* = z$ gives:
 >
 > $$\text{ϙ}_{{\mathbb{h}}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, z : \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}, z) = {\operatorname{exp}\mathopen{}\left\{{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-> \tag{1.50}$$
+> \tag{1.52}$$
 
 > **NOTE:**
 >
@@ -2506,11 +2600,11 @@ The diagnostics suggest that the [hazard-ratio](../chapters/intro-to-survival-an
 > \\ &= {\operatorname{exp}\mathopen{}\left\{{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
 > \\ &\quad \text{(the baseline hazard divided by itself is 1)}
 > \end{aligned}
-> \tag{1.51}$$
+> \tag{1.53}$$
 
 > **NOTE:**
 >
-> **Example 1.17 (Karnofsky score in the stratified lymphoma model)**
+> **Example 1.18 (Karnofsky score in the stratified lymphoma model)**
 >
 > Show R code
 >
@@ -2525,7 +2619,7 @@ The diagnostics suggest that the [hazard-ratio](../chapters/intro-to-survival-an
 > Compare two patients with the same disease, graft type, and waiting time, whose Karnofsky scores [differ by](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) 10. [Corollary 1.1](#cor-stratified-cox-within) gives the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) for the higher score, [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model):
 >
 > $$\hat{\text{ϙ}}_{{\mathbb{h}}}= {\operatorname{exp}\mathopen{}\left\{10 \cdot \mathopen{}\left(-0.0569\right)\mathclose{}\right\}\mathclose{}} \approx 0.57
-> \tag{1.52}$$
+> \tag{1.54}$$
 >
 > The [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) is the same on every day, for Hodgkin’s and for non-Hodgkin’s lymphoma.
 
@@ -2543,7 +2637,7 @@ print(hodg_cox3_zph)
 #> GLOBAL 8.230  3 0.041
 ```
 
-[Figure 1.29](#fig-zph-hodg-cox3) plots the [scaled Schoenfeld residuals](#def-scaled-schoenfeld) behind this table:
+[Figure 1.30](#fig-zph-hodg-cox3) plots the [scaled Schoenfeld residuals](#def-scaled-schoenfeld) behind this table:
 
 > **NOTE:**
 >
@@ -2553,9 +2647,9 @@ print(hodg_cox3_zph)
 > ggcoxzph(hodg_cox3_zph)
 > ```
 >
-> [![Three panels of scaled residuals against time, each with a smooth curve between two dashed curves. The graft type curve rises at late times, the score curve bends gently, and the waiting time curve is nearly flat, with one point far above the rest.](building-cox-models_files/figure-revealjs/zph-hodg-cox3-plot-1.png)](building-cox-models_files/figure-revealjs/zph-hodg-cox3-plot-1.png "Figure 1.29: Scaled Schoenfeld residuals of the stratified model hodg_cox3 against time, one panel per coefficient")
+> [![Three panels of scaled residuals against time, each with a smooth curve between two dashed curves. The graft type curve rises at late times, the score curve bends gently, and the waiting time curve is nearly flat, with one point far above the rest.](building-cox-models_files/figure-revealjs/zph-hodg-cox3-plot-1.png)](building-cox-models_files/figure-revealjs/zph-hodg-cox3-plot-1.png "Figure 1.30: Scaled Schoenfeld residuals of the stratified model hodg_cox3 against time, one panel per coefficient")
 >
-> Figure 1.29: [Scaled Schoenfeld residuals](#def-scaled-schoenfeld) of the stratified model `hodg_cox3` against time, one panel per [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor)
+> Figure 1.30: [Scaled Schoenfeld residuals](#def-scaled-schoenfeld) of the stratified model `hodg_cox3` against time, one panel per [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor)
 
 Stratifying by disease type does not fix the problem. [`cox.zph()`](https://rdrr.io/pkg/survival/man/cox.zph.html) still rejects [proportional hazards](../chapters/proportional-hazards-models.llms.md#def-pha) for graft type ($p =$ 0.027) and for the whole model ($p =$ 0.041). This model also leaves out the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) of graft type with disease type, so it assumes the same graft-type [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) for both diseases.
 
@@ -2569,7 +2663,7 @@ hodg3_dfb <- residuals(hodg_cox3, type = "dfbeta")
 hodg3_lp  <- predict(hodg_cox3)
 ```
 
-[Figure 1.30](#fig-deviance-hodg3) shows the [deviance residuals](#def-deviance-residual), and [Figure 1.31](#fig-dfbeta-hodg3) shows the [dfbeta](../chapters/multiple-logistic-regression.llms.md#def-dfbeta) values:
+[Figure 1.31](#fig-deviance-hodg3) shows the [deviance residuals](#def-deviance-residual), and [Figure 1.32](#fig-dfbeta-hodg3) shows the [dfbeta](../chapters/multiple-logistic-regression.llms.md#def-dfbeta) values:
 
 > **NOTE:**
 >
@@ -2580,9 +2674,9 @@ hodg3_lp  <- predict(hodg_cox3)
 > plot_resid_lp(hodg3_lp, hodg3_dev, "Deviance residual")
 > ```
 >
-> [![Points of deviance residuals against the linear predictor, with a dashed line at zero. Most residuals lie between -1.5 and 2.1, and one point lies near 2.8.](building-cox-models_files/figure-revealjs/deviance-hodg3-plot-1.png)](building-cox-models_files/figure-revealjs/deviance-hodg3-plot-1.png "Figure 1.30: Deviance residuals of the stratified model hodg_cox3 against its linear predictor")
+> [![Points of deviance residuals against the linear predictor, with a dashed line at zero. Most residuals lie between -1.5 and 2.1, and one point lies near 2.8.](building-cox-models_files/figure-revealjs/deviance-hodg3-plot-1.png)](building-cox-models_files/figure-revealjs/deviance-hodg3-plot-1.png "Figure 1.31: Deviance residuals of the stratified model hodg_cox3 against its linear predictor")
 >
-> Figure 1.30: [Deviance residuals](#def-deviance-residual) of the stratified model `hodg_cox3` against its [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor)
+> Figure 1.31: [Deviance residuals](#def-deviance-residual) of the stratified model `hodg_cox3` against its [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor)
 
 > **NOTE:**
 >
@@ -2609,11 +2703,11 @@ hodg3_lp  <- predict(hodg_cox3)
 >   labs(x = "Observation index", y = "dfbeta")
 > ```
 >
-> [![Three panels of dfbeta against observation index. The graft type values lie between about -0.12 and 0.13. In the score panel, observations 1 and 18 are the largest. In the waiting time panel, observation 15 is near 0.57, and all others lie between about -0.23 and 0.16.](building-cox-models_files/figure-revealjs/dfbeta-hodg3-plot-1.png)](building-cox-models_files/figure-revealjs/dfbeta-hodg3-plot-1.png "Figure 1.31: dfbeta for each coefficient of the stratified model hodg_cox3, by observation")
+> [![Three panels of dfbeta against observation index. The graft type values lie between about -0.12 and 0.13. In the score panel, observations 1 and 18 are the largest. In the waiting time panel, observation 15 is near 0.57, and all others lie between about -0.23 and 0.16.](building-cox-models_files/figure-revealjs/dfbeta-hodg3-plot-1.png)](building-cox-models_files/figure-revealjs/dfbeta-hodg3-plot-1.png "Figure 1.32: dfbeta for each coefficient of the stratified model hodg_cox3, by observation")
 >
-> Figure 1.31: [dfbeta](../chapters/multiple-logistic-regression.llms.md#def-dfbeta) for each [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the stratified model `hodg_cox3`, by [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
+> Figure 1.32: [dfbeta](../chapters/multiple-logistic-regression.llms.md#def-dfbeta) for each [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the stratified model `hodg_cox3`, by [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
 
-Comparing the panels of [Figure 1.31](#fig-dfbeta-hodg3) with the subjects flagged earlier from the `hodg_cox2` diagnostics (1, 15, 16, 18, and 29): subjects 1 and 18 remain the most influential observations for the Karnofsky `score` coefficient, and subject 15 is still the most influential for dichotomized waiting time, so stratifying by disease type did not neutralize their leverage on the terms that remain in the model. Subject 16, by contrast, is no longer prominent: its earlier influence acted largely through the graft-by-disease-type [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction), which the stratified model leaves out.
+Comparing the panels of [Figure 1.32](#fig-dfbeta-hodg3) with the subjects flagged earlier from the `hodg_cox2` diagnostics (1, 15, 16, 18, and 29): subjects 1 and 18 remain the most influential observations for the Karnofsky `score` coefficient, and subject 15 is still the most influential for dichotomized waiting time, so stratifying by disease type did not neutralize their leverage on the terms that remain in the model. Subject 16, by contrast, is no longer prominent: its earlier influence acted largely through the graft-by-disease-type [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction), which the stratified model leaves out.
 
 ### 1.8.5 Strategy: stratify by disease type and graft type
 
@@ -2636,7 +2730,7 @@ print(hodg_cox4_zph)
 
 ### 1.8.6 Comparing models
 
-[Table 1.10](#tbl-model-compare) compares the three models.
+[Table 1.11](#tbl-model-compare) compares the three models.
 
 > **NOTE:**
 >
@@ -2659,11 +2753,11 @@ print(hodg_cox4_zph)
 > | hodg_cox3: gtype + score + wt2 + strata(dtype) |               0.041 |
 > | hodg_cox4: score + wt2 + strata(dtype, gtype)  |               0.230 |
 >
-> Table 1.10: [P-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) from the global [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) of [proportional hazards](../chapters/proportional-hazards-models.llms.md#def-pha) in [`cox.zph()`](https://rdrr.io/pkg/survival/man/cox.zph.html) for three [Cox models](../chapters/proportional-hazards-models.llms.md#def-ph-model) of 43 lymphoma patients.
+> Table 1.11: [P-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) from the global [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) of [proportional hazards](../chapters/proportional-hazards-models.llms.md#def-pha) in [`cox.zph()`](https://rdrr.io/pkg/survival/man/cox.zph.html) for three [Cox models](../chapters/proportional-hazards-models.llms.md#def-ph-model) of 43 lymphoma patients.
 
 We deliberately omit [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) and [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) from this comparison: the [partial likelihood](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-partial-lik) of a stratified model is computed within strata and excludes the between-stratum comparisons that `hodg_cox2`’s partial likelihood includes, so the AIC values of these models are not comparable.
 
-In [Table 1.10](#tbl-model-compare), [`cox.zph()`](https://rdrr.io/pkg/survival/man/cox.zph.html) rejects [proportional hazards](../chapters/proportional-hazards-models.llms.md#def-pha) for every model except `hodg_cox4`. The trade-off is that `hodg_cox4` gives no [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) for disease type or graft type, because their effects are absorbed into the four [baseline hazards](../chapters/proportional-hazards-models.llms.md#def-base-hazard). It also has only 26 deaths or relapses in four strata, so [`cox.zph()`](https://rdrr.io/pkg/survival/man/cox.zph.html) has little [power](https://morrison-lab.github.io/sds/mle-data-examples.html#def-power) to detect non-proportionality that remains.
+In [Table 1.11](#tbl-model-compare), [`cox.zph()`](https://rdrr.io/pkg/survival/man/cox.zph.html) rejects [proportional hazards](../chapters/proportional-hazards-models.llms.md#def-pha) for every model except `hodg_cox4`. The trade-off is that `hodg_cox4` gives no [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) for disease type or graft type, because their effects are absorbed into the four [baseline hazards](../chapters/proportional-hazards-models.llms.md#def-base-hazard). It also has only 26 deaths or relapses in four strata, so [`cox.zph()`](https://rdrr.io/pkg/survival/man/cox.zph.html) has little [power](https://morrison-lab.github.io/sds/mle-data-examples.html#def-power) to detect non-proportionality that remains.
 
 ## 1.9 Stratified survival models
 
@@ -2795,15 +2889,15 @@ cox.zph(anderson_cox1)
 >   )
 > ```
 >
-> [![Two step curves of survival probability against weeks. The male curve is lower until they cross at week 12, and then it levels off at 0.28 from week 23. The female curve drops to 0 at week 22.](building-cox-models_files/figure-revealjs/km-anderson-plot-1.png)](building-cox-models_files/figure-revealjs/km-anderson-plot-1.png "Figure 1.32: Kaplan-Meier estimates of the survival function in the anderson data, by sex. Plus signs mark censored patients.")
+> [![Two step curves of survival probability against weeks. The male curve is lower until they cross at week 12, and then it levels off at 0.28 from week 23. The female curve drops to 0 at week 22.](building-cox-models_files/figure-revealjs/km-anderson-plot-1.png)](building-cox-models_files/figure-revealjs/km-anderson-plot-1.png "Figure 1.33: Kaplan-Meier estimates of the survival function in the anderson data, by sex. Plus signs mark censored patients.")
 >
-> Figure 1.32: [Kaplan-Meier estimates](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator) of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) in the `anderson` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), by sex. Plus signs mark [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) patients.
+> Figure 1.33: [Kaplan-Meier estimates](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator) of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) in the `anderson` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), by sex. Plus signs mark [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) patients.
 
-The [survival curves](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) in [Figure 1.32](#fig-km-anderson) cross, which indicates a problem in the proportionality assumption by sex.
+The [survival curves](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) in [Figure 1.33](#fig-km-anderson) cross, which indicates a problem in the proportionality assumption by sex.
 
 ### 1.9.3 Graph the Nelson-Aalen cumulative hazard
 
-We can also look at the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) on a [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) scale (the “cloglog” scale). The curves for the two sexes cross in [Figure 1.33](#fig-cuhaz-anderson):
+We can also look at the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) on a [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) scale (the “cloglog” scale). The curves for the two sexes cross in [Figure 1.34](#fig-cuhaz-anderson):
 
 > **NOTE:**
 >
@@ -2827,9 +2921,9 @@ We can also look at the [cumulative hazard](../chapters/intro-to-survival-analys
 >   labs(col = NULL)
 > ```
 >
-> [![Step curves of cumulative hazard against weeks, both on log scales. The male curve is higher until week 12, and the female curve is higher after that.](building-cox-models_files/figure-revealjs/cuhaz-anderson-plot-1.png)](building-cox-models_files/figure-revealjs/cuhaz-anderson-plot-1.png "Figure 1.33: Nelson-Aalen estimates of the cumulative hazard in the anderson data, by sex, on log-spaced axes")
+> [![Step curves of cumulative hazard against weeks, both on log scales. The male curve is higher until week 12, and the female curve is higher after that.](building-cox-models_files/figure-revealjs/cuhaz-anderson-plot-1.png)](building-cox-models_files/figure-revealjs/cuhaz-anderson-plot-1.png "Figure 1.34: Nelson-Aalen estimates of the cumulative hazard in the anderson data, by sex, on log-spaced axes")
 >
-> Figure 1.33: [Nelson-Aalen estimates](../chapters/nonparametric-survival-analysis.llms.md#def-na-cuhaz-est) of the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) in the `anderson` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), by sex, on [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log)-spaced axes
+> Figure 1.34: [Nelson-Aalen estimates](../chapters/nonparametric-survival-analysis.llms.md#def-na-cuhaz-est) of the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) in the `anderson` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), by sex, on [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log)-spaced axes
 
 This violation can be handled by using [strata](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum) or possibly by other model alterations.
 
@@ -3060,14 +3154,14 @@ A third approach keeps sex in the model, and lets its [hazard ratio](../chapters
 > A **covariate-by-time interaction** is a term in the [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) of a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model). It multiplies a [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), $x_j$, by a chosen function of time, $g(t)$, and by its own [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), $\gamma$ [\[2, Sec. 3.5.1\]](#ref-therneau2026survival):
 >
 > $${{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}{{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} \cdot {\operatorname{exp}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \gamma \cdot x_j \cdot g(t)\right\}\mathclose{}}
-> \tag{1.53}$$
+> \tag{1.55}$$
 
 > **NOTE:**
 >
 > **Theorem 1.7 (A covariate-by-time interaction makes the hazard ratio depend on time)** Suppose a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) has an [interaction](#def-ph-time-interaction) between the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) $x_j$ and a function of time, $g(t)$. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be two [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) that differ only in $x_j$, with $x_j = x^*_j + 1$. Then the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) between them depends on time through $g(t)$:
 >
 > $$\text{ϙ}_{{\mathbb{h}}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\beta_j + \gamma \cdot g(t)\right\}\mathclose{}}
-> \tag{1.54}$$
+> \tag{1.56}$$
 
 > **NOTE:**
 >
@@ -3086,11 +3180,11 @@ A third approach keeps sex in the model, and lets its [hazard ratio](../chapters
 > \\ &= {\operatorname{exp}\mathopen{}\left\{\beta_j + \gamma \cdot g(t)\right\}\mathclose{}}
 > \\ &\quad \text{(the patterns differ by 1, in the covariate } x_j \text{ only)}
 > \end{aligned}
-> \tag{1.55}$$
+> \tag{1.57}$$
 
 > **NOTE:**
 >
-> **Example 1.18 (Sex and leukemia relapse)**
+> **Example 1.19 (Sex and leukemia relapse)**
 >
 > Show R code
 >
@@ -3098,7 +3192,7 @@ A third approach keeps sex in the model, and lets its [hazard ratio](../chapters
 > zph_before <- survival::cox.zph(anderson_cox1)$table
 > ```
 >
-> For the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), `cox.zph(anderson_cox1)` flagged sex ($p = 0.02$). The remedy tried here is an [interaction](#def-ph-time-interaction) between male sex and the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of time. In [Equation 1.53](#eq-ph-time-interaction), this choice is $g(t) = {\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}$.
+> For the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), `cox.zph(anderson_cox1)` flagged sex ($p = 0.02$). The remedy tried here is an [interaction](#def-ph-time-interaction) between male sex and the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of time. In [Equation 1.55](#eq-ph-time-interaction), this choice is $g(t) = {\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}$.
 >
 > The logarithm of time changes during [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up), so we first split each patient’s follow-up at every relapse time. In the split data, `survt` is the end of a follow-up period, not the patient’s own relapse time:
 >
@@ -3139,9 +3233,9 @@ A third approach keeps sex in the model, and lets its [hazard ratio](../chapters
 > By [Theorem 1.7](#thm-ph-time-interaction-hr), the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) for male versus female patients at week $t$ is
 >
 > $$\hat{\text{ϙ}}_{{\mathbb{h}}}(t) = {\operatorname{exp}\mathopen{}\left\{4.31 - 2.01 \cdot {\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}\right\}\mathclose{}}
-> \tag{1.56}$$
+> \tag{1.58}$$
 >
-> The [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) is about 18 at week 2 and 0.28 at week 16. It crosses 1 between weeks 8 and 9 ([Figure 1.34](#fig-anderson-sex-hr)). The [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) is wide, because only 30 patients relapsed.
+> The [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) is about 18 at week 2 and 0.28 at week 16. It crosses 1 between weeks 8 and 9 ([Figure 1.35](#fig-anderson-sex-hr)). The [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) is wide, because only 30 patients relapsed.
 >
 > Show R code
 >
@@ -3182,11 +3276,11 @@ A third approach keeps sex in the model, and lets its [hazard ratio](../chapters
 > >   )
 > > ```
 > >
-> > [![Estimated hazard ratio, on a log scale, against weeks since remission. The curve falls from about 74 at week 1, crosses 1 between weeks 8 and 9, and ends near 0.14 at week 23, inside a wide confidence band.](building-cox-models_files/figure-revealjs/anderson-sex-hr-plot-1.png)](building-cox-models_files/figure-revealjs/anderson-sex-hr-plot-1.png "Figure 1.34: Estimated relapse hazard ratio for male versus female leukemia patients by week since remission. The band shows pointwise 95% confidence intervals. The model adjusts for treatment and for logwbc, the logarithm of the white blood cell measurement.")
+> > [![Estimated hazard ratio, on a log scale, against weeks since remission. The curve falls from about 74 at week 1, crosses 1 between weeks 8 and 9, and ends near 0.14 at week 23, inside a wide confidence band.](building-cox-models_files/figure-revealjs/anderson-sex-hr-plot-1.png)](building-cox-models_files/figure-revealjs/anderson-sex-hr-plot-1.png "Figure 1.35: Estimated relapse hazard ratio for male versus female leukemia patients by week since remission. The band shows pointwise 95% confidence intervals. The model adjusts for treatment and for logwbc, the logarithm of the white blood cell measurement.")
 > >
-> > Figure 1.34: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) relapse [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) for male versus female leukemia patients by week since remission. The band shows pointwise 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). The model adjusts for treatment and for `logwbc`, the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the white blood cell measurement.
+> > Figure 1.35: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) relapse [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) for male versus female leukemia patients by week since remission. The band shows pointwise 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). The model adjusts for treatment and for `logwbc`, the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the white blood cell measurement.
 >
-> [Table 1.11](#tbl-anderson-zph) repeats the [`cox.zph()`](https://rdrr.io/pkg/survival/man/cox.zph.html) check for both models. After the change, the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) for sex is 0.73. The new model also fits better: the [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) for the added term is 6.3 ($p = 0.01$).
+> [Table 1.12](#tbl-anderson-zph) repeats the [`cox.zph()`](https://rdrr.io/pkg/survival/man/cox.zph.html) check for both models. After the change, the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) for sex is 0.73. The new model also fits better: the [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) for the added term is 6.3 ($p = 0.01$).
 >
 > > **NOTE:**
 > >
@@ -3210,7 +3304,7 @@ A third approach keeps sex in the model, and lets its [hazard ratio](../chapters
 > > | Male x log(week) |     NA |  0.26 |
 > > | All terms        |   0.12 |  0.47 |
 > >
-> > Table 1.11: [P-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) from [`cox.zph()`](https://rdrr.io/pkg/survival/man/cox.zph.html) for the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), before and after adding the [interaction](#def-ph-time-interaction) between sex and time. Small p-values suggest nonproportional [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard).
+> > Table 1.12: [P-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) from [`cox.zph()`](https://rdrr.io/pkg/survival/man/cox.zph.html) for the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), before and after adding the [interaction](#def-ph-time-interaction) between sex and time. Small p-values suggest nonproportional [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard).
 
 > **NOTE:**
 >
@@ -3272,7 +3366,7 @@ One or the other, both in either order, or neither may occur.
 
 > **NOTE:**
 >
-> **Example 1.19 (Three time-dependent covariates of one transplant patient)**
+> **Example 1.20 (Three time-dependent covariates of one transplant patient)**
 >
 > Show R code
 >
@@ -3286,9 +3380,9 @@ One or the other, both in either order, or neither may occur.
 > The first patient’s platelets recovered on day 13. The patient’s platelet recovery [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) is then a [time-dependent covariate](#def-time-dependent-covariate):
 >
 > $$x(t) = {\mathbb{1}\mathopen{}\left(t > 13\right)\mathclose{}}
-> \tag{1.57}$$
+> \tag{1.59}$$
 >
-> Acute GVHD started on day 67 and chronic GVHD on day 121. [Figure 1.35](#fig-time-dependent-covariate) shows all three indicators.
+> Acute GVHD started on day 67 and chronic GVHD on day 121. [Figure 1.36](#fig-time-dependent-covariate) shows all three indicators.
 >
 > > **NOTE:**
 > >
@@ -3319,9 +3413,9 @@ One or the other, both in either order, or neither may occur.
 > >   ggplot2::labs(x = "Days since transplant", y = "Value of the indicator")
 > > ```
 > >
-> > [![Three step curves against days since transplant, one panel each. Each is 0 at first and jumps once to 1: platelet recovery first, then acute GVHD, then chronic GVHD.](building-cox-models_files/figure-revealjs/tdc-patient-plot-1.png)](building-cox-models_files/figure-revealjs/tdc-patient-plot-1.png "Figure 1.35: Three time-dependent covariates of one bone marrow transplant patient, in the first 200 days after the transplant. Each indicator is 0 until its condition starts and 1 afterward.")
+> > [![Three step curves against days since transplant, one panel each. Each is 0 at first and jumps once to 1: platelet recovery first, then acute GVHD, then chronic GVHD.](building-cox-models_files/figure-revealjs/tdc-patient-plot-1.png)](building-cox-models_files/figure-revealjs/tdc-patient-plot-1.png "Figure 1.36: Three time-dependent covariates of one bone marrow transplant patient, in the first 200 days after the transplant. Each indicator is 0 until its condition starts and 1 afterward.")
 > >
-> > Figure 1.35: Three [time-dependent covariates](#def-time-dependent-covariate) of one bone marrow transplant patient, in the first 200 days after the transplant. Each [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) is 0 until its condition starts and 1 afterward.
+> > Figure 1.36: Three [time-dependent covariates](#def-time-dependent-covariate) of one bone marrow transplant patient, in the first 200 days after the transplant. Each [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) is 0 until its condition starts and 1 afterward.
 >
 > The patient’s age at transplant is not time-dependent: it is one number, measured once.
 
@@ -3498,7 +3592,7 @@ Each of the eight possible combinations of A or not-A, with C or not-C, with P o
 
 > **NOTE:**
 >
-> **Example 1.20 (Orders of the three transplant events)**
+> **Example 1.21 (Orders of the three transplant events)**
 >
 > A patient can have none, one, two, or all three of acute GVHD (A), chronic GVHD (C), and platelet recovery (P). Each one happens at most once, so a patient’s order is a $k$-permutation of the three letters, where $k$ is how many of them the patient has. [Theorem 4 in Counting (Mathematics for Computational Sciences)](https://morrison-lab.github.io/mcs/chapters/counting.html#thm-permutations-count) gives the [number](https://morrison-lab.github.io/sds/data.html#def-count) of orders for each $k$, and their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the number of possible orders:
 >
@@ -3511,7 +3605,7 @@ Each of the eight possible combinations of A or not-A, with C or not-C, with P o
 > \\ &= 16
 > && \text{(add)}
 > \end{aligned}
-> \tag{1.58}$$
+> \tag{1.60}$$
 >
 > > **NOTE:**
 > >
@@ -3576,9 +3670,9 @@ Each of the eight possible combinations of A or not-A, with C or not-C, with P o
 > > | PAC                 |                 11 |
 > > | PCA                 |                  0 |
 > >
-> > Table 1.12: [Numbers](https://morrison-lab.github.io/sds/data.html#def-count) of bone marrow transplant patients with each possible order of acute GVHD (A), chronic GVHD (C), and platelet recovery (P).
+> > Table 1.13: [Numbers](https://morrison-lab.github.io/sds/data.html#def-count) of bone marrow transplant patients with each possible order of acute GVHD (A), chronic GVHD (C), and platelet recovery (P).
 >
-> [Table 1.12](#tbl-bmt-event-orders) shows that 10 of the 16 possible orders appear in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). In the other 6, chronic GVHD comes before acute GVHD or before platelet recovery.
+> [Table 1.13](#tbl-bmt-event-orders) shows that 10 of the 16 possible orders appear in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). In the other 6, chronic GVHD comes before acute GVHD or before platelet recovery.
 
 The long-format records have this structure:
 
@@ -3647,11 +3741,11 @@ drop1(bmt_coxph_TF, test = "Chisq")
 > plot_martingale(bmt1, `donor age`, "Donor age (years)")
 > ```
 >
-> [![Points of martingale residuals against donor age, with a straight line and a loess curve. The line is nearly flat. The loess curve is U-shaped: it falls from about 0.7 at age 2 to about -0.2 at age 36, then rises to about 1 at age 56.](building-cox-models_files/figure-revealjs/martingale-donor-age-plot-1.png)](building-cox-models_files/figure-revealjs/martingale-donor-age-plot-1.png "Figure 1.36: Martingale residuals of the model without the main effect of donor age, against donor age")
+> [![Points of martingale residuals against donor age, with a straight line and a loess curve. The line is nearly flat. The loess curve is U-shaped: it falls from about 0.7 at age 2 to about -0.2 at age 36, then rises to about 1 at age 56.](building-cox-models_files/figure-revealjs/martingale-donor-age-plot-1.png)](building-cox-models_files/figure-revealjs/martingale-donor-age-plot-1.png "Figure 1.37: Martingale residuals of the model without the main effect of donor age, against donor age")
 >
-> Figure 1.36: [Martingale residuals](#def-martingale-residual) of the model without the main effect of donor age, against donor age
+> Figure 1.37: [Martingale residuals](#def-martingale-residual) of the model without the main effect of donor age, against donor age
 
-Judging by [Figure 1.36](#fig-martingale-donor-age), a more complex functional form for `donor age` seems warranted. Finding one is left as an exercise for the reader.
+Judging by [Figure 1.37](#fig-martingale-donor-age), a more complex functional form for `donor age` seems warranted. Finding one is left as an exercise for the reader.
 
 Now we will add the time-varying covariates:
 
@@ -3698,13 +3792,13 @@ bmt2 |>
 > A [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) with one or more [time-dependent covariates](#def-time-dependent-covariate) is called a **Cox model with time-dependent covariates**. Its [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) at time $t$ depends on the values of the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) at that time, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)$ [\[4, p. 296\]](#ref-klein2003survival):
 >
 > $${{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)\right)\mathclose{}} \stackrel{\text{def}}{=}{{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} \cdot {\operatorname{exp}\mathopen{}\left\{{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t))}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-> \tag{1.59}$$
+> \tag{1.61}$$
 >
 > The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, do not change over time.
 
 > **NOTE:**
 >
-> **Example 1.21 (Hazard of relapse or death before and after platelet recovery)**
+> **Example 1.22 (Hazard of relapse or death before and after platelet recovery)**
 >
 > Suppose platelet recovery, $x(t)$, is the only [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) in a [Cox model with time-dependent covariates](#def-cox-time-dependent). A patient whose platelets recover on day 13 has two forms of the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard):
 >
@@ -3713,7 +3807,7 @@ bmt2 |>
 > {{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}}, & t \le 13 \\
 > {{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} \cdot {\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}}, & t > 13
 > \end{cases}
-> \tag{1.60}$$
+> \tag{1.62}$$
 >
 > The [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) is multiplied by ${\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}}$ after the day of recovery.
 
@@ -3882,7 +3976,7 @@ bmt_coxph_TV2 |> summary()
 > **Theorem 1.8 (The hazard ratio depends on the covariate values at that time)** In a [Cox model with time-dependent covariates](#def-cox-time-dependent), two people with [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) values $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}(t)$ at time $t$ have a [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) that depends on time only through those values:
 >
 > $$\text{ϙ}_{{\mathbb{h}}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t) : \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}(t)) = {\operatorname{exp}\mathopen{}\left\{{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t) - \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}(t)\right)\mathclose{}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-> \tag{1.61}$$
+> \tag{1.63}$$
 
 > **NOTE:**
 >
@@ -3899,11 +3993,11 @@ bmt_coxph_TV2 |> summary()
 > \\ &= {\operatorname{exp}\mathopen{}\left\{{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t) - \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}(t)\right)\mathclose{}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
 > \\ &\quad \text{(factor out the coefficients)}
 > \end{aligned}
-> \tag{1.62}$$
+> \tag{1.64}$$
 
 > **NOTE:**
 >
-> **Example 1.22 (Hazard ratio before and after platelet recovery)**
+> **Example 1.23 (Hazard ratio before and after platelet recovery)**
 >
 > Show R code
 >
@@ -3915,7 +4009,7 @@ bmt_coxph_TV2 |> summary()
 > recovery_hr
 > ```
 >
-> Compare the first patient, whose platelets recovered on day 13, with a patient whose platelets have not recovered and whose other [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) are the same. The two patients have the same [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) values until day 13, so [Theorem 1.8](#thm-cox-time-dependent-hr) gives a [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) of 1. After that day, the values [differ](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) only in platelet recovery. In the final model, the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) after recovery is 0.37 (95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) 0.19 to 0.73). [Figure 1.37](#fig-cox-time-dependent-hr) shows both periods.
+> Compare the first patient, whose platelets recovered on day 13, with a patient whose platelets have not recovered and whose other [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) are the same. The two patients have the same [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) values until day 13, so [Theorem 1.8](#thm-cox-time-dependent-hr) gives a [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) of 1. After that day, the values [differ](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) only in platelet recovery. In the final model, the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) after recovery is 0.37 (95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) 0.19 to 0.73). [Figure 1.38](#fig-cox-time-dependent-hr) shows both periods.
 >
 > > **NOTE:**
 > >
@@ -3946,9 +4040,9 @@ bmt_coxph_TV2 |> summary()
 > >   )
 > > ```
 > >
-> > [![A step curve of the hazard ratio against days since transplant. It is 1 until the day of platelet recovery and then drops well below 1, where it stays. A band shows the confidence interval after recovery.](building-cox-models_files/figure-revealjs/tdc-recovery-hr-plot-1.png)](building-cox-models_files/figure-revealjs/tdc-recovery-hr-plot-1.png "Figure 1.37: Hazard ratio of relapse or death, estimated from the final model, for a patient whose platelets recover on day 13, versus a patient with no recovery and the same other covariates. The band is the 95% confidence interval.")
+> > [![A step curve of the hazard ratio against days since transplant. It is 1 until the day of platelet recovery and then drops well below 1, where it stays. A band shows the confidence interval after recovery.](building-cox-models_files/figure-revealjs/tdc-recovery-hr-plot-1.png)](building-cox-models_files/figure-revealjs/tdc-recovery-hr-plot-1.png "Figure 1.38: Hazard ratio of relapse or death, estimated from the final model, for a patient whose platelets recover on day 13, versus a patient with no recovery and the same other covariates. The band is the 95% confidence interval.")
 > >
-> > Figure 1.37: [Hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) of relapse or death, [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from the final model, for a patient whose platelets recover on day 13, versus a patient with no recovery and the same other [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors). The band is the 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+> > Figure 1.38: [Hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) of relapse or death, [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from the final model, for a patient whose platelets recover on day 13, versus a patient with no recovery and the same other [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors). The band is the 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 ## 1.11 Recurrent Events
 
@@ -3967,7 +4061,7 @@ This drug is still a possible choice for some patients. Another therapeutic choi
 
 #### Data dictionary
 
-[Table 1.13](#tbl-bladder-variables) lists the variables.
+[Table 1.14](#tbl-bladder-variables) lists the variables.
 
 > **NOTE:**
 >
@@ -3983,7 +4077,7 @@ This drug is still a possible choice for some patients. Another therapeutic choi
 > | `num`      | number of initial tumors                           |
 > | `size`     | size of initial tumors (cm)                        |
 >
-> Table 1.13: Variables in the `bladder` [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+> Table 1.14: Variables in the `bladder` [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 
 - There are 85 patients and 190 lines in the dataset, meaning that many patients have more than one line.
 - Patient 1 with 0 observation time was removed.
@@ -4001,7 +4095,7 @@ How much do the 112 recurrences of 47 patients tell us? If the later recurrences
 > **Theorem 1.9 (Copying every row makes the standard errors too small by a factor of the square root of the number of copies)** Suppose that we fit a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) by [Breslow’s partial likelihood](../chapters/fitting-proportional-hazards-models.llms.md#def-breslow-ties). Let a second [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) hold $m$ copies of every row, and suppose that we fit the same model to it as if all its rows were [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). Then the [estimated coefficients](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ do not change. Let $s_j$ and $s_j^{(m)}$ be the [estimated standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) of the [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) $\hat{\beta}_j$ in the two fits, computed from the [observed information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf). The second one is smaller by a factor of $\sqrt{m}$:
 >
 > $$s_j^{(m)} = \frac{s_j}{\sqrt{m}}
-> \tag{1.63}$$
+> \tag{1.65}$$
 
 > **NOTE:**
 >
@@ -4030,32 +4124,32 @@ How much do the 112 recurrences of 47 patients tell us? If the later recurrences
 > \\ &= m \, \ell^{(1)}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) - m {\operatorname{log}\mathopen{}\left\{m\right\}\mathclose{}} \sum_{i=1}^{K} d_i
 > \\ &\quad \text{(the case } m = 1 \text{)}
 > \end{aligned}
-> \tag{1.64}$$
+> \tag{1.66}$$
 >
 > The last term does not contain $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, and $m$ is positive. Both log-likelihoods are therefore largest at the same $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$.
 >
-> Next, we take minus the [second derivatives](https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian) of [Equation 1.64](#eq-copied-rows-loglik) at $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$. They give the [observed information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) of the copied data set:
+> Next, we take minus the [second derivatives](https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian) of [Equation 1.66](#eq-copied-rows-loglik) at $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$. They give the [observed information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) of the copied data set:
 >
 > $$I^{(m)} = m \, I^{(1)}
-> \tag{1.65}$$
+> \tag{1.67}$$
 >
 > Finally, we [invert](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) both sides:
 >
 > $${\mathopen{}\left(I^{(m)}\right)\mathclose{}}^{-1} = \frac{1}{m} {\mathopen{}\left(I^{(1)}\right)\mathclose{}}^{-1}
-> \tag{1.66}$$
+> \tag{1.68}$$
 >
 > The [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) are the [diagonal entries](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix) of these [inverses](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse):
 >
 > $${\mathopen{}\left(s_j^{(m)}\right)\mathclose{}}^2 = \frac{s_j^2}{m}
-> \tag{1.67}$$
+> \tag{1.69}$$
 >
-> Taking [square roots](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) gives [Equation 1.63](#eq-copied-rows).
+> Taking [square roots](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) gives [Equation 1.65](#eq-copied-rows).
 
 > **NOTE:**
 >
-> **Example 1.23 (Entering every leukemia patient twice)**
+> **Example 1.24 (Entering every leukemia patient twice)**
 >
-> [Table 1.14](#tbl-copied-rows) shows two fits of a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) for [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) to the `anderson` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set): one with a single row for each patient, and one with every row entered twice.
+> [Table 1.15](#tbl-copied-rows) shows two fits of a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) for [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) to the `anderson` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set): one with a single row for each patient, and one with every row entered twice.
 >
 > > **NOTE:**
 > >
@@ -4100,7 +4194,7 @@ How much do the 112 recurrences of 47 patients tell us? If the later recurrences
 > > | Once         |      -1.509 |                0.410 |                 0.367 |
 > > | Twice        |      -1.509 |                0.290 |                 0.367 |
 > >
-> > Table 1.14: [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) for [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) in the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with every row entered once or twice.
+> > Table 1.15: [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) for [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) in the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with every row entered once or twice.
 >
 > As [Theorem 1.9](#thm-copied-rows) says, the [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) is the same in both fits, and the usual [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) in the second fit is smaller by a factor of $\sqrt{2} \approx 1.41$. The [robust standard error](../chapters/overdispersion-excess-zeros.llms.md#def-robust-se) groups the rows of each patient, and the copies do not change it.
 
@@ -4127,7 +4221,7 @@ How much do the 112 recurrences of 47 patients tell us? If the later recurrences
 > \\ &= \frac{18}{8}
 > \\ &\quad \text{(multiply by 18)}
 > \end{aligned}
-> \tag{1.68}$$
+> \tag{1.70}$$
 >
 > The standard error is smaller by a factor of $\sqrt{18 / 8} = 1.5$. This factor is larger than $\sqrt{2} \approx 1.41$, because the copies also add 10 degrees of freedom that the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) do not have. The [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) shrinks even more, because the [t distribution](https://morrison-lab.github.io/sds/inference.html#def-t-dist) with 18 degrees of freedom has a smaller [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) than the one with 8.
 

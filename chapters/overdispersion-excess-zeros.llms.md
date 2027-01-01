@@ -16,7 +16,7 @@ Count models beyond Poisson regression
 
 Published
 
-Last modified: 2027-01-01: 1:20:08 (UTC)
+Last modified: 2027-01-01: 2:36:26 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -805,6 +805,67 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 
 > **NOTE:**
 >
+> **Example 1.6 (The needle-sharing data do not settle whether injections belong in an offset)**
+>
+> An [offset](https://morrison-lab.github.io/pds/distributions.html#def-offset) for the number of injections assumes that the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) injections is 1. To check that assumption, we add log injections to the needle-sharing models as a [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) and [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) its coefficient. We leave out the participant with no injections, because 0 has no [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > injection_term <- "log(nivdu)"
+> > add_injections <- . ~ . + log(nivdu)
+> > needles_injecting <- needles |> dplyr::filter(nivdu > 0)
+> > pois_injections <- glm1 |> update(add_injections, data = needles_injecting)
+> > nb_injections <- glm1_nb |> update(add_injections, data = needles_injecting)
+> > stopifnot(
+> >   pois_injections$converged,
+> >   nb_injections$fit$convergence == 0,
+> >   nb_injections$sdr$pdHess
+> > )
+> >
+> > pois_estimates <- coef(pois_injections)
+> > pois_covariance <- sandwich::sandwich(pois_injections)
+> > nb_estimates <- glmmTMB::fixef(nb_injections)$cond
+> > nb_covariance <- vcov(nb_injections)$cond
+> > injection_estimates <- c(
+> >   pois_estimates[[injection_term]],
+> >   nb_estimates[[injection_term]]
+> > )
+> > injection_variances <- c(
+> >   pois_covariance[injection_term, injection_term],
+> >   nb_covariance[injection_term, injection_term]
+> > )
+> > injection_standard_errors <- sqrt(injection_variances)
+> > model_names <- c("Poisson, robust", "Negative binomial")
+> > critical_value <- qnorm(0.975)
+> > injection_check <- tibble::tibble(
+> >   Model = model_names,
+> >   Coefficient = injection_estimates,
+> >   `Standard error` = injection_standard_errors,
+> >   `Lower limit` = Coefficient - critical_value * `Standard error`,
+> >   `Upper limit` = Coefficient + critical_value * `Standard error`
+> > )
+> > knitr::kable(injection_check, digits = 2)
+> > ```
+> >
+> > | Model             | Coefficient | Standard error | Lower limit | Upper limit |
+> > |:------------------|------------:|---------------:|------------:|------------:|
+> > | Poisson, robust   |        0.13 |           0.22 |        -0.3 |        0.56 |
+> > | Negative binomial |        0.38 |           0.55 |        -0.7 |        1.46 |
+> >
+> > Table 1.4: [Coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) injections in two models for the number of shared syringes, with its 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval)
+>
+> In [Table 1.4](#tbl-needles-offset-check), both estimates are below 1. An offset fits only if 1 is a plausible value, and the two models disagree about that:
+>
+> - **[Poisson model](../chapters/count-regression.llms.md#def-poisson-reg) with [robust standard errors](#def-robust-se)**: the [interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) leaves out 1, so this model is not compatible with the offset.
+> - **[Negative binomial model](#def-nb-reg)**: the interval includes 1, so this model is compatible with the offset.
+>
+> The [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) therefore do not decide between keeping the offset and dropping it. Our reason for leaving injections out is causal: the number of injections is a [mediator](../chapters/causal-inference.llms.md#def-mediator).
+
+> **NOTE:**
+>
 > *Remark 1.4* (Robust standard errors can be too small in small samples).
 >
 > [Robust standard errors](#def-robust-se) are not a free improvement, though. For linear regression, Vittinghoff et al. [\[2, Sec. 4.7.3.6\]](#ref-vittinghoff2e) reports simulations in which robust standard errors can be too small in samples as large as 250 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), and recommends the more conservative HC3 [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) at those sizes, which makes the squared [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) of observations with high [leverage](../chapters/linear-model-diagnostics.llms.md#def-leverage) larger. The specific remedy is a linear-model construction, but the caution about small samples is worth carrying over to the sample sizes many epidemiological studies actually have.
@@ -860,7 +921,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 
 > **NOTE:**
 >
-> **Example 1.6 (A trial with 100 people)**
+> **Example 1.7 (A trial with 100 people)**
 >
 > Show R code
 >
@@ -929,7 +990,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 
 > **NOTE:**
 >
-> **Example 1.7 (A trial to reduce syringe sharing)** Vittinghoff et al. [\[2, Sec. 8.4\]](#ref-vittinghoff2e) plan a trial of a program that aims to halve syringe sharing. They expect a [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of 10 shared syringes in the group without the program and 5 in the group with it, with a [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) that is 30 times the mean. The [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) has [significance level](https://morrison-lab.github.io/sds/inference.html#def-significance-level) 5% and should have 90% [power](https://morrison-lab.github.io/sds/mle-data-examples.html#def-power). We use [Theorem 1.4](#thm-count-sample-size):
+> **Example 1.8 (A trial to reduce syringe sharing)** Vittinghoff et al. [\[2, Sec. 8.4\]](#ref-vittinghoff2e) plan a trial of a program that aims to halve syringe sharing. They expect a [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of 10 shared syringes in the group without the program and 5 in the group with it, with a [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) that is 30 times the mean. The [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) has [significance level](https://morrison-lab.github.io/sds/inference.html#def-significance-level) 5% and should have 90% [power](https://morrison-lab.github.io/sds/mle-data-examples.html#def-power). We use [Theorem 1.4](#thm-count-sample-size):
 >
 > Show R code
 >
@@ -1010,7 +1071,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 > >   labs(x = "Number of people in the trial", y = "Power")
 > > ```
 > >
-> > [![Curve of the power of the trial against the total number of people, from 100 to 600. The curve rises from about 0.37 at 100 people to 0.90 at 394 and 0.98 at 600. Six simulated dots lie on or close to the curve. The largest gap is at 100 people. Dashed lines mark 394 people and a power of 0.9.](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-12-1.png)](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-12-1.png "Figure 1.4: Power of the trial by sample size, from Equation 1.23 (line) and from simulated trials (dots)")
+> > [![Curve of the power of the trial against the total number of people, from 100 to 600. The curve rises from about 0.37 at 100 people to 0.90 at 394 and 0.98 at 600. Six simulated dots lie on or close to the curve. The largest gap is at 100 people. Dashed lines mark 394 people and a power of 0.9.](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-13-1.png)](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-13-1.png "Figure 1.4: Power of the trial by sample size, from Equation 1.23 (line) and from simulated trials (dots)")
 > >
 > > Figure 1.4: [Power](https://morrison-lab.github.io/sds/mle-data-examples.html#def-power) of the trial by [sample size](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), from [Equation 1.23](#eq-sol-count-sample-size-power) (line) and from simulated trials (dots)
 >
@@ -1030,7 +1091,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 > #> [1] 350
 > ```
 >
-> For the trial in [Example 1.7](#exm-count-sample-size), the shorter version gives 350 people instead of 394. By [Equation 1.23](#eq-sol-count-sample-size-power), 350 people give a [power](https://morrison-lab.github.io/sds/mle-data-examples.html#def-power) of only 86%. The group with the smaller mean adds the most to the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [rate ratio](../chapters/count-regression.llms.md#def-rate-ratio-patterns), and the overall mean hides that group’s extra share. The two versions are close if $\mu_0$ and $\mu_1$ are close.
+> For the trial in [Example 1.8](#exm-count-sample-size), the shorter version gives 350 people instead of 394. By [Equation 1.23](#eq-sol-count-sample-size-power), 350 people give a [power](https://morrison-lab.github.io/sds/mle-data-examples.html#def-power) of only 86%. The group with the smaller mean adds the most to the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [rate ratio](../chapters/count-regression.llms.md#def-rate-ratio-patterns), and the overall mean hides that group’s extra share. The two versions are close if $\mu_0$ and $\mu_1$ are close.
 
 > **NOTE:**
 >
@@ -1038,9 +1099,9 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 
 > **NOTE:**
 >
-> **Example 1.8 (The same trial under a negative binomial regression model)**
+> **Example 1.9 (The same trial under a negative binomial regression model)**
 >
-> [Theorem 1.4](#thm-count-sample-size) assumes that $\theta$ is the same in both groups. A [negative binomial regression model](#def-nb-reg) assumes something else: its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) grows faster than the mean, so the group with the larger mean has the larger [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of variance to mean. We repeat the simulation of [Example 1.7](#exm-count-sample-size) with this model:
+> [Theorem 1.4](#thm-count-sample-size) assumes that $\theta$ is the same in both groups. A [negative binomial regression model](#def-nb-reg) assumes something else: its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) grows faster than the mean, so the group with the larger mean has the larger [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of variance to mean. We repeat the simulation of [Example 1.8](#exm-count-sample-size) with this model:
 >
 > Show R code
 >
@@ -1561,7 +1622,7 @@ The second part needs a [distribution](https://morrison-lab.github.io/pds/random
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Paired bars for counts 0 to 8. The Poisson distribution puts about 0.14 on zero, 0.27 on one and on two, and less on each larger count. The zero-truncated distribution has no bar at zero, and each of its other bars is about 16 percent taller than the Poisson bar beside it.](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-17-1.png)](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-17-1.png "Figure 3.1: Poisson distribution with mean 2, and the zero-truncated Poisson distribution with the same parameter")
+> > [![Paired bars for counts 0 to 8. The Poisson distribution puts about 0.14 on zero, 0.27 on one and on two, and less on each larger count. The zero-truncated distribution has no bar at zero, and each of its other bars is about 16 percent taller than the Poisson bar beside it.](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-18-1.png)](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-18-1.png "Figure 3.1: Poisson distribution with mean 2, and the zero-truncated Poisson distribution with the same parameter")
 > >
 > > Figure 3.1: [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) with mean 2, and the [zero-truncated Poisson distribution](#def-zero-truncated-poisson) with the same parameter
 
@@ -1791,7 +1852,7 @@ The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describe
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Paired bars for counts 0 to 8. At zero the hurdle model has probability 0.65 and the Poisson distribution about 0.45. At one the hurdle bar is about 0.11 and the Poisson bar about 0.36. At two they are about 0.11 and 0.15. From three on the hurdle bars are the taller ones, and both are near zero by six.](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-18-1.png)](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-18-1.png "Figure 3.2: The hurdle Poisson regression model of Example 3.4, and a Poisson distribution with the same mean")
+> > [![Paired bars for counts 0 to 8. At zero the hurdle model has probability 0.65 and the Poisson distribution about 0.45. At one the hurdle bar is about 0.11 and the Poisson bar about 0.36. At two they are about 0.11 and 0.15. From three on the hurdle bars are the taller ones, and both are near zero by six.](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-19-1.png)](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-19-1.png "Figure 3.2: The hurdle Poisson regression model of Example 3.4, and a Poisson distribution with the same mean")
 > >
 > > Figure 3.2: The [hurdle Poisson regression model](#def-hurdle-reg) of [Example 3.4](#exm-hurdle-reg), and a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) with the same mean
 
@@ -2032,7 +2093,7 @@ The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describe
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Paired bars for counts 0 to 8. At zero the hurdle model has probability 0.05 and the Poisson distribution about 0.14. At every count from one up the hurdle bar is about 10 percent taller than the Poisson bar beside it.](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-20-1.png)](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-20-1.png "Figure 3.3: A hurdle Poisson regression model with fewer zeros than its untruncated Poisson distribution")
+> > [![Paired bars for counts 0 to 8. At zero the hurdle model has probability 0.05 and the Poisson distribution about 0.14. At every count from one up the hurdle bar is about 10 percent taller than the Poisson bar beside it.](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-21-1.png)](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-21-1.png "Figure 3.3: A hurdle Poisson regression model with fewer zeros than its untruncated Poisson distribution")
 > >
 > > Figure 3.3: A [hurdle Poisson regression model](#def-hurdle-reg) with fewer zeros than its untruncated [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson)
 
@@ -2150,7 +2211,7 @@ A [zero-inflated Poisson regression model](#def-zip-reg) and a [hurdle Poisson r
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Two panels of bars for counts 0 to 8, with the same total heights. In the zero-inflated panel, the bar at zero, about 0.39 tall, is stacked from 0.30 of structural zeros and about 0.09 from the Poisson part. In the hurdle panel, the same bar is one block of zeros. The bars for one and two are about 0.19 in both panels, and the later bars shrink toward zero.](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-21-1.png)](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-21-1.png "Figure 3.4: A zero-inflated Poisson regression model and the hurdle Poisson regression model that matches it")
+> > [![Two panels of bars for counts 0 to 8, with the same total heights. In the zero-inflated panel, the bar at zero, about 0.39 tall, is stacked from 0.30 of structural zeros and about 0.09 from the Poisson part. In the hurdle panel, the same bar is one block of zeros. The bars for one and two are about 0.19 in both panels, and the later bars shrink toward zero.](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-22-1.png)](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-22-1.png "Figure 3.4: A zero-inflated Poisson regression model and the hurdle Poisson regression model that matches it")
 > >
 > > Figure 3.4: A [zero-inflated Poisson regression model](#def-zip-reg) and the [hurdle Poisson regression model](#def-hurdle-reg) that matches it
 
@@ -2354,7 +2415,7 @@ The 22 positive [counts](https://morrison-lab.github.io/sds/data.html#def-count)
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Paired bars for positive counts 1 to 12. The zero-truncated negative binomial distribution starts higher, at about 0.33 against 0.31 for a count of 1, is lower at 2, 3, and 4, and has a longer tail: its bars from 5 on are taller, and still visible at 12, while the Poisson bars vanish by 8.](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-23-1.png)](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-23-1.png "Figure 3.5: Distribution of a positive count in a hurdle negative binomial regression model and in a hurdle Poisson regression model with the same untruncated mean")
+> > [![Paired bars for positive counts 1 to 12. The zero-truncated negative binomial distribution starts higher, at about 0.33 against 0.31 for a count of 1, is lower at 2, 3, and 4, and has a longer tail: its bars from 5 on are taller, and still visible at 12, while the Poisson bars vanish by 8.](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-24-1.png)](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-24-1.png "Figure 3.5: Distribution of a positive count in a hurdle negative binomial regression model and in a hurdle Poisson regression model with the same untruncated mean")
 > >
 > > Figure 3.5: [Distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of a positive [count](https://morrison-lab.github.io/sds/data.html#def-count) in a [hurdle negative binomial regression model](#def-hurdle-nb-reg) and in a [hurdle Poisson regression model](#def-hurdle-reg) with the same untruncated [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation)
 
@@ -2515,7 +2576,7 @@ In [Table 3.2](#tbl-needles-count-aic), the three [negative binomial models](#d
 >   guides(color = guide_legend(nrow = 2), shape = guide_legend(nrow = 2))
 > ```
 >
-> [![Bars of the observed number of participants at each count from 0 to 10, on a square-root scale, with a point for each of four models. The bar at zero is 87. The Poisson model expects only about 39 zeros and too many small counts, about 25 ones and 15 twos against 4 of each observed. The negative binomial, zero-inflated negative binomial, and hurdle negative binomial points sit close together, at 87 zeros and within about 3 participants of the bars elsewhere.](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-29-1.png)](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-29-1.png "Figure 3.6: Number of participants at each number of shared syringes up to 10: observed in the needle-sharing study (gray bars), and expected under four of the models in Table 3.2 (colored markers)")
+> [![Bars of the observed number of participants at each count from 0 to 10, on a square-root scale, with a point for each of four models. The bar at zero is 87. The Poisson model expects only about 39 zeros and too many small counts, about 25 ones and 15 twos against 4 of each observed. The negative binomial, zero-inflated negative binomial, and hurdle negative binomial points sit close together, at 87 zeros and within about 3 participants of the bars elsewhere.](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-30-1.png)](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-30-1.png "Figure 3.6: Number of participants at each number of shared syringes up to 10: observed in the needle-sharing study (gray bars), and expected under four of the models in Table 3.2 (colored markers)")
 >
 > Figure 3.6: Number of participants at each number of shared syringes up to 10: observed in the [needle-sharing study](../chapters/count-regression.llms.md#example-needle-sharing) (gray bars), and [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) under four of the models in [Table 3.2](#tbl-needles-count-aic) (colored markers)
 

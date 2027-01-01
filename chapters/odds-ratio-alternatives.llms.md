@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 1:20:08 (UTC)
+Last modified: 2027-01-01: 2:36:26 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1590,7 +1590,7 @@ Contrasting marginal risks across exposure levels gives the corresponding margin
 
 To quantify uncertainty for [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD) or [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) estimates derived from [logistic regression models](../chapters/logistic-regression.llms.md#def-logistic-regression) (e.g., to calculate SEs, CIs, and [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value)), you will need to use the bootstrap, the multivariate delta method, or some other special technique.
 
-The **bootstrap** is generally the most straightforward approach and does not require deriving complex formulas.
+We start with the **bootstrap**, because we can use it without deriving the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of each [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
 
 ### 1.1.2 Bootstrap inference
 
@@ -1835,7 +1835,7 @@ The bootstrap is a resampling method that allows us to estimate the sampling dis
 >
 > Under the identification assumptions ([Consistency](../chapters/causal-inference.llms.md#def-consistency), [Conditional Exchangeability](../chapters/causal-inference.llms.md#def-exchangeability), and [Positivity](../chapters/causal-inference.llms.md#def-positivity)), we estimate that Type A behavioral pattern causally increases CHD risk by 5.62 percentage points compared to Type B behavioral pattern, after standardizing over the observed age distribution (95% CI: 3.7 to 7.32 percentage points).
 >
-> Because this rendered example uses 300 [bootstrap samples](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-sample), the displayed [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) and [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) are illustrative. For final inferential reporting, rerun with at least 2000 bootstrap samples.
+> Because this rendered example uses 300 [bootstrap samples](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-sample), the displayed [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) and [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) are illustrative. For final inferential reporting, we recommend at least 2,000 bootstrap samples ([Section 1.1.4.1](#sec-marginal-effect-considerations)).
 >
 > A 95% CI that excludes zero does not by itself imply practical or clinical importance; also interpret the estimated [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD) magnitude.
 
@@ -1879,7 +1879,7 @@ boot_results
 boot.ci(boot_results, type = c("perc", "bca"))
 ```
 
-The [`boot`](https://cran.r-project.org/package=boot) package provides several types of confidence intervals, including the percentile method (`perc`) and the bias-corrected and accelerated (BCa) method (`bca`), which can provide better coverage in some situations. The BCa method is more demanding than the percentile method: its bias-correction and acceleration estimates are unstable at the illustrative `R = 300` used here (and can warn or fail outright), so use a substantially larger `R` (at least 2000) before relying on `bca` intervals.
+The [`boot`](https://cran.r-project.org/package=boot) package provides several types of confidence intervals, including the percentile method (`perc`) and the [bias-corrected and accelerated (BCa)](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-ci-bca) method (`bca`). The BCa method shifts the [percentile limits](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-ci-percentile) to [correct for bias and skewness](https://morrison-lab.github.io/sds/bootstrap.html#rem-bca-interval-correction) in the [bootstrap distribution](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-distribution). The [BCa limits](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-ci-bca) vary more from run to run than the percentile limits, because their [bias correction](https://morrison-lab.github.io/sds/bootstrap.html#def-bca-bias-correction) also depends on the [bootstrap samples](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-sample) ([Example 1.29](#exm-bootstrap-sample-count)). With `R = 300`, [`boot.ci()`](https://rdrr.io/pkg/boot/man/boot.ci.html) prints a note that both [intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) may be unstable. We recommend at least 2,000 bootstrap samples for both methods.
 
 ### 1.1.3 Computing marginal risk ratios
 
@@ -2060,8 +2060,8 @@ boot_results_rr <- boot(
   R = 300
 )
 
-# BCa intervals can be unstable at this small R;
-# increase to R = 2000+ before relying on bca results.
+# Both intervals can be unstable at this small R;
+# increase to R = 2000+ before relying on either one.
 boot_ci_rr <- boot.ci(boot_results_rr, type = c("perc", "bca"))
 
 cat("Marginal Risk Ratio (Type A vs Type B):",
@@ -2605,9 +2605,9 @@ cat("95% Percentile CI: (",
 
 > **NOTE:**
 >
-> **Example 1.29 (Percentile limits vary more from run to run than bootstrap standard errors)**
+> **Example 1.29 (Confidence limits vary more from run to run than bootstrap standard errors)**
 >
-> Suppose that a [bootstrap distribution](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-distribution) is [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) 0 and [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) 1, so that 1 is the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) that we want. We repeat the whole computation 2,000 times for each number of [bootstrap samples](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-sample). Each time, we compute the [bootstrap standard error](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-se) and the 2.5% [percentile limit](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-ci-percentile):
+> Suppose that a [bootstrap distribution](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-distribution) is [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) 0 and [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) 1, so that 1 is the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) that we want. We repeat the whole computation 2,000 times for each number of [bootstrap samples](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-sample). Each time, we compute the [bootstrap standard error](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-se) and the [lower limit of a 95% confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) in two ways: the [percentile limit](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-ci-percentile) and the [BCa limit](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-ci-bca). The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) itself is 0, and we set the [acceleration](https://morrison-lab.github.io/sds/bootstrap.html#def-bca-acceleration) to 0, its value when the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is symmetric. The table shows how much each of the three varies from run to run, as its standard deviation over the 2,000 repeats:
 >
 > Show R code
 >
@@ -2619,7 +2619,13 @@ cat("95% Percentile CI: (",
 >   bootstrap_estimates <- rnorm(n_samples)
 >   lower_limit <- quantile(bootstrap_estimates, 0.025, names = FALSE)
 >   standard_error <- sd(bootstrap_estimates)
->   tibble::tibble(standard_error, lower_limit)
+>   # bias correction: from the share of values below the estimate, 0
+>   share_below <- mean(bootstrap_estimates < 0)
+>   bias_correction <- qnorm(share_below)
+>   bca_z <- 2 * bias_correction + qnorm(0.025)
+>   bca_level <- pnorm(bca_z)
+>   bca_limit <- quantile(bootstrap_estimates, bca_level, names = FALSE)
+>   tibble::tibble(standard_error, lower_limit, bca_limit)
 > }
 >
 > vary_between_repeats <- function(n_samples) {
@@ -2628,8 +2634,9 @@ cat("95% Percentile CI: (",
 >     purrr::list_rbind() |>
 >     dplyr::summarize(
 >       bootstrap_samples = n_samples,
->       sd_of_standard_error = sd(standard_error),
->       sd_of_lower_limit = sd(lower_limit)
+>       sd_se = sd(standard_error),
+>       sd_percentile = sd(lower_limit),
+>       sd_bca = sd(bca_limit)
 >     )
 > }
 >
@@ -2639,13 +2646,15 @@ cat("95% Percentile CI: (",
 >   purrr::list_rbind()
 > bootstrap_variation |>
 >   dplyr::mutate(
->     sd_of_standard_error = round(sd_of_standard_error, 3),
->     sd_of_lower_limit = round(sd_of_lower_limit, 3)
+>     sd_se = round(sd_se, 3),
+>     sd_percentile = round(sd_percentile, 3),
+>     sd_bca = round(sd_bca, 3)
 >   )
 > ```
 >
 > - **Standard error:** with 1,000 bootstrap samples, it varies from run to run by about 2% of its value.
 > - **Percentile limit:** for every number of bootstrap samples, the percentile limit varies more than 3 times as much as the standard error. With 2,000 bootstrap samples, it varies by about 6% of a standard error.
+> - **BCa limit:** it varies more than the percentile limit, because its [bias correction](https://morrison-lab.github.io/sds/bootstrap.html#def-bca-bias-correction) also changes from run to run. With 2,000 bootstrap samples, it varies by about 7% of a standard error.
 
 Counterparts in the lab’s other notes:
 
