@@ -33,7 +33,7 @@ https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-Spring-2021.html)
 
 * Software for fitting multilevel models by [Bayesian inference](@sds:def-bayesian-paradigm):
   - [Stan and JAGS compared](#sec-bayes-examples-stan-jags),
-    in the chapter on fitting models with JAGS
+    in the chapter on fitting models with JAGS <!-- check-forward-crossrefs: allow: further reading, in the later chapter that the line names -->
   - [Stan](https://mc-stan.org/), the sampler behind the `rstanarm` package used in this chapter
   - [`rstanarm`](https://mc-stan.org/rstanarm/), which fits multilevel [regression models](#def-regression-model) with Stan
     using `lme4`-style formulas
