@@ -1,0 +1,87 @@
+::: {#exm-normality-test-sample-size}
+#### The same skewed errors usually pass a normality test in small samples and fail it in large ones
+
+<!-- no-figure: the table compares four sample sizes, and a graph would repeat its two columns -->
+
+We [simulate](@sds:def-simulation-study) [data sets](@sds:def-data-set) from a [simple linear regression model](@sds:def-slr)
+whose [slope](@sds:def-slr-slope) is 2.
+The [errors](@pds:def-deviation-pop-mean) follow a [gamma distribution](@pds:def-gamma) with shape 4,
+shifted to have [mean](@pds:def-expectation) 0.
+It has a longer right tail than left tail,
+so the errors are never [Gaussian](@pds:def-normal).
+This [distribution](@pds:def-distribution) is the same at every [sample size](@sds:def-sample).
+We fit the model by [least squares](@sds:def-ols).
+
+In each data set we ask two questions:
+
+- Does the [Shapiro--Wilk test](#def-shapiro-wilk-test) of the [standardized residuals](#def-stred) reject normality at the 5% [level](@sds:def-significance-level)?
+- Does the 95% [confidence interval](@sds:def-confidence-interval) contain the true slope?
+
+::::{#tbl-normality-test-sample-size}
+
+```{r}
+#| label: normality-test-sample-size
+#| code-fold: true
+true_slope <- 2
+
+simulate_normality_test <- function(n_obs) {
+  x <- rexp(n_obs)
+  # A gamma variable with shape 4 has mean 4.
+  error <- rgamma(n_obs, shape = 4) - 4
+  y <- true_slope * x + error
+  fit <- lm(y ~ x)
+  std_resid <- rstandard(fit)
+  residual_test <- shapiro.test(std_resid)
+  limits <- confint(fit, "x")
+  tibble::tibble(
+    n_obs = n_obs,
+    rejected = residual_test$p.value < 0.05,
+    covered = limits[1] < true_slope & true_slope < limits[2]
+  )
+}
+
+set.seed(1)
+n_data_sets <- 1000
+sample_sizes <- c(10, 50, 200, 1000)
+normality_simulation <- sample_sizes |>
+  rep(each = n_data_sets) |>
+  purrr::map(simulate_normality_test) |>
+  purrr::list_rbind() |>
+  dplyr::summarize(
+    rejected = 100 * mean(rejected),
+    covered = 100 * mean(covered),
+    .by = n_obs
+  )
+
+normality_simulation |>
+  dplyr::rename(
+    `Sample size` = n_obs,
+    `Test rejects (%)` = rejected,
+    `Interval contains slope (%)` = covered
+  ) |>
+  knitr::kable(digits = 0)
+```
+
+How often the [test](@sds:sec-hypothesis-tests) rejects normality, and how often the [interval](@sds:def-confidence-interval) contains the true [slope](@sds:def-slr-slope), in `r n_data_sets` simulated [data sets](@sds:def-data-set) of each size.
+
+::::
+
+```{r}
+#| include: false
+normality_row <- function(size) {
+  dplyr::filter(normality_simulation, n_obs == size)
+}
+smallest_n <- normality_row(10)
+larger_n <- normality_row(200)
+```
+
+@tbl-normality-test-sample-size shows that the answer of the [test](@sds:sec-hypothesis-tests) depends on the sample size:
+
+- **`r smallest_n$n_obs` [observations](@sds:def-observation):**
+  the test rejects normality in `r round(smallest_n$rejected)`% of the data sets.
+  A large [p-value](@sds:def-p-value) here does not show that the errors are Gaussian.
+- **`r larger_n$n_obs` observations:**
+  the test rejects normality in `r round(larger_n$rejected)`% of the data sets.
+  A small p-value here does not show that the [interval](@sds:def-confidence-interval) is wrong:
+  the interval contains the true slope in `r round(larger_n$covered)`% of the data sets.
+:::

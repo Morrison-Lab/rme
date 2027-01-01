@@ -1,0 +1,12 @@
+:::{#rem-normality-test-sample-size}
+#### Do not decide from a normality test alone
+
+A normality [test](@sds:sec-hypothesis-tests) often misses a departure in a small [sample](@sds:def-sample),
+where normality matters most.
+It often rejects normality for a small departure in a large sample,
+where [confidence intervals](@sds:def-confidence-interval) and other tests are less sensitive to one [@vittinghoff2e, p. 117].
+For this reason, Vittinghoff and coauthors advise against these tests.
+They recommend that we judge a departure from the plots,
+in light of the [sample size](@sds:def-sample).
+@exm-normality-test-sample-size shows how the sample size changes a test's answer. <!-- check-forward-crossrefs: allow: the example is the next item -->
+:::
