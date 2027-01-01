@@ -16,7 +16,7 @@ Estimating causal effects from regression models
 
 Published
 
-Last modified: 2027-01-01: 19:39:02 (UTC)
+Last modified: 2027-01-01: 20:18:07 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -750,7 +750,7 @@ The examples in this section compare observed [risks](../chapters/binary-outcome
 > $$\theta(z) \ne \theta(z')
 > \tag{1.19}$$
 
-Counterparts in the lab’s other notes: [effect modifier in win](https://morrison-lab.github.io/win/chapters/04-effect-modification.html#def-effect-modification), which compares average causal effects instead of [observed outcomes](#def-observed-outcome), and [additive effect modification in cie](https://morrison-lab.github.io/cie/effect-modification.html#def-additive-effect-modification) and [multiplicative effect modification in cie](https://morrison-lab.github.io/cie/effect-modification.html#def-multiplicative-effect-modification), which do the same.
+Counterparts in the lab’s other notes: [effect modifier in win](https://morrison-lab.github.io/win/chapters/04-effect-modification.html#def-effect-modification), [additive effect modification in cie](https://morrison-lab.github.io/cie/effect-modification.html#def-additive-effect-modification), and [multiplicative effect modification in cie](https://morrison-lab.github.io/cie/effect-modification.html#def-multiplicative-effect-modification). All three compare average causal effects instead of [observed outcomes](#def-observed-outcome).
 
 > **NOTE:**
 >
