@@ -7,8 +7,9 @@ In an [estimated marginal mean](#def-emmean),
 the weights decide which [population](@sds:def-population) the mean describes. <!-- check-term-links: allow: "weights" here are the shares in a weighted average, not the kernel weights of local regression -->
 Equal weights describe a population <!-- check-term-links: allow: "weights" here are the shares in a weighted average, not the kernel weights of local regression -->
 in which every combination of the [categorical covariates](@sds:def-categorical-var) is equally common.
-Equal weights are common in the analysis of experiments,
-but not in the analysis of observational [data](@sds:def-data-set) [@emmeans, `basics`].
+According to the `basics` vignette of `emmeans`,
+equal weights are common in the analysis of experiments,
+but not in the analysis of observational [data](@sds:def-data-set) [@emmeans].
 In an observational study,
 we recommend shares that match the [sample](@sds:def-sample) or a population of interest,
 because the mean then describes people in that population.
