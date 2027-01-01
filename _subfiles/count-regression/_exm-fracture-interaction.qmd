@@ -24,7 +24,8 @@ fracture_interaction <- tibble::tibble(
     high = exp(estimate + z_crit * se),
     z = estimate / se,
     p_value = 2 * pnorm(-abs(z))
-  )
+  ) |>
+  dplyr::select(-variance)
 fracture_interaction
 ```
 
