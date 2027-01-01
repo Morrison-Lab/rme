@@ -32,16 +32,21 @@ test_one_set <- function(slope) {
   y <- slope * x + noise
   deciles <- quantile(x, decile_levels)
   p_deciles <- purrr::map_dbl(deciles, split_p_value, x = x, y = y)
+  line_test <- cor.test(x, y)
+  p_line <- line_test$p.value
+  p_median <- p_deciles[["50%"]]
+  p_best <- min(p_deciles)
   tibble::tibble(
     slope = slope,
-    Line = cor.test(x, y)$p.value,
-    `Median split` = p_deciles[["50%"]],
-    `Best split` = min(p_deciles)
+    Line = p_line,
+    `Median split` = p_median,
+    `Best split` = p_best
   )
 }
 
 set.seed(3)
-true_slopes <- rep(c(0, 0.2), each = 500)
+slope_values <- c(0, 0.2)
+true_slopes <- rep(slope_values, each = 500)
 split_tests <- true_slopes |>
   purrr::map(test_one_set) |>
   dplyr::bind_rows() |>
