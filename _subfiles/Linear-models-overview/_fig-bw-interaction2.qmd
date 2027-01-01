@@ -44,6 +44,6 @@ plot1_interact +
 
 Birthweights and [fitted lines](@sds:def-fitted-model) by sex, from the [interaction](#def-interaction) model,
 with pointwise 95% [confidence bands](@sds:def-confidence-interval).
-At each age, a band is the confidence interval for the mean birthweight at that age alone.
+At each age, a band is the [confidence interval](@sds:def-confidence-interval) for the mean birthweight at that age alone.
 
 :::

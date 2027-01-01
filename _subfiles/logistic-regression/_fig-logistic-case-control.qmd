@@ -70,7 +70,7 @@ dplyr::bind_rows(lines_cohort, lines_cc) |>
 [Fitted log-odds](#def-logodds) of coronary heart disease (CHD) by age,
 in the whole WCGS cohort and in a case-control [sample](@sds:def-sample) from it,
 with pointwise 95% [confidence bands](@sds:def-confidence-interval).
-At each age, a band is the confidence interval for the log-odds at that age alone.
+At each age, a band is the [confidence interval](@sds:def-confidence-interval) for the [log-odds](#def-logodds) at that age alone.
 The sampling moves the line up and leaves its [slope](@mds:def-slope) almost the same.
 
 :::
