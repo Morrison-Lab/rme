@@ -64,10 +64,11 @@ stopifnot(
 ```
 
 `edf` is the [effective degrees of freedom](#def-effective-degrees-of-freedom). <!-- check-forward-crossrefs: allow: the example previews a measure of flexibility that this page defines after the penalized fit -->
-`lambda` is the internal version of $\l$ that `smooth.spline()` uses, which depends on the measured times.
+`lambda` is the internal version of $\l$ that `smooth.spline()` uses,
+and it depends on the measured times.
 @fig-smoothing-spline-parameter shows the three curves:
 
-- **Very small $\l$:** the curve follows the [noise](@sds:def-noise).
+- **Very small $\l$:** the curve jumps up and down from one time to the next.
   Some times have several measurements,
   and the curve passes within `r round(gap_from_means, 1)` g of the [mean](@sds:def-sample-mean) at each of the `r n_times` distinct times.
 - **$\l$ chosen by GCV:** the curve falls and then rises,
@@ -78,7 +79,8 @@ stopifnot(
 
 {{< include _subfiles/generalized-additive-models/_fig-smoothing-spline-parameter.qmd >}}
 
-`smooth.spline()` chooses $\l$ by GCV unless we set `cv = TRUE`,
+`smooth.spline()` chooses $\l$ by GCV,
+unless we set `cv = TRUE`,
 which uses [leave-one-out cross-validation](@sds:def-loocv).
 In `mgcv`, `gam(y ~ s(x), method = "REML")` chooses $\l$ by [restricted maximum likelihood](@lds:def-reml).
 ::::
