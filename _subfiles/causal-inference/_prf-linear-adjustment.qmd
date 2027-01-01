@@ -1,5 +1,4 @@
 <!-- check-literal-math-letters: ignore-file -->
-<!-- The chapter writes the confounders as L, which has no macro yet. -->
 
 ::: proof
 
@@ -10,19 +9,19 @@ $$
 \\ &\quad \text{(definition of ATE)}
 \\&= \E{\Outvar(1)} - \E{\Outvar(0)}
 \\ &\quad \text{(linearity of expectation)}
-\\&= \E{\condE{\Outvar(1)}{\vec{L}}} - \E{\condE{\Outvar(0)}{\vec{L}}}
+\\&= \E{\condE{\Outvar(1)}{\vAdjcov}} - \E{\condE{\Outvar(0)}{\vAdjcov}}
 \\ &\quad \text{(law of iterated expectations)}
-\\&= \E{\condE{\Outvar(1)}{\Trtvar = 1, \vec{L}}} - \E{\condE{\Outvar(0)}{\Trtvar = 0, \vec{L}}}
+\\&= \E{\condE{\Outvar(1)}{\Trtvar = 1, \vAdjcov}} - \E{\condE{\Outvar(0)}{\Trtvar = 0, \vAdjcov}}
 \\ &\quad \text{(conditional exchangeability)}
-\\&= \E{\condE{\Outvar}{\Trtvar = 1, \vec{L}}} - \E{\condE{\Outvar}{\Trtvar = 0, \vec{L}}}
+\\&= \E{\condE{\Outvar}{\Trtvar = 1, \vAdjcov}} - \E{\condE{\Outvar}{\Trtvar = 0, \vAdjcov}}
 \\ &\quad \text{(consistency)}
-\\&= \E{\regcoef_0 + \regcoef_A \cdot 1 + \tprod{\vbeta_L}{\vec{L}}} - \E{\regcoef_0 + \regcoef_A \cdot 0 + \tprod{\vbeta_L}{\vec{L}}}
+\\&= \E{\regcoef_0 + \regcoef_\Trtvar \cdot 1 + \tprod{\vbeta_\Adjcov}{\vAdjcov}} - \E{\regcoef_0 + \regcoef_\Trtvar \cdot 0 + \tprod{\vbeta_\Adjcov}{\vAdjcov}}
 \\ &\quad \text{(linear outcome model)}
-\\&= \E{\regcoef_0 + \regcoef_A + \tprod{\vbeta_L}{\vec{L}}} - \E{\regcoef_0 + \tprod{\vbeta_L}{\vec{L}}}
+\\&= \E{\regcoef_0 + \regcoef_\Trtvar + \tprod{\vbeta_\Adjcov}{\vAdjcov}} - \E{\regcoef_0 + \tprod{\vbeta_\Adjcov}{\vAdjcov}}
 \\ &\quad \text{(multiply by 1 and by 0)}
-\\&= \paren{\regcoef_0 + \regcoef_A + \tprod{\vbeta_L}{\E{\vec{L}}}} - \paren{\regcoef_0 + \tprod{\vbeta_L}{\E{\vec{L}}}}
+\\&= \paren{\regcoef_0 + \regcoef_\Trtvar + \tprod{\vbeta_\Adjcov}{\E{\vAdjcov}}} - \paren{\regcoef_0 + \tprod{\vbeta_\Adjcov}{\E{\vAdjcov}}}
 \\ &\quad \text{(linearity of expectation)}
-\\&= \regcoef_A
+\\&= \regcoef_\Trtvar
 \\ &\quad \text{(subtract the shared terms)}
 \ea
 $$ {#eq-linear-adjustment-steps}

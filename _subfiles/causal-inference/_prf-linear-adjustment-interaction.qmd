@@ -1,5 +1,4 @@
 <!-- check-literal-math-letters: ignore-file -->
-<!-- The chapter writes the confounders as L, which has no macro yet. -->
 
 ::: proof
 
@@ -12,20 +11,20 @@ $$
 \\ &\quad \text{(definition of ATE)}
 \\&= \E{\Outvar(1)} - \E{\Outvar(0)}
 \\ &\quad \text{(linearity of expectation)}
-\\&= \E{\condE{\Outvar(1)}{\vec{L}}} - \E{\condE{\Outvar(0)}{\vec{L}}}
+\\&= \E{\condE{\Outvar(1)}{\vAdjcov}} - \E{\condE{\Outvar(0)}{\vAdjcov}}
 \\ &\quad \text{(law of iterated expectations)}
-\\&= \E{\condE{\Outvar(1)}{\Trtvar = 1, \vec{L}}} - \E{\condE{\Outvar(0)}{\Trtvar = 0, \vec{L}}}
+\\&= \E{\condE{\Outvar(1)}{\Trtvar = 1, \vAdjcov}} - \E{\condE{\Outvar(0)}{\Trtvar = 0, \vAdjcov}}
 \\ &\quad \text{(conditional exchangeability)}
-\\&= \E{\condE{\Outvar}{\Trtvar = 1, \vec{L}}} - \E{\condE{\Outvar}{\Trtvar = 0, \vec{L}}}
+\\&= \E{\condE{\Outvar}{\Trtvar = 1, \vAdjcov}} - \E{\condE{\Outvar}{\Trtvar = 0, \vAdjcov}}
 \\ &\quad \text{(consistency)}
-\\&= \E{\regcoef_0 + \regcoef_A \cdot 1 + \tprod{\vbeta_L}{\vec{L}} + 1 \cdot \tprod{\vbeta_{AL}}{\vec{L}}}
-\\&\quad - \E{\regcoef_0 + \regcoef_A \cdot 0 + \tprod{\vbeta_L}{\vec{L}} + 0 \cdot \tprod{\vbeta_{AL}}{\vec{L}}}
+\\&= \E{\regcoef_0 + \regcoef_\Trtvar \cdot 1 + \tprod{\vbeta_\Adjcov}{\vAdjcov} + 1 \cdot \tprod{\vbeta_{\Trtvar\Adjcov}}{\vAdjcov}}
+\\&\quad - \E{\regcoef_0 + \regcoef_\Trtvar \cdot 0 + \tprod{\vbeta_\Adjcov}{\vAdjcov} + 0 \cdot \tprod{\vbeta_{\Trtvar\Adjcov}}{\vAdjcov}}
 \\ &\quad \text{(outcome model with interactions)}
-\\&= \E{\regcoef_0 + \regcoef_A + \tprod{\vbeta_L}{\vec{L}} + \tprod{\vbeta_{AL}}{\vec{L}}} - \E{\regcoef_0 + \tprod{\vbeta_L}{\vec{L}}}
+\\&= \E{\regcoef_0 + \regcoef_\Trtvar + \tprod{\vbeta_\Adjcov}{\vAdjcov} + \tprod{\vbeta_{\Trtvar\Adjcov}}{\vAdjcov}} - \E{\regcoef_0 + \tprod{\vbeta_\Adjcov}{\vAdjcov}}
 \\ &\quad \text{(multiply by 1 and by 0)}
-\\&= \paren{\regcoef_0 + \regcoef_A + \tprod{\vbeta_L}{\E{\vec{L}}} + \tprod{\vbeta_{AL}}{\E{\vec{L}}}} - \paren{\regcoef_0 + \tprod{\vbeta_L}{\E{\vec{L}}}}
+\\&= \paren{\regcoef_0 + \regcoef_\Trtvar + \tprod{\vbeta_\Adjcov}{\E{\vAdjcov}} + \tprod{\vbeta_{\Trtvar\Adjcov}}{\E{\vAdjcov}}} - \paren{\regcoef_0 + \tprod{\vbeta_\Adjcov}{\E{\vAdjcov}}}
 \\ &\quad \text{(linearity of expectation)}
-\\&= \regcoef_A + \tprod{\vbeta_{AL}}{\E{\vec{L}}}
+\\&= \regcoef_\Trtvar + \tprod{\vbeta_{\Trtvar\Adjcov}}{\E{\vAdjcov}}
 \\ &\quad \text{(subtract the shared terms)}
 \ea
 $$ {#eq-linear-adjustment-interaction-steps}

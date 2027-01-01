@@ -1,8 +1,7 @@
-<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates, and it has no macro -->
 :::{#exm-backdoor-severity}
 #### Disease severity satisfies the backdoor criterion
 
-Suppose that disease severity $L$ is the only common cause of [treatment](@pds:def-exposure) and [outcome](#def-outcome) in the [population](@sds:def-population) of @exm-exchangeability-strata.
+Suppose that disease severity $\Adjcov$ is the only common cause of [treatment](@pds:def-exposure) and [outcome](#def-outcome) in the [population](@sds:def-population) of @exm-exchangeability-strata.
 @fig-backdoor-severity shows the [DAG](#sec-pred-sel-dag).
 
 ::::{#fig-backdoor-severity}
@@ -49,11 +48,11 @@ Assumed [DAG](#sec-pred-sel-dag), in which disease severity affects both the [tr
 
 ::::
 
-The set that holds only $L$ satisfies the [backdoor criterion](#def-backdoor-criterion):
+The set that holds only $\Adjcov$ satisfies the [backdoor criterion](#def-backdoor-criterion):
 
 1. No arrow leads from treatment to severity.
 2. The only [backdoor path](https://morrison-lab.github.io/cie/confounding.html#def-backdoor-path) goes from treatment through severity to the outcome,
-   and $L$ [blocks](https://morrison-lab.github.io/cie/causal-diagrams.html#def-blocked-path) it.
+   and $\Adjcov$ [blocks](https://morrison-lab.github.io/cie/causal-diagrams.html#def-blocked-path) it.
 
 @prp-backdoor-exchangeability gives [exchangeability](#def-exchangeability) within each severity [stratum](@sds:def-stratum).
 

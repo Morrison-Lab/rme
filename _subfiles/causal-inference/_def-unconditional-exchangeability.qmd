@@ -11,6 +11,5 @@ without conditioning on any [covariates](#def-predictors)
 $$\Trtvar \ind \paren{\Outvar(0), \Outvar(1)}$$ {#eq-unconditional-exchangeability}
 
 It holds in perfectly [randomized trials](#sec-causal-rct). <!-- check-forward-crossrefs: allow: further reading; the definition does not need that section -->
-<!-- check-literal-math-letters: allow: L is this chapter's letter for the covariates -->
-[Exchangeability](#def-exchangeability) given $\vec{L}$ requires adjusting for $\vec{L}$ instead.
+[Exchangeability](#def-exchangeability) given $\vAdjcov$ requires adjusting for $\vAdjcov$ instead.
 :::

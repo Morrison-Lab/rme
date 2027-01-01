@@ -1,14 +1,13 @@
-<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates, and it has no macro -->
 :::{#thm-g-computation-standardization}
 #### The G-computation estimate is a weighted average of the fitted stratum means
 
-Suppose that the [covariates](#def-predictors) $\vec{L}$ are [discrete](@pds:def-discrete-rv),
-and let $\nobs_{\vec{l}}$ [denote](@mcs:def-denotes) the number of individuals in the [sample](@sds:def-sample) with $\vec{L}_i = \vec{l}$.
-Then the [G-computation estimator](#def-g-computation-estimator) $\Est{\E{\Outvar(a)}}$ is the [weighted average](@lads:def-weighted-average) of the [fitted values](#def-fitted-value) $\emean(a, \vec{l})$ at [treatment](@pds:def-exposure) level $a$,
+Suppose that the [covariates](#def-predictors) $\vAdjcov$ are [discrete](@pds:def-discrete-rv),
+and let $\nobs_{\vadjcov}$ [denote](@mcs:def-denotes) the number of individuals in the [sample](@sds:def-sample) with $\vAdjcov_i = \vadjcov$.
+Then the [G-computation estimator](#def-g-computation-estimator) $\Est{\E{\Outvar(\trtvar)}}$ is the [weighted average](@lads:def-weighted-average) of the [fitted values](#def-fitted-value) $\emean(\trtvar, \vadjcov)$ at [treatment](@pds:def-exposure) [level](@sds:def-categorical-var) $\trtvar$,
 with the [sample proportions](@sds:def-sample-proportion) of the covariate values as the weights:
 
 $$
-\Est{\E{\Outvar(a)}} = \sumover{\vec{l}} \emean(a, \vec{l}) \cd \frac{\nobs_{\vec{l}}}{\nobs}
+\Est{\E{\Outvar(\trtvar)}} = \sumover{\vadjcov} \emean(\trtvar, \vadjcov) \cd \frac{\nobs_{\vadjcov}}{\nobs}
 $$ {#eq-g-computation-standardization}
 
 :::
@@ -17,20 +16,20 @@ $$ {#eq-g-computation-standardization}
 
 $$
 \ba
-\Est{\E{\Outvar(a)}}
-&= \avgto{i}{\nobs} \emean(a, \vec{L}_i)
+\Est{\E{\Outvar(\trtvar)}}
+&= \avgto{i}{\nobs} \emean(\trtvar, \vAdjcov_i)
 \\ &\quad \text{(definition of the estimator)}
 \\
-&= \frac{1}{\nobs} \sumover{\vec{l}} \sumover{i: \vec{L}_i = \vec{l}} \emean(a, \vec{L}_i)
+&= \frac{1}{\nobs} \sumover{\vadjcov} \sumover{i: \vAdjcov_i = \vadjcov} \emean(\trtvar, \vAdjcov_i)
 \\ &\quad \text{(group the individuals by covariate value)}
 \\
-&= \frac{1}{\nobs} \sumover{\vec{l}} \sumover{i: \vec{L}_i = \vec{l}} \emean(a, \vec{l})
-\\ &\quad \text{(substitute } \vec{L}_i = \vec{l} \text{)}
+&= \frac{1}{\nobs} \sumover{\vadjcov} \sumover{i: \vAdjcov_i = \vadjcov} \emean(\trtvar, \vadjcov)
+\\ &\quad \text{(substitute } \vAdjcov_i = \vadjcov \text{)}
 \\
-&= \frac{1}{\nobs} \sumover{\vec{l}} \nobs_{\vec{l}} \cd \emean(a, \vec{l})
-\\ &\quad \text{(add } \nobs_{\vec{l}} \text{ equal terms)}
+&= \frac{1}{\nobs} \sumover{\vadjcov} \nobs_{\vadjcov} \cd \emean(\trtvar, \vadjcov)
+\\ &\quad \text{(add } \nobs_{\vadjcov} \text{ equal terms)}
 \\
-&= \sumover{\vec{l}} \emean(a, \vec{l}) \cd \frac{\nobs_{\vec{l}}}{\nobs}
+&= \sumover{\vadjcov} \emean(\trtvar, \vadjcov) \cd \frac{\nobs_{\vadjcov}}{\nobs}
 \\ &\quad \text{(move } 1/\nobs \text{ inside the sum)}
 \ea
 $$ {#eq-prf-g-computation-standardization}

@@ -3,7 +3,7 @@
 #### A population where exchangeability holds only within strata
 
 Consider a large [population](@sds:def-population) of 1000 patients,
-with a [binary covariate](@sds:def-binary-var) $L$ (disease severity: $L = 1$ for severe)
+with a [binary covariate](@sds:def-binary-var) $\Adjcov$ (disease severity: $\Adjcov = 1$ for severe)
 and [treatment](@pds:def-exposure) $\Trtvar$.
 Severe patients are more likely to be treated,
 and both [potential outcomes](#def-potential-outcomes) are higher for severe patients.
@@ -11,20 +11,20 @@ and both [potential outcomes](#def-potential-outcomes) are higher for severe pat
 
 :::{#tbl-exchangeability-strata}
 
-| $L$ | patients | $\condPr{\Trtvar = 1}{L}$ | treated | untreated | $\condE{\Outvar(1)}{L}$ | $\condE{\Outvar(0)}{L}$ |
+| $\Adjcov$ | patients | $\condPr{\Trtvar = 1}{\Adjcov}$ | [treated](@pds:def-exposure) | untreated | $\condE{\Outvar(1)}{\Adjcov}$ | $\condE{\Outvar(0)}{\Adjcov}$ |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | 0 | 600 | 0.2 | 120 | 480 | 10 | 8 |
 | 1 | 400 | 0.7 | 280 | 120 | 20 | 18 |
 
 [Treatment](@pds:def-exposure) and [mean potential outcomes](#def-potential-mean) in a hypothetical [population](@sds:def-population) of 1000 patients,
-by disease severity ($L = 1$ for severe).
+by disease severity ($\Adjcov = 1$ for severe).
 
 :::
 
 Within each severity [stratum](@sds:def-stratum),
 suppose treatment was assigned as if at random,
-so that $\Trtvar \ind \paren{\Outvar(0), \Outvar(1)} \given L$:
-[conditional exchangeability](#def-exchangeability) holds with $\vec{L} = L$.
+so that $\Trtvar \ind \paren{\Outvar(0), \Outvar(1)} \given \Adjcov$:
+[conditional exchangeability](#def-exchangeability) holds with $\vAdjcov = \Adjcov$.
 
 [Unconditional exchangeability](#def-unconditional-exchangeability) fails, though.
 We average $\Outvar(0)$ over the strata in proportion to the members of each [treatment group](#def-treatment-group):
