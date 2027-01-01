@@ -11,7 +11,7 @@
 * [Poisson](@pds:def-poisson)
 * [Exponential](@pds:def-exponential)
 * [Gamma](@pds:def-gamma)
-* [Negative binomial](@pds:def-nb)
+* [Negative binomial](@pds:def-nb), when its [overdispersion parameter](@pds:def-nb) is known
 
 {{< slidebreak >}}
 
@@ -42,7 +42,7 @@ to the linear component, typically through the [conditional mean](@pds:def-cond-
 * [complementary log-log link](#def-cloglog-link): $\logf{-\logf{1-\mean(\vx)}} = \lincomp(\vx)$ <!-- check-forward-crossrefs: allow: the formula beside the link is all that this list needs -->
 
 Later in this chapter, @fig-glm-links draws the inverses of these [links](#def-link-function) <!-- check-forward-crossrefs: allow: the figure needs @tbl-glm-links, which is in a later section -->
-and of the `probit`, `sqrt`, and `1/mu^2` links.
+and of the `probit`, `cauchit`, `sqrt`, and `1/mu^2` links.
 
 Components 2 and 3 together are sometimes called
 the **systematic component** of the model

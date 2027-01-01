@@ -68,8 +68,6 @@ individually
 
 :::
 
----
-
 {{< include _subfiles/Intro-to-GLMs/_sec_regression_uses.qmd >}}
 
 ## Example: Adelie penguins
@@ -156,7 +154,9 @@ In @fig-beetles2, the line is below 0% at low doses and above 100% at high doses
 
 ## log transformation of dose?
 
-The two curves in @fig-beetles3 are almost the same.
+The straight line already uses the [logarithm](@mds:def-logarithm) of the dose.
+Taking the logarithm a second time barely changes the curve in @fig-beetles3,
+and both curves still go below 0% and above 100%.
 
 {{< include _subfiles/Intro-to-GLMs/_fig-beetles-log-dose.qmd >}}
 
@@ -294,8 +294,9 @@ The [Canonical Links](canonical-links.qmd) chapter shows which one, and why.
 
 # The model fitting process {#sec-glm-fitting}
 
-The rest of this chapter is adapted from
-@dobson4e [Chapter 2].
+The four steps in this section are adapted from @dobson4e [Chapter 2], <!-- check-term-links: allow: "steps" means stages of a procedure here -->
+and @sec-choosing-glm is adapted from its Table 1.1 [@dobson4e, p. 4]
+and its Section 2.3.2 [@dobson4e, p. 36].
 
 {{< include _subfiles/glms/_sec_model_fitting_process.qmd >}}
 
@@ -344,8 +345,6 @@ The rest of this chapter is adapted from
 {{< slidebreak >}}
 
 {{< include _subfiles/glms/_fig-glm-links.qmd >}}
-
----
 
 # Exercises {.unnumbered}
 

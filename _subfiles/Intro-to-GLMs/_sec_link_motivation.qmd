@@ -1,5 +1,5 @@
-So far, we have seen models for Gaussian distributions that vary across subpopulations,
-and distributions for single populations.
+Your earlier courses covered models for [Gaussian distributions](@pds:def-normal) that vary across [subpopulations](@sds:def-population),
+and non-Gaussian [distributions](@pds:def-distribution) for single [populations](@sds:def-population).
 A [GLM](#def-glm) combines the two:
 it describes how a non-Gaussian distribution varies across subpopulations.
 The [link function](#def-link-function) is the piece that makes this work.

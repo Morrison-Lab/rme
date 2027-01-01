@@ -45,7 +45,7 @@ Some [links](#def-link-function) take the allowed [means](@pds:def-cond-expectat
 so every value of the linear predictor gives an allowed mean.
 In @tbl-glm-links, these links are:
 
-- `logit`, `probit`, and `cloglog`, for a mean between 0 and 1
+- `logit`, `probit`, `cauchit`, and `cloglog`, for a mean between 0 and 1
 - `log`, for a mean that can be any positive value
 - `identity`, for a mean that can be any real value
 
@@ -70,10 +70,11 @@ it cannot be applied directly to binary outcomes or to count outcomes that can e
 
 {{< slidebreak >}}
 
-@tbl-glm-families lists the outcome families available in R's `glm()` function,
-together with the link functions each family accepts
-(the default link for each family is in bold),
-and @tbl-glm-links defines each link function.
+@tbl-glm-families lists the outcome families available in R's `glm()` function.
+For each family, it gives the default link and the other links that the family lists by name.
+Each family also accepts the quoted name of any other link in @tbl-glm-links,
+as in `poisson(link = "inverse")`.
+That second table defines each link function.
 
 {{< include _subfiles/glms/_tbl-glm-families.qmd >}}
 

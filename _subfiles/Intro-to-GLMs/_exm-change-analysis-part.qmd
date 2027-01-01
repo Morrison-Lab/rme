@@ -6,11 +6,11 @@
 We start from the analysis in @exm-analysis-parts
 and change one part at a time.
 
-If the [link function](#def-link-function) is $g$,
+If the [link function](#def-link-function) is $\link$,
 then the dose
 that kills a [proportion](@mds:def-proportion) $p$ of the beetles
 is $10^\predvar$ mg/L,
-where $\predvar$ solves $g(p) = \b_0 + \b_1 \predvar$:
+where $\predvar$ solves $\linkf{p} = \b_0 + \b_1 \predvar$:
 
 ```{r}
 #| label: beetles-change-part

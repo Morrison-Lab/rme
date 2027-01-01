@@ -1,4 +1,7 @@
 ::: notes
+The [Gaussian](@pds:def-normal), [Bernoulli](@pds:def-bernoulli), [binomial](@pds:def-binomial), [Poisson](@pds:def-poisson), and [gamma](@pds:def-gamma) families
+are all [exponential dispersion families](#def-exponential-dispersion-family). <!-- check-forward-crossrefs: allow: the Canonical Links chapter writes out the form of the density -->
+
 A GLM specifies model structure only:
 its coefficients $\vb$ can be estimated by maximum likelihood,
 by Bayesian methods, or by other inference methods.

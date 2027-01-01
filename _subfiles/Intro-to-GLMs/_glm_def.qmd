@@ -10,7 +10,9 @@ with three components
 @dunn2018generalized, Chapter 5;
 @dobson4e, p. 57]:
 
-1.  an [outcome distribution](#def-outcome-distribution) with [conditional mean](@pds:def-cond-expectation) $\mean(\vx) \eqdef \condE{\Outvar}{\vPredvar = \vx}$,
+1.  an [outcome distribution](#def-outcome-distribution)
+from an [exponential dispersion family](#def-exponential-dispersion-family), <!-- check-forward-crossrefs: allow: the Canonical Links chapter writes out the form of the density -->
+with [conditional mean](@pds:def-cond-expectation) $\mean(\vx) \eqdef \condE{\Outvar}{\vPredvar = \vx}$,
 where [observations](@sds:def-observation) are [independent](@pds:def-indpt) given their covariates;
 
 2.  a [linear predictor](#def-linear-predictor) $\lincomp(\vx) \eqdef \dprodf{\vx}{\vb}$;

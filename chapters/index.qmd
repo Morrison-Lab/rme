@@ -17,7 +17,7 @@ This web-book is derived from my lecture slides for Epidemiology 204: "Quantitat
 
 I have drawn these materials from many sources, including but not limited to:
 
-- [David Rocke](https://dmrocke.ucdavis.edu/)'s materials from the [2021 edition of this course ](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-Spring-2021.html)
+- [David Rocke](https://dmrocke.ucdavis.edu/)'s materials from the [2021 edition of this course](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-Spring-2021.html)
 
 - Kyoungmi Kim's and Susan Stewart's materials from the 2022 edition of this course
 
@@ -84,11 +84,10 @@ you can initialize it with:
 git submodule update --init --recursive
 ```
 
-3. Install R package dependencies:
+3. Install the R package versions that `renv.lock` lists:
 
-``` r 
-library(devtools)
-devtools::install_deps()
+``` r
+renv::restore()
 ```
 
 4. Render all output formats (HTML website, RevealJS slides, and PDF handouts):
@@ -128,7 +127,7 @@ I'll add my thoughts on them over time.
 
 ## License {.unnumbered}
 
-This book is licensed to you under [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License](http://creativecommons.org/licenses/by-nc-nd/4.0/).
+This book is licensed to you under [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License](https://creativecommons.org/licenses/by-nc-nd/4.0/).
 
 The code samples in this book are licensed under [Creative Commons CC0 1.0 Universal (CC0 1.0)](https://creativecommons.org/publicdomain/zero/1.0/), i.e. public domain.
 

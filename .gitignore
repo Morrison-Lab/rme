@@ -71,6 +71,7 @@ rsconnect/
 !README.md
 !CLAUDE.md
 !AGENTS.md
+!DECISIONS.md
 !CODE_OF_CONDUCT.md
 !LICENSE.md
 # Keep the shared .claude slash commands and skills (their .md files override *.md above).

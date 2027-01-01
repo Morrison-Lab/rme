@@ -41,7 +41,7 @@ although the linear predictor has no interaction term.
 
 ```{r}
 #| code-fold: true
-#| fig-alt: "Two S-shaped curves of the outcome mean rising from near 0 to near 1 as x increases, the curve for z = 1 lying to the left of the curve for z = 0, with a different vertical gap between them at different values of x."
+#| fig-alt: "Two curves of the outcome mean that rise from near 0 at x = -4 to 0.88 (z = 0) and 0.95 (z = 1) at x = 4, the curve for z = 1 lying to the left of the curve for z = 0, with a different vertical gap between them at different values of x."
 curves <- expand.grid(x = seq(-4, 4, by = 0.05), z = c(0, 1))
 curves$mu <- plogis(-2 + curves$x + curves$z)
 curves$z <- factor(curves$z)

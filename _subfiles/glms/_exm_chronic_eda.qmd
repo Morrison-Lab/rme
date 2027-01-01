@@ -2,9 +2,12 @@
 #### Exploring the chronic medical conditions data
 
 Table 2.1 of @dobson4e [Section 2.2.1] reports the number of chronic medical conditions
-for 26 women living in a town
-and 23 women living in the country,
-all attending general practitioners.
+for 26 women living in large country towns (the "town" group)
+and 23 women living in more rural areas (the "country" group)
+of New South Wales, Australia.
+All the women were aged 70 to 75
+and had seen a general practitioner three or fewer times in 1996,
+according to the [documentation of these data in the `asbio` package](https://search.r-project.org/CRAN/refmans/asbio/html/chronic.html).
 We will carry this dataset through all four steps of the model fitting process.
 
 @tbl-chronic-variables lists the variables.
@@ -14,7 +17,7 @@ We will carry this dataset through all four steps of the model fitting process.
 | Symbol | Meaning | Column in `dobson::chronic` |
 |:-------|:--------|:--------------------|
 | $\Outvar_i$ | number of chronic medical conditions reported by woman $i$ | `number` (copied to `conditions`) |
-| $\predvari$ | [indicator](@sds:def-indicator-variable) that woman $i$ lives in the country ($1$) rather than the town ($0$) | derived from `place` (stored as `country`) |
+| $\predvari$ | [indicator](@sds:def-indicator-variable) that woman $i$ is in the country group ($1$) rather than the town group ($0$) | derived from `place` (stored as `country`) |
 
 Variables in the chronic medical conditions [data](@sds:def-data-set).
 
@@ -26,6 +29,7 @@ data(chronic, package = "dobson")
 chronic$conditions <- chronic$number
 chronic$country <- as.numeric(chronic$place == "country")
 chronic$residence <- chronic$place
+table(chronic$residence)
 ```
 
 Following the three questions of @dobson4e [§2.3.1]:

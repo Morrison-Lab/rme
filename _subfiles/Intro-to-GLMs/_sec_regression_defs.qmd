@@ -40,6 +40,6 @@
 
 {{< include _subfiles/Intro-to-GLMs/_exm-predictors.qmd >}}
 
----
+{{< slidebreak >}}
 
 {{< include _subfiles/Intro-to-GLMs/_tbl-regression-antonyms.qmd >}}

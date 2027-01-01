@@ -5,12 +5,12 @@ In this course, we follow the steps of the
 with a statistical model standing in for the hypothesis:
 
 * conceive a question
-* hypothesize a specific version of that model
+* propose a statistical model whose [parameters](@sds:def-population-parameter) or [predictions](@pds:def-prediction) would answer the question
 * propose a study design that would provide data relevant to the model
-* analyze the data
-* estimate model parameters
-* "inference":
-    - quantify uncertainty
-    - draw conclusions
+* collect the data <!-- check-term-links: allow: "collect" is the ordinary verb here -->
+* analyze the data:
+    - [estimate](@sds:def-estimate) the model's parameters
+    - quantify the uncertainty of those estimates
+    - draw conclusions ("inference")
 
 Regression models are the family of models we use for these steps.

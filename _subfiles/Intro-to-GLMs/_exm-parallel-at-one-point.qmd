@@ -1,28 +1,33 @@
 :::{#exm-parallel-at-one-point}
 #### Curves that are parallel at only one point
 
-The [linear predictor](#def-linear-predictor) can also be a curve in $x$.
+The [linear predictor](#def-linear-predictor) can also be a curve in $\predvar$.
 Suppose $z \in \{0, 1\}$ and
 
-$$\eta(x, z) = x^2 + z \cdot (3 + 4x - x^2)$$ {#eq-parallel-at-one-point}
+$$
+\lincomp(\predvar, z) = \predvar^2 + z \cd (3 + 4\predvar - \predvar^2)
+$$ {#eq-parallel-at-one-point}
 
-- When $z = 0$, this curve is the [parabola](@mds:def-parabola) $x^2$, whose [derivative](@mds:def-derivative) is $2x$.
-- When $z = 1$, it is the straight line $3 + 4x$, whose derivative is $4$.
+- When $z = 0$, this curve is the [parabola](@mds:def-parabola) $\predvar^2$, whose [derivative](@mds:def-derivative) is $2\predvar$.
+- When $z = 1$, it is the straight line $3 + 4\predvar$, whose derivative is $4$.
 
-A curve's [slope](@mds:def-slope) at a given value of $x$ is its derivative there,
+A curve's [slope](@mds:def-slope) at a given value of $\predvar$ is its derivative there,
 so two curves are parallel at that value when their derivatives there are equal.
-Here $2x = 4$ only at $x = 2$.
-At $x = 2$ the two curves in @fig-parallel-at-one-point have the same slope,
-and at every other $x$ they do not.
+Here $2\predvar = 4$ only at $\predvar = 2$.
+At $\predvar = 2$ the two curves in @fig-parallel-at-one-point have the same slope,
+and at every other $\predvar$ they do not.
 
 Being parallel at one point is therefore not enough to rule out an [interaction](#def-interaction). <!-- check-term-links: allow: "point" here is one value of x on the plot, in its everyday sense -->
-Without an interaction between $x$ and $z$,
-the two curves have equal slopes at every $x$,
+Without an interaction between $\predvar$ and $z$,
+the two curves have equal slopes at every $\predvar$,
 so the gap between them never changes.
 
+::::{#fig-parallel-at-one-point}
+
 ```{r}
-#| label: build-parallel-at-one-point
+#| label: parallel-at-one-point
 #| code-fold: true
+#| fig-alt: "A parabola for z = 0 and a straight line for z = 1, plotted for x from 0 to 4. Dashed tangent lines touch the parabola at x = 1, 2, and 3, where its slopes are 2, 4, and 6. The straight line has slope 4 everywhere, so the two match only at x = 2."
 eta_curves <- function(x, z) x^2 + z * (3 + 4 * x - x^2)
 
 curve_data <- tidyr::expand_grid(
@@ -69,19 +74,12 @@ parallel_plot <- ggplot2::ggplot(curve_data) +
     colour = "z"
   ) +
   ggplot2::theme(legend.position = "bottom")
-```
 
-::::{#fig-parallel-at-one-point}
-
-```{r}
-#| label: parallel-at-one-point
-#| code-fold: true
-#| fig-alt: "A parabola for z = 0 and a straight line for z = 1, plotted for x from 0 to 4. Dashed tangent lines touch the parabola at x = 1, 2, and 3, where its slopes are 2, 4, and 6. The straight line has slope 4 everywhere, so the two match only at x = 2."
 parallel_plot
 ```
 
 The two curves from @eq-parallel-at-one-point,
-with [tangent lines](@mds:def-tangent-line) to the [parabola](@mds:def-parabola) (dashed) at $x = 1$, $2$, and $3$
+with [tangent lines](@mds:def-tangent-line) to the [parabola](@mds:def-parabola) (dashed) at $\predvar = 1$, $2$, and $3$
 
 ::::
 
@@ -89,8 +87,8 @@ with [tangent lines](@mds:def-tangent-line) to the [parabola](@mds:def-parabola)
 For a straight line, the rise over the run is the same for every run,
 and it is the [derivative](@mds:def-derivative).
 For a curve, it depends on the run:
-on the [parabola](@mds:def-parabola), the rise from $x = 2$ to $x = 3$ is $9 - 4 = 5$,
-although the derivative at $x = 2$ is $4$.
+on the [parabola](@mds:def-parabola), the rise from $\predvar = 2$ to $\predvar = 3$ is $9 - 4 = 5$,
+although the derivative at $\predvar = 2$ is $4$.
 The derivative is what the rise over the run approaches as the run shrinks to zero.
 :::
 
