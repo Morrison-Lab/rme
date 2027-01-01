@@ -28,7 +28,8 @@ simulate_normality_test <- function(n_obs) {
   error <- rgamma(n_obs, shape = 4) - 4
   y <- true_slope * x + error
   fit <- lm(y ~ x)
-  residual_test <- shapiro.test(rstandard(fit))
+  std_resid <- rstandard(fit)
+  residual_test <- shapiro.test(std_resid)
   limits <- confint(fit, "x")
   tibble::tibble(
     n_obs = n_obs,
@@ -51,10 +52,12 @@ normality_simulation <- sample_sizes |>
   )
 
 normality_simulation |>
-  knitr::kable(
-    digits = 0,
-    col.names = c("Sample size", "Test rejects (%)", "Interval contains slope (%)")
-  )
+  dplyr::rename(
+    `Sample size` = n_obs,
+    `Test rejects (%)` = rejected,
+    `Interval contains slope (%)` = covered
+  ) |>
+  knitr::kable(digits = 0)
 ```
 
 How often the [test](@sds:sec-hypothesis-tests) rejects normality, and how often the [interval](@sds:def-confidence-interval) contains the true [slope](@sds:def-slr-slope), in `r n_data_sets` simulated [data sets](@sds:def-data-set) of each size.
