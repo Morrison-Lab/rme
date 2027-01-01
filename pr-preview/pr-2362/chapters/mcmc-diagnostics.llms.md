@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 4:16:27 (UTC)
+Last modified: 2027-01-01: 4:54:31 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -414,7 +414,7 @@ Subtracting the mean of a [covariate](https://morrison-lab.github.io/sds/model-v
 > \begin{pmatrix}1 & x_i - c \\ x_i - c & {\mathopen{}\left(x_i - c\right)\mathclose{}}^{2}\end{pmatrix}
 > \tag{3.2}$$
 >
-> with positive weights $w_i$. Let ${\bar{x}}_w$ be the [weighted mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the covariate, and let $v$ be its weighted [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance):
+> where the weight $w_i$ is minus the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $\ell_i''$ of the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of observation $i$ with respect to its linear predictor, and every weight is positive. Let ${\bar{x}}_w$ be the [weighted mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the covariate, and let $v$ be its weighted [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance):
 >
 > $$\begin{aligned}
 > {\bar{x}}_w &\stackrel{\text{def}}{=}\frac{\sum_{i=1}^{n} w_i x_i}{\sum_{i=1}^{n} w_i}
@@ -432,7 +432,9 @@ Subtracting the mean of a [covariate](https://morrison-lab.github.io/sds/model-v
 
 > **NOTE:**
 >
-> *Proof*. Let $A \stackrel{\text{def}}{=}\sum_{i=1}^{n} w_i$ be the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the weights. By [Equation 3.3](#eq-centering-weighted-moments), $\sum_{i=1}^{n} w_i x_i = A {\bar{x}}_w$, and $\sum_{i=1}^{n} w_i {\mathopen{}\left(x_i - {\bar{x}}_w\right)\mathclose{}}^{2} = A v$.
+> *Proof*. **The form of** $\mathbf{J}$: the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ depends on the two [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) only through its [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). The [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of that linear predictor with respect to $\beta_0^*$ and $\beta_1$ are 1 and $x_i - c$, and its [second derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) are 0. So, by the [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule), [Equation 3.2](#eq-centering-information) holds for every [link function](../chapters/Intro-to-GLMs.llms.md#def-link-function).
+>
+> Let $A \stackrel{\text{def}}{=}\sum_{i=1}^{n} w_i$ be the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the weights. By [Equation 3.3](#eq-centering-weighted-moments), $\sum_{i=1}^{n} w_i x_i = A {\bar{x}}_w$, and $\sum_{i=1}^{n} w_i {\mathopen{}\left(x_i - {\bar{x}}_w\right)\mathclose{}}^{2} = A v$.
 >
 > **The [off-diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-off-diagonal-entry) of** $\mathbf{J}$:
 >

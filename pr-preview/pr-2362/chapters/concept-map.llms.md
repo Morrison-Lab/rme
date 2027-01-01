@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 4:16:27 (UTC)
+Last modified: 2027-01-01: 4:54:31 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -179,7 +179,7 @@ type_palette <- c(
 type_palette[[other_site]] <- "#666666"
 ```
 
-There are 883 labeled definitions and results in the notes. They use 10 prerequisites from other sites, and there are 2176 direct dependency links in all.
+There are 883 labeled definitions and results in the notes. They use 10 prerequisites from other sites, and there are 2177 direct dependency links in all.
 
 # 1 Dependency diagram
 
@@ -337,7 +337,7 @@ There are 883 labeled definitions and results in the notes. They use 10 prerequi
 > | [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) | Definition | rme | 31 | 62 |
 > | [Outcome event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) | Definition | rme | 15 | 56 |
 > | [Potential outcomes (counterfactual outcomes)](../chapters/causal-inference.llms.md#def-potential-outcomes) | Definition | rme | 22 | 54 |
-> | [Link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) | Definition | rme | 13 | 54 |
+> | [Link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) | Definition | rme | 14 | 54 |
 > | [Outcome distribution, random component](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution) | Definition | rme | 2 | 45 |
 > | [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) | Definition | rme | 36 | 45 |
 > | [Cumulative hazard function, cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) | Definition | rme | 25 | 44 |

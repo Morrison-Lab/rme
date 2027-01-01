@@ -15140,6 +15140,10 @@
    "rme/Intro-to-GLMs#def-linear-predictor"
   ],
   [
+   "rme/mcmc-diagnostics#thm-centering-correlation",
+   "rme/Intro-to-GLMs#def-link-function"
+  ],
+  [
    "rme/multiple-logistic-regression#cor-deviance-pearson-ratio",
    "rme/multiple-logistic-regression#def-deviance-residual-logistic"
   ],
