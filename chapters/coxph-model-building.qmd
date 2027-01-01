@@ -452,32 +452,15 @@ so we don't see lack of fit here.
 
 {{< slidebreak >}}
 
-::: {.callout-note}
+{{< include _subfiles/cox-diagnostics/_def-martingale.qmd >}}
 
-#### The Martingale Connection
+{{< slidebreak >}}
 
-Originally, a martingale referred to a betting strategy
-where you bet \$1 on the first play,
-then you double the bet if you lose
-and continue until you win.
-This strategy seems like a sure thing,
-because at the end of each series when you finally win, you are up \$1.
-For example, $-1-2-4-8+16=1$.
-But this assumes that you have infinite resources.
-Really, you have a large probability of winning \$1,
-and a small probability of losing everything you have,
-kind of the opposite of a lottery.
+{{< include _subfiles/cox-diagnostics/_exm-martingale-doubling.qmd >}}
 
-martingale
+{{< slidebreak >}}
 
-:   In probability, a **martingale** is a sequence of [random variables](@pds:def-random-variable)
-    such that the [expected value](@pds:def-expectation) of the next event at any time is the present observed value,
-    and that no better predictor can be derived even with all past values of the series available.
-    At least to a close approximation, the stock market is a martingale.
-    Under the assumptions of the [proportional hazards model](proportional-hazards-models.qmd#def-ph-model),
-    the martingale residuals ordered in time form a martingale.
-
-:::
+{{< include _subfiles/cox-diagnostics/_rem-martingale-residual-name.qmd >}}
 
 ### Using Martingale Residuals
 

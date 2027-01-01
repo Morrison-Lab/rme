@@ -1,0 +1,58 @@
+:::{#exm-martingale-doubling}
+#### The winnings from doubling a bet form a martingale
+
+<!-- no-figure: two possible outcomes, given in the text -->
+
+A gambler bets \$1 on a fair coin,
+doubles the bet after each lost toss,
+and stops after the first win.
+The gambler starts with \$31,
+which pays for five bets: $1 + 2 + 4 + 8 + 16 = 31$.
+This betting strategy is itself called a [martingale](https://en.wikipedia.org/wiki/Martingale_%28betting_system%29).
+
+Let $M(t)$ be the gambler's winnings after $t$ tosses.
+Let $k \in \set{0, 1, 2, 3, 4}$.
+After $k$ lost tosses, the winnings are $M(k) = 1 - 2^k$.
+The next bet is $2^k$.
+So the winnings after the next toss are 1 or $1 - 2^{k+1}$,
+each with [probability](@pds:def-probability) $1/2$.
+Their [expected value](@pds:def-cond-expectation) is the current value, $1 - 2^k$:
+
+$$
+\ba
+\condE{M(k+1)}{M(k) = 1 - 2^k}
+&= \frac{1}{2} \cdot 1 + \frac{1}{2} \cdot \paren{1 - 2^{k+1}}
+\\ &\quad \text{(definition of expected value)}
+\\ &= \frac{1}{2} + \frac{1}{2} - \frac{1}{2} \cdot 2^{k+1}
+\\ &\quad \text{(distribute the second } 1/2 \text{)}
+\\ &= 1 - \frac{1}{2} \cdot 2^{k+1}
+\\ &\quad \text{(add the halves)}
+\\ &= 1 - 2^k
+\\ &\quad \text{(half of } 2^{k+1} \text{ is } 2^k \text{)}
+\ea
+$$ {#eq-martingale-doubling-step}
+
+For instance, after four lost tosses the winnings are $-15$ and the next bet is \$16,
+so the gambler ends with winnings of 1 or $-31$,
+and the average of these two values is $-15$.
+A win on the fifth toss gives $-1 - 2 - 4 - 8 + 16 = 1$.
+After a win or five lost tosses, the gambler stops,
+so the winnings stay the same.
+So $M(t)$ is a [martingale](#def-martingale).
+
+The strategy looks certain to win,
+because the gambler is up \$1 as soon as a toss is won.
+But the gambler loses all \$31 if all five tosses are lost,
+which has probability $(1/2)^5 = 1/32$.
+Only a gambler with unlimited money could keep doubling until a win.
+The [expected](@pds:def-expectation) final winnings are 0, the starting value $M(0)$:
+
+$$
+\ba
+\E{M(5)}
+&= \frac{31}{32} \cdot 1 + \frac{1}{32} \cdot (-31) && \text{(definition of expected value)}
+\\ &= \frac{31}{32} - \frac{31}{32} && \text{(multiply)}
+\\ &= 0 && \text{(subtract the equal terms)}
+\ea
+$$ {#eq-martingale-doubling-total}
+:::

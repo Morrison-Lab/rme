@@ -1,0 +1,14 @@
+:::{#def-martingale}
+#### Martingale
+
+A **martingale** is a [stochastic process](@pds:def-stochastic-process) $M(t)$
+whose [expected value](@pds:def-cond-expectation) at any time $t$, given its history up to an earlier time $s$,
+equals its value at time $s$
+[@wiktionary_martingale; @wikipedia_martingale].
+[For all](@mcs:def-universal-quantifier) $s < t$,
+the definition states that [@klein2003survival, p. 80]:
+
+$$
+\condE{M(t)}{\text{history up to time } s} = M(s)
+$$ {#eq-martingale}
+:::
