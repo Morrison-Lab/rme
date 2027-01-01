@@ -54,6 +54,7 @@ project:
     - chapters/causal-hazard-contrasts.qmd
     - chapters/parametric-survival-models.qmd
     - chapters/mcmc.qmd
+    - chapters/mcmc-diagnostics.qmd
     - chapters/midterm-2-review-session.qmd
     - chapters/top-ten-concepts.qmd
     - chapters/appendices-are-prereqs.qmd
@@ -205,6 +206,8 @@ website:
           - text: "Bayesian Computation"
           - text: "Markov Chain Monte Carlo"
             href: chapters/mcmc.qmd
+          - text: "Checking MCMC Output"
+            href: chapters/mcmc-diagnostics.qmd
           - text: "Fitting Models with JAGS (sds)"
             href: https://morrison-lab.github.io/sds/bayesian-examples.html
           - text: "---"
@@ -306,6 +309,7 @@ website:
       - section: "Bayesian Computation"
         contents:
           - chapters/mcmc.qmd
+          - chapters/mcmc-diagnostics.qmd
           - text: "Fitting Models with JAGS (sds)"
             href: https://morrison-lab.github.io/sds/bayesian-examples.html
       - section: "Review"

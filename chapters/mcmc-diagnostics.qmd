@@ -1,0 +1,111 @@
+---
+title: "Checking MCMC Output"
+format:
+  html: default
+  revealjs:
+    output-file: mcmc-diagnostics-slides.html
+  pdf:
+    output-file: mcmc-diagnostics-handout.pdf
+  docx:
+    output-file: mcmc-diagnostics-handout.docx
+---
+
+{{< include shared-config.qmd >}}
+
+{{< include _subfiles/mcmc-diagnostics/_prose-overview.qmd >}}
+
+# Several chains {#sec-diagnostics}
+
+{{< include _subfiles/mcmc-diagnostics/_prose-diagnostics.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc-diagnostics/_exm-beetle-chains.qmd >}}
+
+# The potential scale reduction factor {#sec-psrf}
+
+{{< include _subfiles/mcmc-diagnostics/_def-psrf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc-diagnostics/_exm-psrf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc-diagnostics/_prose-psrf.qmd >}}
+
+# The importance of parameterization {#sec-mcmc-parameterization}
+
+{{< include _subfiles/mcmc-diagnostics/_prose-parameterization.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc-diagnostics/_exm-centered-dose.qmd >}}
+
+# Comparing MCMC estimates to maximum likelihood {#sec-mcmc-vs-mle}
+
+{{< include _subfiles/mcmc-diagnostics/_prose-mcmc-vs-mle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc-diagnostics/_exm-mcmc-vs-mle.qmd >}}
+
+# Deviance information criterion {#sec-dic}
+
+{{< include _subfiles/mcmc-diagnostics/_prose-dic-intro.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc-diagnostics/_def-bayes-deviance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc-diagnostics/_exm-bayes-deviance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc-diagnostics/_rem-bayes-deviance-constant.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc-diagnostics/_def-mean-bayes-deviance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc-diagnostics/_exm-mean-bayes-deviance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc-diagnostics/_def-effective-parameters.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc-diagnostics/_exm-effective-parameters.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc-diagnostics/_def-dic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc-diagnostics/_exm-dic-beetles.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc-diagnostics/_prp-dic-mean-deviance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc-diagnostics/_exm-dic-mean-deviance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc-diagnostics/_prose-dic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc-diagnostics/_rem-dic-caveats.qmd >}}
+
+# Further reading {#sec-mcmc-reading}
+
+{{< include _subfiles/mcmc-diagnostics/_prose-reading.qmd >}}

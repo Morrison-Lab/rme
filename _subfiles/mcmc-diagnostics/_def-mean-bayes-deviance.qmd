@@ -1,0 +1,14 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#def-mean-bayes-deviance}
+#### Posterior mean deviance
+
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
+The **posterior mean deviance** $\meandicdev$ is the [posterior](@sds:def-posterior) [mean](@pds:def-expectation) of the [Bayesian deviance](#def-bayes-deviance) $\dicdevf{\vparam}$:
+
+$$
+\meandicdev \eqdef \condE{\dicdevf{\vparam}}{\vy}.
+$$ {#eq-mean-bayes-deviance}
+
+:::

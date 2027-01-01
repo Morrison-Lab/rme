@@ -8,7 +8,7 @@
 | causal model | Which variables affect which? | [causal diagram](causal-inference.qmd#sec-pred-sel-dag) <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account --> |
 | [probability model](@sds:def-distribution-model) | How does the [distribution](@pds:def-distribution) of the [outcome](#def-outcome) depend on the [covariates](#def-predictors)? | [generalized linear model](#def-glm) |
 | [estimation](@sds:def-estimator) framework | How do we turn the data into an [estimate](@sds:def-estimate)? | [maximum likelihood](@sds:sec-intro-MLEs), [least squares](@sds:def-ols), [GEE](#def-gee), [Bayesian](@sds:def-bayesian-paradigm) <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account --> |
-| computation | Which steps produce the estimate? | [Newton-Raphson](@sds:def-newton-raphson), [Gibbs sampler](@sds:def-gibbs-sampler) |
+| computation | Which calculations produce the estimate? | [Newton-Raphson](@sds:def-newton-raphson), [Gibbs sampler](#def-gibbs-sampler) <!-- check-forward-crossrefs: allow: this table previews methods, and the Markov Chain Monte Carlo page defines this one --> |
 | numerical implementation | How does the computer do each step? | [QR](@lads:thm-qr) or [Cholesky](@lads:thm-cholesky) factorization |
 
 The parts of a statistical analysis

@@ -1,0 +1,5 @@
+The [Metropolis--Hastings algorithm](#def-mh) and the [Gibbs sampler](#def-gibbs-sampler) produce draws that depend on each other,
+and a chain can take many iterations to reach its [stationary distribution](#def-stationary-distribution).
+We therefore start several chains at different values.
+Chains that have [converged](#def-mcmc) move over the same region,
+whatever their starting values were.

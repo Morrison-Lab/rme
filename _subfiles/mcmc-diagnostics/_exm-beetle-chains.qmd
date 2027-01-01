@@ -1,0 +1,83 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#exm-beetle-chains}
+#### Two chains for the beetle mortality data
+
+The `beetle` [data set](@sds:def-data-set) has eight groups of beetles [@dobson4e, {Table 7.2}].
+In group $i$, $n_i$ beetles were [exposed](@pds:def-exposure) to dose $x_i$, the base-10 [logarithm](@mds:def-logarithm) of a gas concentration.
+By the end of the experiment, $y_i$ of the $n_i$ beetles had died.
+Our model is a [logistic regression](#def-logistic-regression), in which the death [probability](@pds:def-probability) $\prob_i$ of group $i$ satisfies
+
+$$
+\logitf{\prob_i} = \b_0 + \b_1 x_i.
+$$ {#eq-beetle-logistic}
+
+We give $(\b_0, \b_1)$ a [flat prior](@sds:def-flat-prior),
+so the [posterior](@sds:def-posterior) is [proportional to the likelihood](@sds:cor-flat-prior-posterior).
+The [proposal](#def-proposal-distribution) adds [independent](@pds:def-indpt) [Gaussian](@pds:def-normal) [noise](@sds:def-noise) to both entries.
+It is [symmetric](#def-symmetric-proposal),
+so the [acceptance ratio](#def-acceptance-ratio) is the [ratio](@mds:def-ratio) of two [likelihoods](@sds:def-lik).
+
+The code runs this sampler for three versions of the model.
+Here we look at the first, `Logit, raw dose`.
+Its two chains start with [slopes](@mds:def-slope) 10 and 60.
+
+{{< include _subfiles/mcmc-diagnostics/_code-beetle-chains.qmd >}}
+
+With the raw dose, both chains accept less than 4% of the candidates.
+@fig-beetle-raw-trace shows both chains.
+
+::: {#fig-beetle-raw-trace}
+
+```{r}
+#| label: beetle-raw-trace
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: >-
+#|   Trace plots of the slope against the iteration number for two chains.
+#|   The chain that starts at 10 stays below 16 and the chain that starts at
+#|   60 stays above 57 for all 10,000 iterations, so they never meet.
+# Uses `beetle_draws`, made in _code-beetle-chains.qmd.
+iteration_label <- "Iteration"
+slope_label <- "Slope"
+start_label <- "Starting slope"
+# nolint start: object_usage_linter.
+raw_draws <- beetle_draws |>
+  dplyr::filter(version == "Logit, raw dose") |>
+  dplyr::mutate(start = factor(start_slope))
+# nolint end
+raw_draws |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = iteration,
+    y = slope,
+    colour = start
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::labs(
+    x = iteration_label,
+    y = slope_label,
+    colour = start_label
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+```{r}
+#| include: false
+raw_ranges <- raw_draws |>
+  dplyr::summarize(
+    low = min(slope),
+    high = max(slope),
+    .by = start_slope
+  )
+stopifnot(raw_ranges$high[1] < 16, raw_ranges$low[2] > 57)
+```
+
+[Trace plots](#def-trace-plot) of the [slope](@mds:def-slope) with the raw dose.
+
+:::
+
+After 10,000 iterations, the two chains still have not met.
+At least one of them is far from the posterior,
+so neither can be used.
+:::

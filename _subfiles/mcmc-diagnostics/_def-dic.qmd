@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#def-dic}
+#### Deviance information criterion
+
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
+The **deviance information criterion** of a model is the [Bayesian deviance](#def-bayes-deviance) of the [posterior](@sds:def-posterior) mean $\smean{\vparam}$
+plus twice the [effective number of parameters](#def-effective-parameters) $\dicnparams$ [@spiegelhalter2002bayesian;
+@wikipedia_deviance_information_criterion]:
+
+$$
+\dic \eqdef \dicdevf{\smean{\vparam}} + 2 \dicnparams.
+$$ {#eq-dic}
+
+:::

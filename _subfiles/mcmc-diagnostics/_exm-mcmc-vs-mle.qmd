@@ -1,0 +1,77 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#exm-mcmc-vs-mle}
+#### Posterior and maximum likelihood estimates for the beetle data
+
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
+@fig-mcmc-vs-mle compares the draws of the [slope](@mds:def-slope) in @exm-centered-dose with the fit of `glm()` to the same model.
+
+::: {#fig-mcmc-vs-mle}
+
+```{r}
+#| label: mcmc-vs-mle
+#| code-fold: true
+#| fig-alt: >-
+#|   A histogram of slopes with one peak near 34, from about 24 to 47.
+#|   A Gaussian curve with mean 34.3 and standard deviation 2.9 follows the
+#|   tops of the bars closely, slightly to the left of them.
+# Uses `beetle` and `mean_dose`, made in _code-beetle-chains.qmd, and
+# `kept_draws`, made in _exm-psrf.qmd.
+# nolint start: object_usage_linter.
+centred_beetle <- beetle |>
+  dplyr::mutate(
+    death_proportion = died / exposed,
+    centred_dose = dose - mean_dose
+  )
+beetle_fit <- stats::glm(
+  formula = death_proportion ~ centred_dose,
+  family = "binomial",
+  weights = exposed,
+  data = centred_beetle
+)
+stopifnot(beetle_fit$converged)
+fit_summary <- summary(beetle_fit)
+slope_estimate <- fit_summary$coefficients["centred_dose", "Estimate"]
+slope_se <- fit_summary$coefficients["centred_dose", "Std. Error"]
+centred_kept <- kept_draws |>
+  dplyr::filter(version == "Logit, centered dose")
+# nolint end
+density_label <- "Density"
+curve_settings <- list(
+  mean = slope_estimate,
+  sd = slope_se
+)
+centred_kept |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = slope) +
+  ggplot2::geom_histogram(
+    ggplot2::aes(y = ggplot2::after_stat(density)),
+    bins = 40,
+    fill = "grey80",
+    colour = "white"
+  ) +
+  ggplot2::stat_function(
+    fun = stats::dnorm,
+    args = curve_settings,
+    colour = "#0072B2"
+  ) +
+  ggplot2::labs(
+    x = slope_label,
+    y = density_label
+  )
+```
+
+A [histogram](@sds:def-histogram) of the draws of the [slope](@mds:def-slope).
+It has 40 bars, rather than the default 30,
+so that each bar is narrow compared with the peak.
+The curve is the [Gaussian density](@pds:def-normal) centered at the [maximum likelihood estimate](@sds:def-mle), with the [standard error](@sds:def-SE) as its [standard deviation](@pds:def-sd).
+
+:::
+
+- **Center:** the mean of the draws is `r sprintf("%.1f", mean(centred_kept$slope))`,
+  and the [maximum likelihood estimate](@sds:def-mle) is `r sprintf("%.1f", slope_estimate)`.
+- **Spread:** the [standard deviation](@pds:def-sd) of the draws is `r sprintf("%.2f", stats::sd(centred_kept$slope))`,
+  and the [standard error](@sds:def-SE) is `r sprintf("%.2f", slope_se)`.
+
+:::

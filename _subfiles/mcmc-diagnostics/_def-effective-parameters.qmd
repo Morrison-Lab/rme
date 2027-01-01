@@ -1,0 +1,15 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#def-effective-parameters}
+#### Effective number of parameters
+
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
+Let $\smean{\vparam} \eqdef \condE{\vparam}{\vy}$ be the [posterior](@sds:def-posterior) mean of the [parameters](@sds:def-population-parameter). <!-- def-equiv-ok: this row only names the symbol that the definition uses -->
+The **effective number of parameters** is the [posterior mean deviance](#def-mean-bayes-deviance) minus the [Bayesian deviance](#def-bayes-deviance) of the posterior mean [@spiegelhalter2002bayesian]:
+
+$$
+\dicnparams \eqdef \meandicdev - \dicdevf{\smean{\vparam}}.
+$$ {#eq-effective-parameters}
+
+:::

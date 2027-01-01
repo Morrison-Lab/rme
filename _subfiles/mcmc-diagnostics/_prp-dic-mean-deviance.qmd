@@ -1,0 +1,31 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#prp-dic-mean-deviance}
+#### The deviance information criterion is the posterior mean deviance plus the effective number of parameters
+
+The [deviance information criterion](#def-dic) equals the [posterior mean deviance](#def-mean-bayes-deviance) $\meandicdev$ plus the [effective number of parameters](#def-effective-parameters) $\dicnparams$:
+
+$$
+\dic = \meandicdev + \dicnparams.
+$$ {#eq-dic-mean-deviance}
+
+:::
+
+::: {.proof}
+
+Rearranging the [effective number of parameters](#def-effective-parameters) gives the [deviance](#def-bayes-deviance) of the [posterior](@sds:def-posterior) mean, $\dicdevf{\smean{\vparam}} = \meandicdev - \dicnparams$.
+Put it into the [deviance information criterion](#def-dic):
+
+$$
+\ba
+\dic
+&= \dicdevf{\smean{\vparam}} + 2 \dicnparams
+&& \text{(definition)}\\
+&= \paren{\meandicdev - \dicnparams} + 2 \dicnparams
+&& \text{(substitute)}\\
+&= \meandicdev + \dicnparams
+&& \text{(collect terms)}.
+\ea
+$$ {#eq-dic-mean-deviance-proof}
+
+:::

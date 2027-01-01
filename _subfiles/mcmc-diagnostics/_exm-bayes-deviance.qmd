@@ -1,0 +1,77 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#exm-bayes-deviance}
+#### Bayesian deviance of the beetle model
+
+@fig-bayes-deviance shows the [Bayesian deviance](#def-bayes-deviance) of the [logistic model](#def-logistic-regression) of @exm-centered-dose against its [slope](@mds:def-slope).
+The [intercept term](@mds:def-intercept-term) is held at its [maximum likelihood estimate](@sds:def-mle).
+
+::: {#fig-bayes-deviance}
+
+```{r}
+#| label: bayes-deviance
+#| code-fold: true
+#| fig-alt: >-
+#|   A bowl-shaped curve of the Bayesian deviance against the slope, from
+#|   slope 24 to 46. Its lowest point is at slope 34.3 and deviance 37.4.
+#|   It rises to more than 50 at both ends.
+# Uses `centred_beetle` and `beetle_fit`, made in _exm-mcmc-vs-mle.qmd.
+deviance_label <- "Bayesian deviance"
+# nolint start: object_usage_linter.
+fitted_intercept <- stats::coef(beetle_fit)[["(Intercept)"]]
+slope_grid <- seq(24, 46, by = 0.1)
+deviance_curve <- tidyr::expand_grid(
+  slope = slope_grid,
+  centred_beetle
+) |>
+  dplyr::mutate(
+    probability = stats::plogis(fitted_intercept + slope * centred_dose),
+    log_mass = stats::dbinom(
+      x = died,
+      size = exposed,
+      prob = probability,
+      log = TRUE
+    )
+  ) |>
+  dplyr::summarize(
+    deviance = -2 * sum(log_mass),
+    .by = slope
+  )
+deviance_plot <- deviance_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = slope,
+    y = deviance
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::labs(
+    x = slope_label,
+    y = deviance_label
+  )
+# nolint end
+deviance_plot
+```
+
+```{r}
+#| include: false
+lowest <- deviance_curve |>
+  dplyr::slice_min(deviance)
+ends <- range(slope_grid)
+end_deviances <- deviance_curve |>
+  dplyr::filter(slope %in% ends) |>
+  dplyr::pull(deviance)
+rounded_lowest <- round(lowest$deviance, 1)
+stopifnot(
+  abs(lowest$slope - 34.3) < 0.01,
+  rounded_lowest == 37.4,
+  end_deviances > 50
+)
+```
+
+The [Bayesian deviance](#def-bayes-deviance) of the [logistic model](#def-logistic-regression) as the [slope](@mds:def-slope) changes.
+
+:::
+
+The [deviance](#def-bayes-deviance) is smallest at the slope that `glm()` gives,
+because the smallest deviance goes with the largest [likelihood](@sds:def-lik).
+:::

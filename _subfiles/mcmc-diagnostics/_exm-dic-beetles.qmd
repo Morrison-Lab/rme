@@ -1,0 +1,131 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#exm-dic-beetles}
+#### The deviance information criterion of two link functions for the beetle data
+
+The third version in the code of @exm-beetle-chains replaces the [logit link](#def-logit-fn) with the [complementary log-log link](#def-cloglog-link).
+@tbl-dic-beetles compares the two models, and @fig-dic-beetles shows their curves.
+
+::: {#tbl-dic-beetles}
+
+```{r}
+#| label: dic-beetles
+#| code-fold: true
+# Uses `deviance_at_mean`, made in _exm-mean-bayes-deviance.qmd.
+# nolint start: object_usage_linter.
+dic_table <- deviance_at_mean |>
+  dplyr::mutate(
+    effective_parameters = mean_deviance - deviance_at_mean,
+    dic = deviance_at_mean + 2 * effective_parameters
+  )
+# nolint end
+dic_table |>
+  dplyr::select(
+    Model = version,
+    `Deviance at the posterior mean` = deviance_at_mean,
+    `Effective parameters` = effective_parameters,
+    DIC = dic
+  ) |>
+  knitr::kable(digits = 3)
+```
+
+The parts of the [deviance information criterion](#def-dic) for two models of the beetle [data](@sds:def-data-set).
+
+:::
+
+::: {#fig-dic-beetles}
+
+```{r}
+#| label: dic-beetles-curves
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: >-
+#|   Two S-shaped curves of the death probability against dose, with eight
+#|   points for the observed proportions. The logit curve is above the
+#|   complementary log-log curve in the middle of the doses and below it at
+#|   the highest doses, where the points follow the complementary log-log
+#|   curve more closely.
+dose_label <- "Log dose"
+death_label <- "Proportion that died"
+link_label <- "Link"
+# nolint start: object_usage_linter.
+dose_grid <- seq(1.68, 1.9, by = 0.001)
+link_curves <- deviance_summary |>
+  tidyr::expand_grid(dose = dose_grid) |>
+  dplyr::mutate(
+    linear_predictor = mean_intercept + mean_slope * (dose - mean_dose),
+    probability = dplyr::if_else(
+      condition = link == "logit",
+      true = stats::plogis(linear_predictor),
+      false = 1 - exp(-exp(linear_predictor))
+    ),
+    link_name = dplyr::if_else(
+      condition = link == "logit",
+      true = "Logit",
+      false = "Complementary log-log"
+    )
+  )
+observed_shares <- beetle |>
+  dplyr::mutate(share = died / exposed)
+# nolint end
+link_curves |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = dose,
+    y = probability,
+    colour = link_name,
+    linetype = link_name
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(
+    data = observed_shares,
+    mapping = ggplot2::aes(
+      x = dose,
+      y = share
+    ),
+    inherit.aes = FALSE
+  ) +
+  ggplot2::labs(
+    x = dose_label,
+    y = death_label,
+    colour = link_label,
+    linetype = link_label
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The [fitted curves](@sds:def-fitted-model) of the two models at their [posterior](@sds:def-posterior) [means](@pds:def-expectation).
+The [points](@lads:def-real-coordinate-space) are the [proportions](@mds:def-proportion) of beetles that died.
+
+:::
+
+```{r}
+#| include: false
+curve_gaps <- link_curves |>
+  dplyr::select(dose, link, probability) |>
+  tidyr::pivot_wider(
+    names_from = link,
+    values_from = probability
+  ) |>
+  dplyr::mutate(logit_minus_cloglog = logit - cloglog)
+middle_gaps <- curve_gaps |>
+  dplyr::filter(dplyr::between(dose, 1.76, 1.8)) |>
+  dplyr::pull(logit_minus_cloglog)
+highest_gaps <- curve_gaps |>
+  dplyr::filter(dose > 1.85) |>
+  dplyr::pull(logit_minus_cloglog)
+stopifnot(
+  nrow(dic_table) == 2,
+  dic_table$version[1] == "Logit, centered dose",
+  round(dic_table$effective_parameters) == 2,
+  dic_table$dic[2] < dic_table$dic[1],
+  length(middle_gaps) == 41,
+  length(highest_gaps) == 50,
+  middle_gaps > 0,
+  highest_gaps < 0
+)
+```
+
+Both models have about two effective [parameters](@sds:def-population-parameter).
+The complementary log-log model has the smaller [deviance information criterion](#def-dic), by about `r round(dic_table$dic[1] - dic_table$dic[2])`.
+:::

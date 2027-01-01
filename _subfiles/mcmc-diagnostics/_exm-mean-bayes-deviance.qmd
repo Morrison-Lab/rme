@@ -1,0 +1,103 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#exm-mean-bayes-deviance}
+#### Posterior mean deviance of the beetle model
+
+The [mean](@lads:def-mean) [deviance](#def-bayes-deviance) of the kept draws is the [Monte Carlo estimate](#def-monte-carlo-estimate) of the [posterior mean deviance](#def-mean-bayes-deviance).
+@fig-mean-bayes-deviance shows it for the [logistic model](#def-logistic-regression) of @exm-centered-dose.
+
+::: {#fig-mean-bayes-deviance}
+
+```{r}
+#| label: mean-bayes-deviance
+#| code-fold: true
+#| fig-alt: >-
+#|   A histogram of deviances that starts abruptly at 37.4, is highest near its
+#|   left end, and falls off to the right, with few draws beyond 45. A solid
+#|   line at 37.4 marks the deviance at the mean of the draws. A dashed line
+#|   at 39.5 marks the mean of the deviances.
+# Uses `centred_kept`, made in _exm-mcmc-vs-mle.qmd, `centred_beetle` and
+# `deviance_label`.
+count_label <- "Number of draws"
+# nolint start: object_usage_linter.
+deviance_summary <- kept_draws |>
+  dplyr::filter(version != "Logit, raw dose") |>
+  dplyr::summarize(
+    mean_deviance = mean(deviance),
+    mean_intercept = mean(intercept),
+    mean_slope = mean(slope),
+    .by = version
+  ) |>
+  dplyr::left_join(
+    y = model_runs,
+    by = "version",
+    relationship = "one-to-one"
+  )
+deviance_at_mean <- tidyr::expand_grid(
+  deviance_summary,
+  centred_beetle
+) |>
+  dplyr::mutate(
+    linear_predictor = mean_intercept + mean_slope * centred_dose,
+    probability = dplyr::if_else(
+      condition = link == "logit",
+      true = stats::plogis(linear_predictor),
+      false = 1 - exp(-exp(linear_predictor))
+    ),
+    log_mass = stats::dbinom(
+      x = died,
+      size = exposed,
+      prob = probability,
+      log = TRUE
+    )
+  ) |>
+  dplyr::summarize(
+    deviance_at_mean = -2 * sum(log_mass),
+    .by = c(version, mean_deviance)
+  )
+logit_summary <- deviance_at_mean |>
+  dplyr::filter(version == "Logit, centered dose")
+deviance_histogram <- centred_kept |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = deviance) +
+  ggplot2::geom_histogram(
+    boundary = 37,
+    binwidth = 0.25,
+    fill = "grey80",
+    colour = "white"
+  ) +
+  ggplot2::geom_vline(xintercept = logit_summary$deviance_at_mean) +
+  ggplot2::geom_vline(
+    xintercept = logit_summary$mean_deviance,
+    linetype = "dashed"
+  ) +
+  ggplot2::labs(
+    x = deviance_label,
+    y = count_label
+  )
+# nolint end
+deviance_histogram
+```
+
+```{r}
+#| include: false
+rounded_mean <- round(logit_summary$mean_deviance, 1)
+rounded_at_mean <- round(logit_summary$deviance_at_mean, 1)
+beyond <- mean(centred_kept$deviance > 45)
+stopifnot(
+  rounded_mean == 39.5,
+  rounded_at_mean == 37.4,
+  beyond < 0.05
+)
+```
+
+A [histogram](@sds:def-histogram) of the [deviances](#def-bayes-deviance) of the draws.
+Its bars are 0.25 wide,
+so that the steep left end shows.
+The solid line marks the deviance at the mean of the draws,
+and the dashed line marks the mean deviance.
+
+:::
+
+The [estimate](@sds:def-estimate) is `r sprintf("%.1f", logit_summary$mean_deviance)`.
+:::

@@ -1,0 +1,4 @@
+[Akaike's information criterion](@sds:def-aic) compares models that were [fitted](@sds:def-fitted-model) by [maximum likelihood](@sds:def-mle).
+The [deviance information criterion](#def-dic) does the same job for models whose [posterior](@sds:def-posterior) we have drawn from [@dobson4e, {in Chapter 13, p. 306}].
+It is built from three quantities, each computed from the draws.
+This section defines them first, and then the criterion.

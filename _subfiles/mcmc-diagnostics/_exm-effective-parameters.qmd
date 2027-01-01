@@ -1,0 +1,8 @@
+::: {#exm-effective-parameters}
+#### The beetle model has about two effective parameters
+
+<!-- no-figure: the example subtracts two numbers that the figure just before it shows as lines -->
+The two lines of @fig-mean-bayes-deviance are at `r sprintf("%.3f", logit_summary$deviance_at_mean)` and `r sprintf("%.3f", logit_summary$mean_deviance)`.
+The [effective number of parameters](#def-effective-parameters) is the gap between them, `r sprintf("%.3f", logit_summary$mean_deviance - logit_summary$deviance_at_mean)`.
+The model has two [parameters](@sds:def-population-parameter): an [intercept term](@mds:def-intercept-term) and a [slope](@mds:def-slope).
+:::
