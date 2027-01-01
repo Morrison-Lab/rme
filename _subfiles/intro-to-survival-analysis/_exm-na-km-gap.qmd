@@ -64,7 +64,8 @@ gap_at <- function(time, column) {
   The [Nelson-Aalen estimate](#def-na-surv-est) is larger by `r gap_at(1, "gap")`,
   and the [upper bound](@mds:def-upper-bound) in @thm-na-km-gap is `r gap_at(1, "bound")`.
 - **Week 12:**
-  only 6 patients are still [at risk](#def-number-at-risk), and 2 of them relapse.
+  only 6 patients are still [at risk](#def-number-at-risk),
+  and 2 of them relapse.
   The gap reaches its [maximum](@mds:def-maximum), `r gap_at(12, "gap")`,
   and the [bound](@mds:def-upper-bound) is `r gap_at(12, "bound")`.
 - **Week 23:**

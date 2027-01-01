@@ -17,7 +17,8 @@ $$ {#eq-na-km-gap}
 ::: proof
 
 First, we compare the two factors at one [event time](#def-time-to-event) $t_i$.
-According to @vcods:thm-exp-above-tangent, $1 - u \le \expf{-u}$ for every $u$.
+According to @vcods:thm-exp-above-tangent, $1 - u \le \expf{-u}$
+[for every](@mcs:def-universal-quantifier) $u$.
 We [integrate](@mds:def-riemann-integral) both sides from 0 to $\ehaz_i$:
 
 $$
@@ -57,6 +58,12 @@ Let $a_i \eqdef \expf{-\ehaz_i}$ be the [Nelson-Aalen](#def-na-surv-est) factor 
 and let $b_i \eqdef 1 - \ehaz_i$ be the [Kaplan-Meier](#def-KM-estimator) factor.
 Each estimate at $t_i$ is its value at $t_{i-1}$ times its factor at $t_i$,
 so $\delta_i$ has two parts:
+
+$$
+\delta_i = a_i \delta_{i-1} + \paren{a_i - b_i} \eskmf{t_{i-1}}
+$$ {#eq-na-km-gap-parts}
+
+To check @eq-na-km-gap-parts, we start from its right side:
 
 $$
 \ba
