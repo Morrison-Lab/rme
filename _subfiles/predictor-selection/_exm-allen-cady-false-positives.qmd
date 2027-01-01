@@ -91,7 +91,7 @@ selection_summary |>
   knitr::kable(digits = 1, col.names = selection_columns)
 ```
 
-[Percent](@mds:def-percent) of simulated [data sets](@sds:def-data-set) with at least one [false positive](@sds:def-false-positive), and average number of [predictors](#def-predictors) in the final model, for three ways to build the model, in `r n_data_sets` data sets for each correlation, each with `r n_observations` [observations](@sds:def-observation)
+[Percent](@mds:def-percent) of simulated [data sets](@sds:def-data-set) with at least one [false positive](@sds:def-false-positive), and average number of [predictors](#def-predictors) in the final model, for three ways to build the model, in `r n_data_sets` data sets for each [correlation](@pds:def-correlation), each with `r n_observations` [observations](@sds:def-observation)
 
 ::::
 
@@ -125,7 +125,7 @@ stopifnot(
 - **False positives with correlation 0.5:** backward selection reports at least one in `r round(backward_row$false_positive_percent)`% of the data sets,
   and Allen--Cady selection in `r round(allen_cady_row$false_positive_percent)`%.
   Without any selection, the percentage is `r round(all_row$false_positive_percent)`%.
-- **False positives with correlation 0:** the two procedures are closer,
+- **False positives with correlation 0:** the two percentages are closer,
   at `r round(backward_zero$false_positive_percent)`% for backward selection
   and `r round(allen_cady_zero$false_positive_percent)`% for Allen--Cady selection.
 - **Size of the final model with correlation 0.5:** Allen--Cady selection keeps `r round(allen_cady_row$average_kept, 1)` predictors on average,
