@@ -1,7 +1,7 @@
 ::::{#rem-smoothing-spline-natural-cubic}
 #### The smoothing spline is a natural cubic spline
 
-A foundational [result](@mcs:def-result) is that the [minimizer](@mds:def-minimum) is always a **[natural cubic spline](#def-natural-cubic-spline) with [knots](#def-knot) at every unique $\predvar_\iobs$** [@wood2017generalized, p. 198;
+A foundational [result](@mcs:def-result) is that the [minimizer](@mds:def-global-minimizer) is always a **[natural cubic spline](#def-natural-cubic-spline) with [knots](#def-knot) at every unique $\predvar_\iobs$** [@wood2017generalized, p. 198;
 @james2021islr2e, p. 302].
 So even though the problem is defined over all twice-differentiable functions, the answer lives in a finite-dimensional space we can compute with.
 ::::
