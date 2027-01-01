@@ -1,0 +1,100 @@
+:::::{#exm-cutpoint-from-data}
+#### A cutpoint chosen from the data finds associations that are not there
+<!-- no-figure: the example compares two numbers for each test, which the table shows -->
+
+We [simulate](@sds:def-simulation-study) 1000 [data sets](@sds:def-data-set) of 200 [observations](@sds:def-observation) each.
+In half of them, the mean [outcome](#def-outcome) does not depend on the [predictor](#def-predictors) $\predvar$.
+In the other half, it rises by 0.2 for each unit of $\predvar$.
+Both $\predvar$ and the [noise](@sds:def-noise) have [standard deviation](@pds:def-sd) 1.
+We [test](@sds:sec-hypothesis-tests) for an association in three ways:
+
+- **Line**: the [slope of](@sds:def-slr-slope) a [linear regression](@sds:def-linear-regression) on $\predvar$.
+- **[Median](@sds:def-sample-median) split**: the [difference in](@mds:def-signed-difference) [means](@sds:def-sample-mean) between the observations above and below the median of $\predvar$.
+- **Best split**: the same [difference](@mds:def-signed-difference),
+  with the [cutpoint](#def-cutpoint) that gives the smallest [p-value](@sds:def-p-value)
+  out of the nine [deciles](@sds:def-sample-quantile) of $\predvar$.
+
+::: {#tbl-cutpoint-from-data}
+
+```{r}
+#| code-fold: true
+n_per_split_set <- 200
+decile_levels <- seq(0.1, 0.9, by = 0.1)
+
+split_p_value <- function(cutpoint, x, y) {
+  above <- x > cutpoint
+  t.test(y[above], y[!above], var.equal = TRUE)$p.value
+}
+
+test_one_set <- function(slope) {
+  x <- rnorm(n_per_split_set)
+  noise <- rnorm(n_per_split_set)
+  y <- slope * x + noise
+  deciles <- quantile(x, decile_levels)
+  p_deciles <- purrr::map_dbl(deciles, split_p_value, x = x, y = y)
+  line_test <- cor.test(x, y)
+  p_line <- line_test$p.value
+  p_median <- p_deciles[["50%"]]
+  p_best <- min(p_deciles)
+  tibble::tibble(
+    slope = slope,
+    Line = p_line,
+    `Median split` = p_median,
+    `Best split` = p_best
+  )
+}
+
+set.seed(3)
+slope_values <- c(0, 0.2)
+true_slopes <- rep(slope_values, each = 500)
+split_tests <- true_slopes |>
+  purrr::map(test_one_set) |>
+  dplyr::bind_rows() |>
+  tidyr::pivot_longer(
+    cols = tidyselect::matches("Line|split"),
+    names_to = "Test",
+    values_to = "p_value"
+  ) |>
+  dplyr::summarize(
+    .by = c(slope, Test),
+    percent_significant = 100 * mean(p_value < 0.05)
+  ) |>
+  tidyr::pivot_wider(names_from = slope, values_from = percent_significant) |>
+  dplyr::rename(`No association` = `0`, `Association` = `0.2`)
+knitr::kable(split_tests, digits = 1)
+```
+
+[Percent](@mds:def-percent) of simulated [data sets](@sds:def-data-set) with a [p-value](@sds:def-p-value) less than 0.05, for three [tests](@sds:sec-hypothesis-tests) of an association between an [outcome](#def-outcome) and a [predictor](#def-predictors)
+
+:::
+
+```{r}
+#| include: false
+split_row <- function(test) dplyr::filter(split_tests, Test == test)
+line_row <- split_row("Line")
+median_row <- split_row("Median split")
+best_row <- split_row("Best split")
+stopifnot(
+  "the text says that the best split has too many false positives" =
+    best_row$`No association` > 3 * median_row$`No association`,
+  "the text says that the median split misses more associations" =
+    line_row$Association > median_row$Association + 10,
+  "the text says that the best split reports the most associations" =
+    best_row$Association > line_row$Association
+)
+```
+
+@tbl-cutpoint-from-data shows two problems:
+
+- **Splitting at the median misses associations**:
+  when there is an association,
+  the line finds it in `r round(line_row$Association)`% of the data sets,
+  and the median split in only `r round(median_row$Association)`%.
+- **Searching for the best split adds [false positives](@sds:def-false-positive)**:
+  when there is no association,
+  the best split still reports one in `r round(best_row$"No association")`% of the data sets,
+  although each of its nine tests alone would report a false positive in only 5%.
+  The best split also reports the most associations when there is one,
+  but we cannot tell those reports from its false positives.
+
+:::::
