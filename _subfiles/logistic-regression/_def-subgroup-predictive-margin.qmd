@@ -9,7 +9,7 @@ $S = \setbuild{i}{\Trtvar_i = a}$.
 It is denoted $\eprob_a(a)$:
 
 $$
-\eprob_a(a) \eqdef \frac{1}{\groupsize{a}} \sum_{i : \Trtvar_i = a} \eprob_{a,i}
+\eprob_a(a) \eqdef \frac{1}{\groupsize{a}} \sumover{i : \Trtvar_i = a} \eprob_{a,i}
 $$ {#eq-subgroup-predictive-margin}
 
 Here $\groupsize{a}$ is the number of observations with $\Trtvar_i = a$.

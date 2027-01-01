@@ -11,10 +11,10 @@ Plot the [sensitivity](@sds:def-sensitivity) of the rule against one minus its [
 Start at the [point](@sds:def-scatterplot) $(0, 0)$,
 and join the points in order with straight lines
 to draw the [ROC curve](@lds:def-roc-curve).
-Then the [area under the ROC curve](@lds:def-roc-auc), $\text{AUC}$, is the [estimated](@sds:def-estimate) [C-statistic](#def-c-statistic) $\est{C}$ from @eq-c-statistic-estimate:
+Then the [area under the ROC curve](@lds:def-roc-auc), $\rocarea$, is the [estimated](@sds:def-estimate) [C-statistic](#def-c-statistic) $\est{C}$ from @eq-c-statistic-estimate:
 
 $$
-\text{AUC} = \est{C}
+\rocarea = \est{C}
 $$ {#eq-c-statistic-auc}
 
 @kleinbaum2010logistic [p. 358] state this [result](@mcs:def-theorem) without a proof.

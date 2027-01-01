@@ -1,18 +1,18 @@
-<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates and e for the propensity score, and neither has a macro -->
+<!-- check-literal-math-letters: ignore-file: e is this chapter's letter for the propensity score, which has no macro -->
 
 :::{#prp-pseudo-population-balance}
 #### Weighting by the true propensity score gives both treatment groups the covariate distribution of the population
 
 Suppose that [positivity](#def-positivity) holds,
-that the [covariates](#def-predictors) $\vec{L}$ are [discrete](@sds:def-discrete-var),
+that the [covariates](#def-predictors) $\vAdjcov$ are [discrete](@sds:def-discrete-var),
 and that the [weights](#def-ipw) use the true [propensity score](#def-propensity-score).
 Then in the [pseudo-population](#def-pseudo-population),
-each covariate value $\vec{l}$ has the same share of the [treatment group](#def-treatment-group) with $a = 1$ as of the one with $a = 0$.
-That share is the [probability](@pds:def-probability) of $\vec{l}$ in the original [population](@sds:def-population)
+each covariate value $\vadjcov$ has the same share of the [treatment group](#def-treatment-group) with $\trtvar = 1$ as of the one with $\trtvar = 0$.
+That share is the [probability](@pds:def-probability) of $\vadjcov$ in the original [population](@sds:def-population)
 [@hernan2020causal, p. 22]:
 
 $$
-\E{\frac{\indicp{\Trtvar = a} \, \indicp{\vec{L} = \vec{l}}}{\condPr{\Trtvar = a}{\vec{L}}}} = \Prf{\vec{L} = \vec{l}}
+\E{\frac{\indicp{\Trtvar = \trtvar} \, \indicp{\vAdjcov = \vadjcov}}{\condPr{\Trtvar = \trtvar}{\vAdjcov}}} = \Prf{\vAdjcov = \vadjcov}
 $$ {#eq-pseudo-population-balance}
 :::
 
@@ -21,21 +21,21 @@ Start from the left side of @eq-pseudo-population-balance:
 
 $$
 \ba
-&\E{\frac{\indicp{\Trtvar = a} \, \indicp{\vec{L} = \vec{l}}}{\condPr{\Trtvar = a}{\vec{L}}}}
+&\E{\frac{\indicp{\Trtvar = \trtvar} \, \indicp{\vAdjcov = \vadjcov}}{\condPr{\Trtvar = \trtvar}{\vAdjcov}}}
 \\
-&= \E{\condE{\frac{\indicp{\Trtvar = a} \, \indicp{\vec{L} = \vec{l}}}{\condPr{\Trtvar = a}{\vec{L}}}}{\vec{L}}}
+&= \E{\condE{\frac{\indicp{\Trtvar = \trtvar} \, \indicp{\vAdjcov = \vadjcov}}{\condPr{\Trtvar = \trtvar}{\vAdjcov}}}{\vAdjcov}}
 \\ &\quad \text{(law of total expectation)}
 \\
-&= \E{\frac{\indicp{\vec{L} = \vec{l}} \, \condE{\indicp{\Trtvar = a}}{\vec{L}}}{\condPr{\Trtvar = a}{\vec{L}}}}
-\\ &\quad \text{($\vec{L}$ is known, given itself)}
+&= \E{\frac{\indicp{\vAdjcov = \vadjcov} \, \condE{\indicp{\Trtvar = \trtvar}}{\vAdjcov}}{\condPr{\Trtvar = \trtvar}{\vAdjcov}}}
+\\ &\quad \text{($\vAdjcov$ is known, given itself)}
 \\
-&= \E{\frac{\indicp{\vec{L} = \vec{l}} \, \condPr{\Trtvar = a}{\vec{L}}}{\condPr{\Trtvar = a}{\vec{L}}}}
+&= \E{\frac{\indicp{\vAdjcov = \vadjcov} \, \condPr{\Trtvar = \trtvar}{\vAdjcov}}{\condPr{\Trtvar = \trtvar}{\vAdjcov}}}
 \\ &\quad \text{(mean of an indicator)}
 \\
-&= \E{\indicp{\vec{L} = \vec{l}}}
+&= \E{\indicp{\vAdjcov = \vadjcov}}
 \\ &\quad \text{(a probability divided by itself is 1)}
 \\
-&= \Prf{\vec{L} = \vec{l}}
+&= \Prf{\vAdjcov = \vadjcov}
 \\ &\quad \text{(mean of an indicator)}
 \ea
 $$ {#eq-prf-pseudo-population-balance}

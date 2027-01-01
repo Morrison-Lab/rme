@@ -11,10 +11,10 @@ Sort all $\nobs$ of them together,
 and let $\text{rank}_{gi}$ be the position of $z_{gi}$ in that order,
 where tied values share their average position.
 Turn each position into a score $u_{gi}$,
-using the [quantile function](@pds:def-quantile-function) $\invn{\Phi}$ of the [standard Gaussian distribution](@pds:def-normal):
+using the [quantile function](@pds:def-quantile-function) $\invn{\normcdf}$ of the [standard Gaussian distribution](@pds:def-normal):
 
 $$
-u_{gi} \eqdef \preimage{\Phi}{\frac{1}{2}\paren{1 + \frac{\text{rank}_{gi}}{\nobs + 1}}}
+u_{gi} \eqdef \preimage{\normcdf}{\frac{1}{2}\paren{1 + \frac{\text{rank}_{gi}}{\nobs + 1}}}
 $$ {#eq-fligner-scores}
 
 Let $\samplemean{u}{g}$ be the [mean](@sds:def-sample-mean) score in group $g$,

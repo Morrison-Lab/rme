@@ -1,6 +1,3 @@
-<!-- check-literal-math-letters: ignore-file -->
-<!-- The chapter writes the confounders as L, which has no macro yet. -->
-
 :::{#exm-linear-adjustment-omitted}
 #### Leaving out an interaction that the model needs
 

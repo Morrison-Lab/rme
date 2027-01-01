@@ -1,23 +1,24 @@
-<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates and e for the propensity score, and neither has a macro -->
+<!-- check-literal-math-letters: ignore-file: e is this chapter's letter for the propensity score, which has no macro -->
 
 :::{#def-ipw}
 #### Inverse probability weight
 
 <!-- wiktionary-link: no-entry: inverse probability weight -->
+<!-- estimand-ok: the weight is computed from the estimated propensity score, as the text says -->
 
-The **inverse probability weight** of individual $i$ is the [reciprocal](@mcs:def-reciprocal) of the [estimated](@sds:def-estimate) [probability](@pds:def-probability) $\Est{\Pr}\paren{\Trtvar = \Trtvar_i \given \vec{L}_i}$
+The **inverse probability weight** of individual $i$ is the [reciprocal](@mcs:def-reciprocal) of the [estimated](@sds:def-estimate) [probability](@pds:def-probability) $\Est{\Pr}\paren{\Trtvar = \Trtvar_i \given \vAdjcov_i}$
 of the [treatment](@pds:def-exposure) that the individual received,
 given the [covariates](#def-predictors)
 [@hernan2020causal, p. 23]:
 
 $$
 w_i \eqdef
-\frac{\Trtvar_i}{\est{e}(\vec{L}_i)} +
-\frac{1 - \Trtvar_i}{1 - \est{e}(\vec{L}_i)}
+\frac{\Trtvar_i}{\est{e}(\vAdjcov_i)} +
+\frac{1 - \Trtvar_i}{1 - \est{e}(\vAdjcov_i)}
 $$ {#eq-def-ipw}
 
-Here $\est{e}(\vec{L}_i)$ is the [estimated propensity score](#def-estimated-propensity-score).
-A treated individual gets the weight $1/\est{e}(\vec{L}_i)$,
-and an untreated individual gets the weight $1/\paren{1 - \est{e}(\vec{L}_i)}$. <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+Here $\est{e}(\vAdjcov_i)$ is the [estimated propensity score](#def-estimated-propensity-score).
+A [treated](@pds:def-exposure) individual gets the weight $1/\est{e}(\vAdjcov_i)$,
+and an untreated individual gets the weight $1/\paren{1 - \est{e}(\vAdjcov_i)}$. <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 
 :::

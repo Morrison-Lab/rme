@@ -1,13 +1,12 @@
-<!-- check-literal-math-letters: ignore-file -->
-<!-- The chapter writes the confounders as L and the propensity score as e, and neither has a macro yet. -->
+<!-- check-literal-math-letters: ignore-file: e is this chapter's letter for the propensity score, which has no macro -->
 
 :::{#thm-ps-exchangeability}
 #### Exchangeability holds given the propensity score
 
-If the treated and the untreated are [exchangeable](#def-exchangeability) given $\vec{L}$,
-then they are also exchangeable given the [propensity score](#def-propensity-score) $e(\vec{L})$
+If the [treated](@pds:def-exposure) and the untreated are [exchangeable](#def-exchangeability) given $\vAdjcov$,
+then they are also exchangeable given the [propensity score](#def-propensity-score) $e(\vAdjcov)$
 [@rosenbaum1983central]:
 
-$$\Trtvar \ind (\Outvar(0), \Outvar(1)) \given e(\vec{L})$$ {#eq-ps-exchangeability}
+$$\Trtvar \ind (\Outvar(0), \Outvar(1)) \given e(\vAdjcov)$$ {#eq-ps-exchangeability}
 
 :::

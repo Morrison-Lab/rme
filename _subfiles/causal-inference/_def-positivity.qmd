@@ -3,14 +3,12 @@
 
 <!-- wiktionary-link: wrong-sense: positivity -->
 <!-- wiktionary-link: no-entry: positivity -->
-<!-- check-literal-math-letters: allow: L is this chapter's letter for the covariates -->
-The **positivity** assumption says that at every value $\vec{l}$ in the [support](@mds:def-support) of the [covariates](#def-predictors) $\vec{L}$,
+**Positivity** is the assumption that at every value $\vadjcov$ in the [support](@mds:def-support) of the [covariates](#def-predictors) $\vAdjcov$,
 some people receive the [treatment](@pds:def-exposure) and some do not
 [@hernan2020causal, Section 3.3]:
 
 <!-- def-lhs-ok: a condition on a probability -->
-<!-- check-literal-math-letters: allow: L is this chapter's letter for the covariates -->
-$$\condPr{\Trtvar = 1}{\vec{L} = \vec{l}} \in \paren{0, 1}$$ {#eq-positivity}
+$$\condPr{\Trtvar = 1}{\vAdjcov = \vadjcov} \in \paren{0, 1}$$ {#eq-positivity}
 
 So at every such value, a person can receive the treatment or go without it.
 :::
