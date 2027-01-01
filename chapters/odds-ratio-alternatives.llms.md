@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 19:41:07 (UTC)
+Last modified: 2027-01-01: 20:59:13 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2670,7 +2670,7 @@ Counterparts in the lab’s other notes:
 
 - [Causal marginal risk ratio](#def-causal-marginal-rr): [causal risk ratio in cie](https://morrison-lab.github.io/cie/intro-causal.html#def-causal-rr), which compares any two exposure levels, and [causal risk ratio in win](https://morrison-lab.github.io/win/chapters/01-introduction.html#def-causal-risk-ratio).
 
-- [G-computation](#def-g-computation): [standardization in cie](https://morrison-lab.github.io/cie/competing-events.html#def-standardization) and [parametric g-formula in win](https://morrison-lab.github.io/win/chapters/13-standardization-parametric-g-formula.html#def-parametric-g-formula). Here, “[g-formula](#def-g-computation)” is another name for the method. In win, it is the quantity that the method [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate), as is the [standardized mean](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-standardization).
+- [G-computation](#def-g-computation): [standardization in cie](https://morrison-lab.github.io/cie/standardization.html#def-standardization) and [parametric g-formula in win](https://morrison-lab.github.io/win/chapters/13-standardization-parametric-g-formula.html#def-parametric-g-formula). Here, “[g-formula](#def-g-computation)” is another name for the method. In win, it is the quantity that the method [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate), as is the [standardized mean](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-standardization).
 
 - [Collapsibility](#def-collapsibility): [collapsible effect measure in win](https://morrison-lab.github.io/win/chapters/04-effect-modification.html#def-collapsible-effect-measure). Both definitions ask that the value in the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) be a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the values in the strata. Here, the average must follow the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the covariate over the strata. In win, any [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) will do if they are nonnegative and add up to 1. So the causal [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) is [collapsible](#def-collapsibility) in win over a covariate that the treatment does not affect, but it is not collapsible in general here. Both pages call the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) noncollapsible in general.
 

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 19:41:07 (UTC)
+Last modified: 2027-01-01: 20:59:13 (UTC)
 
 The schedule is on the [Epi 204 course site](https://morrison-lab.github.io/epi204/chapters/schedule.html).
 
