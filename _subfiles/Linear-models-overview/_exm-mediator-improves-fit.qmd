@@ -46,7 +46,7 @@ heat_models |>
 ```
 
 [Estimated](@sds:def-estimate) temperature effect and fit of two models for one simulated [data set](@sds:def-data-set).
-The true total effect is 2.
+The true effect through both routes is 2.
 
 :::
 
@@ -55,6 +55,6 @@ so both criteria prefer it.
 But its temperature [coefficient](#def-linear-predictor) is `r sprintf("%.2f", effect_heat_blackouts)`,
 about half of the total effect, <!-- check-term-links: allow: a total effect includes every causal path; it is not a sum -->
 because it leaves out the part of the effect that passes through blackouts.
-The model without blackouts [estimates](@sds:def-estimate) the total effect as `r sprintf("%.2f", effect_heat)`.
+The model without blackouts [estimates](@sds:def-estimate) the effect through both routes as `r sprintf("%.2f", effect_heat)`.
 
 :::
