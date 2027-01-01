@@ -1,0 +1,77 @@
+::::{#exm-us-age-death-skew}
+#### Ages at death in the US in 2004 are skewed to the left
+
+As in @exm-hazard-ratio-us-sex,
+we use the 2004 US death [rates](@mds:def-rate) as the [hazards](#def-hazard) of a hypothetical [population](@sds:def-population),
+here of females.
+The `survexp.us` table in the `survival` package gives one rate for each year of age [@therneau2026survival].
+Let $\haz_a$ be the rate for age $a$,
+and use it as the hazard at every time between ages $a$ and $a + 1$.
+Then the [survival function](#def-surv-fn) at a birthday $a \ge 1$ is:
+
+$$
+\surv(a) = \expf{-\sumfrom{k}{0}{a - 1} \haz_k}
+$$ {#eq-us-age-death-surv}
+
+The [probability](@pds:def-probability) of death between ages $a$ and $a + 1$ comes from subtracting one [survival probability](#def-surv-fn) from another:
+
+$$
+\Prf{T \in [a, a + 1)} = \surv(a) - \surv(a + 1)
+$$ {#eq-us-age-death-prob}
+
+@fig-us-age-death-skew shows these probabilities.
+
+:::{#fig-us-age-death-skew}
+
+```{r}
+#| label: us-age-death-skew-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >
+#|   Bar chart of the percentage of females who die at each year of age
+#|   from 0 to 109.
+#|   Apart from a small bar at age 0,
+#|   the bars are close to 0 until about age 50,
+#|   climb to a peak in the late eighties,
+#|   and fall to 0 by about age 105.
+#|   The long tail is on the left.
+female_hazards <- 365.25 * survival::survexp.us[, "female", "2004"]
+age_deaths <- tibble::tibble(age = 0:109, hazard = female_hazards) |>
+  dplyr::mutate(
+    surv_end = exp(-cumsum(hazard)),
+    surv_start = dplyr::lag(surv_end, default = 1),
+    prob = surv_start - surv_end
+  )
+ggplot2::ggplot(age_deaths) +
+  ggplot2::aes(x = age, y = 100 * prob) +
+  ggplot2::geom_col(fill = "#0072B2") +
+  ggplot2::labs(
+    x = "Age at death (years)",
+    y = "Percentage of females"
+  )
+```
+
+[Probability](@pds:def-probability) of death at each year of age, in [percent](@mds:def-percent),
+for females with the 2004 US death [rates](@mds:def-rate).
+
+:::
+
+```{r}
+#| label: us-age-death-skew-summary
+#| code-fold: show
+# count each death at the middle of its year of age
+age_death_summary <- age_deaths |>
+  dplyr::summarize(
+    mean = weighted.mean(age + 0.5, prob),
+    median = approx(surv_start, age, xout = 0.5)$y
+  )
+age_death_summary
+```
+
+Most of the deaths happen after age 75,
+and the long tail of earlier deaths is on the left.
+The [mean](@pds:def-expectation) age at death is `r sprintf("%.1f", age_death_summary$mean)` years,
+which is less than the [median](#def-median-survival), `r sprintf("%.1f", age_death_summary$median)` years.
+In @exm-time-to-event, the long tail is on the right,
+and the mean is more than the median.
+::::

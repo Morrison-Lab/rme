@@ -40,14 +40,25 @@ gives the [standard error](@sds:def-SE) of $\erate$.
 
 ## Other Parametric Survival Distributions
 
--   Any [density](@pds:def-pdf) on $[0,\infty)$ can be a survival distribution, but the
-most useful ones are all skew right.
--   The most frequently used generalization of the exponential is the [Weibull](@pds:sec-weibull).
--   Other common choices are the gamma, log-normal, log-logistic,
-Gompertz, inverse Gaussian, and Pareto.
+-   Any [density](@pds:def-pdf) on $[0,\infty)$ can be a [survival](#def-surv-fn) [distribution](@pds:def-distribution).
+-   The long tail of a survival distribution can be on the right,
+as for the times in remission in @exm-time-to-event,
+or on the left, as for the ages at death in @exm-us-age-death-skew.
+-   The [Weibull](@pds:sec-weibull) is a generalization of the [exponential](@pds:def-exponential).
+It is the most widely used parametric survival model [@kleinbaum2012survival, p. 304].
+-   Other distributions for survival times are the [gamma](@pds:def-gamma),
+[log-normal](#def-lognormal), [log-logistic](#def-loglogistic), <!-- check-forward-crossrefs: allow: this list names the distributions that the rest of this section defines -->
+Gompertz, inverse Gaussian, and Pareto <!-- check-term-links: allow: the inverse Gaussian distribution is a different family from the Gaussian distribution -->
+[@klein2003survival, p. 37].
 -   Most of what we do going forward is non-parametric or
 semi-parametric, but sometimes these parametric distributions
 provide a useful approach.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-us-age-death-skew.qmd >}}
+
+{{< slidebreak >}}
 
 @exm-surv-dist-weibull, @exm-surv-dist-lognormal, @exm-surv-dist-loglogistic, and @exm-surv-dist-gamma
 work out the survival and [hazard functions](#def-hazard) of four of these distributions.
