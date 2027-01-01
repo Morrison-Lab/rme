@@ -17,7 +17,8 @@ se_each <- predict(
   newdata = data.frame(sex = c("male", "female"), age = 40),
   se.fit = TRUE
 )$se.fit
-c(difference = sqrt(se_diff_var), boys = se_each[[1]], girls = se_each[[2]])
+se_diff <- sqrt(se_diff_var)
+c(difference = se_diff, boys = se_each[[1]], girls = se_each[[2]])
 ```
 
 The [estimated](@sds:def-estimate) [variance](@pds:def-variance) is `r round(se_diff_var)` g$^2$,

@@ -9,10 +9,11 @@ plos_fits <- list(
   cubic = lm_PLOS_cub,
   logarithmic = lm_PLOS_log
 )
+plos_aic <- purrr::map_dbl(plos_fits, stats::AIC)
+plos_bic <- purrr::map_dbl(plos_fits, stats::BIC)
+plos_models <- names(plos_fits)
 plos_criteria <- tibble::tibble(
-  model = names(plos_fits),
-  AIC = purrr::map_dbl(plos_fits, stats::AIC),
-  BIC = purrr::map_dbl(plos_fits, stats::BIC)
+  model = plos_models, AIC = plos_aic, BIC = plos_bic
 )
 knitr::kable(plos_criteria, digits = 1)
 ```
