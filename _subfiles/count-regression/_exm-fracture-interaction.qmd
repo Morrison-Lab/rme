@@ -36,6 +36,7 @@ Its [exponential](@mds:def-exponential-function) is `r sprintf("%.2f", interacti
 The 95% [confidence interval](@sds:def-confidence-interval) runs from `r sprintf("%.2f", interaction_row$low)` to `r sprintf("%.2f", interaction_row$high)`,
 and the [p-value](@sds:def-p-value) is `r sprintf("%.2f", interaction_row$p.value)`.
 So the trial gives little [evidence](@sds:sec-hypothesis-tests) that the drug's effect depends on the [risk](#def-risk-epi) of falling.
-@vittinghoff2e [{Table 8.7}] agree with this reading, using [standard errors](@sds:def-SE) that do not assume that the [variance](@pds:def-variance) of a [count](@sds:def-count) equals its mean.
+The same comparison with [standard errors](@sds:def-SE) that do not assume that the [variance](@pds:def-variance) of a [count](@sds:def-count) equals its mean leads to the same reading
+[@vittinghoff2e, {Table 8.7}].
 
 :::

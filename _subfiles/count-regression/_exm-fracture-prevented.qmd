@@ -1,15 +1,13 @@
-```{r}
-#| include: false
-years_followed <- mean(fracture_data$trialyrs)
-```
-
 :::{#exm-fracture-prevented}
 #### Fractures prevented per 100 women
 
 <!-- no-figure: the example is two subtractions -->
 
-The women in @exm-fracture-rates were followed for `r sprintf("%.1f", years_followed)` years on average.
-We multiply each [difference in](@mds:def-signed-difference) [rates](@pds:def-event-rate) by this time and by 100 women:
+We multiply each [difference in](@mds:def-signed-difference) [rates](@pds:def-event-rate) from @exm-fracture-rates by 100 women and by their average years of follow-up.
+[The variance of a Poisson count equals its mean](@pds:thm-poisson-properties),
+so we [estimate](@sds:def-estimate) the [variance](@pds:def-variance) of each rate by its [count](@sds:def-count) divided by the [square](@mds:def-square) of its [person-years](@mds:def-person-years).
+The two rates come from different women,
+so [the variances add](@pds:cor-var-sum-indpt):
 
 ```{r}
 #| code-fold: show
@@ -40,10 +38,11 @@ stopifnot(
 )
 ```
 
+The women were followed for `r sprintf("%.1f", years_followed)` years on average.
 At low fall [risk](#def-risk-epi), the drug prevented about `r sprintf("%.1f", -difference_low$per_hundred)` fractures per 100 women.
 At high fall risk, the [estimate](@sds:def-estimate) is `r sprintf("%.1f", difference_high$per_hundred)` more fractures per 100 women,
 but the 95% [confidence interval](@sds:def-confidence-interval) runs from `r sprintf("%.1f", -difference_high$low)` fewer to `r sprintf("%.1f", difference_high$high)` more.
-That confidence interval holds the low-risk estimate,
+The confidence interval for the high-risk women contains the low-risk estimate of `r sprintf("%.1f", -difference_low$per_hundred)` fewer fractures,
 so the high-risk women may have gained as much from the drug.
 
 :::

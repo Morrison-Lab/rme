@@ -3,7 +3,7 @@
 
 Postmenopausal women in the Fracture Intervention Trial were assigned to alendronate,
 a drug that increases bone density, or to a placebo. <!-- check-term-links: allow: "density" is the density of bone, not a probability density -->
-We [count](@sds:def-count) the fractures outside the spine in the 6,369 women whose fall [risk](#def-risk-epi) is recorded.
+We [count](@sds:def-count) the fractures outside the spine in the women whose fall [risk](#def-risk-epi) is recorded.
 The high-risk women were those who did poorly on a timed walking task
 [@vittinghoff2e, {Section 8.3.3}].
 
@@ -31,6 +31,7 @@ fracture_rates <- fracture_data |>
 fracture_rates
 ```
 
+The data hold `r format(nrow(fracture_data), big.mark = ",")` such women.
 @fig-fracture-rates shows fewer fractures per 100 [person-years](@mds:def-person-years) with the drug for the low-risk women
 and nearly equal [rates](@pds:def-event-rate) for the high-risk women.
 
