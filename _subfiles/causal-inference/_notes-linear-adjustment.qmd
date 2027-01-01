@@ -4,8 +4,12 @@ The regression adjustment estimator for the [ATE](#def-ate)
 is equivalent to [G-computation](#sec-causal-g-computation)
 when the [outcome](#def-outcome) model is linear
 and has no treatment-covariate [interactions](#def-interaction).
-When there are interactions,
-G-computation and the treatment [coefficient](#def-linear-predictor) alone can give different [estimates](@sds:def-estimate).
-G-computation is preferred in that case.
+When the model has interactions,
+the [treatment](@pds:def-exposure) [coefficient](#def-linear-predictor) alone is the treatment effect only
+where every interacting [covariate](#def-predictors) is 0.
+G-computation takes the [average](@sds:def-sample-mean) of the treatment effect over the covariates,
+so it still [estimates](@sds:def-estimate) the ATE,
+which @thm-linear-adjustment-interaction gives.
+We recommend G-computation for models with interactions.
 
 :::
