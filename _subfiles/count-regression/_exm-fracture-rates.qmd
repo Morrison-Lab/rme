@@ -9,7 +9,7 @@ We copy the four fracture [rates](@pds:def-event-rate) per [person-year](@mds:de
 from the [fitted](@sds:def-fitted-model) [Poisson regression](#def-poisson-reg) in @vittinghoff2e [{Table 8.6}].
 These standard errors do not assume that the [variance](@pds:def-variance) of a count equals its mean.
 
-@fig-fracture-rates shows a lower rate with the drug for the low-risk women
+@fig-fracture-rates shows fewer fractures per 100 person-years with the drug for the low-risk women
 and nearly equal rates for the high-risk women.
 
 ```{r}
