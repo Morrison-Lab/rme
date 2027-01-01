@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 23:12:03 (UTC)
+Last modified: 2026-12-31: 23:50:06 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -652,6 +652,550 @@ The [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.htm
 
 An [MCMC](#def-mcmc) method builds a Markov chain whose stationary distribution is the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) ${{\mathbb{p}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}}}$ [\[9, in Chapter 11, p. 275\]](#ref-gelman2013bda). The [Monte Carlo estimates](#def-monte-carlo-estimate) then use the draws of the chain in place of [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) draws.
 
+# 6 Samplers
+
+## 6.1 The Metropolis–Hastings algorithm
+
+> **NOTE:**
+>
+> **Definition 6.1 (Proposal distribution)**
+>
+> A **proposal distribution** is a [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) from which a sampler draws a candidate value for its next draw, given its current value. For a current value $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$ and a candidate $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^*$, its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) is $q\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^* \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\right)\mathclose{}$.
+
+> **NOTE:**
+>
+> **Example 6.1 (A Gaussian random-walk proposal)**
+>
+> Let the current value of a success [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) be $\pi$. One kind of random walk draws the candidate $\pi^*$ from the [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) centered at the current value. With [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) 0.05, the [proposal distribution](#def-proposal-distribution) is
+>
+> $${\operatorname{N}\mathopen{}\left(\pi, 0.05^2\right)\mathclose{}}.
+> \tag{6.1}$$
+>
+> [Figure 6.1](#fig-random-walk-proposal) shows it for $\pi= 0.5$. Most candidates are within 0.1 of the current value.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > candidate_label <- "Candidate value"
+> > density_label <- "Proposal density"
+> > candidate_grid <- seq(0.25, 0.75, by = 0.002)
+> > proposal_curve <- tibble::tibble(candidate = candidate_grid) |>
+> >   dplyr::mutate(
+> >     density = stats::dnorm(
+> >       x = candidate,
+> >       mean = 0.5,
+> >       sd = 0.05
+> >     )
+> >   )
+> > proposal_curve |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = candidate,
+> >     y = density
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::geom_vline(
+> >     xintercept = 0.5,
+> >     linetype = "dashed"
+> >   ) +
+> >   ggplot2::labs(
+> >     x = candidate_label,
+> >     y = density_label
+> >   )
+> > ```
+> >
+> > [![A bell-shaped density curve centered at a dashed vertical line at 0.5. Almost all of the area under the curve is between 0.35 and 0.65.](mcmc_files/figure-html/random-walk-proposal-1.png)](mcmc_files/figure-html/random-walk-proposal-1.png "Figure 6.1: The density of the candidate when the current value is 0.5, marked by the dashed line.")
+> >
+> > Figure 6.1: The [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of the candidate when the current value is 0.5, marked by the dashed line.
+
+> **NOTE:**
+>
+> **Definition 6.2 (Symmetric proposal)**
+>
+> A **symmetric proposal** is a [proposal distribution](#def-proposal-distribution) whose [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) stays the same when the current value and the candidate change places. For every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^*$,
+>
+> $$q\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^* \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\right)\mathclose{} = q\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^*\right)\mathclose{}.
+> \tag{6.2}$$
+
+> **NOTE:**
+>
+> **Example 6.2 (The Gaussian proposal is symmetric)**
+>
+> The [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) proposal of [Example 6.1](#exm-proposal-distribution) is a [symmetric proposal](#def-symmetric-proposal). Its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) depends on the two values only through the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of one value minus the other. That square is the same in both directions:
+>
+> $${\mathopen{}\left(\pi^* - \pi\right)\mathclose{}}^{2} = {\mathopen{}\left(\pi- \pi^*\right)\mathclose{}}^{2}.
+> \tag{6.3}$$
+
+> **NOTE:**
+>
+> **Definition 6.3 (Acceptance ratio)**
+>
+> Take a sampler whose target is the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) ${{\mathbb{p}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}}}$ and whose [proposal distribution](#def-proposal-distribution) has [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $q$. Let ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}^{(t)}}$ be its current value and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^*$ the candidate. The **acceptance ratio** is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) for the posterior times the ratio for the proposal:
+>
+> $$\alpha\stackrel{\text{def}}{=}
+> \frac{{{\mathbb{p}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^*\right)\mathclose{}}} \, {\mathbb{p}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^*\right)\mathclose{}}}{{{\mathbb{p}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \mid{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}^{(t)}}\right)\mathclose{}}} \, {\mathbb{p}\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}^{(t)}}\right)\mathclose{}}}
+> \cdot
+> \frac{q\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}^{(t)}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^*\right)\mathclose{}}{q\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^* \mid{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}^{(t)}}\right)\mathclose{}}.
+> \tag{6.4}$$
+
+> **NOTE:**
+>
+> **Example 6.3 (Acceptance ratio for a Bernoulli posterior)**
+>
+> Take the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of [the Beta-Bernoulli example](https://morrison-lab.github.io/sds/bayesian-inference.html#exm-beta-bernoulli), with 55 successes in 91 trials and a [uniform prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-flat-prior). Use the [proposal distribution](#def-proposal-distribution) of [Example 6.1](#exm-proposal-distribution). Suppose that the current value is 0.5 and the candidate is 0.6. The proposal is a [symmetric proposal](#def-symmetric-proposal), so its [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is 1. The [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) ratio is 1 because the prior is uniform. The [acceptance ratio](#def-acceptance-ratio) is the ratio of the two [likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik):
+>
+> $$\begin{aligned}
+> \alpha
+> &= \frac{0.6^{55} \cdot 0.4^{36}}{0.5^{55} \cdot 0.5^{36}}
+> && \text{(Bernoulli likelihoods)}
+> \\
+> &= 1.2^{55} \cdot 0.8^{36}
+> && \text{(combine the powers)}
+> \\
+> &\approx 7.35.
+> && \text{(compute)}
+> \end{aligned}
+> \tag{6.5}$$
+>
+> In [Figure 6.2](#fig-acceptance-ratio), the acceptance ratio is the height of the curve at 0.6 divided by its height at 0.5.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > success_label <- "Success probability"
+> > height_label <- "Likelihood relative to 0.5"
+> > both_values <- c(0.5, 0.6)
+> > probability_grid <- seq(0.35, 0.85, by = 0.002)
+> > relative_likelihood <- tibble::tibble(probability = probability_grid) |>
+> >   dplyr::mutate(
+> >     height = (probability / 0.5)^55 * ((1 - probability) / 0.5)^36
+> >   )
+> > compared_values <- tibble::tibble(probability = both_values) |>
+> >   dplyr::mutate(
+> >     height = (probability / 0.5)^55 * ((1 - probability) / 0.5)^36
+> >   )
+> > relative_likelihood |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = probability,
+> >     y = height
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::geom_segment(
+> >     data = compared_values,
+> >     ggplot2::aes(
+> >       xend = probability,
+> >       yend = 0
+> >     ),
+> >     linetype = "dashed"
+> >   ) +
+> >   ggplot2::geom_point(data = compared_values) +
+> >   ggplot2::labs(
+> >     x = success_label,
+> >     y = height_label
+> >   )
+> > ```
+> >
+> > [![A curve with one peak near 0.6. Its height is 1 at the dashed line at 0.5 and about 7.35 at the dashed line at 0.6.](mcmc_files/figure-html/acceptance-ratio-1.png)](mcmc_files/figure-html/acceptance-ratio-1.png "Figure 6.2: The likelihood of each success probability, divided by the likelihood of 0.5. The dashed lines mark the current value 0.5 and the candidate 0.6.")
+> >
+> > Figure 6.2: The [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) of each success [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), divided by the likelihood of 0.5. The dashed lines mark the current value 0.5 and the candidate 0.6.
+>
+> The move back, from 0.6 to 0.5, divides the same two likelihoods in the other order. Its acceptance ratio is about 0.136.
+
+> **NOTE:**
+>
+> **Definition 6.4 (Metropolis–Hastings algorithm)**
+>
+> The **Metropolis–Hastings algorithm** is an [MCMC](#def-mcmc) method that draws a candidate from a [proposal distribution](#def-proposal-distribution) and then accepts or rejects it [\[1, in Chapter 13, p. 291\]](#ref-dobson4e). From a starting value ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}^{(1)}}$, it repeats the following for $t = 1, 2, \ldots$:
+>
+> 1.  Draw a candidate $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^*$ from the proposal distribution, given the current value ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}^{(t)}}$.
+> 2.  Compute the [acceptance ratio](#def-acceptance-ratio) $\alpha$.
+> 3.  With [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\min\mathopen{}\left(1, \alpha\right)\mathclose{}}$, accept the candidate: set ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}^{(t+1)}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^*$. Otherwise reject it: set ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}^{(t+1)}} = {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}^{(t)}}$.
+>
+> Source: Wikipedia contributors [\[11\]](#ref-wikipedia_metropolis_hastings_algorithm).
+
+> **NOTE:**
+>
+> **Example 6.4 (Metropolis–Hastings for a Bernoulli model)**
+>
+> We draw from the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) of [the Beta-Bernoulli example](https://morrison-lab.github.io/sds/bayesian-inference.html#exm-beta-bernoulli), with 55 successes in 91 trials and a [uniform prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-flat-prior). The [Metropolis–Hastings algorithm](#def-mh) uses the [proposal distribution](#def-proposal-distribution) of [Example 6.1](#exm-proposal-distribution). The code runs three chains side by side, from the starting values 0.5, 0.05, and 0.95.
+>
+> It works with [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm), because the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) of a larger [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) can be too small for a computer to store. A candidate outside the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) from 0 to 1 is moved to the nearest end. The likelihood is 0 there, so the candidate is rejected.
+>
+> Show R code
+>
+> ``` downlit
+> set.seed(1)
+> n_iterations <- 5000
+> start_values <- c(0.5, 0.05, 0.95)
+> n_chains <- length(start_values)
+> log_likelihood <- 55 * log(start_values) + 36 * log(1 - start_values)
+> mh_draws <- matrix(
+>   data = NA_real_,
+>   nrow = n_iterations,
+>   ncol = n_chains
+> )
+> # nolint start: base_subset_linter.
+> mh_draws[1, ] <- start_values
+> for (iteration in seq(2, n_iterations)) {
+>   current <- mh_draws[iteration - 1, ]
+>   propstep <- stats::rnorm(
+>     n = n_chains,
+>     sd = 0.05
+>   )
+>   candidate <- (current + propstep) |>
+>     pmax(0) |>
+>     pmin(1)
+>   candidate_log_likelihood <- 55 * log(candidate) + 36 * log(1 - candidate)
+>   log_accept <- candidate_log_likelihood - log_likelihood
+>   uniform_draws <- stats::runif(n_chains)
+>   log_uniform <- log(uniform_draws)
+>   accepted <- log_uniform < log_accept
+>   mh_draws[iteration, ] <- ifelse(
+>     accepted,
+>     yes = candidate,
+>     no = current
+>   )
+>   log_likelihood <- ifelse(
+>     accepted,
+>     yes = candidate_log_likelihood,
+>     no = log_likelihood
+>   )
+> }
+> first_chain <- mh_draws[, 1]
+> # nolint end
+> moved <- diff(first_chain) != 0
+> acceptance_rate <- mean(moved)
+> chain_mean <- mean(first_chain)
+> exact_mean <- 56 / 93
+> tibble::tibble(
+>   acceptance_rate,
+>   chain_mean,
+>   exact_mean
+> )
+> ```
+>
+> A uniform draw between 0 and 1 is less than $\alpha$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\min\mathopen{}\left(1, \alpha\right)\mathclose{}}$, so the comparison in the code accepts with the right probability. Every accepted candidate changes the chain’s value. The share of iterations that change the value is therefore the share of candidates accepted.
+>
+> [Figure 6.3](#fig-mh-bernoulli) compares the first chain with the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of the posterior.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > curve_settings <- list(
+> >   shape1 = 56,
+> >   shape2 = 37
+> > )
+> > success_label <- "Success probability"
+> > density_label <- "Density"
+> > tibble::tibble(draw = first_chain) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = draw) +
+> >   ggplot2::geom_histogram(
+> >     ggplot2::aes(y = ggplot2::after_stat(density)),
+> >     bins = 40,
+> >     fill = "grey80",
+> >     colour = "white"
+> >   ) +
+> >   ggplot2::stat_function(
+> >     fun = stats::dbeta,
+> >     args = curve_settings,
+> >     colour = "#0072B2"
+> >   ) +
+> >   ggplot2::labs(
+> >     x = success_label,
+> >     y = density_label
+> >   )
+> > ```
+> >
+> > [![A histogram of the 5,000 draws of the first chain, with one peak near 0.6 and most of its bars between 0.45 and 0.75. The bars follow the posterior density curve, more roughly than independent draws would.](mcmc_files/figure-html/mh-bernoulli-histogram-1.png)](mcmc_files/figure-html/mh-bernoulli-histogram-1.png "Figure 6.3: A histogram of the 5,000 draws of the first chain. It has 40 bars, rather than the default 30, so that each bar is narrow compared with the peak. The curve is the density of the posterior.")
+> >
+> > Figure 6.3: A [histogram](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram) of the 5,000 draws of the first chain. It has 40 bars, rather than the default 30, so that each bar is narrow compared with the peak. The curve is the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior).
+>
+> The [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the chain is within 0.01 of the posterior mean $56/93$.
+
+The first factor of the [acceptance ratio](#def-acceptance-ratio) is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) at the candidate to the posterior at the current value. The [normalizing constant](https://morrison-lab.github.io/pds/random-variables.html#def-normalizing-constant) drops out of that ratio, as [Equation 2.2](#eq-posterior-ratio) shows, so the [Metropolis–Hastings algorithm](#def-mh) needs only the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) and the [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior). With a [symmetric proposal](#def-symmetric-proposal), the second factor is 1.
+
+Suppose that the proposal can reach every region where the posterior is positive. The draws then form a [Markov chain](#def-markov-chain) whose [stationary distribution](#def-stationary-distribution) is the posterior [\[9, Sec. 11.2, pp. 279–280\]](#ref-gelman2013bda), [\[10, Sec. 7.3.1, Theorem 7.2, p. 272\]](#ref-robert2004mcsm).
+
+## 6.2 The Gibbs sampler
+
+> **NOTE:**
+>
+> **Definition 6.5 (Full conditional distribution)**
+>
+> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}= (\theta_1, \ldots, \theta_K)$ be a [parameter](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}_{-k}$ be all of its entries except $\theta_k$. The **full conditional distribution** of $\theta_k$ is its [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) given the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) and all the other entries. Its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) is ${{\mathbb{p}\mathopen{}\left(\theta_k \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}_{-k}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}}}$.
+
+> **NOTE:**
+>
+> **Example 6.5 (Full conditionals of a bivariate Gaussian target)** Let $(\theta_1, \theta_2)$ have the [bivariate Gaussian distribution](https://morrison-lab.github.io/pds/multivariate-gaussian.html#def-mvn) with [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) 0, [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) 1, and [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) $\rho$. Its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to [\[8, Definition 4.5.10\]](#ref-CaseBerg01)
+>
+> $${\operatorname{exp}\mathopen{}\left\{-\frac{\theta_1^2 - 2 \rho\theta_1 \theta_2 + \theta_2^2}{2 \mathopen{}\left(1 - \rho^2\right)\mathclose{}}\right\}\mathclose{}}.
+> \tag{6.6}$$
+>
+> Take one value of $\theta_2$. Factors that do not contain $\theta_1$ are then [constants](https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant), and dropping them leaves a proportional function of $\theta_1$:
+>
+> $$\begin{aligned}
+> {{\mathbb{p}\mathopen{}\left(\theta_1 \mid\theta_2\right)\mathclose{}}}
+> &\propto {\operatorname{exp}\mathopen{}\left\{-\frac{\theta_1^2 - 2 \rho\theta_1 \theta_2}{2 \mathopen{}\left(1 - \rho^2\right)\mathclose{}}\right\}\mathclose{}}
+> && \text{(drop $\theta_2^2$)}
+> \\
+> &\propto {\operatorname{exp}\mathopen{}\left\{-\frac{{\mathopen{}\left(\theta_1 - \rho\theta_2\right)\mathclose{}}^{2}}{2 \mathopen{}\left(1 - \rho^2\right)\mathclose{}}\right\}\mathclose{}}.
+> && \text{(complete the square)}
+> \end{aligned}
+> \tag{6.7}$$
+>
+> The last line is a [Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-normal) up to a constant. The [full conditional distribution](#def-full-conditional) of $\theta_1$ is therefore
+>
+> $${\operatorname{N}\mathopen{}\left(\rho\theta_2, 1 - \rho^2\right)\mathclose{}}.
+> \tag{6.8}$$
+>
+> The two entries play the same role, so the full conditional distribution of $\theta_2$ is ${\operatorname{N}\mathopen{}\left(\rho\theta_1, 1 - \rho^2\right)\mathclose{}}$. [Figure 6.4](#fig-full-conditional) shows three of these densities.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > first_label <- "First entry"
+> > second_label <- "Second entry"
+> > density_label <- "Conditional density"
+> > second_values <- c(-2, 0, 2)
+> > first_grid <- seq(-4, 4, by = 0.02)
+> > conditional_densities <- tidyr::expand_grid(
+> >   second = second_values,
+> >   first = first_grid
+> > ) |>
+> >   dplyr::mutate(
+> >     center = 0.8 * second,
+> >     spread = sqrt(1 - 0.8^2),
+> >     density = stats::dnorm(
+> >       x = first,
+> >       mean = center,
+> >       sd = spread
+> >     ),
+> >     second = factor(second)
+> >   )
+> > conditional_densities |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = first,
+> >     y = density,
+> >     colour = second
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::labs(
+> >     x = first_label,
+> >     y = density_label,
+> >     colour = second_label
+> >   ) +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Three bell-shaped curves of equal width and height, centered at -1.6, 0, and 1.6.](mcmc_files/figure-html/full-conditional-1.png)](mcmc_files/figure-html/full-conditional-1.png "Figure 6.4: The full conditional density of the first entry for three values of the second entry, with \rho= 0.8.")
+> >
+> > Figure 6.4: The [full conditional](#def-full-conditional) [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of the first entry for three values of the second entry, with $\rho= 0.8$.
+
+> **NOTE:**
+>
+> **Definition 6.6 (Gibbs sampler)**
+>
+> The **Gibbs sampler** is an [MCMC](#def-mcmc) method that updates one entry of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$ at a time. To make draw $t + 1$ from draw $t$, it goes through the entries $\theta_1, \ldots, \theta_K$ in order. It draws each entry from its [full conditional distribution](#def-full-conditional), given the most recent value of every other entry [\[1, in Chapter 13, p. 293\]](#ref-dobson4e).
+>
+> Source: Wikipedia contributors [\[12\]](#ref-wikipedia_gibbs_sampling).
+
+> **NOTE:**
+>
+> **Example 6.6 (Gibbs sampling from a correlated Gaussian target)**
+>
+> Take the [bivariate Gaussian distribution](https://morrison-lab.github.io/pds/multivariate-gaussian.html#def-mvn) of [Example 6.5](#exm-full-conditional) as the target. The [Gibbs sampler](#def-gibbs-sampler) alternates between its two [full conditional distributions](#def-full-conditional). We run it with [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) $\rho= 0$ and with $\rho= 0.99$.
+>
+> Show R code
+>
+> ``` downlit
+> set.seed(3)
+> n_iterations <- 2000
+> correlations <- c(0, 0.99)
+> gibbs_runs <- list()
+> for (run in seq_along(correlations)) {
+>   correlation <- correlations[run]
+>   conditional_sd <- sqrt(1 - correlation^2)
+>   first <- numeric(n_iterations)
+>   second <- numeric(n_iterations)
+>   for (iteration in seq(2, n_iterations)) {
+>     first[iteration] <- stats::rnorm(
+>       n = 1,
+>       mean = correlation * second[iteration - 1],
+>       sd = conditional_sd
+>     )
+>     second[iteration] <- stats::rnorm(
+>       n = 1,
+>       mean = correlation * first[iteration],
+>       sd = conditional_sd
+>     )
+>   }
+>   gibbs_runs[[run]] <- tibble::tibble(
+>     correlation,
+>     first,
+>     second
+>   ) |>
+>     dplyr::mutate(iteration = dplyr::row_number())
+> }
+> gibbs_draws <- dplyr::bind_rows(gibbs_runs)
+> successive_draws <- gibbs_draws |>
+>   dplyr::mutate(
+>     previous = dplyr::lag(first),
+>     .by = correlation
+>   ) |>
+>   dplyr::filter(iteration > 1)
+> successive_draws |>
+>   dplyr::summarize(
+>     successive_correlation = stats::cor(
+>       x = first,
+>       y = previous
+>     ),
+>     .by = correlation
+>   )
+> ```
+>
+> [Figure 6.5](#fig-gibbs-paths) shows the first 50 draws of each run.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > first_label <- "First entry"
+> > second_label <- "Second entry"
+> > gibbs_draws |>
+> >   dplyr::filter(iteration <= 50) |>
+> >   dplyr::mutate(panel = paste("Correlation", correlation)) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = first,
+> >     y = second
+> >   ) +
+> >   ggplot2::geom_path(colour = "grey60") +
+> >   ggplot2::geom_point(size = 1) +
+> >   ggplot2::facet_wrap("panel") +
+> >   ggplot2::coord_equal() +
+> >   ggplot2::labs(
+> >     x = first_label,
+> >     y = second_label
+> >   )
+> > ```
+> >
+> > [![Two panels of 50 points joined in order. With correlation 0, the path jumps around the whole panel. With correlation 0.99, the points stay in a short stretch of a narrow diagonal band.](mcmc_files/figure-html/gibbs-paths-1.png)](mcmc_files/figure-html/gibbs-paths-1.png "Figure 6.5: The first 50 draws of the Gibbs sampler for two values of the correlation.")
+> >
+> > Figure 6.5: The first 50 draws of the [Gibbs sampler](#def-gibbs-sampler) for two values of the [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation).
+>
+> With $\rho= 0$, successive draws of $\theta_1$ have a [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) near 0 in this run. With $\rho= 0.99$, each full conditional distribution has [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) $\sqrt{1 - 0.99^2}$, about 0.14. Each update is then a short move along the narrow band where the target puts its [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). The correlation of successive draws is close to 1, so 2,000 of them carry far less information than 2,000 [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) draws would.
+
+The [Gibbs sampler](#def-gibbs-sampler) is the [Metropolis–Hastings algorithm](#def-mh) applied to one entry at a time. Its [proposal distribution](#def-proposal-distribution) is the [full conditional distribution](#def-full-conditional). With that proposal, the [acceptance ratio](#def-acceptance-ratio) is always 1, so every candidate is accepted [\[1, in Chapter 13, p. 293\]](#ref-dobson4e).
+
+The sampler needs a way to draw from each full conditional distribution. JAGS (“Just Another Gibbs Sampler”) builds a Gibbs sampler from the description of a model. It chooses a sampling method for each full conditional distribution [\[1, Ch. 13\]](#ref-dobson4e).
+
+# 7 Trace plots and burn-in
+
+> **NOTE:**
+>
+> **Definition 7.1 (Trace plot)**
+>
+> A **trace plot** is a plot of the values of a [parameter](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) in the draws of an [MCMC](#def-mcmc) method against the iteration number.
+
+> **NOTE:**
+>
+> **Example 7.1 (Trace plot of the Bernoulli sampler)** [Figure 7.1](#fig-trace-plot) is a [trace plot](#def-trace-plot) of the first chain in [Example 6.4](#exm-mh-bernoulli). Horizontal stretches are runs of rejected candidates.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > # Uses `mh_draws` and `start_values`, made in _exm-mh-bernoulli.qmd.
+> > iteration_label <- "Iteration"
+> > success_label <- "Success probability"
+> > # nolint start: object_usage_linter.
+> > draw_count <- nrow(mh_draws)
+> > iteration_numbers <- seq_len(draw_count)
+> > mh_traces <- tidyr::expand_grid(
+> >   start = start_values,
+> >   iteration = iteration_numbers
+> > ) |>
+> >   dplyr::mutate(probability = as.vector(mh_draws))
+> > # nolint end
+> > mh_traces |>
+> >   dplyr::filter(iteration <= 200, start == 0.5) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = iteration,
+> >     y = probability
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::labs(
+> >     x = iteration_label,
+> >     y = success_label
+> >   )
+> > ```
+> >
+> > [![A jagged curve of the first 200 values of the chain against the iteration number. It starts at 0.5 and then moves up and down between about 0.45 and 0.73, with short flat stretches.](mcmc_files/figure-html/trace-plot-1.png)](mcmc_files/figure-html/trace-plot-1.png "Figure 7.1: The first 200 iterations of the chain that starts at 0.5.")
+> >
+> > Figure 7.1: The first 200 iterations of the chain that starts at 0.5.
+
+> **NOTE:**
+>
+> **Definition 7.2 (Burn-in)**
+>
+> The **burn-in** is the set of the first $B$ draws of an [MCMC](#def-mcmc) method, which are discarded before any summary is computed [\[1, in Chapter 13, p. 301\]](#ref-dobson4e). Of $M$ draws, the summaries use only ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}^{(B+1)}}, \ldots, {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}^{(M)}}$.
+
+> **NOTE:**
+>
+> **Example 7.2 (Burn-in for the Bernoulli sampler)**
+>
+> Two chains in [Example 6.4](#exm-mh-bernoulli) start at the extreme values 0.05 and 0.95. [Figure 7.2](#fig-mh-burnin) shows their first 200 iterations.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > # Uses `mh_traces`, made in _exm-trace-plot.qmd.
+> > start_label <- "Starting value"
+> > # nolint start: object_usage_linter.
+> > extreme_traces <- mh_traces |>
+> >   dplyr::filter(iteration <= 200, start != 0.5) |>
+> >   dplyr::mutate(start = factor(start))
+> > # nolint end
+> > extreme_traces |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = iteration,
+> >     y = probability,
+> >     colour = start
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::labs(
+> >     x = iteration_label,
+> >     y = success_label,
+> >     colour = start_label
+> >   ) +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Two trace plots against the iteration number. One chain starts at 0.05 and the other at 0.95. Both reach about 0.6 within 50 iterations, and then both move up and down between about 0.45 and 0.75.](mcmc_files/figure-html/mh-burnin-1.png)](mcmc_files/figure-html/mh-burnin-1.png "Figure 7.2: Trace plots of the two chains that start at 0.05 and 0.95.")
+> >
+> > Figure 7.2: [Trace plots](#def-trace-plot) of the two chains that start at 0.05 and 0.95.
+>
+> After 50 iterations, both chains stay between 0.4 and 0.8. A [burn-in](#def-burnin) of 500 draws leaves a wide margin.
+
+A chain that starts far from where the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) puts its [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) takes some iterations to get there. The [burn-in](#def-burnin) removes those iterations. We choose its length from the [trace plots](#def-trace-plot) of chains that start at different values. It should end after the chains have stopped drifting and all move around in the same region.
+
 Back to top
 
 ## References
@@ -695,3 +1239,11 @@ A. Gelman, J. B. Carlin, H. S. Stern, D. B. Dunson, A. Vehtari, and D. B. Rubin,
 \[10\]
 
 C. P. Robert and G. Casella, *Monte carlo statistical methods*, 2nd ed. in Springer texts in statistics. New York: Springer, 2004. doi: [10.1007/978-1-4757-4145-2](https://doi.org/10.1007/978-1-4757-4145-2).
+
+\[11\]
+
+Wikipedia contributors, “Metropolis–hastings algorithm — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Metropolis%E2%80%93Hastings_algorithm>
+
+\[12\]
+
+Wikipedia contributors, “Gibbs sampling — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Gibbs_sampling>

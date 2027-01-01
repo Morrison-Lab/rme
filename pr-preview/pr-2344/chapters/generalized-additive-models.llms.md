@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 23:12:03 (UTC)
+Last modified: 2026-12-31: 23:50:06 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1922,7 +1922,7 @@ In return, GAMs gain:
 
 ## 9.3 Adding interactions and tensor smooths
 
-The strict-additivity restriction can be relaxed when needed. The two standard escape hatches are:
+The strict-additivity restriction can be relaxed in these ways:
 
 - **Predictor-by-factor interactions.** A smooth that varies by category — e.g. an age effect that’s different for Type A and Type B behavior patterns (`dibpat`) — is fit via `s(age, by = dibpat)` in `mgcv`. This term gives each level its own smooth: $f_A(\text{age}) \cdot {\mathbb{1}\mathopen{}\left(\text{dibpat} = \text{Type A}\right)\mathclose{}} + f_B(\text{age}) \cdot {\mathbb{1}\mathopen{}\left(\text{dibpat} = \text{Type B}\right)\mathclose{}}$. When `dibpat` is a factor, this syntax requires an accompanying parametric main effect for identifiability (each level’s smooth is centered to have mean zero over all the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), so the level-specific [intercept terms](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) have to come from somewhere else). The correct idiom is:
 
@@ -1937,16 +1937,57 @@ The strict-additivity restriction can be relaxed when needed. The two standard e
   #> chol ~ dibpat + s(age, by = dibpat)
   #> 
   #> Estimated degrees of freedom:
-  #> 1.02 1.03  total = 4.05 
+  #> 1.00 1.01  total = 4.01 
   #> 
   #> REML score: 16231.9
   ```
 
   The result is still additive in the *factors*, but allows separate smooth shapes within each level.
 
-- **Tensor-product smooths.** A genuine two-dimensional smooth surface in two continuous predictors — e.g. $f(\text{age}, \text{bmi})$ — fit via `te(age, bmi)` in `mgcv`. The smoothing penalty is applied separately to wiggliness in each marginal direction, so the smooth doesn’t assume the two predictors are on comparable scales — the right choice when predictors have different units (e.g. age in years, BMI in kg/m²). An isotropic 2D smooth (`s(age, bmi)`) would penalize the same amount of “wiggliness per year of age” as per “unit of BMI”, which is rarely substantively defensible.
+- **Tensor-product smooths.** A genuine two-dimensional smooth surface in two continuous predictors — e.g. $f(\text{age}, \text{bmi})$ — fit via `te(age, bmi)` in `mgcv`. Each [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) has its own smoothing penalty, so the fit does not change when we change the units of a predictor [\[2, p. 187\]](#ref-wood2017generalized). We recommend [`te()`](https://rdrr.io/pkg/mgcv/man/te.html) for predictors with different units, such as age in years and BMI in $\text{kg}/\text{m}^2$.
 
-For routine epidemiology work, the additive model is usually the right starting point; tensor smooths come up mainly when interactions between continuous predictors are scientifically central (e.g. space–time models, age–calendar-time mortality surfaces).
+- **Isotropic smooths.** The term `s(age, bmi)` also fits a surface, but with one penalty for both predictors. It “tries to achieve the same smoothness per unit change” in both of them [\[2, p. 238\]](#ref-wood2017generalized), so the fit depends on their units, as [Example 9.2](#exm-tensor-smooth-units) shows. Isotropic smooths are often used for spatial data [\[2, p. 237\]](#ref-wood2017generalized). We recommend them only when both predictors have the same units.
+
+We recommend starting with the additive model, and adding a tensor-product smooth when the interaction between two continuous predictors is part of the scientific question. Examples are models of air pollution by location and time, and of mortality by age and calendar year.
+
+> **NOTE:**
+>
+> **Example 9.2 (In the WCGS data, the units of age change an isotropic smooth but not a tensor-product smooth)**
+>
+> We fit a surface for cholesterol by age and BMI in two ways, with age in years, in months, and in decades, and compare the [effective degrees of freedom](#def-effective-degrees-of-freedom) (EDF):
+>
+> Show R code
+>
+> ``` downlit
+> ages_by_unit <- list(
+>   years = wcgs$age,
+>   months = wcgs$age * 12,
+>   decades = wcgs$age / 10
+> )
+>
+> fit_surface <- function(age_in_unit, formula) {
+>   wcgs_in_unit <- wcgs |> dplyr::mutate(age = age_in_unit)
+>   mgcv::gam(formula, data = wcgs_in_unit, method = "REML")
+> }
+>
+> isotropic <- chol ~ s(age, bmi)
+> tensor <- chol ~ te(age, bmi)
+> fits_isotropic <- purrr::map(ages_by_unit, fit_surface, isotropic)
+> fits_tensor <- purrr::map(ages_by_unit, fit_surface, tensor)
+>
+> total_edf <- function(fit) sum(fit$edf)
+> edf_isotropic <- purrr::map_dbl(fits_isotropic, total_edf)
+> edf_tensor <- purrr::map_dbl(fits_tensor, total_edf)
+>
+> rbind("s(age, bmi)" = edf_isotropic, "te(age, bmi)" = edf_tensor) |>
+>   round(1)
+> #>              years months decades
+> #> s(age, bmi)    7.5    3.9     6.9
+> #> te(age, bmi)   6.2    6.2     6.2
+> ```
+>
+> - **Tensor-product smooth:** the three fits are the same.
+> - **Isotropic smooth:** the EDF depends on the units, and the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) cholesterol of one man changes by 11.4 mg/dL when age is in months instead of years.
 
 ## 9.4 Modeling more than the mean
 
@@ -1962,7 +2003,7 @@ A GAM describes how the mean of the [outcome](../chapters/Intro-to-GLMs.llms.md#
 
 > **NOTE:**
 >
-> **Example 9.2 (Blood pressure varies more among older men)** In the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), older men have higher systolic blood pressure on average, and their blood pressures are also more spread out. We compare two [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) models: one with the same [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) at every age, and one with a [smooth function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-smooth-function) of age for the mean and another for the standard deviation. The [`gaulss()`](https://rdrr.io/pkg/mgcv/man/gaulss.html) family in `mgcv` fits the second model from a list. The first `formula` in the list is for the mean, and the second is for the standard deviation.
+> **Example 9.3 (Blood pressure varies more among older men)** In the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), older men have higher systolic blood pressure on average, and their blood pressures are also more spread out. We compare two [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) models: one with the same [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) at every age, and one with a [smooth function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-smooth-function) of age for the mean and another for the standard deviation. The [`gaulss()`](https://rdrr.io/pkg/mgcv/man/gaulss.html) family in `mgcv` fits the second model from a list. The first `formula` in the list is for the mean, and the second is for the standard deviation.
 >
 > Show R code
 >
@@ -2075,7 +2116,7 @@ A GAM describes how the mean of the [outcome](../chapters/Intro-to-GLMs.llms.md#
 >
 > *Remark 9.2* (More distributions with `gamlss2`). A [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) model has a mean and a [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd), but no parameter for skewness. In the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), blood pressures among men of the same age are skewed to the right, so a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) with a skewness parameter could fit them better.
 >
-> The [`gamlss2`](https://gamlss-dev.github.io/gamlss2/) package fits [distributional regression models](#def-distributional-regression) with many families, and it accepts every smooth term from `mgcv`. In a model `formula`, `|` separates the parameters. The model in [Example 9.2](#exm-distributional-sbp) becomes:
+> The [`gamlss2`](https://gamlss-dev.github.io/gamlss2/) package fits [distributional regression models](#def-distributional-regression) with many families, and it accepts every smooth term from `mgcv`. In a model `formula`, `|` separates the parameters. The model in [Example 9.3](#exm-distributional-sbp) becomes:
 >
 > Show R code
 >
@@ -2242,7 +2283,7 @@ GCV and REML have opposite strengths [\[2, p. 266\]](#ref-wood2017generalized):
 > #> s(bmi)            1.00          0.51
 > #> s(chol)           1.66          1.54
 > #> s(sbp)            1.00          0.97
-> #> s(dbp)            1.03          0.00
+> #> s(dbp)            1.02          0.00
 > stopifnot(
 >   "the text says that the smooth of dbp is zero" =
 >     bp_edf["s(dbp)", "select = TRUE"] < 0.01,
@@ -2264,9 +2305,9 @@ gam.check(m)
 #> 
 #> Method: REML   Optimizer: outer newton
 #> full convergence after 7 iterations.
-#> Gradient range [-0.000404069,-1.352e-05]
+#> Gradient range [-0.000358419,-2.1343e-05]
 #> (score 821.975 & scale 1).
-#> Hessian positive definite, eigenvalue range [1.35192e-05,0.220195].
+#> Hessian positive definite, eigenvalue range [3.16164e-05,0.220195].
 #> Model rank =  29 / 29 
 #> 
 #> Basis dimension (k) checking results. Low p-value (k-index<1) may
@@ -2290,7 +2331,7 @@ It also draws the four plots in [Figure 10.2](#fig-gam-check).
 > gam.check(m)
 > ```
 >
-> [![Four diagnostic plots. In the QQ plot of the deviance residuals, the points are close to the reference line except near its middle. The residuals against the linear predictor form two separate curves, one for each value of the outcome. The histogram of the residuals has a tall group of bars below 0 and a short group near 2. The plot of the outcome against the fitted values has two rows, at 0 and 1.](generalized-additive-models_files/figure-html/unnamed-chunk-13-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-13-1.png "Figure 10.2: Diagnostic plots from gam.check() for the logistic GAM m. The outcome is binary, so its residuals form two groups.")
+> [![Four diagnostic plots. In the QQ plot of the deviance residuals, the points are close to the reference line except near its middle. The residuals against the linear predictor form two separate curves, one for each value of the outcome. The histogram of the residuals has a tall group of bars below 0 and a short group near 2. The plot of the outcome against the fitted values has two rows, at 0 and 1.](generalized-additive-models_files/figure-html/unnamed-chunk-14-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-14-1.png "Figure 10.2: Diagnostic plots from gam.check() for the logistic GAM m. The outcome is binary, so its residuals form two groups.")
 >
 > Figure 10.2: Diagnostic plots from [`gam.check()`](https://rdrr.io/pkg/mgcv/man/gam.check.html) for the [logistic](../chapters/logistic-regression.llms.md#def-logistic-regression) GAM `m`. The [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is binary, so its [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) form two groups.
 
@@ -2388,7 +2429,7 @@ Output includes:
 > plot(m, pages = 1, scheme = 1)
 > ```
 >
-> [![Three plots of partial effects with shaded bands. The smooths of age and BMI are straight, rising lines. The smooth of cholesterol rises from about -1.8 at 103 mg/dL to about 1.9 at 414 mg/dL, and is slightly less steep at high values.](generalized-additive-models_files/figure-html/unnamed-chunk-14-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-14-1.png "Figure 10.4: Estimated smooths of age, BMI, and cholesterol in the GAM m, on the log-odds scale. Each smooth has mean zero over the data, and its band extends two standard errors to each side.")
+> [![Three plots of partial effects with shaded bands. The smooths of age and BMI are straight, rising lines. The smooth of cholesterol rises from about -1.8 at 103 mg/dL to about 1.9 at 414 mg/dL, and is slightly less steep at high values.](generalized-additive-models_files/figure-html/unnamed-chunk-15-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-15-1.png "Figure 10.4: Estimated smooths of age, BMI, and cholesterol in the GAM m, on the log-odds scale. Each smooth has mean zero over the data, and its band extends two standard errors to each side.")
 >
 > Figure 10.4: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) smooths of age, BMI, and cholesterol in the GAM `m`, on the [log-odds scale](../chapters/binary-outcome-associations.llms.md#def-logodds). Each smooth has mean zero over the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), and its band extends two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) to each side.
 
@@ -2419,9 +2460,9 @@ m_inf <- gam(chd ~ dibpat + s(age) + s(bmi),
              family = binomial(), data = wcgs, method = "REML")
 sm_inf <- summary(m_inf)
 sm_inf$p.table  # parametric coefficients
-#>               Estimate Std. Error   z value     Pr(>|z|)
-#> (Intercept)  -2.971461   0.117513 -25.28618 4.53331e-141
-#> dibpatType A  0.781729   0.141714   5.51626  3.46292e-08
+#>              Estimate Std. Error   z value     Pr(>|z|)
+#> (Intercept)  -2.97147   0.117513 -25.28619 4.53227e-141
+#> dibpatType A  0.78173   0.141714   5.51627  3.46277e-08
 ```
 
 Read these exactly as you would GLM coefficients.
@@ -2432,9 +2473,9 @@ Show R code
 
 ``` downlit
 sm_inf$s.table  # smooth terms
-#>            edf  Ref.df  Chi.sq    p-value
-#> s(age) 1.00156 1.00312 36.3980 0.00000000
-#> s(bmi) 1.29791 1.54685 10.8353 0.00641275
+#>            edf  Ref.df  Chi.sq   p-value
+#> s(age) 1.00107 1.00214 36.4005 0.0000000
+#> s(bmi) 1.29959 1.54968 10.8386 0.0064354
 ```
 
 Each column reports:
@@ -2572,6 +2613,7 @@ GAMs are strictly more flexible than GLMs, but that flexibility has drawbacks:
 >   line_set <- tibble::tibble(x = x_line, y = mean_line + noise_line)
 >   fit_lm <- lm(y ~ x, data = line_set)
 >   fit_gam <- mgcv::gam(y ~ s(x), data = line_set, method = "REML")
+>   stopifnot("a smooth did not converge" = fit_gam$converged)
 >   lm_table <- summary(fit_lm)$coefficients
 >   gam_table <- summary(fit_gam)$s.table
 >   error_lm <- mean((fitted(fit_lm) - mean_line)^2)
@@ -2693,10 +2735,10 @@ summary(m_gam)
 #> 
 #> Approximate significance of smooth terms:
 #>          edf Ref.df Chi.sq p-value    
-#> s(age)  1.00   1.00  26.55 5.8e-07 ***
+#> s(age)  1.00   1.00  26.55 1.1e-06 ***
 #> s(bmi)  1.00   1.00   2.18    0.14    
 #> s(chol) 1.61   2.02  56.48 < 2e-16 ***
-#> s(sbp)  1.00   1.00  22.83 1.7e-06 ***
+#> s(sbp)  1.00   1.00  22.83 1.4e-06 ***
 #> ---
 #> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 #> 
@@ -2824,7 +2866,7 @@ round(chol_edfs, 2)
 > plot(m_gam, pages = 1, scheme = 1, seWithMean = TRUE)
 > ```
 >
-> [![Four plots of partial effects with shaded bands. The smooths of age, BMI, and systolic blood pressure are straight, rising lines, and the band for BMI includes zero throughout. The smooth of cholesterol rises from about -1.6 at 103 mg/dL to about 1.9 at 414 mg/dL, and is slightly less steep at high values.](generalized-additive-models_files/figure-html/unnamed-chunk-22-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-22-1.png "Figure 12.2: Estimated smooths in the GAM for heart disease, drawn with plot().")
+> [![Four plots of partial effects with shaded bands. The smooths of age, BMI, and systolic blood pressure are straight, rising lines, and the band for BMI includes zero throughout. The smooth of cholesterol rises from about -1.6 at 103 mg/dL to about 1.9 at 414 mg/dL, and is slightly less steep at high values.](generalized-additive-models_files/figure-html/unnamed-chunk-23-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-23-1.png "Figure 12.2: Estimated smooths in the GAM for heart disease, drawn with plot().")
 >
 > Figure 12.2: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) smooths in the GAM for heart disease, drawn with [`plot()`](https://rdrr.io/r/graphics/plot.default.html).
 
@@ -2840,7 +2882,7 @@ For a cleaner ggplot rendering, use [`gratia::draw()`](https://gavinsimpson.gith
 > gratia::draw(m_gam)
 > ```
 >
-> [![Four plots of partial effects with shaded bands, each on its own vertical scale. The smooths of age, BMI, and systolic blood pressure are straight, rising lines. The smooth of cholesterol also rises, and is slightly less steep at high values.](generalized-additive-models_files/figure-html/unnamed-chunk-23-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-23-1.png "Figure 12.3: Estimated smooths in the GAM for heart disease, drawn with gratia::draw().")
+> [![Four plots of partial effects with shaded bands, each on its own vertical scale. The smooths of age, BMI, and systolic blood pressure are straight, rising lines. The smooth of cholesterol also rises, and is slightly less steep at high values.](generalized-additive-models_files/figure-html/unnamed-chunk-24-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-24-1.png "Figure 12.3: Estimated smooths in the GAM for heart disease, drawn with gratia::draw().")
 >
 > Figure 12.3: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) smooths in the GAM for heart disease, drawn with [`gratia::draw()`](https://gavinsimpson.github.io/gratia/reference/draw.html).
 
@@ -2877,7 +2919,7 @@ Partial-effect plots are on the **link scale** (log-odds for binary). To plot pr
 >   theme_minimal()
 > ```
 >
-> [![Predicted probability of heart disease against cholesterol, with a shaded band. The curve rises from about 0.01 at 103 mg/dL to 0.04 at 200, 0.12 at 300, and 0.27 at 400. The band is narrow up to 300 mg/dL and much wider at higher values: at 400, it extends from about 0.15 to 0.44.](generalized-additive-models_files/figure-html/unnamed-chunk-24-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-24-1.png "Figure 12.4: Predicted probability of coronary heart disease against cholesterol, with a 95% confidence band. Age, BMI, and blood pressure are held at their sample medians.")
+> [![Predicted probability of heart disease against cholesterol, with a shaded band. The curve rises from about 0.01 at 103 mg/dL to 0.04 at 200, 0.12 at 300, and 0.27 at 400. The band is narrow up to 300 mg/dL and much wider at higher values: at 400, it extends from about 0.15 to 0.44.](generalized-additive-models_files/figure-html/unnamed-chunk-25-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-25-1.png "Figure 12.4: Predicted probability of coronary heart disease against cholesterol, with a 95% confidence band. Age, BMI, and blood pressure are held at their sample medians.")
 >
 > Figure 12.4: [Predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) of coronary heart disease against cholesterol, with a 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). Age, BMI, and blood pressure are held at their [sample medians](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median).
 
@@ -3811,7 +3853,7 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021isl
 > > points(best_d, cv_poly[best_d], col = "red", pch = 19)
 > > ```
 > >
-> > [![Cross-validation error against polynomial degree, from 1 to 10. The error falls from about 1677 at degree 1 to about 1601 at degree 2, and then stays between about 1594 and 1598. A red dot marks the smallest error, at degree 9.](generalized-additive-models_files/figure-html/unnamed-chunk-35-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-35-1.png "Figure 14.1: Cross-validation error of polynomial regression of wage on age, by degree. The red dot marks the smallest one.")
+> > [![Cross-validation error against polynomial degree, from 1 to 10. The error falls from about 1677 at degree 1 to about 1601 at degree 2, and then stays between about 1594 and 1598. A red dot marks the smallest error, at degree 9.](generalized-additive-models_files/figure-html/unnamed-chunk-36-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-36-1.png "Figure 14.1: Cross-validation error of polynomial regression of wage on age, by degree. The red dot marks the smallest one.")
 > >
 > > Figure 14.1: [Cross-validation error](https://morrison-lab.github.io/sds/model-validation.html#def-cv-estimate) of [polynomial regression](#def-polynomial-regression) of wage on age, by [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree). The red dot marks the smallest one.
 >
@@ -3880,7 +3922,7 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021isl
 > >   labs(x = "Age (years)", y = "Wage (thousands of dollars)")
 > > ```
 > >
-> > [![Scatter plot of wage against age, from 18 to 80 years, with the fitted polynomial curve and its band. The curve rises from about 63 thousand dollars at age 18 to about 120 thousand near age 40, stays near that level until about age 62, and then falls, with a bump near age 78. The band is narrow up to age 60 and much wider after age 70.](generalized-additive-models_files/figure-html/unnamed-chunk-37-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-37-1.png "Figure 14.2: Polynomial regression of wage on age, with the degree chosen by cross-validation and a 95% confidence band.")
+> > [![Scatter plot of wage against age, from 18 to 80 years, with the fitted polynomial curve and its band. The curve rises from about 63 thousand dollars at age 18 to about 120 thousand near age 40, stays near that level until about age 62, and then falls, with a bump near age 78. The band is narrow up to age 60 and much wider after age 70.](generalized-additive-models_files/figure-html/unnamed-chunk-38-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-38-1.png "Figure 14.2: Polynomial regression of wage on age, with the degree chosen by cross-validation and a 95% confidence band.")
 > >
 > > Figure 14.2: [Polynomial regression](#def-polynomial-regression) of wage on age, with the [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) chosen by [cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) and a 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 >
