@@ -34,12 +34,13 @@ injection_variances <- c(
   pois_covariance[injection_term, injection_term],
   nb_covariance[injection_term, injection_term]
 )
+injection_standard_errors <- sqrt(injection_variances)
 model_names <- c("Poisson, robust", "Negative binomial")
 critical_value <- qnorm(0.975)
 injection_check <- tibble::tibble(
   Model = model_names,
   Coefficient = injection_estimates,
-  `Standard error` = sqrt(injection_variances),
+  `Standard error` = injection_standard_errors,
   `Lower limit` = Coefficient - critical_value * `Standard error`,
   `Upper limit` = Coefficient + critical_value * `Standard error`
 )
