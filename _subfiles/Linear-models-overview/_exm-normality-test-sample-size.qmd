@@ -5,9 +5,11 @@
 
 We [simulate](@sds:def-simulation-study) [data sets](@sds:def-data-set) from a [simple linear regression model](@sds:def-slr)
 whose [slope](@sds:def-slr-slope) is 2.
-The [errors](@pds:def-deviation-pop-mean) have a [gamma](@pds:def-gamma) shape with [mean](@pds:def-expectation) 0 and a longer right tail,
-so they are never [Gaussian](@pds:def-normal).
-The [distribution](@pds:def-distribution) of the errors is the same at every [sample size](@sds:def-sample).
+The [errors](@pds:def-deviation-pop-mean) follow a [gamma distribution](@pds:def-gamma) with shape 4,
+shifted to have [mean](@pds:def-expectation) 0.
+It has a longer right tail than left tail,
+so the errors are never [Gaussian](@pds:def-normal).
+This [distribution](@pds:def-distribution) is the same at every [sample size](@sds:def-sample).
 We fit the model by [least squares](@sds:def-ols).
 
 In each data set we ask two questions:
