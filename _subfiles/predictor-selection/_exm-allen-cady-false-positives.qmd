@@ -7,7 +7,8 @@ We [simulate](@sds:def-simulation-study) many [data sets](@sds:def-data-set) wit
 Any two [predictors](#def-predictors) have the same [correlation](@pds:def-correlation), either 0 or 0.5,
 and no predictor is associated with the [outcome](#def-outcome).
 So a predictor in the final model with a [p-value](@sds:def-p-value) less than 0.05 is a [false positive](@sds:def-false-positive).
-[Backward selection](@lds:def-backward-selection) and Allen--Cady selection both keep a predictor when its p-value is less than 0.2.
+[Backward selection](@lds:def-backward-selection) and Allen--Cady selection both keep a predictor
+when its p-value is less than 0.2.
 
 :::: {#tbl-allen-cady-false-positives}
 

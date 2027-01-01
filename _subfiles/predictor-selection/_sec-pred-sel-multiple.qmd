@@ -25,7 +25,7 @@ we include the variables needed for face validity,
 and we use [backward selection](@lds:def-backward-selection) with a liberal criterion
 when the [sample](@sds:def-sample) is too small for every candidate,
 or when the candidates are highly [correlated](@pds:def-correlation)
-[@vittinghoff2e, pp. 418-419].
+[@vittinghoff2e, pp. 418--419].
 For this goal, any association in the final model may need an interpretation,
 so cautious interpretation matters more.
 
@@ -46,13 +46,14 @@ especially in a small [sample](@sds:def-sample)
 [@vittinghoff2e, p. 419].
 An important predictor may also fail to meet this threshold in a small sample.
 
-Instead, we recommend this approach, adapted from the same page:
+Instead, we recommend this approach, adapted from @vittinghoff2e [p. 419]: <!-- check-redundant-citations: allow: the list needs its own source, because our sentence about important predictors comes between the two citations -->
 
 - Use a relatively **inclusive model**
   (liberal backward selection criterion: $p < 0.2$).
 - Interpret **novel, weak, and borderline significant** associations
   cautiously.
-- Report how the model was selected, and the complete list of [candidate covariates](#def-predictors) considered,
+- Report how the model was selected,
+  and every [candidate covariate](#def-predictors) that was considered,
   including those ultimately excluded.
 - Do not correct the [p-values](@sds:def-p-value) for multiple comparisons,
   because in an exploratory analysis it is unclear how many comparisons to correct for.
