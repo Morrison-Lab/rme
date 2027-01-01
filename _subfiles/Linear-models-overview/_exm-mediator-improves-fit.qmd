@@ -1,0 +1,61 @@
+:::{#exm-mediator-improves-fit}
+#### Adding blackouts improves the fit and halves the temperature effect
+
+<!-- no-figure: the diagram in exm-dag-heat-deaths shows the causes, and a table compares the two models -->
+
+We [simulate](@sds:def-simulation-study) 1,000 days of [data](@sds:def-data-set) that follow the blackout part of @fig-dag-heat-deaths.
+One unit of temperature raises the [outcome](#def-outcome) by 1 directly,
+and by another 1 through blackouts,
+so the total effect of temperature is 2. <!-- check-term-links: allow: a total effect includes every causal path; it is not a sum -->
+@tbl-mediator-improves-fit compares two [linear models](#def-lm-general-form),
+both [fitted](@sds:def-fitted-model) by [least squares](@sds:def-ols).
+
+::: {#tbl-mediator-improves-fit}
+
+```{r}
+#| label: mediator-improves-fit-models
+#| code-fold: true
+set.seed(1)
+n_days <- 1000
+heat_days <- tibble::tibble(day = 1:n_days) |>
+  dplyr::mutate(
+    temperature = rnorm(n_days),
+    blackouts = temperature + rnorm(n_days),
+    deaths = temperature + blackouts + rnorm(n_days)
+  )
+fit_heat <- lm(deaths ~ temperature, data = heat_days)
+fit_heat_blackouts <- lm(deaths ~ temperature + blackouts, data = heat_days)
+effect_heat <- coef(fit_heat)[["temperature"]]
+effect_heat_blackouts <- coef(fit_heat_blackouts)[["temperature"]]
+aic_heat <- AIC(fit_heat)
+aic_heat_blackouts <- AIC(fit_heat_blackouts)
+summary_heat <- summary(fit_heat)
+summary_heat_blackouts <- summary(fit_heat_blackouts)
+stopifnot(
+  "the model with blackouts has the lower AIC" =
+    aic_heat_blackouts < aic_heat
+)
+heat_models <- tibble::tribble(
+  ~Covariates, ~`Temperature effect`, ~`Adjusted R-squared`, ~AIC,
+  "Temperature", effect_heat, summary_heat$adj.r.squared, aic_heat,
+  "Temperature, blackouts", effect_heat_blackouts,
+  summary_heat_blackouts$adj.r.squared, aic_heat_blackouts
+)
+table_digits <- c(NA, 2, 2, 0)
+heat_models |>
+  knitr::kable(digits = table_digits)
+```
+
+[Estimated](@sds:def-estimate) temperature effect and fit of two models for one simulated [data set](@sds:def-data-set).
+The true effect through both routes is 2.
+
+:::
+
+The model with blackouts has the higher [adjusted $R^2$](@sds:def-adjusted-r-squared) and the [lower](@mds:def-strict-inequality) [AIC](@sds:def-aic),
+so both criteria prefer it.
+But its temperature [coefficient](#def-linear-predictor) is `r sprintf("%.2f", effect_heat_blackouts)`,
+about half of the total effect, <!-- check-term-links: allow: a total effect includes every causal path; it is not a sum -->
+because it leaves out the part of the effect that passes through blackouts.
+The model without blackouts [estimates](@sds:def-estimate) the effect through both routes as `r sprintf("%.2f", effect_heat)`.
+
+:::

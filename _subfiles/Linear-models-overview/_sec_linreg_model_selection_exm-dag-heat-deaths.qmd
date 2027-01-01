@@ -5,14 +5,14 @@
 Suppose the research question is:
 "What is the effect of high temperatures on deaths?"
 
-A plausible DAG (@fig-dag-heat-deaths) includes:
-high temperatures $\rightarrow$ deaths,
-high temperatures $\rightarrow$ blackouts,
-high temperatures $\rightarrow$ forest fires,
-blackouts $\rightarrow$ deaths,
-forest fires $\rightarrow$ air pollution,
-and both forest fires and air pollution $\rightarrow$ deaths
-[@dobson4e, §6.3.3].
+@fig-dag-heat-deaths shows a plausible DAG [@dobson4e, pp. 116--117].
+High temperatures affect deaths in three ways:
+
+- **Directly:** high temperatures $\rightarrow$ deaths.
+- **Through blackouts:** high temperatures $\rightarrow$ blackouts $\rightarrow$ deaths.
+- **Through forest fires:** high temperatures $\rightarrow$ forest fires $\rightarrow$ deaths.
+  Forest fires also act through air pollution:
+  forest fires $\rightarrow$ air pollution $\rightarrow$ deaths.
 
 ::: {#fig-dag-heat-deaths}
 
@@ -67,14 +67,14 @@ If our [estimand](@sds:def-estimand) is the total effect
 of high temperatures on deaths,
 then blackouts,
 forest fires,
-and air pollution are mediators on downstream pathways.
+and air pollution are [mediators](#def-mediator). <!-- check-forward-crossrefs: allow: points ahead to the page on causal inference -->
 Adjusting for them
 would remove part of the effect
-we are trying to estimate.
+we are trying to [estimate](@sds:def-estimate).
 
 But if the estimand changes
 to the effect of blackouts on deaths,
-then high temperatures become a confounder
+then high temperatures become a [confounder](#def-confounder) <!-- check-forward-crossrefs: allow: points ahead to the page on causal inference -->
 because they are a common cause
 of both blackouts and deaths.
 So the same variable

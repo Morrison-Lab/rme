@@ -1,5 +1,6 @@
 
-(adapted from @dobson4e §6.3.3; for more information on prediction, see @james2013introduction and @rms2e).
+We follow @dobson4e [pp. 111--118] here.
+For more about [prediction](@pds:def-prediction), see @james2021islr2e and @rms2e.
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_model_selection_notes-1.qmd >}}
 
@@ -13,30 +14,38 @@ about which variables are [confounders](#def-confounder), <!-- check-forward-cro
 [mediators](#def-mediator), <!-- check-forward-crossrefs: allow: points ahead to the page on causal inference -->
 or [colliders](#def-collider). <!-- check-forward-crossrefs: allow: points ahead to the page on causal inference -->
 
-In a Dobson-style workflow,
-we use the DAG first
-to decide a defensible adjustment set,
-then compare candidate [regression models](#def-regression-model)
-within that set using predictive or likelihood-based criteria.
-This approach keeps model selection aligned with study design,
-rather than only with numerical fit.
+A DAG describes the time order of the variables and their hypothesized associations,
+which helps us decide which [explanatory variables](#def-predictors) to include [@dobson4e, p. 116].
+We recommend two stages:
 
-In this workflow,
-the DAG encodes hypothesized time ordering
-and causal pathways.
-This structure helps us decide
-which variables belong in the candidate model set
-before we run [stepwise](#sec-pred-sel-stepwise), <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
+1. Use the DAG to choose which variables to adjust for.
+2. Compare candidate [regression models](#def-regression-model) that adjust for those variables,
+   using predictive or [likelihood](@sds:def-lik)-based criteria.
+
+With this order, the adjustment variables come from the study question, not from the fit.
+We also recommend drawing the DAG
+before running any [stepwise](#sec-pred-sel-stepwise), <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
 subset,
-or penalized selection methods.
-The key point
-is that a variable can improve apparent fit
-while still distorting the effect we care about
-if it sits on a causal pathway
-or induces collider bias
-[@dobson4e, §6.3.3].
+or penalized selection method.
+
+A variable can improve the fit of a model
+and still distort the effect that we want to [estimate](@sds:def-estimate):
+
+- **Mediator:**
+  adjusting for it removes the part of the effect that passes through it,
+  as @exm-mediator-improves-fit shows. <!-- check-forward-crossrefs: allow: the example comes soon after, because it uses the diagram in between -->
+- **Collider:**
+  adjusting for it can open a [backdoor path](#def-backdoor-criterion) <!-- check-forward-crossrefs: allow: points ahead to the page on causal inference -->
+  between the [exposure](@pds:def-exposure) and the [outcome](#def-outcome),
+  which [biases](@sds:def-bias) the estimate [@vittinghoff2e, pp. 413--414].
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_model_selection_exm-dag-heat-deaths.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-mediator-improves-fit.qmd >}}
+
+{{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_model_selection_exm-dag-salmonellosis-weather.qmd >}}
 
@@ -299,7 +308,7 @@ hers_best_subset$metrics |>
 Forward selection adds variables one at a time.
 Backward selection starts with the full model
 and removes variables sequentially.
-Both approaches can select different models from the same data.
+The two approaches can select different variables from the same [data](@sds:def-data-set) [@dobson4e, p. 113].
 
 {{< include _subfiles/predictor-selection/_callout-stepwise-caution.qmd >}}
 
