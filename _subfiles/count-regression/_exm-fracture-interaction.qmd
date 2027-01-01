@@ -31,7 +31,7 @@ fracture_interaction
 The rate ratio at high fall [risk](#def-risk-epi) is [estimated](@sds:def-estimate) to be `r sprintf("%.2f", fracture_interaction$ratio_of_ratios)` times the one at low fall risk.
 The 95% [confidence interval](@sds:def-confidence-interval) runs from `r sprintf("%.2f", fracture_interaction$low)` to `r sprintf("%.2f", fracture_interaction$high)`,
 and the [p-value](@sds:def-p-value) is `r sprintf("%.2f", fracture_interaction$p_value)`.
-@vittinghoff2e [{Table 8.7}] report the same numbers from the [fitted](@sds:def-fitted-model) model with an [interaction](#def-interaction).
+@vittinghoff2e [{Table 8.7}] report the same numbers from the [fitted model](@sds:def-fitted-model) with an [interaction](#def-interaction).
 So the trial gives little [evidence](@sds:sec-hypothesis-tests) that the drug's effect depends on the risk of falling.
 
 :::
