@@ -1,11 +1,12 @@
-The **Bernoulli distribution** family for a [random variable](@pds:def-random-variable) $X$ is defined as:
+A [random variable](@pds:def-random-variable) $\Rvar$ has the [Bernoulli distribution](@pds:def-bernoulli)
+with [parameter](@sds:def-population-parameter) $\prob \in [0, 1]$ if:
 
 $$
 \ba
-\Pr(X=x) &\eqdef \1{x\in \set{0,1}}\pi^x(1-\pi)^{1-x}\\
+\Prf{\Rvar = \rvar} &\eqdef \1{\rvar \in \set{0,1}}\prob^{\rvar}(1-\prob)^{1-\rvar}\\ % <!-- check-informal-definitions: allow: this recalls the linked definition on pds -->
 &= \begin{cases}
-\pi, & x=1\\
-1-\pi, & x=0
+\prob, & \rvar = 1\\
+1-\prob, & \rvar = 0
 \end{cases}
 \ea
-$$
+$$ {#eq-sol-def-bernoulli}
