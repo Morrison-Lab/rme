@@ -1,3 +1,4 @@
 ::: notes
-To look for these issues, we can plot the residuals $\resid_i$ against the [fitted values](#def-fitted-value) $\hat y_i$ (@fig-bw_lm2-resid-vs-fitted).
+To look for these issues, we can plot the [residuals](#def-resid-fitted) $\resid_i$
+against the [fitted values](#def-fitted-value) $\eoutvar_i$ (@fig-bw_lm2-resid-vs-fitted).
 :::

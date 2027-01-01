@@ -9,7 +9,7 @@ Let $\samplemean{\Outvar}{\trtvar}$ be the [sample proportion](@sds:def-sample-p
 among the $\groupsize{\trtvar}$ [observations](@sds:def-observation) with $\Trtvar_i = \trtvar$:
 
 $$
-\samplemean{\Outvar}{\trtvar} \eqdef \frac{1}{\groupsize{\trtvar}} \sum_{i : \Trtvar_i = \trtvar} \Outvar_i
+\samplemean{\Outvar}{\trtvar} \eqdef \frac{1}{\groupsize{\trtvar}} \sumover{i : \Trtvar_i = \trtvar} \Outvar_i
 $$ {#eq-subgroup-proportion}
 
 Then the [exposed-subgroup predictive margin](#def-subgroup-predictive-margin) equals $\samplemean{\Outvar}{\trtvar}$ in every [sample](@sds:def-sample):
@@ -39,7 +39,7 @@ $$
 &= \sumto{i}{\nobs} \indicp{\Trtvar_i = \trtvar} (\Outvar_i - \emean_i)
 && \text{(the equation for this indicator)}
 \\
-&= \sum_{i : \Trtvar_i = \trtvar} (\Outvar_i - \emean_i)
+&= \sumover{i : \Trtvar_i = \trtvar} (\Outvar_i - \emean_i)
 && \text{(the other terms are 0)}
 \ea
 $$ {#eq-subgroup-score-equation}
@@ -50,12 +50,12 @@ by subtracting @eq-subgroup-score-equation for every other level:
 
 $$
 \ba
-\sum_{i : \Trtvar_i = \trtvar_0} (\Outvar_i - \emean_i)
+\sumover{i : \Trtvar_i = \trtvar_0} (\Outvar_i - \emean_i)
 &= \sumto{i}{\nobs} (\Outvar_i - \emean_i)
-- \sum_{\trtvar \in \setdiff{\rangef{\Trtvar}}{\set{\trtvar_0}}} \sum_{i : \Trtvar_i = \trtvar} (\Outvar_i - \emean_i)
+- \sumover{\trtvar \in \setdiff{\rangef{\Trtvar}}{\set{\trtvar_0}}} \sumover{i : \Trtvar_i = \trtvar} (\Outvar_i - \emean_i)
 \\ &\quad \text{(split by level)}
 \\
-&= 0 - \sum_{\trtvar \in \setdiff{\rangef{\Trtvar}}{\set{\trtvar_0}}} 0
+&= 0 - \sumover{\trtvar \in \setdiff{\rangef{\Trtvar}}{\set{\trtvar_0}}} 0
 \\ &\quad \text{(every sum is 0)}
 \\
 &= 0
@@ -69,13 +69,13 @@ Then:
 $$
 \ba
 \eprob_{\trtvar}(\trtvar)
-&= \frac{1}{\groupsize{\trtvar}} \sum_{i : \Trtvar_i = \trtvar} \eprobf{\trtvar, z_i}
+&= \frac{1}{\groupsize{\trtvar}} \sumover{i : \Trtvar_i = \trtvar} \eprobf{\trtvar, z_i}
 && \text{(definition of the margin)}
 \\
-&= \frac{1}{\groupsize{\trtvar}} \sum_{i : \Trtvar_i = \trtvar} \emean_i
+&= \frac{1}{\groupsize{\trtvar}} \sumover{i : \Trtvar_i = \trtvar} \emean_i
 && (\Trtvar_i = \trtvar \text{ in this sum})
 \\
-&= \frac{1}{\groupsize{\trtvar}} \sum_{i : \Trtvar_i = \trtvar} \Outvar_i
+&= \frac{1}{\groupsize{\trtvar}} \sumover{i : \Trtvar_i = \trtvar} \Outvar_i
 && \text{(the residuals add up to zero)}
 \\
 &= \samplemean{\Outvar}{\trtvar}

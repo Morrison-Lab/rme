@@ -1,13 +1,14 @@
 ::: notes
-If the Gaussian model were correct, the points should fall approximately on the reference line.
+If the [Gaussian](@pds:def-normal) model were correct,
+the [points](@sds:def-scatterplot) should fall approximately on the reference line.
 
 The **reference line** passes through the pairs of theoretical and empirical quantiles
 at probabilities 0.25 and 0.75:
-it connects $(\Phi^{-1}(0.25),\, \hat{Q}_{0.25})$ and $(\Phi^{-1}(0.75),\, \hat{Q}_{0.75})$,
-where $\Phi^{-1}$ is the standard normal [quantile function](@pds:def-quantile-function)
-and $\hat{Q}_p$ is the $p$-th sample quantile of the standardized residuals.
-If the standardized residuals are approximately $N(0,1)$,
-this line should be close to the identity line $y = x$,
+it connects $\paren{\invn{\normcdf}(0.25),\, \est{Q}_{0.25}}$ and $\paren{\invn{\normcdf}(0.75),\, \est{Q}_{0.75}}$.
+Here $\invn{\normcdf}$ is the [quantile function](@pds:def-quantile-function) of the [standard Gaussian distribution](@pds:def-std-normal),
+and $\est{Q}_p$ is the [sample quantile](@sds:def-sample-quantile) of the [standardized residuals](#def-stred) at [probability](@pds:def-probability) $p$.
+If the standardized residuals approximately follow the standard Gaussian distribution,
+this line should be close to the diagonal line through the origin with [slope](@mds:def-slope) 1,
 and the points should fall roughly along a straight line.
 
 Systematic deviations from the line suggest departures from normality:

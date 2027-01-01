@@ -8,7 +8,7 @@ for a [discrete](@pds:def-discrete-rv) and for a [continuous](@pds:def-continuou
 $$
 \E{\param(Z)} =
 \begin{cases}
-\sum_{z \in \rangef{Z}} \param(z)\, \Prf{Z = z}, & Z \text{ discrete}
+\sumover{z \in \rangef{Z}} \param(z)\, \Prf{Z = z}, & Z \text{ discrete}
 \\
 \int_{z \in \rangef{Z}} \param(z)\, \pf{z}\, dz, & Z \text{ continuous}
 \end{cases}
