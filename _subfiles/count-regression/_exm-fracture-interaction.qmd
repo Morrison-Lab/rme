@@ -14,12 +14,13 @@ and their [variances](@pds:def-variance) add:
 #| code-fold: show
 fracture_interaction <- tibble::tibble(
   estimate = ratio_high$log_ratio - ratio_low$log_ratio,
-  se = sqrt(ratio_high$se_log_ratio^2 + ratio_low$se_log_ratio^2)
+  variance = ratio_high$se_log_ratio^2 + ratio_low$se_log_ratio^2
 ) |>
   dplyr::mutate(
+    se = sqrt(variance),
     ratio_of_ratios = exp(estimate),
-    low = exp(estimate - z_95 * se),
-    high = exp(estimate + z_95 * se),
+    low = exp(estimate - z_crit * se),
+    high = exp(estimate + z_crit * se),
     z = estimate / se,
     p_value = 2 * pnorm(-abs(z))
   )

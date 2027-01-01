@@ -11,7 +11,7 @@ These standard errors do not assume that the variance of a count equals its mean
 
 ```{r}
 #| code-fold: show
-z_95 <- qnorm(0.975)
+z_crit <- qnorm(0.975)
 fracture_rates <- tibble::tribble(
   ~fall_risk, ~treatment, ~rate, ~se,
   "Low", "Placebo", 0.0418150, 0.0022419,
@@ -24,16 +24,23 @@ fracture_rates <- tibble::tribble(
     treatment = factor(treatment, levels = c("Placebo", "Alendronate")),
     se_log = se / rate
   )
+fracture_rates
 ```
 
 ::: {#fig-fracture-rates}
 
 ```{r}
 #| code-fold: true
-#| fig-alt: "Estimated fractures per 100 person-years in four groups of women, with 95% confidence intervals. At low fall risk, the rate is 4.2 with placebo and 3.4 with alendronate, and the two short intervals overlap slightly. At high fall risk, the rates are 5.1 and 5.2, and both intervals are more than twice as wide."
+#| fig-alt: |
+#|   Estimated fractures per 100 person-years in four groups of women,
+#|   with 95% confidence intervals. At low fall risk, the rate is 4.2
+#|   with placebo and 3.4 with alendronate, and the two short intervals
+#|   overlap slightly. At high fall risk, the rates are 5.1 and 5.2,
+#|   and both intervals are more than twice as wide.
+dodge <- position_dodge(width = 0.3)
 fracture_rates |>
   dplyr::mutate(
-    margin = z_95 * se_log,
+    margin = z_crit * se_log,
     per_hundred = 100 * rate,
     low = per_hundred * exp(-margin),
     high = per_hundred * exp(margin)
@@ -52,7 +59,7 @@ fracture_rates |>
     color = treatment,
     shape = treatment
   ) +
-  geom_pointrange(position = position_dodge(width = 0.3)) +
+  geom_pointrange(position = dodge) +
   expand_limits(y = 0) +
   theme(legend.position = "bottom")
 ```
@@ -73,8 +80,8 @@ fracture_ratios <- fracture_rates |>
   ) |>
   dplyr::mutate(
     ratio = exp(log_ratio),
-    low = exp(log_ratio - z_95 * se_log_ratio),
-    high = exp(log_ratio + z_95 * se_log_ratio),
+    low = exp(log_ratio - z_crit * se_log_ratio),
+    high = exp(log_ratio + z_crit * se_log_ratio),
     p_value = 2 * pnorm(-abs(log_ratio / se_log_ratio))
   )
 fracture_ratios

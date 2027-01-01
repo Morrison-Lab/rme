@@ -17,7 +17,7 @@ fracture_differences <- fracture_rates |>
   ) |>
   dplyr::mutate(
     per_hundred = 100 * years_followed * difference,
-    margin = 100 * years_followed * z_95 * se_difference,
+    margin = 100 * years_followed * z_crit * se_difference,
     low = per_hundred - margin,
     high = per_hundred + margin
   ) |>
