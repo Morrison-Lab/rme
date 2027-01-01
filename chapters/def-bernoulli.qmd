@@ -3,7 +3,7 @@ with [parameter](@sds:def-population-parameter) $\prob \in [0, 1]$ if:
 
 $$
 \ba
-\Prf{\Rvar = \rvar} &= \1{\rvar \in \set{0,1}}\prob^{\rvar}(1-\prob)^{1-\rvar}\\
+\Prf{\Rvar = \rvar} &\eqdef \1{\rvar \in \set{0,1}}\prob^{\rvar}(1-\prob)^{1-\rvar}\\ % <!-- check-informal-definitions: allow: this recalls the linked definition on pds -->
 &= \begin{cases}
 \prob, & \rvar = 1\\
 1-\prob, & \rvar = 0
