@@ -47,7 +47,7 @@ The fit is piecewise-constant --- a staircase rather than a curve.
   Each $\b_k$ is just "mean response in bin $k$ minus mean response in the reference bin," with the same units as the outcome (or on the link scale for a GLM).
   Easy to put in a table.
 - **Any pattern from bin to bin.**
-  The fitted curve can have any height in each bin [@vittinghoff2e, p. 115],
+  The [fitted curve](#def-fitted-value) can have any height in each bin [@vittinghoff2e, p. 115],
   so the [means](@pds:def-cond-expectation) of the bins do not have to follow a line or keep rising.
   Within a bin, the model does assume a shape:
   one constant mean.
