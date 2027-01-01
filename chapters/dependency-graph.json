@@ -6286,6 +6286,16 @@
    "position": 8
   },
   {
+   "id": "rme/mcmc#def-acceptance-ratio",
+   "site": "rme",
+   "page": "mcmc",
+   "div": "def-acceptance-ratio",
+   "kind": "def",
+   "title": "Acceptance ratio",
+   "external": false,
+   "position": 8
+  },
+  {
    "id": "rme/mcmc#def-ar1-chain",
    "site": "rme",
    "page": "mcmc",
@@ -6294,6 +6304,36 @@
    "title": "First-order autoregressive chain",
    "external": false,
    "position": 4
+  },
+  {
+   "id": "rme/mcmc#def-burnin",
+   "site": "rme",
+   "page": "mcmc",
+   "div": "def-burnin",
+   "kind": "def",
+   "title": "Burn-in",
+   "external": false,
+   "position": 13
+  },
+  {
+   "id": "rme/mcmc#def-full-conditional",
+   "site": "rme",
+   "page": "mcmc",
+   "div": "def-full-conditional",
+   "kind": "def",
+   "title": "Full conditional distribution",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "rme/mcmc#def-gibbs-sampler",
+   "site": "rme",
+   "page": "mcmc",
+   "div": "def-gibbs-sampler",
+   "kind": "def",
+   "title": "Gibbs sampler",
+   "external": false,
+   "position": 11
   },
   {
    "id": "rme/mcmc#def-markov-chain",
@@ -6316,6 +6356,16 @@
    "position": 0
   },
   {
+   "id": "rme/mcmc#def-mh",
+   "site": "rme",
+   "page": "mcmc",
+   "div": "def-mh",
+   "kind": "def",
+   "title": "Metropolis--Hastings algorithm",
+   "external": false,
+   "position": 9
+  },
+  {
    "id": "rme/mcmc#def-monte-carlo-estimate",
    "site": "rme",
    "page": "mcmc",
@@ -6326,6 +6376,16 @@
    "position": 1
   },
   {
+   "id": "rme/mcmc#def-proposal-distribution",
+   "site": "rme",
+   "page": "mcmc",
+   "div": "def-proposal-distribution",
+   "kind": "def",
+   "title": "Proposal distribution",
+   "external": false,
+   "position": 6
+  },
+  {
    "id": "rme/mcmc#def-stationary-distribution",
    "site": "rme",
    "page": "mcmc",
@@ -6334,6 +6394,26 @@
    "title": "Stationary distribution",
    "external": false,
    "position": 3
+  },
+  {
+   "id": "rme/mcmc#def-symmetric-proposal",
+   "site": "rme",
+   "page": "mcmc",
+   "div": "def-symmetric-proposal",
+   "kind": "def",
+   "title": "Symmetric proposal",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "rme/mcmc#def-trace-plot",
+   "site": "rme",
+   "page": "mcmc",
+   "div": "def-trace-plot",
+   "kind": "def",
+   "title": "Trace plot",
+   "external": false,
+   "position": 12
   },
   {
    "id": "rme/mcmc#thm-ar1-stationary",
@@ -14844,8 +14924,44 @@
    "rme/marginal-models#def-marginal-model"
   ],
   [
+   "rme/mcmc#def-acceptance-ratio",
+   "rme/mcmc#def-proposal-distribution"
+  ],
+  [
+   "rme/mcmc#def-burnin",
+   "rme/mcmc#def-mcmc"
+  ],
+  [
+   "rme/mcmc#def-gibbs-sampler",
+   "rme/mcmc#def-full-conditional"
+  ],
+  [
+   "rme/mcmc#def-gibbs-sampler",
+   "rme/mcmc#def-mcmc"
+  ],
+  [
+   "rme/mcmc#def-mh",
+   "rme/mcmc#def-acceptance-ratio"
+  ],
+  [
+   "rme/mcmc#def-mh",
+   "rme/mcmc#def-mcmc"
+  ],
+  [
+   "rme/mcmc#def-mh",
+   "rme/mcmc#def-proposal-distribution"
+  ],
+  [
    "rme/mcmc#def-stationary-distribution",
    "rme/mcmc#def-markov-chain"
+  ],
+  [
+   "rme/mcmc#def-symmetric-proposal",
+   "rme/mcmc#def-proposal-distribution"
+  ],
+  [
+   "rme/mcmc#def-trace-plot",
+   "rme/mcmc#def-mcmc"
   ],
   [
    "rme/mcmc#thm-ar1-stationary",

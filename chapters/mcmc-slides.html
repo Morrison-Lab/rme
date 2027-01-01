@@ -929,9 +929,561 @@ Figure&nbsp;6: A <a href="https://morrison-lab.github.io/sds/exploratory-descrip
 </div>
 </section><section id="sec-mcmc-target" class="slide level2" data-number="5"><h2>
 <span class="header-section-number">5</span> Drawing from the posterior with a Markov chain</h2>
-</section><section class="slide level2 smaller scrollable" id="references"><!-- check-literal-math-letters: ignore-file: this file introduces t where it uses it --><p>A <a href="#/def-markov-chain">Markov chain</a> has a unique <a href="#/def-stationary-distribution">stationary distribution</a> when its transition <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probabilities</a> meet three requirements: irreducibility, aperiodicity, and positive recurrence. For a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameter</a> that can take any <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real</a> value, the third one is Harris positive recurrence. Under these requirements, the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> of draw <span class="math inline">\(t\)</span> <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence" class="cross-site-xref">converges</a> to the stationary distribution as <span class="math inline">\(t\)</span> grows <span class="citation" data-cites="gelman2013bda robert2004mcsm"><a href="#/references" role="doc-biblioref" onclick="">[9, <span class="nocase">Sec. 11.2, p.&nbsp;279</span>]</a>, <a href="#/references" role="doc-biblioref" onclick="">[10, <span class="nocase">Sec. 6.6.1, Theorem 6.51, p.&nbsp;234</span>]</a></span>.</p>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: this file introduces t where it uses it --><p>A <a href="#/def-markov-chain">Markov chain</a> has a unique <a href="#/def-stationary-distribution">stationary distribution</a> when its transition <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probabilities</a> meet three requirements: irreducibility, aperiodicity, and positive recurrence. For a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameter</a> that can take any <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real</a> value, the third one is Harris positive recurrence. Under these requirements, the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> of draw <span class="math inline">\(t\)</span> <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence" class="cross-site-xref">converges</a> to the stationary distribution as <span class="math inline">\(t\)</span> grows <span class="citation" data-cites="gelman2013bda robert2004mcsm"><a href="#/references" role="doc-biblioref" onclick="">[9, <span class="nocase">Sec. 11.2, p.&nbsp;279</span>]</a>, <a href="#/references" role="doc-biblioref" onclick="">[10, <span class="nocase">Sec. 6.6.1, Theorem 6.51, p.&nbsp;234</span>]</a></span>.</p>
 <p>The <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">sample mean</a> of a function along the chain also converges to its <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expectation</a> under that distribution, even though the draws depend on one another <span class="citation" data-cites="robert2004mcsm robert2004mcsm"><a href="#/references" role="doc-biblioref" onclick="">[10, <span class="nocase">Sec. 6.7.1, Theorem 6.63, p.&nbsp;241</span>]</a>, <a href="#/references" role="doc-biblioref" onclick="">[10, <span class="nocase">Sec. 7.2, p.&nbsp;269</span>]</a></span>.</p>
 <p>An <a href="#/def-mcmc">MCMC</a> method builds a Markov chain whose stationary distribution is the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior" class="cross-site-xref">posterior</a> <span class="math inline">\({{\mathbb{p}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}}}\)</span> <span class="citation" data-cites="gelman2013bda"><a href="#/references" role="doc-biblioref" onclick="">[9, in Chapter 11, p.&nbsp;275]</a></span>. The <a href="#/def-monte-carlo-estimate">Monte Carlo estimates</a> then use the draws of the chain in place of <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> draws.</p>
+</section><section id="sec-samplers" class="slide level2" data-number="6"><h2>
+<span class="header-section-number">6</span> Samplers</h2>
+<h3 data-number="6.1" id="sec-metropolis-hastings">
+<span class="header-section-number">6.1</span> The Metropolis–Hastings algorithm</h3>
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+<div id="def-proposal-distribution" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6 (Proposal distribution)</strong></span> &nbsp;</p>
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+<p>A <strong>proposal distribution</strong> is a <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution" class="cross-site-xref">conditional distribution</a> from which a sampler draws a candidate value for its next draw, given its current value. For a current value <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\)</span> and a candidate <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^*\)</span>, its <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> is <span class="math inline">\(q\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^* \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\right)\mathclose{}\)</span>. <!-- def-prose-ok: a sampler may use any conditional distribution, so no equation defines the term --></p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does --><div id="exm-proposal-distribution" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (A Gaussian random-walk proposal)</strong></span> &nbsp;</p>
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+<p>Let the current value of a success <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> be <span class="math inline">\(\pi\)</span>. One kind of random walk draws the candidate <span class="math inline">\(\pi^*\)</span> from the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian distribution</a> centered at the current value. <!-- check-term-links: allow: "random walk" is the usual name of this proposal, and no page defines it --> With <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> 0.05, the <a href="#/def-proposal-distribution">proposal distribution</a> is</p>
+<p><span id="eq-random-walk-proposal"><span class="math display">\[
+{\operatorname{N}\mathopen{}\left(\pi, 0.05^2\right)\mathclose{}}.
+\tag{18}\]</span></span></p>
+<p><a href="#/fig-random-walk-proposal" class="quarto-xref">Figure&nbsp;7</a> shows it for <span class="math inline">\(\pi= 0.5\)</span>. Most candidates are within 0.1 of the current value.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>candidate_label <span class="ot">&lt;-</span> <span class="st">"Candidate value"</span></span>
+<span id="cb10-2"><a aria-label="2"></a>density_label <span class="ot">&lt;-</span> <span class="st">"Proposal density"</span></span>
+<span id="cb10-3"><a aria-label="3"></a>candidate_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.25</span>, <span class="fl">0.75</span>, <span class="at">by =</span> <span class="fl">0.002</span>)</span>
+<span id="cb10-4"><a aria-label="4"></a>proposal_curve <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">candidate =</span> candidate_grid) <span class="sc">|&gt;</span></span>
+<span id="cb10-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb10-6"><a aria-label="6"></a>    <span class="at">density =</span> stats<span class="sc">::</span><span class="fu">dnorm</span>(</span>
+<span id="cb10-7"><a aria-label="7"></a>      <span class="at">x =</span> candidate,</span>
+<span id="cb10-8"><a aria-label="8"></a>      <span class="at">mean =</span> <span class="fl">0.5</span>,</span>
+<span id="cb10-9"><a aria-label="9"></a>      <span class="at">sd =</span> <span class="fl">0.05</span></span>
+<span id="cb10-10"><a aria-label="10"></a>    )</span>
+<span id="cb10-11"><a aria-label="11"></a>  )</span>
+<span id="cb10-12"><a aria-label="12"></a>proposal_curve <span class="sc">|&gt;</span></span>
+<span id="cb10-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb10-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb10-15"><a aria-label="15"></a>    <span class="at">x =</span> candidate,</span>
+<span id="cb10-16"><a aria-label="16"></a>    <span class="at">y =</span> density</span>
+<span id="cb10-17"><a aria-label="17"></a>  ) <span class="sc">+</span></span>
+<span id="cb10-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb10-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(</span>
+<span id="cb10-20"><a aria-label="20"></a>    <span class="at">xintercept =</span> <span class="fl">0.5</span>,</span>
+<span id="cb10-21"><a aria-label="21"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb10-22"><a aria-label="22"></a>  ) <span class="sc">+</span></span>
+<span id="cb10-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb10-24"><a aria-label="24"></a>    <span class="at">x =</span> candidate_label,</span>
+<span id="cb10-25"><a aria-label="25"></a>    <span class="at">y =</span> density_label</span>
+<span id="cb10-26"><a aria-label="26"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-random-walk-proposal" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-random-walk-proposal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: The <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> of the candidate when the current value is 0.5, marked by the dashed line.
+</figcaption><div aria-describedby="fig-random-walk-proposal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="mcmc_files/figure-revealjs/random-walk-proposal-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: The density of the candidate when the current value is 0.5, marked by the dashed line."><img data-src="mcmc_files/figure-revealjs/random-walk-proposal-1.png" alt="A bell-shaped density curve centered at a dashed vertical line at 0.5. Almost all of the area under the curve is between 0.35 and 0.65." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does --><div id="def-symmetric-proposal" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 7 (Symmetric proposal)</strong></span> &nbsp;</p>
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+<p>A <strong>symmetric proposal</strong> is a <a href="#/def-proposal-distribution">proposal distribution</a> whose <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> stays the same when the current value and the candidate change places. For every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^*\)</span>,</p>
+<p><span id="eq-symmetric-proposal"><span class="math display">\[
+q\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^* \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\right)\mathclose{} = q\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^*\right)\mathclose{}.
+\tag{19}\]</span></span></p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does --><div id="exm-symmetric-proposal" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (The Gaussian proposal is symmetric)</strong></span> &nbsp;</p>
+<!-- no-figure: the example checks an algebraic identity between two values of one formula -->
+<p>The <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian</a> proposal of <a href="#/exm-proposal-distribution" class="quarto-xref">Example&nbsp;7</a> is a <a href="#/def-symmetric-proposal">symmetric proposal</a>. Its <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> depends on the two values only through the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> of one value minus the other. That square is the same in both directions:</p>
+<p><span id="eq-random-walk-symmetric"><span class="math display">\[
+{\mathopen{}\left(\pi^* - \pi\right)\mathclose{}}^{2} = {\mathopen{}\left(\pi- \pi^*\right)\mathclose{}}^{2}.
+\tag{20}\]</span></span></p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does --><div id="def-acceptance-ratio" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 8 (Acceptance ratio)</strong></span> &nbsp;</p>
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+<p>Take a sampler whose target is the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior" class="cross-site-xref">posterior</a> <span class="math inline">\({{\mathbb{p}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}}}\)</span> and whose <a href="#/def-proposal-distribution">proposal distribution</a> has <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> <span class="math inline">\(q\)</span>. <!-- check-term-links: allow: the target of a sampler is a distribution, not an outcome variable --> Let <span class="math inline">\({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}^{(t)}}\)</span> be its current value and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^*\)</span> the candidate. The <strong>acceptance ratio</strong> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> for the posterior times the ratio for the proposal:</p>
+<p><span id="eq-acceptance-ratio"><span class="math display">\[
+\alpha\stackrel{\text{def}}{=}
+\frac{{{\mathbb{p}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^*\right)\mathclose{}}} \, {\mathbb{p}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^*\right)\mathclose{}}}{{{\mathbb{p}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \mid{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}^{(t)}}\right)\mathclose{}}} \, {\mathbb{p}\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}^{(t)}}\right)\mathclose{}}}
+\cdot
+\frac{q\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}^{(t)}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^*\right)\mathclose{}}{q\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^* \mid{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}^{(t)}}\right)\mathclose{}}.
+\tag{21}\]</span></span></p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does --><div id="exm-acceptance-ratio" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9 (Acceptance ratio for a Bernoulli posterior)</strong></span> &nbsp;</p>
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+<p>Take the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> of <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#exm-beta-bernoulli" class="cross-site-xref">the Beta-Bernoulli example</a>, with 55 successes in 91 trials and a <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-flat-prior" class="cross-site-xref">uniform prior</a>. Use the <a href="#/def-proposal-distribution">proposal distribution</a> of <a href="#/exm-proposal-distribution" class="quarto-xref">Example&nbsp;7</a>. Suppose that the current value is 0.5 and the candidate is 0.6. The proposal is a <a href="#/def-symmetric-proposal">symmetric proposal</a>, so its <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> is 1. The <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior" class="cross-site-xref">prior</a> ratio is 1 because the prior is uniform. The <a href="#/def-acceptance-ratio">acceptance ratio</a> is the ratio of the two <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihoods</a>:</p>
+<p><span id="eq-acceptance-ratio-bernoulli"><span class="math display">\[
+\begin{aligned}
+\alpha
+&amp;= \frac{0.6^{55} \cdot 0.4^{36}}{0.5^{55} \cdot 0.5^{36}}
+&amp;&amp; \text{(Bernoulli likelihoods)}
+\\
+&amp;= 1.2^{55} \cdot 0.8^{36}
+&amp;&amp; \text{(combine the powers)}
+\\
+&amp;\approx 7.35.
+&amp;&amp; \text{(compute)}
+\end{aligned}
+\tag{22}\]</span></span></p>
+<p>In <a href="#/fig-acceptance-ratio" class="quarto-xref">Figure&nbsp;8</a>, the acceptance ratio is the height of the curve at 0.6 divided by its height at 0.5.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>success_label <span class="ot">&lt;-</span> <span class="st">"Success probability"</span></span>
+<span id="cb11-2"><a aria-label="2"></a>height_label <span class="ot">&lt;-</span> <span class="st">"Likelihood relative to 0.5"</span></span>
+<span id="cb11-3"><a aria-label="3"></a>both_values <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">0.6</span>)</span>
+<span id="cb11-4"><a aria-label="4"></a>probability_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.35</span>, <span class="fl">0.85</span>, <span class="at">by =</span> <span class="fl">0.002</span>)</span>
+<span id="cb11-5"><a aria-label="5"></a>relative_likelihood <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">probability =</span> probability_grid) <span class="sc">|&gt;</span></span>
+<span id="cb11-6"><a aria-label="6"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb11-7"><a aria-label="7"></a>    <span class="at">height =</span> (probability <span class="sc">/</span> <span class="fl">0.5</span>)<span class="sc">^</span><span class="dv">55</span> <span class="sc">*</span> ((<span class="dv">1</span> <span class="sc">-</span> probability) <span class="sc">/</span> <span class="fl">0.5</span>)<span class="sc">^</span><span class="dv">36</span></span>
+<span id="cb11-8"><a aria-label="8"></a>  )</span>
+<span id="cb11-9"><a aria-label="9"></a>compared_values <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">probability =</span> both_values) <span class="sc">|&gt;</span></span>
+<span id="cb11-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb11-11"><a aria-label="11"></a>    <span class="at">height =</span> (probability <span class="sc">/</span> <span class="fl">0.5</span>)<span class="sc">^</span><span class="dv">55</span> <span class="sc">*</span> ((<span class="dv">1</span> <span class="sc">-</span> probability) <span class="sc">/</span> <span class="fl">0.5</span>)<span class="sc">^</span><span class="dv">36</span></span>
+<span id="cb11-12"><a aria-label="12"></a>  )</span>
+<span id="cb11-13"><a aria-label="13"></a>relative_likelihood <span class="sc">|&gt;</span></span>
+<span id="cb11-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb11-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb11-16"><a aria-label="16"></a>    <span class="at">x =</span> probability,</span>
+<span id="cb11-17"><a aria-label="17"></a>    <span class="at">y =</span> height</span>
+<span id="cb11-18"><a aria-label="18"></a>  ) <span class="sc">+</span></span>
+<span id="cb11-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb11-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb11-21"><a aria-label="21"></a>    <span class="at">data =</span> compared_values,</span>
+<span id="cb11-22"><a aria-label="22"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb11-23"><a aria-label="23"></a>      <span class="at">xend =</span> probability,</span>
+<span id="cb11-24"><a aria-label="24"></a>      <span class="at">yend =</span> <span class="dv">0</span></span>
+<span id="cb11-25"><a aria-label="25"></a>    ),</span>
+<span id="cb11-26"><a aria-label="26"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb11-27"><a aria-label="27"></a>  ) <span class="sc">+</span></span>
+<span id="cb11-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> compared_values) <span class="sc">+</span></span>
+<span id="cb11-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb11-30"><a aria-label="30"></a>    <span class="at">x =</span> success_label,</span>
+<span id="cb11-31"><a aria-label="31"></a>    <span class="at">y =</span> height_label</span>
+<span id="cb11-32"><a aria-label="32"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-acceptance-ratio" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-acceptance-ratio-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> of each success <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a>, divided by the likelihood of 0.5. The dashed lines mark the current value 0.5 and the candidate 0.6.
+</figcaption><div aria-describedby="fig-acceptance-ratio-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="mcmc_files/figure-revealjs/acceptance-ratio-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;8: The likelihood of each success probability, divided by the likelihood of 0.5. The dashed lines mark the current value 0.5 and the candidate 0.6."><img data-src="mcmc_files/figure-revealjs/acceptance-ratio-1.png" alt="A curve with one peak near 0.6. Its height is 1 at the dashed line at 0.5 and about 7.35 at the dashed line at 0.6." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p>The move back, from 0.6 to 0.5, divides the same two likelihoods in the other order. Its acceptance ratio is about 0.136.</p>
+</div>
+</section><section class="slide level2 scrollable"><!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does --><div id="def-mh" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 9 (Metropolis–Hastings algorithm)</strong></span> &nbsp;</p>
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+<!-- def-prose-ok: the term names a procedure, which its steps define -->
+<p>The <strong>Metropolis–Hastings algorithm</strong> is an <a href="#/def-mcmc">MCMC</a> method that draws a candidate from a <a href="#/def-proposal-distribution">proposal distribution</a> and then accepts or rejects it <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[1, in Chapter 13, p.&nbsp;291]</a></span>. From a starting value <span class="math inline">\({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}^{(1)}}\)</span>, it repeats the following for <span class="math inline">\(t = 1, 2, \ldots\)</span>:</p>
+<ol type="1">
+<li>Draw a candidate <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^*\)</span> from the proposal distribution, given the current value <span class="math inline">\({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}^{(t)}}\)</span>.</li>
+<li>Compute the <a href="#/def-acceptance-ratio">acceptance ratio</a> <span class="math inline">\(\alpha\)</span>.</li>
+<li>With <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\({\min\mathopen{}\left(1, \alpha\right)\mathclose{}}\)</span>, accept the candidate: set <span class="math inline">\({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}^{(t+1)}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^*\)</span>. Otherwise reject it: set <span class="math inline">\({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}^{(t+1)}} = {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}^{(t)}}\)</span>.</li>
+</ol>
+<p>Source: <span class="citation" data-cites="wikipedia_metropolis_hastings_algorithm">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does --><div id="exm-mh-bernoulli" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10 (Metropolis–Hastings for a Bernoulli model)</strong></span> &nbsp;</p>
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+<p>We draw from the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior" class="cross-site-xref">posterior</a> of <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#exm-beta-bernoulli" class="cross-site-xref">the Beta-Bernoulli example</a>, with 55 successes in 91 trials and a <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-flat-prior" class="cross-site-xref">uniform prior</a>. The <a href="#/def-mh">Metropolis–Hastings algorithm</a> uses the <a href="#/def-proposal-distribution">proposal distribution</a> of <a href="#/exm-proposal-distribution" class="quarto-xref">Example&nbsp;7</a>. The code runs three chains side by side, from the starting values 0.5, 0.05, and 0.95.</p>
+<p>It works with <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm" class="cross-site-xref">logarithms</a>, because the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> of a larger <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data set</a> can be too small for a computer to store. A candidate outside the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> from 0 to 1 is moved to the nearest end. The likelihood is 0 there, so the candidate is rejected.</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb12-2"><a aria-label="2"></a>n_iterations <span class="ot">&lt;-</span> <span class="dv">5000</span></span>
+<span id="cb12-3"><a aria-label="3"></a>start_values <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">0.05</span>, <span class="fl">0.95</span>)</span>
+<span id="cb12-4"><a aria-label="4"></a>n_chains <span class="ot">&lt;-</span> <span class="fu">length</span>(start_values)</span>
+<span id="cb12-5"><a aria-label="5"></a>log_likelihood <span class="ot">&lt;-</span> <span class="dv">55</span> <span class="sc">*</span> <span class="fu">log</span>(start_values) <span class="sc">+</span> <span class="dv">36</span> <span class="sc">*</span> <span class="fu">log</span>(<span class="dv">1</span> <span class="sc">-</span> start_values)</span>
+<span id="cb12-6"><a aria-label="6"></a>mh_draws <span class="ot">&lt;-</span> <span class="fu">matrix</span>(</span>
+<span id="cb12-7"><a aria-label="7"></a>  <span class="at">data =</span> <span class="cn">NA_real_</span>,</span>
+<span id="cb12-8"><a aria-label="8"></a>  <span class="at">nrow =</span> n_iterations,</span>
+<span id="cb12-9"><a aria-label="9"></a>  <span class="at">ncol =</span> n_chains</span>
+<span id="cb12-10"><a aria-label="10"></a>)</span>
+<span id="cb12-11"><a aria-label="11"></a><span class="co"># nolint start: base_subset_linter.</span></span>
+<span id="cb12-12"><a aria-label="12"></a>mh_draws[<span class="dv">1</span>, ] <span class="ot">&lt;-</span> start_values</span>
+<span id="cb12-13"><a aria-label="13"></a><span class="cf">for</span> (iteration <span class="cf">in</span> <span class="fu">seq</span>(<span class="dv">2</span>, n_iterations)) {</span>
+<span id="cb12-14"><a aria-label="14"></a>  current <span class="ot">&lt;-</span> mh_draws[iteration <span class="sc">-</span> <span class="dv">1</span>, ]</span>
+<span id="cb12-15"><a aria-label="15"></a>  propstep <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">rnorm</span>(</span>
+<span id="cb12-16"><a aria-label="16"></a>    <span class="at">n =</span> n_chains,</span>
+<span id="cb12-17"><a aria-label="17"></a>    <span class="at">sd =</span> <span class="fl">0.05</span></span>
+<span id="cb12-18"><a aria-label="18"></a>  )</span>
+<span id="cb12-19"><a aria-label="19"></a>  candidate <span class="ot">&lt;-</span> (current <span class="sc">+</span> propstep) <span class="sc">|&gt;</span></span>
+<span id="cb12-20"><a aria-label="20"></a>    <span class="fu">pmax</span>(<span class="dv">0</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-21"><a aria-label="21"></a>    <span class="fu">pmin</span>(<span class="dv">1</span>)</span>
+<span id="cb12-22"><a aria-label="22"></a>  candidate_log_likelihood <span class="ot">&lt;-</span> <span class="dv">55</span> <span class="sc">*</span> <span class="fu">log</span>(candidate) <span class="sc">+</span> <span class="dv">36</span> <span class="sc">*</span> <span class="fu">log</span>(<span class="dv">1</span> <span class="sc">-</span> candidate)</span>
+<span id="cb12-23"><a aria-label="23"></a>  log_accept <span class="ot">&lt;-</span> candidate_log_likelihood <span class="sc">-</span> log_likelihood</span>
+<span id="cb12-24"><a aria-label="24"></a>  uniform_draws <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">runif</span>(n_chains)</span>
+<span id="cb12-25"><a aria-label="25"></a>  log_uniform <span class="ot">&lt;-</span> <span class="fu">log</span>(uniform_draws)</span>
+<span id="cb12-26"><a aria-label="26"></a>  accepted <span class="ot">&lt;-</span> log_uniform <span class="sc">&lt;</span> log_accept</span>
+<span id="cb12-27"><a aria-label="27"></a>  mh_draws[iteration, ] <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(</span>
+<span id="cb12-28"><a aria-label="28"></a>    accepted,</span>
+<span id="cb12-29"><a aria-label="29"></a>    <span class="at">yes =</span> candidate,</span>
+<span id="cb12-30"><a aria-label="30"></a>    <span class="at">no =</span> current</span>
+<span id="cb12-31"><a aria-label="31"></a>  )</span>
+<span id="cb12-32"><a aria-label="32"></a>  log_likelihood <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(</span>
+<span id="cb12-33"><a aria-label="33"></a>    accepted,</span>
+<span id="cb12-34"><a aria-label="34"></a>    <span class="at">yes =</span> candidate_log_likelihood,</span>
+<span id="cb12-35"><a aria-label="35"></a>    <span class="at">no =</span> log_likelihood</span>
+<span id="cb12-36"><a aria-label="36"></a>  )</span>
+<span id="cb12-37"><a aria-label="37"></a>}</span>
+<span id="cb12-38"><a aria-label="38"></a>first_chain <span class="ot">&lt;-</span> mh_draws[, <span class="dv">1</span>]</span>
+<span id="cb12-39"><a aria-label="39"></a><span class="co"># nolint end</span></span>
+<span id="cb12-40"><a aria-label="40"></a>moved <span class="ot">&lt;-</span> <span class="fu">diff</span>(first_chain) <span class="sc">!=</span> <span class="dv">0</span></span>
+<span id="cb12-41"><a aria-label="41"></a>acceptance_rate <span class="ot">&lt;-</span> <span class="fu">mean</span>(moved)</span>
+<span id="cb12-42"><a aria-label="42"></a>chain_mean <span class="ot">&lt;-</span> <span class="fu">mean</span>(first_chain)</span>
+<span id="cb12-43"><a aria-label="43"></a>exact_mean <span class="ot">&lt;-</span> <span class="dv">56</span> <span class="sc">/</span> <span class="dv">93</span></span>
+<span id="cb12-44"><a aria-label="44"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb12-45"><a aria-label="45"></a>  acceptance_rate,</span>
+<span id="cb12-46"><a aria-label="46"></a>  chain_mean,</span>
+<span id="cb12-47"><a aria-label="47"></a>  exact_mean</span>
+<span id="cb12-48"><a aria-label="48"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["acceptance_rate"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["chain_mean"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["exact_mean"],"name":[3],"type":["dbl"],"align":["right"]}],"data":[{"1":"0.705341","2":"0.601538","3":"0.602151"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>A uniform draw between 0 and 1 is less than <span class="math inline">\(\alpha\)</span> with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\({\min\mathopen{}\left(1, \alpha\right)\mathclose{}}\)</span>, so the comparison in the code accepts with the right probability. Every accepted candidate changes the chain’s value. The share of iterations that change the value is therefore the share of candidates accepted.</p>
+<p><a href="#/fig-mh-bernoulli" class="quarto-xref">Figure&nbsp;9</a> compares the first chain with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> of the posterior.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>curve_settings <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb13-2"><a aria-label="2"></a>  <span class="at">shape1 =</span> <span class="dv">56</span>,</span>
+<span id="cb13-3"><a aria-label="3"></a>  <span class="at">shape2 =</span> <span class="dv">37</span></span>
+<span id="cb13-4"><a aria-label="4"></a>)</span>
+<span id="cb13-5"><a aria-label="5"></a>success_label <span class="ot">&lt;-</span> <span class="st">"Success probability"</span></span>
+<span id="cb13-6"><a aria-label="6"></a>density_label <span class="ot">&lt;-</span> <span class="st">"Density"</span></span>
+<span id="cb13-7"><a aria-label="7"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">draw =</span> first_chain) <span class="sc">|&gt;</span></span>
+<span id="cb13-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb13-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> draw) <span class="sc">+</span></span>
+<span id="cb13-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_histogram</span>(</span>
+<span id="cb13-11"><a aria-label="11"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> ggplot2<span class="sc">::</span><span class="fu">after_stat</span>(density)),</span>
+<span id="cb13-12"><a aria-label="12"></a>    <span class="at">bins =</span> <span class="dv">40</span>,</span>
+<span id="cb13-13"><a aria-label="13"></a>    <span class="at">fill =</span> <span class="st">"grey80"</span>,</span>
+<span id="cb13-14"><a aria-label="14"></a>    <span class="at">colour =</span> <span class="st">"white"</span></span>
+<span id="cb13-15"><a aria-label="15"></a>  ) <span class="sc">+</span></span>
+<span id="cb13-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">stat_function</span>(</span>
+<span id="cb13-17"><a aria-label="17"></a>    <span class="at">fun =</span> stats<span class="sc">::</span>dbeta,</span>
+<span id="cb13-18"><a aria-label="18"></a>    <span class="at">args =</span> curve_settings,</span>
+<span id="cb13-19"><a aria-label="19"></a>    <span class="at">colour =</span> <span class="st">"#0072B2"</span></span>
+<span id="cb13-20"><a aria-label="20"></a>  ) <span class="sc">+</span></span>
+<span id="cb13-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb13-22"><a aria-label="22"></a>    <span class="at">x =</span> success_label,</span>
+<span id="cb13-23"><a aria-label="23"></a>    <span class="at">y =</span> density_label</span>
+<span id="cb13-24"><a aria-label="24"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-mh-bernoulli" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-mh-bernoulli-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9: A <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram" class="cross-site-xref">histogram</a> of the 5,000 draws of the first chain. It has 40 bars, rather than the default 30, so that each bar is narrow compared with the peak. The curve is the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> of the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior" class="cross-site-xref">posterior</a>.
+</figcaption><div aria-describedby="fig-mh-bernoulli-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="mcmc_files/figure-revealjs/mh-bernoulli-histogram-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: A histogram of the 5,000 draws of the first chain. It has 40 bars, rather than the default 30, so that each bar is narrow compared with the peak. The curve is the density of the posterior."><img data-src="mcmc_files/figure-revealjs/mh-bernoulli-histogram-1.png" alt="A histogram of the 5,000 draws of the first chain, with one peak near 0.6 and most of its bars between 0.45 and 0.75. The bars follow the posterior density curve, more roughly than independent draws would." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p>The <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">sample mean</a> of the chain is within 0.01 of the posterior mean <span class="math inline">\(56/93\)</span>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does --><p>The first factor of the <a href="#/def-acceptance-ratio">acceptance ratio</a> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior" class="cross-site-xref">posterior</a> at the candidate to the posterior at the current value. The <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normalizing-constant" class="cross-site-xref">normalizing constant</a> drops out of that ratio, as <a href="#/eq-posterior-ratio" class="quarto-xref">Equation&nbsp;5</a> shows, so the <a href="#/def-mh">Metropolis–Hastings algorithm</a> needs only the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> and the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior" class="cross-site-xref">prior</a>. With a <a href="#/def-symmetric-proposal">symmetric proposal</a>, the second factor is 1.</p>
+<p>Suppose that the proposal can reach every region where the posterior is positive. The draws then form a <a href="#/def-markov-chain">Markov chain</a> whose <a href="#/def-stationary-distribution">stationary distribution</a> is the posterior <span class="citation" data-cites="gelman2013bda robert2004mcsm"><a href="#/references" role="doc-biblioref" onclick="">[9, <span class="nocase">Sec. 11.2, pp.&nbsp;279–280</span>]</a>, <a href="#/references" role="doc-biblioref" onclick="">[10, <span class="nocase">Sec. 7.3.1, Theorem 7.2, p.&nbsp;272</span>]</a></span>.</p>
+</section><section class="slide level2"><h3 data-number="6.2" id="the-gibbs-sampler">
+<span class="header-section-number">6.2</span> The Gibbs sampler</h3>
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+<div id="def-full-conditional" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 10 (Full conditional distribution)</strong></span> &nbsp;</p>
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+<p>Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}= (\theta_1, \ldots, \theta_K)\)</span> be a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameter</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vector</a>, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}_{-k}\)</span> be all of its entries except <span class="math inline">\(\theta_k\)</span>. The <strong>full conditional distribution</strong> of <span class="math inline">\(\theta_k\)</span> is its <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution" class="cross-site-xref">conditional distribution</a> given the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> and all the other entries. <!-- def-prose-ok: the conditional density is the whole formula --> Its <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> is <span class="math inline">\({{\mathbb{p}\mathopen{}\left(\theta_k \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}_{-k}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}}}\)</span>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does --><div id="exm-full-conditional" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (Full conditionals of a bivariate Gaussian target)</strong></span> Let <span class="math inline">\((\theta_1, \theta_2)\)</span> have the <a href="https://morrison-lab.github.io/pds/multivariate-gaussian.html#def-mvn" class="cross-site-xref">bivariate Gaussian distribution</a> with <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a> 0, <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variances</a> 1, and <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> <span class="math inline">\(\rho\)</span>. Its <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> is <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional" class="cross-site-xref">proportional</a> to <span class="citation" data-cites="CaseBerg01"><a href="#/references" role="doc-biblioref" onclick="">[8, Definition 4.5.10]</a></span></p>
+<p><span id="eq-bivariate-gaussian-kernel"><span class="math display">\[
+{\operatorname{exp}\mathopen{}\left\{-\frac{\theta_1^2 - 2 \rho\theta_1 \theta_2 + \theta_2^2}{2 \mathopen{}\left(1 - \rho^2\right)\mathclose{}}\right\}\mathclose{}}.
+\tag{23}\]</span></span></p>
+<p>Take one value of <span class="math inline">\(\theta_2\)</span>. Factors that do not contain <span class="math inline">\(\theta_1\)</span> are then <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant" class="cross-site-xref">constants</a>, and dropping them leaves a proportional function of <span class="math inline">\(\theta_1\)</span>:</p>
+<p><span id="eq-full-conditional-gaussian"><span class="math display">\[
+\begin{aligned}
+{{\mathbb{p}\mathopen{}\left(\theta_1 \mid\theta_2\right)\mathclose{}}}
+&amp;\propto {\operatorname{exp}\mathopen{}\left\{-\frac{\theta_1^2 - 2 \rho\theta_1 \theta_2}{2 \mathopen{}\left(1 - \rho^2\right)\mathclose{}}\right\}\mathclose{}}
+&amp;&amp; \text{(drop $\theta_2^2$)}
+\\
+&amp;\propto {\operatorname{exp}\mathopen{}\left\{-\frac{{\mathopen{}\left(\theta_1 - \rho\theta_2\right)\mathclose{}}^{2}}{2 \mathopen{}\left(1 - \rho^2\right)\mathclose{}}\right\}\mathclose{}}.
+&amp;&amp; \text{(complete the square)}
+\end{aligned}
+\tag{24}\]</span></span></p>
+<p>The last line is a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian density</a> up to a constant. The <a href="#/def-full-conditional">full conditional distribution</a> of <span class="math inline">\(\theta_1\)</span> is therefore</p>
+<p><span id="eq-full-conditional-first"><span class="math display">\[
+{\operatorname{N}\mathopen{}\left(\rho\theta_2, 1 - \rho^2\right)\mathclose{}}.
+\tag{25}\]</span></span></p>
+<p>The two entries play the same role, so the full conditional distribution of <span class="math inline">\(\theta_2\)</span> is <span class="math inline">\({\operatorname{N}\mathopen{}\left(\rho\theta_1, 1 - \rho^2\right)\mathclose{}}\)</span>. <a href="#/fig-full-conditional" class="quarto-xref">Figure&nbsp;10</a> shows three of these densities.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a>first_label <span class="ot">&lt;-</span> <span class="st">"First entry"</span></span>
+<span id="cb14-2"><a aria-label="2"></a>second_label <span class="ot">&lt;-</span> <span class="st">"Second entry"</span></span>
+<span id="cb14-3"><a aria-label="3"></a>density_label <span class="ot">&lt;-</span> <span class="st">"Conditional density"</span></span>
+<span id="cb14-4"><a aria-label="4"></a>second_values <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">2</span>)</span>
+<span id="cb14-5"><a aria-label="5"></a>first_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">4</span>, <span class="dv">4</span>, <span class="at">by =</span> <span class="fl">0.02</span>)</span>
+<span id="cb14-6"><a aria-label="6"></a>conditional_densities <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
+<span id="cb14-7"><a aria-label="7"></a>  <span class="at">second =</span> second_values,</span>
+<span id="cb14-8"><a aria-label="8"></a>  <span class="at">first =</span> first_grid</span>
+<span id="cb14-9"><a aria-label="9"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb14-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb14-11"><a aria-label="11"></a>    <span class="at">center =</span> <span class="fl">0.8</span> <span class="sc">*</span> second,</span>
+<span id="cb14-12"><a aria-label="12"></a>    <span class="at">spread =</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.8</span><span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb14-13"><a aria-label="13"></a>    <span class="at">density =</span> stats<span class="sc">::</span><span class="fu">dnorm</span>(</span>
+<span id="cb14-14"><a aria-label="14"></a>      <span class="at">x =</span> first,</span>
+<span id="cb14-15"><a aria-label="15"></a>      <span class="at">mean =</span> center,</span>
+<span id="cb14-16"><a aria-label="16"></a>      <span class="at">sd =</span> spread</span>
+<span id="cb14-17"><a aria-label="17"></a>    ),</span>
+<span id="cb14-18"><a aria-label="18"></a>    <span class="at">second =</span> <span class="fu">factor</span>(second)</span>
+<span id="cb14-19"><a aria-label="19"></a>  )</span>
+<span id="cb14-20"><a aria-label="20"></a>conditional_densities <span class="sc">|&gt;</span></span>
+<span id="cb14-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb14-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb14-23"><a aria-label="23"></a>    <span class="at">x =</span> first,</span>
+<span id="cb14-24"><a aria-label="24"></a>    <span class="at">y =</span> density,</span>
+<span id="cb14-25"><a aria-label="25"></a>    <span class="at">colour =</span> second</span>
+<span id="cb14-26"><a aria-label="26"></a>  ) <span class="sc">+</span></span>
+<span id="cb14-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb14-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb14-29"><a aria-label="29"></a>    <span class="at">x =</span> first_label,</span>
+<span id="cb14-30"><a aria-label="30"></a>    <span class="at">y =</span> density_label,</span>
+<span id="cb14-31"><a aria-label="31"></a>    <span class="at">colour =</span> second_label</span>
+<span id="cb14-32"><a aria-label="32"></a>  ) <span class="sc">+</span></span>
+<span id="cb14-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-full-conditional" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-full-conditional-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10: The <a href="#/def-full-conditional">full conditional</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> of the first entry for three values of the second entry, with <span class="math inline">\(\rho= 0.8\)</span>.
+</figcaption><div aria-describedby="fig-full-conditional-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="mcmc_files/figure-revealjs/full-conditional-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;10: The full conditional density of the first entry for three values of the second entry, with \rho= 0.8."><img data-src="mcmc_files/figure-revealjs/full-conditional-1.png" alt="Three bell-shaped curves of equal width and height, centered at -1.6, 0, and 1.6." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does --><div id="def-gibbs-sampler" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 11 (Gibbs sampler)</strong></span> &nbsp;</p>
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+<!-- def-prose-ok: the term names a procedure, which its steps define -->
+<p>The <strong>Gibbs sampler</strong> is an <a href="#/def-mcmc">MCMC</a> method that updates one entry of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\)</span> at a time. To make draw <span class="math inline">\(t + 1\)</span> from draw <span class="math inline">\(t\)</span>, it goes through the entries <span class="math inline">\(\theta_1, \ldots, \theta_K\)</span> in order. It draws each entry from its <a href="#/def-full-conditional">full conditional distribution</a>, given the most recent value of every other entry <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[1, in Chapter 13, p.&nbsp;293]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_gibbs_sampling">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[12]</a></span>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does --><div id="exm-gibbs-bivariate-normal" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12 (Gibbs sampling from a correlated Gaussian target)</strong></span> &nbsp;</p>
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+<p>Take the <a href="https://morrison-lab.github.io/pds/multivariate-gaussian.html#def-mvn" class="cross-site-xref">bivariate Gaussian distribution</a> of <a href="#/exm-full-conditional" class="quarto-xref">Example&nbsp;11</a> as the target. <!-- check-term-links: allow: the target of a sampler is a distribution, not an outcome variable --> The <a href="#/def-gibbs-sampler">Gibbs sampler</a> alternates between its two <a href="#/def-full-conditional">full conditional distributions</a>. We run it with <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> <span class="math inline">\(\rho= 0\)</span> and with <span class="math inline">\(\rho= 0.99\)</span>.</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">3</span>)</span>
+<span id="cb15-2"><a aria-label="2"></a>n_iterations <span class="ot">&lt;-</span> <span class="dv">2000</span></span>
+<span id="cb15-3"><a aria-label="3"></a>correlations <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.99</span>)</span>
+<span id="cb15-4"><a aria-label="4"></a>gibbs_runs <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
+<span id="cb15-5"><a aria-label="5"></a><span class="cf">for</span> (run <span class="cf">in</span> <span class="fu">seq_along</span>(correlations)) {</span>
+<span id="cb15-6"><a aria-label="6"></a>  correlation <span class="ot">&lt;-</span> correlations[run]</span>
+<span id="cb15-7"><a aria-label="7"></a>  conditional_sd <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">-</span> correlation<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb15-8"><a aria-label="8"></a>  first <span class="ot">&lt;-</span> <span class="fu">numeric</span>(n_iterations)</span>
+<span id="cb15-9"><a aria-label="9"></a>  second <span class="ot">&lt;-</span> <span class="fu">numeric</span>(n_iterations)</span>
+<span id="cb15-10"><a aria-label="10"></a>  <span class="cf">for</span> (iteration <span class="cf">in</span> <span class="fu">seq</span>(<span class="dv">2</span>, n_iterations)) {</span>
+<span id="cb15-11"><a aria-label="11"></a>    first[iteration] <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">rnorm</span>(</span>
+<span id="cb15-12"><a aria-label="12"></a>      <span class="at">n =</span> <span class="dv">1</span>,</span>
+<span id="cb15-13"><a aria-label="13"></a>      <span class="at">mean =</span> correlation <span class="sc">*</span> second[iteration <span class="sc">-</span> <span class="dv">1</span>],</span>
+<span id="cb15-14"><a aria-label="14"></a>      <span class="at">sd =</span> conditional_sd</span>
+<span id="cb15-15"><a aria-label="15"></a>    )</span>
+<span id="cb15-16"><a aria-label="16"></a>    second[iteration] <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">rnorm</span>(</span>
+<span id="cb15-17"><a aria-label="17"></a>      <span class="at">n =</span> <span class="dv">1</span>,</span>
+<span id="cb15-18"><a aria-label="18"></a>      <span class="at">mean =</span> correlation <span class="sc">*</span> first[iteration],</span>
+<span id="cb15-19"><a aria-label="19"></a>      <span class="at">sd =</span> conditional_sd</span>
+<span id="cb15-20"><a aria-label="20"></a>    )</span>
+<span id="cb15-21"><a aria-label="21"></a>  }</span>
+<span id="cb15-22"><a aria-label="22"></a>  gibbs_runs[[run]] <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb15-23"><a aria-label="23"></a>    correlation,</span>
+<span id="cb15-24"><a aria-label="24"></a>    first,</span>
+<span id="cb15-25"><a aria-label="25"></a>    second</span>
+<span id="cb15-26"><a aria-label="26"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb15-27"><a aria-label="27"></a>    dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">iteration =</span> dplyr<span class="sc">::</span><span class="fu">row_number</span>())</span>
+<span id="cb15-28"><a aria-label="28"></a>}</span>
+<span id="cb15-29"><a aria-label="29"></a>gibbs_draws <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(gibbs_runs)</span>
+<span id="cb15-30"><a aria-label="30"></a>successive_draws <span class="ot">&lt;-</span> gibbs_draws <span class="sc">|&gt;</span></span>
+<span id="cb15-31"><a aria-label="31"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb15-32"><a aria-label="32"></a>    <span class="at">previous =</span> dplyr<span class="sc">::</span><span class="fu">lag</span>(first),</span>
+<span id="cb15-33"><a aria-label="33"></a>    <span class="at">.by =</span> correlation</span>
+<span id="cb15-34"><a aria-label="34"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb15-35"><a aria-label="35"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(iteration <span class="sc">&gt;</span> <span class="dv">1</span>)</span>
+<span id="cb15-36"><a aria-label="36"></a>successive_draws <span class="sc">|&gt;</span></span>
+<span id="cb15-37"><a aria-label="37"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb15-38"><a aria-label="38"></a>    <span class="at">successive_correlation =</span> stats<span class="sc">::</span><span class="fu">cor</span>(</span>
+<span id="cb15-39"><a aria-label="39"></a>      <span class="at">x =</span> first,</span>
+<span id="cb15-40"><a aria-label="40"></a>      <span class="at">y =</span> previous</span>
+<span id="cb15-41"><a aria-label="41"></a>    ),</span>
+<span id="cb15-42"><a aria-label="42"></a>    <span class="at">.by =</span> correlation</span>
+<span id="cb15-43"><a aria-label="43"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["correlation"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["successive_correlation"],"name":[2],"type":["dbl"],"align":["right"]}],"data":[{"1":"0.00","2":"0.0195397"},{"1":"0.99","2":"0.9713974"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p><a href="#/fig-gibbs-paths" class="quarto-xref">Figure&nbsp;11</a> shows the first 50 draws of each run.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a>first_label <span class="ot">&lt;-</span> <span class="st">"First entry"</span></span>
+<span id="cb16-2"><a aria-label="2"></a>second_label <span class="ot">&lt;-</span> <span class="st">"Second entry"</span></span>
+<span id="cb16-3"><a aria-label="3"></a>gibbs_draws <span class="sc">|&gt;</span></span>
+<span id="cb16-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(iteration <span class="sc">&lt;=</span> <span class="dv">50</span>) <span class="sc">|&gt;</span></span>
+<span id="cb16-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">panel =</span> <span class="fu">paste</span>(<span class="st">"Correlation"</span>, correlation)) <span class="sc">|&gt;</span></span>
+<span id="cb16-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb16-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb16-8"><a aria-label="8"></a>    <span class="at">x =</span> first,</span>
+<span id="cb16-9"><a aria-label="9"></a>    <span class="at">y =</span> second</span>
+<span id="cb16-10"><a aria-label="10"></a>  ) <span class="sc">+</span></span>
+<span id="cb16-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>(<span class="at">colour =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
+<span id="cb16-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb16-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="st">"panel"</span>) <span class="sc">+</span></span>
+<span id="cb16-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>() <span class="sc">+</span></span>
+<span id="cb16-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb16-16"><a aria-label="16"></a>    <span class="at">x =</span> first_label,</span>
+<span id="cb16-17"><a aria-label="17"></a>    <span class="at">y =</span> second_label</span>
+<span id="cb16-18"><a aria-label="18"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-gibbs-paths" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-gibbs-paths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11: The first 50 draws of the <a href="#/def-gibbs-sampler">Gibbs sampler</a> for two values of the <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a>.
+</figcaption><div aria-describedby="fig-gibbs-paths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="mcmc_files/figure-revealjs/gibbs-paths-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Figure&nbsp;11: The first 50 draws of the Gibbs sampler for two values of the correlation."><img data-src="mcmc_files/figure-revealjs/gibbs-paths-1.png" alt="Two panels of 50 points joined in order. With correlation 0, the path jumps around the whole panel. With correlation 0.99, the points stay in a short stretch of a narrow diagonal band." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p>With <span class="math inline">\(\rho= 0\)</span>, successive draws of <span class="math inline">\(\theta_1\)</span> have a <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> near 0 in this run. With <span class="math inline">\(\rho= 0.99\)</span>, each full conditional distribution has <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> <span class="math inline">\(\sqrt{1 - 0.99^2}\)</span>, about 0.14. Each update is then a short move along the narrow band where the target puts its <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a>. <!-- check-term-links: allow: the target of a sampler is a distribution, not an outcome variable --> The correlation of successive draws is close to 1, so 2,000 of them carry far less information than 2,000 <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> draws would.</p>
+</div>
+</section><section class="slide level2"><p>The <a href="#/def-gibbs-sampler">Gibbs sampler</a> is the <a href="#/def-mh">Metropolis–Hastings algorithm</a> applied to one entry at a time. Its <a href="#/def-proposal-distribution">proposal distribution</a> is the <a href="#/def-full-conditional">full conditional distribution</a>. With that proposal, the <a href="#/def-acceptance-ratio">acceptance ratio</a> is always 1, so every candidate is accepted <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[1, in Chapter 13, p.&nbsp;293]</a></span>.</p>
+<p>The sampler needs a way to draw from each full conditional distribution. JAGS (“Just Another Gibbs Sampler”) <!-- check-avoided-words: allow: the word is part of the name of the software --> builds a Gibbs sampler from the description of a model. It chooses a sampling method for each full conditional distribution <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">Ch. 13</span>]</a></span>.</p>
+</section><section id="sec-burnin" class="slide level2" data-number="7"><h2>
+<span class="header-section-number">7</span> Trace plots and burn-in</h2>
+</section><section class="slide level2"><div id="def-trace-plot" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 12 (Trace plot)</strong></span> &nbsp;</p>
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+<!-- def-prose-ok: the term names a kind of plot -->
+<p>A <strong>trace plot</strong> is a plot of the values of a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameter</a> in the draws of an <a href="#/def-mcmc">MCMC</a> method against the iteration number.</p>
+</div>
+</section><section class="slide level2"><div id="exm-trace-plot" class="theorem example">
+<p><span class="theorem-title"><strong>Example 13 (Trace plot of the Bernoulli sampler)</strong></span> <a href="#/fig-trace-plot" class="quarto-xref">Figure&nbsp;12</a> is a <a href="#/def-trace-plot">trace plot</a> of the first chain in <a href="#/exm-mh-bernoulli" class="quarto-xref">Example&nbsp;10</a>. Horizontal stretches are runs of rejected candidates.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a><span class="co"># Uses `mh_draws` and `start_values`, made in _exm-mh-bernoulli.qmd.</span></span>
+<span id="cb17-2"><a aria-label="2"></a>iteration_label <span class="ot">&lt;-</span> <span class="st">"Iteration"</span></span>
+<span id="cb17-3"><a aria-label="3"></a>success_label <span class="ot">&lt;-</span> <span class="st">"Success probability"</span></span>
+<span id="cb17-4"><a aria-label="4"></a><span class="co"># nolint start: object_usage_linter.</span></span>
+<span id="cb17-5"><a aria-label="5"></a>draw_count <span class="ot">&lt;-</span> <span class="fu">nrow</span>(mh_draws)</span>
+<span id="cb17-6"><a aria-label="6"></a>iteration_numbers <span class="ot">&lt;-</span> <span class="fu">seq_len</span>(draw_count)</span>
+<span id="cb17-7"><a aria-label="7"></a>mh_traces <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
+<span id="cb17-8"><a aria-label="8"></a>  <span class="at">start =</span> start_values,</span>
+<span id="cb17-9"><a aria-label="9"></a>  <span class="at">iteration =</span> iteration_numbers</span>
+<span id="cb17-10"><a aria-label="10"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb17-11"><a aria-label="11"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">probability =</span> <span class="fu">as.vector</span>(mh_draws))</span>
+<span id="cb17-12"><a aria-label="12"></a><span class="co"># nolint end</span></span>
+<span id="cb17-13"><a aria-label="13"></a>mh_traces <span class="sc">|&gt;</span></span>
+<span id="cb17-14"><a aria-label="14"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(iteration <span class="sc">&lt;=</span> <span class="dv">200</span>, start <span class="sc">==</span> <span class="fl">0.5</span>) <span class="sc">|&gt;</span></span>
+<span id="cb17-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb17-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb17-17"><a aria-label="17"></a>    <span class="at">x =</span> iteration,</span>
+<span id="cb17-18"><a aria-label="18"></a>    <span class="at">y =</span> probability</span>
+<span id="cb17-19"><a aria-label="19"></a>  ) <span class="sc">+</span></span>
+<span id="cb17-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb17-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb17-22"><a aria-label="22"></a>    <span class="at">x =</span> iteration_label,</span>
+<span id="cb17-23"><a aria-label="23"></a>    <span class="at">y =</span> success_label</span>
+<span id="cb17-24"><a aria-label="24"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-trace-plot" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-trace-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12: The first 200 iterations of the chain that starts at 0.5.
+</figcaption><div aria-describedby="fig-trace-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="mcmc_files/figure-revealjs/trace-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Figure&nbsp;12: The first 200 iterations of the chain that starts at 0.5."><img data-src="mcmc_files/figure-revealjs/trace-plot-1.png" alt="A jagged curve of the first 200 values of the chain against the iteration number. It starts at 0.5 and then moves up and down between about 0.45 and 0.73, with short flat stretches." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does --><div id="def-burnin" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 13 (Burn-in)</strong></span> &nbsp;</p>
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+<!-- wiktionary-link: allow: no Wiktionary sense of the word is about sampling (read 2026-12-31) -->
+<p>The <strong>burn-in</strong> is the set of the first <span class="math inline">\(B\)</span> draws of an <a href="#/def-mcmc">MCMC</a> method, which are discarded before any summary is computed <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[1, in Chapter 13, p.&nbsp;301]</a></span>. <!-- def-prose-ok: the term names a set of draws --> <!-- def-category-ok: the category is a set of draws --> Of <span class="math inline">\(M\)</span> draws, the summaries use only <span class="math inline">\({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}^{(B+1)}}, \ldots, {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}^{(M)}}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-burnin" class="theorem example">
+<p><span class="theorem-title"><strong>Example 14 (Burn-in for the Bernoulli sampler)</strong></span> &nbsp;</p>
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+<p>Two chains in <a href="#/exm-mh-bernoulli" class="quarto-xref">Example&nbsp;10</a> start at the extreme values 0.05 and 0.95. <a href="#/fig-mh-burnin" class="quarto-xref">Figure&nbsp;13</a> shows their first 200 iterations.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a><span class="co"># Uses `mh_traces`, made in _exm-trace-plot.qmd.</span></span>
+<span id="cb18-2"><a aria-label="2"></a>start_label <span class="ot">&lt;-</span> <span class="st">"Starting value"</span></span>
+<span id="cb18-3"><a aria-label="3"></a><span class="co"># nolint start: object_usage_linter.</span></span>
+<span id="cb18-4"><a aria-label="4"></a>extreme_traces <span class="ot">&lt;-</span> mh_traces <span class="sc">|&gt;</span></span>
+<span id="cb18-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(iteration <span class="sc">&lt;=</span> <span class="dv">200</span>, start <span class="sc">!=</span> <span class="fl">0.5</span>) <span class="sc">|&gt;</span></span>
+<span id="cb18-6"><a aria-label="6"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">start =</span> <span class="fu">factor</span>(start))</span>
+<span id="cb18-7"><a aria-label="7"></a><span class="co"># nolint end</span></span>
+<span id="cb18-8"><a aria-label="8"></a>extreme_traces <span class="sc">|&gt;</span></span>
+<span id="cb18-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb18-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb18-11"><a aria-label="11"></a>    <span class="at">x =</span> iteration,</span>
+<span id="cb18-12"><a aria-label="12"></a>    <span class="at">y =</span> probability,</span>
+<span id="cb18-13"><a aria-label="13"></a>    <span class="at">colour =</span> start</span>
+<span id="cb18-14"><a aria-label="14"></a>  ) <span class="sc">+</span></span>
+<span id="cb18-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb18-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb18-17"><a aria-label="17"></a>    <span class="at">x =</span> iteration_label,</span>
+<span id="cb18-18"><a aria-label="18"></a>    <span class="at">y =</span> success_label,</span>
+<span id="cb18-19"><a aria-label="19"></a>    <span class="at">colour =</span> start_label</span>
+<span id="cb18-20"><a aria-label="20"></a>  ) <span class="sc">+</span></span>
+<span id="cb18-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-mh-burnin" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-mh-burnin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13: <a href="#/def-trace-plot">Trace plots</a> of the two chains that start at 0.05 and 0.95.
+</figcaption><div aria-describedby="fig-mh-burnin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="mcmc_files/figure-revealjs/mh-burnin-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Figure&nbsp;13: Trace plots of the two chains that start at 0.05 and 0.95."><img data-src="mcmc_files/figure-revealjs/mh-burnin-1.png" alt="Two trace plots against the iteration number. One chain starts at 0.05 and the other at 0.95. Both reach about 0.6 within 50 iterations, and then both move up and down between about 0.45 and 0.75." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p>After 50 iterations, both chains stay between 0.4 and 0.8. A <a href="#/def-burnin">burn-in</a> of 500 draws leaves a wide margin.</p>
+</div>
+</section><section class="slide level2 smaller scrollable" id="references"><p>A chain that starts far from where the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior" class="cross-site-xref">posterior</a> puts its <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> takes some iterations to get there. The <a href="#/def-burnin">burn-in</a> removes those iterations. We choose its length from the <a href="#/def-trace-plot">trace plots</a> of chains that start at different values. It should end after the chains have stopped drifting and all move around in the same region.</p>
 
 
 <script>
@@ -1096,6 +1648,16 @@ Figure&nbsp;6: A <a href="https://morrison-lab.github.io/sds/exploratory-descrip
 <div id="ref-robert2004mcsm" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[10] </div>
 <div class="csl-right-inline">C. P. Robert and G. Casella, <em>Monte carlo statistical methods</em>, 2nd ed. in Springer texts in statistics. New York: Springer, 2004. doi: <a href="https://doi.org/10.1007/978-1-4757-4145-2">10.1007/978-1-4757-4145-2</a>.</div>
+</div>
+<div id="ref-wikipedia_metropolis_hastings_algorithm" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[11] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Metropolis–hastings algorithm — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Metropolis%E2%80%93Hastings_algorithm">https://en.wikipedia.org/wiki/Metropolis%E2%80%93Hastings_algorithm</a>
+</div>
+</div>
+<div id="ref-wikipedia_gibbs_sampling" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[12] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Gibbs sampling — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Gibbs_sampling">https://en.wikipedia.org/wiki/Gibbs_sampling</a>
+</div>
 </div>
 </div>
 </section>

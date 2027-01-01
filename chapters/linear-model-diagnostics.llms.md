@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 22:54:23 (UTC)
+Last modified: 2027-01-01: 0:13:49 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -509,9 +509,9 @@ Maybe we can transform the data and model in some way to make it easier to inspe
 > crossprod(bw_design, bw_resid)
 > #>                    [,1]
 > #> (Intercept) 3.41061e-13
-> #> sexmale     8.52651e-14
-> #> age         1.45519e-11
-> #> sexmale:age 3.63798e-12
+> #> sexmale     1.13687e-13
+> #> age         1.81899e-11
+> #> sexmale:age 6.36646e-12
 > ```
 >
 > All four entries are zero, apart from rounding, as [Theorem 2.2](#thm-ols-resid-orthogonal) says. One [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) is the [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for male babies, so its entry is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [residuals](#def-resid-fitted) of the male babies.
@@ -600,7 +600,7 @@ Maybe we can transform the data and model in some way to make it easier to inspe
 > ``` downlit
 > bw_fitted2 <- fitted(bw_lm2)
 > sum(bw_fitted2 * bw_resid)
-> #> [1] -5.02041e-10
+> #> [1] -5.09317e-10
 > ```
 >
 > The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is zero, apart from rounding, as [Corollary 2.2](#cor-ols-resid-fitted-orthogonal) says.

@@ -419,8 +419,126 @@ text-align: center;
 <span class="header-section-number">1</span> Objections to odds ratios</h1>
 
 </section><section class="slide level2"><p><span class="citation" data-cites="sackett1996down">Sackett et al. <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> and <span class="citation" data-cites="norton2024requiem">Norton et al. <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> object to the use of <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratios</a> as an effect measurement.</p>
-<p>As we saw in <a href="../chapters/binary-outcome-associations.html#fig-rd-rr-or">the figure comparing risk differences, risk ratios, and odds ratios</a>, the odds ratio is not very closely correlated with the <a href="../chapters/binary-outcome-associations.html#def-RD">risk difference</a>, and the risk difference is typically the metric that ultimately matters for policy decisions.</p>
-</section><section class="slide level2"><aside class="notes"><p>Another objection is that odds ratios (and <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratios</a>, and risk differences) depend on the set of covariates in a <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression model</a>, even when those covariates are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> of the exposure of interest and do not interact with that exposure. For example, consider the following model:</p>
+<p><span class="citation" data-cites="norton2024requiem">Norton et al. <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> give three reasons:</p>
+<ul>
+<li>
+<strong>Interpretation</strong>: odds ratios confuse readers who are not researchers, and researchers often misinterpret them.</li>
+<li>
+<strong>Comparison between models</strong>: odds ratios from models with different <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> cannot be compared, even in the same study.</li>
+<li>
+<strong>Comparison between studies</strong>: odds ratios from different studies cannot be compared either, so they are of limited use in a meta-analysis.</li>
+</ul>
+<p>They make an exception for <a href="https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study" class="cross-site-xref">case-control studies</a> with matched <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">samples</a>.</p>
+<p>Another reason, which Norton et al.&nbsp;do not give, is that the odds ratio does not determine the <a href="../chapters/binary-outcome-associations.html#def-RD">risk difference</a>. A decision about an intervention depends on the number of <a href="https://morrison-lab.github.io/sds/categorical-tests.html#def-case" class="cross-site-xref">cases</a> that it would prevent, and the risk difference tells us that number.</p>
+</section><section class="slide level2"><div id="exm-same-or-many-rds" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (The same odds ratio can mean one additional case or over one hundred)</strong></span> Suppose that an <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">exposure</a> doubles the <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> of a disease, so its <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> is 2. We compute the <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> in the <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">exposed</a> group from the risk in the unexposed group, then the <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratio</a> and the <a href="../chapters/binary-outcome-associations.html#def-RD">risk difference</a>. <a href="#/tbl-same-or-many-rds" class="quarto-xref">Table&nbsp;1</a> shows them for four <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">populations</a>:</p>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>odds_ratio_fixed <span class="ot">&lt;-</span> <span class="dv">2</span></span>
+<span id="cb3-2"><a aria-label="2"></a>exposed_risk <span class="ot">&lt;-</span> <span class="cf">function</span>(unexposed_risk) {</span>
+<span id="cb3-3"><a aria-label="3"></a>  unexposed_odds <span class="ot">&lt;-</span> unexposed_risk <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> unexposed_risk)</span>
+<span id="cb3-4"><a aria-label="4"></a>  exposed_odds <span class="ot">&lt;-</span> odds_ratio_fixed <span class="sc">*</span> unexposed_odds</span>
+<span id="cb3-5"><a aria-label="5"></a>  exposed_odds <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> exposed_odds)</span>
+<span id="cb3-6"><a aria-label="6"></a>}</span>
+<span id="cb3-7"><a aria-label="7"></a>unexposed_risks <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.001</span>, <span class="fl">0.01</span>, <span class="fl">0.1</span>, <span class="fl">0.5</span>)</span>
+<span id="cb3-8"><a aria-label="8"></a>same_or <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">unexposed =</span> unexposed_risks) <span class="sc">|&gt;</span></span>
+<span id="cb3-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb3-10"><a aria-label="10"></a>    <span class="at">exposed =</span> <span class="fu">exposed_risk</span>(unexposed),</span>
+<span id="cb3-11"><a aria-label="11"></a>    <span class="at">risk_ratio =</span> exposed <span class="sc">/</span> unexposed,</span>
+<span id="cb3-12"><a aria-label="12"></a>    <span class="at">risk_difference =</span> exposed <span class="sc">-</span> unexposed,</span>
+<span id="cb3-13"><a aria-label="13"></a>    <span class="at">cases_per_1000 =</span> <span class="dv">1000</span> <span class="sc">*</span> risk_difference</span>
+<span id="cb3-14"><a aria-label="14"></a>  )</span>
+<span id="cb3-15"><a aria-label="15"></a>same_or <span class="sc">|&gt;</span></span>
+<span id="cb3-16"><a aria-label="16"></a>  dplyr<span class="sc">::</span><span class="fu">rename</span>(</span>
+<span id="cb3-17"><a aria-label="17"></a>    <span class="st">`</span><span class="at">Risk, unexposed</span><span class="st">`</span> <span class="ot">=</span> unexposed,</span>
+<span id="cb3-18"><a aria-label="18"></a>    <span class="st">`</span><span class="at">Risk, exposed</span><span class="st">`</span> <span class="ot">=</span> exposed,</span>
+<span id="cb3-19"><a aria-label="19"></a>    <span class="st">`</span><span class="at">Risk ratio</span><span class="st">`</span> <span class="ot">=</span> risk_ratio,</span>
+<span id="cb3-20"><a aria-label="20"></a>    <span class="st">`</span><span class="at">Risk difference</span><span class="st">`</span> <span class="ot">=</span> risk_difference,</span>
+<span id="cb3-21"><a aria-label="21"></a>    <span class="st">`</span><span class="at">Cases per 1,000</span><span class="st">`</span> <span class="ot">=</span> cases_per_1000</span>
+<span id="cb3-22"><a aria-label="22"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-23"><a aria-label="23"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="tbl-same-or-many-rds" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-same-or-many-rds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: <a href="../chapters/binary-outcome-associations.html#def-risk-epi">Risks</a>, <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratios</a>, and <a href="../chapters/binary-outcome-associations.html#def-RD">risk differences</a> when the <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> is 2.
+</figcaption><div aria-describedby="tbl-same-or-many-rds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 19%">
+<col style="width: 15%">
+<col style="width: 21%">
+<col style="width: 21%">
+</colgroup>
+<thead><tr class="header">
+<th style="text-align: right;">Risk, unexposed</th>
+<th style="text-align: right;">Risk, exposed</th>
+<th style="text-align: right;">Risk ratio</th>
+<th style="text-align: right;">Risk difference</th>
+<th style="text-align: right;">Cases per 1,000</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.002</td>
+<td style="text-align: right;">1.998</td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.998</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.010</td>
+<td style="text-align: right;">0.020</td>
+<td style="text-align: right;">1.980</td>
+<td style="text-align: right;">0.010</td>
+<td style="text-align: right;">9.802</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0.100</td>
+<td style="text-align: right;">0.182</td>
+<td style="text-align: right;">1.818</td>
+<td style="text-align: right;">0.082</td>
+<td style="text-align: right;">81.818</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.500</td>
+<td style="text-align: right;">0.667</td>
+<td style="text-align: right;">1.333</td>
+<td style="text-align: right;">0.167</td>
+<td style="text-align: right;">166.667</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p><a href="https://morrison-lab.github.io/sds/categorical-tests.html#def-case" class="cross-site-xref">Cases</a> per 1,000 is 1,000 times the risk difference. If the exposure causes the whole risk difference, this quantity is the <a href="https://morrison-lab.github.io/sds/categorical-tests.html#def-expected-count" class="cross-site-xref">expected number</a> of additional cases when 1,000 unexposed people become exposed. That number is 1 when the disease is rare, and 167 when half of the unexposed people get the disease. The odds ratio is 2 in all four populations, so the odds ratio alone does not tell us how many cases an intervention would prevent. <a href="#/fig-same-or-many-rds" class="quarto-xref">Figure&nbsp;1</a> shows the risk difference for every risk in the unexposed group.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>risk_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="fl">0.999</span>, <span class="at">by =</span> <span class="fl">0.001</span>)</span>
+<span id="cb4-2"><a aria-label="2"></a>rd_curve <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">unexposed =</span> risk_grid) <span class="sc">|&gt;</span></span>
+<span id="cb4-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">risk_difference =</span> <span class="fu">exposed_risk</span>(unexposed) <span class="sc">-</span> unexposed)</span>
+<span id="cb4-4"><a aria-label="4"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(rd_curve) <span class="sc">+</span></span>
+<span id="cb4-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> unexposed, <span class="at">y =</span> risk_difference) <span class="sc">+</span></span>
+<span id="cb4-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb4-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> same_or) <span class="sc">+</span></span>
+<span id="cb4-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Risk in the unexposed group"</span>, <span class="at">y =</span> <span class="st">"Risk difference"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-same-or-many-rds" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-same-or-many-rds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The <a href="../chapters/binary-outcome-associations.html#def-RD">risk difference</a> of an <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">exposure</a> whose <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> is 2, against the <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> in the unexposed group. The <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-scatterplot" class="cross-site-xref">points</a> are the four <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">populations</a> in <a href="#/exm-same-or-many-rds" class="quarto-xref">Example&nbsp;1</a>.
+</figcaption><div aria-describedby="fig-same-or-many-rds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="odds-ratio-objections_files/figure-revealjs/plot-same-or-many-rds-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The risk difference of an exposure whose odds ratio is 2, against the risk in the unexposed group. The points are the four populations in Example&nbsp;1."><img data-src="odds-ratio-objections_files/figure-revealjs/plot-same-or-many-rds-1.png" alt="A curve of the risk difference against the risk in the unexposed group, for an odds ratio of 2. The curve starts at 0, rises to about 0.17 near an unexposed risk of 0.4, and falls back to 0 at a risk of 1." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><a href="../chapters/binary-outcome-associations.html#fig-rd-rr-or">The figure comparing risk differences, risk ratios, and odds ratios</a> shows all three as <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">functions</a> of the two <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risks</a>.</p>
+</section><section class="slide level2"><aside class="notes"><p><a href="../chapters/binary-outcome-associations.html#def-OR">Odds ratios</a> from models with different <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> cannot be compared because the odds ratio depends on the set of covariates in a <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression model</a>, even when those covariates are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> of the exposure of interest and do not interact with that exposure. The <a href="../chapters/binary-outcome-associations.html#def-RD">risk difference</a> does not have this problem if we average it over the covariates, as the <a href="../chapters/odds-ratio-alternatives.html">Alternatives to Reporting Odds Ratios</a> chapter shows in <a href="../chapters/odds-ratio-alternatives.html#thm-collapsibility">Theorem: The causal marginal risk difference is collapsible</a>. <!-- check-forward-crossrefs: allow: a contrast with a result that the next chapter proves, which this section does not rely on --> To see why the odds ratio changes, consider the following model:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -485,7 +603,7 @@ text-align: center;
 \tag{8}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-marginal-mean-identity" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (Averaging over a binary covariate)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 2 (Averaging over a binary covariate)</strong></span> &nbsp;</p>
 <!-- no-figure: the example computes one number, a mean, from four given numbers -->
 <p>Suppose that the <a href="../chapters/Intro-to-GLMs.html#def-link-function">identity-link</a> model of <a href="#/eq-or-objections-identity-model" class="quarto-xref">Equation&nbsp;6</a> has these <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a>:</p>
 <ul>
@@ -560,49 +678,49 @@ text-align: center;
 \tag{13}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-marginal-slope-independent" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (Leaving out an independent and an associated covariate)</strong></span> Take the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> of <a href="#/exm-marginal-mean-identity" class="quarto-xref">Example&nbsp;1</a> again. Suppose that <span class="math inline">\(C = 1\)</span> for 40% of people, whatever their value of <span class="math inline">\(X\)</span>. Then <a href="#/thm-marginal-mean-identity" class="quarto-xref">Theorem&nbsp;1</a> gives the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal" class="cross-site-xref">marginal</a> mean, which is <span class="math inline">\(0.1 + 0.1 \cdot 0.4 = 0.14\)</span> at <span class="math inline">\(x= 0\)</span> and <span class="math inline">\(0.14 + 0.05 = 0.19\)</span> at <span class="math inline">\(x= 1\)</span>. The mean rises by 0.05, which is <span class="math inline">\(\beta_X\)</span>. This agrees with <a href="#/cor-marginal-slope-independent" class="quarto-xref">Corollary&nbsp;1</a>.</p>
-<p>Now suppose instead that <span class="math inline">\(C = 1\)</span> for 20% of the people with <span class="math inline">\(X= 0\)</span> and for 60% of the people with <span class="math inline">\(X= 1\)</span>. The marginal mean is then <span class="math inline">\(0.1 + 0.1 \cdot 0.2 = 0.12\)</span> at <span class="math inline">\(x= 0\)</span> and <span class="math inline">\(0.1 + 0.1 \cdot 0.6 + 0.05 = 0.21\)</span> at <span class="math inline">\(x= 1\)</span>. The mean now rises by 0.09, more than <span class="math inline">\(\beta_X\)</span>, because the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> are no longer <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a>. <a href="#/fig-marginal-slope-independent" class="quarto-xref">Figure&nbsp;1</a> shows both situations.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb3-2"><a aria-label="2"></a>omit_case <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Independent covariates"</span>, <span class="st">"Associated covariates"</span>)</span>
-<span id="cb3-3"><a aria-label="3"></a>omit_given_c <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">case =</span> omit_case, <span class="at">c =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>, <span class="at">x =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>) <span class="sc">|&gt;</span></span>
-<span id="cb3-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb3-5"><a aria-label="5"></a>    <span class="at">mean =</span> omit_eta0 <span class="sc">+</span> omit_bX <span class="sc">*</span> x <span class="sc">+</span> omit_bC <span class="sc">*</span> c,</span>
-<span id="cb3-6"><a aria-label="6"></a>    <span class="at">line =</span> <span class="fu">paste</span>(<span class="st">"At c ="</span>, c)</span>
-<span id="cb3-7"><a aria-label="7"></a>  )</span>
-<span id="cb3-8"><a aria-label="8"></a>omit_average <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
-<span id="cb3-9"><a aria-label="9"></a>  <span class="sc">~</span>case, <span class="sc">~</span>x, <span class="sc">~</span>mean,</span>
-<span id="cb3-10"><a aria-label="10"></a>  <span class="st">"Independent covariates"</span>, <span class="dv">0</span>, omit_indep_x0,</span>
-<span id="cb3-11"><a aria-label="11"></a>  <span class="st">"Independent covariates"</span>, <span class="dv">1</span>, omit_indep_x1,</span>
-<span id="cb3-12"><a aria-label="12"></a>  <span class="st">"Associated covariates"</span>, <span class="dv">0</span>, omit_assoc_x0,</span>
-<span id="cb3-13"><a aria-label="13"></a>  <span class="st">"Associated covariates"</span>, <span class="dv">1</span>, omit_assoc_x1</span>
-<span id="cb3-14"><a aria-label="14"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb3-15"><a aria-label="15"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">line =</span> <span class="st">"Averaged over C"</span>)</span>
-<span id="cb3-16"><a aria-label="16"></a>omit_linetypes <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb3-17"><a aria-label="17"></a>  <span class="st">"At c = 0"</span> <span class="ot">=</span> <span class="st">"dotted"</span>,</span>
-<span id="cb3-18"><a aria-label="18"></a>  <span class="st">"At c = 1"</span> <span class="ot">=</span> <span class="st">"dashed"</span>,</span>
-<span id="cb3-19"><a aria-label="19"></a>  <span class="st">"Averaged over C"</span> <span class="ot">=</span> <span class="st">"solid"</span></span>
-<span id="cb3-20"><a aria-label="20"></a>)</span>
-<span id="cb3-21"><a aria-label="21"></a>omit_breaks <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span></span>
-<span id="cb3-22"><a aria-label="22"></a>dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(omit_given_c, omit_average) <span class="sc">|&gt;</span></span>
-<span id="cb3-23"><a aria-label="23"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">case =</span> <span class="fu">factor</span>(case, <span class="at">levels =</span> omit_case)) <span class="sc">|&gt;</span></span>
-<span id="cb3-24"><a aria-label="24"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb3-25"><a aria-label="25"></a>  <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> mean, <span class="at">color =</span> line, <span class="at">linetype =</span> line) <span class="sc">+</span></span>
-<span id="cb3-26"><a aria-label="26"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb3-27"><a aria-label="27"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb3-28"><a aria-label="28"></a>  <span class="fu">facet_wrap</span>(<span class="fu">vars</span>(case)) <span class="sc">+</span></span>
-<span id="cb3-29"><a aria-label="29"></a>  <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb3-30"><a aria-label="30"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> omit_breaks) <span class="sc">+</span></span>
-<span id="cb3-31"><a aria-label="31"></a>  <span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> omit_linetypes) <span class="sc">+</span></span>
-<span id="cb3-32"><a aria-label="32"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Covariate, x"</span>, <span class="at">y =</span> <span class="st">"Mean outcome"</span>, <span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">linetype =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb3-33"><a aria-label="33"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span class="theorem-title"><strong>Example 3 (Leaving out an independent and an associated covariate)</strong></span> Take the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> of <a href="#/exm-marginal-mean-identity" class="quarto-xref">Example&nbsp;2</a> again. Suppose that <span class="math inline">\(C = 1\)</span> for 40% of people, whatever their value of <span class="math inline">\(X\)</span>. Then <a href="#/thm-marginal-mean-identity" class="quarto-xref">Theorem&nbsp;1</a> gives the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal" class="cross-site-xref">marginal</a> mean, which is <span class="math inline">\(0.1 + 0.1 \cdot 0.4 = 0.14\)</span> at <span class="math inline">\(x= 0\)</span> and <span class="math inline">\(0.14 + 0.05 = 0.19\)</span> at <span class="math inline">\(x= 1\)</span>. The mean rises by 0.05, which is <span class="math inline">\(\beta_X\)</span>. This agrees with <a href="#/cor-marginal-slope-independent" class="quarto-xref">Corollary&nbsp;1</a>.</p>
+<p>Now suppose instead that <span class="math inline">\(C = 1\)</span> for 20% of the people with <span class="math inline">\(X= 0\)</span> and for 60% of the people with <span class="math inline">\(X= 1\)</span>. The marginal mean is then <span class="math inline">\(0.1 + 0.1 \cdot 0.2 = 0.12\)</span> at <span class="math inline">\(x= 0\)</span> and <span class="math inline">\(0.1 + 0.1 \cdot 0.6 + 0.05 = 0.21\)</span> at <span class="math inline">\(x= 1\)</span>. The mean now rises by 0.09, more than <span class="math inline">\(\beta_X\)</span>, because the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> are no longer <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a>. <a href="#/fig-marginal-slope-independent" class="quarto-xref">Figure&nbsp;2</a> shows both situations.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb5-2"><a aria-label="2"></a>omit_case <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Independent covariates"</span>, <span class="st">"Associated covariates"</span>)</span>
+<span id="cb5-3"><a aria-label="3"></a>omit_given_c <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">case =</span> omit_case, <span class="at">c =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>, <span class="at">x =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb5-5"><a aria-label="5"></a>    <span class="at">mean =</span> omit_eta0 <span class="sc">+</span> omit_bX <span class="sc">*</span> x <span class="sc">+</span> omit_bC <span class="sc">*</span> c,</span>
+<span id="cb5-6"><a aria-label="6"></a>    <span class="at">line =</span> <span class="fu">paste</span>(<span class="st">"At c ="</span>, c)</span>
+<span id="cb5-7"><a aria-label="7"></a>  )</span>
+<span id="cb5-8"><a aria-label="8"></a>omit_average <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb5-9"><a aria-label="9"></a>  <span class="sc">~</span>case, <span class="sc">~</span>x, <span class="sc">~</span>mean,</span>
+<span id="cb5-10"><a aria-label="10"></a>  <span class="st">"Independent covariates"</span>, <span class="dv">0</span>, omit_indep_x0,</span>
+<span id="cb5-11"><a aria-label="11"></a>  <span class="st">"Independent covariates"</span>, <span class="dv">1</span>, omit_indep_x1,</span>
+<span id="cb5-12"><a aria-label="12"></a>  <span class="st">"Associated covariates"</span>, <span class="dv">0</span>, omit_assoc_x0,</span>
+<span id="cb5-13"><a aria-label="13"></a>  <span class="st">"Associated covariates"</span>, <span class="dv">1</span>, omit_assoc_x1</span>
+<span id="cb5-14"><a aria-label="14"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb5-15"><a aria-label="15"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">line =</span> <span class="st">"Averaged over C"</span>)</span>
+<span id="cb5-16"><a aria-label="16"></a>omit_linetypes <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb5-17"><a aria-label="17"></a>  <span class="st">"At c = 0"</span> <span class="ot">=</span> <span class="st">"dotted"</span>,</span>
+<span id="cb5-18"><a aria-label="18"></a>  <span class="st">"At c = 1"</span> <span class="ot">=</span> <span class="st">"dashed"</span>,</span>
+<span id="cb5-19"><a aria-label="19"></a>  <span class="st">"Averaged over C"</span> <span class="ot">=</span> <span class="st">"solid"</span></span>
+<span id="cb5-20"><a aria-label="20"></a>)</span>
+<span id="cb5-21"><a aria-label="21"></a>omit_breaks <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span></span>
+<span id="cb5-22"><a aria-label="22"></a>dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(omit_given_c, omit_average) <span class="sc">|&gt;</span></span>
+<span id="cb5-23"><a aria-label="23"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">case =</span> <span class="fu">factor</span>(case, <span class="at">levels =</span> omit_case)) <span class="sc">|&gt;</span></span>
+<span id="cb5-24"><a aria-label="24"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb5-25"><a aria-label="25"></a>  <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> mean, <span class="at">color =</span> line, <span class="at">linetype =</span> line) <span class="sc">+</span></span>
+<span id="cb5-26"><a aria-label="26"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb5-27"><a aria-label="27"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb5-28"><a aria-label="28"></a>  <span class="fu">facet_wrap</span>(<span class="fu">vars</span>(case)) <span class="sc">+</span></span>
+<span id="cb5-29"><a aria-label="29"></a>  <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb5-30"><a aria-label="30"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> omit_breaks) <span class="sc">+</span></span>
+<span id="cb5-31"><a aria-label="31"></a>  <span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> omit_linetypes) <span class="sc">+</span></span>
+<span id="cb5-32"><a aria-label="32"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Covariate, x"</span>, <span class="at">y =</span> <span class="st">"Mean outcome"</span>, <span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">linetype =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb5-33"><a aria-label="33"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-marginal-slope-independent" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-marginal-slope-independent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Mean of <span class="math inline">\(Y\)</span> against <span class="math inline">\(x\)</span> in an <a href="../chapters/Intro-to-GLMs.html#def-link-function">identity-link</a> model, at each value of <span class="math inline">\(C\)</span> and averaged over <span class="math inline">\(C\)</span>. The <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> <span class="math inline">\(X\)</span> and <span class="math inline">\(C\)</span> are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> in the left panel, and associated in the right panel.
+Figure&nbsp;2: Mean of <span class="math inline">\(Y\)</span> against <span class="math inline">\(x\)</span> in an <a href="../chapters/Intro-to-GLMs.html#def-link-function">identity-link</a> model, at each value of <span class="math inline">\(C\)</span> and averaged over <span class="math inline">\(C\)</span>. The <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> <span class="math inline">\(X\)</span> and <span class="math inline">\(C\)</span> are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> in the left panel, and associated in the right panel.
 </figcaption><div aria-describedby="fig-marginal-slope-independent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="odds-ratio-objections_files/figure-revealjs/marginal-slope-independent-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Mean of Y against x in an identity-link model, at each value of C and averaged over C. The covariates X and C are independent in the left panel, and associated in the right panel."><img data-src="odds-ratio-objections_files/figure-revealjs/marginal-slope-independent-plot-1.png" alt="Two panels of the mean outcome against x from 0 to 1. Both show dashed parallel lines at c = 0, from 0.10 to 0.15, and at c = 1, from 0.20 to 0.25. Left panel, independent covariates: the solid average line runs from 0.14 to 0.19, parallel to the dashed lines. Right panel, associated covariates: the solid average line is steeper, from 0.12 to 0.21." width="672"></a></p>
+<figure><p><a href="odds-ratio-objections_files/figure-revealjs/marginal-slope-independent-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Mean of Y against x in an identity-link model, at each value of C and averaged over C. The covariates X and C are independent in the left panel, and associated in the right panel."><img data-src="odds-ratio-objections_files/figure-revealjs/marginal-slope-independent-plot-1.png" alt="Two panels of the mean outcome against x from 0 to 1. Both show dashed parallel lines at c = 0, from 0.10 to 0.15, and at c = 1, from 0.20 to 0.25. Left panel, independent covariates: the solid average line runs from 0.14 to 0.19, parallel to the dashed lines. Right panel, associated covariates: the solid average line is steeper, from 0.12 to 0.21." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -632,9 +750,9 @@ Figure&nbsp;1: Mean of <span class="math inline">\(Y\)</span> against <span clas
 <p>At <span class="math inline">\(C = c\)</span>, <a href="#/eq-or-objections-identity-model" class="quarto-xref">Equation&nbsp;6</a> has <span class="math inline">\(\beta_C c\)</span> in place of <span class="math inline">\(\beta_C{\mathbb{E}\mathopen{}\left[C\right]\mathclose{}}\)</span>. That term cancels in the same way, so the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a> at <span class="math inline">\(C = c\)</span> is <span class="math inline">\(\beta_X(a - b)\)</span> too.</p>
 </div>
 </section><section class="slide level2"><div id="exm-marginal-difference-independent" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (The difference for a binary covariate)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 4 (The difference for a binary covariate)</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares two numbers, so there is no curve or data to plot; _exm-marginal-slope-independent.qmd defines the `omit_` values -->
-<p>In the first situation of <a href="#/exm-marginal-slope-independent" class="quarto-xref">Example&nbsp;2</a>, both <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> are <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var" class="cross-site-xref">binary</a>, and they are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a>. Leaving out <span class="math inline">\(C\)</span>, the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> of <span class="math inline">\(Y\)</span> is 0.19 at <span class="math inline">\(X= 1\)</span> and 0.14 at <span class="math inline">\(X= 0\)</span>. According to <a href="#/cor-marginal-difference-independent" class="quarto-xref">Corollary&nbsp;2</a>, their <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a> is <span class="math inline">\(\beta_X(1 - 0) = 0.05\)</span>.</p>
+<p>In the first situation of <a href="#/exm-marginal-slope-independent" class="quarto-xref">Example&nbsp;3</a>, both <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> are <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var" class="cross-site-xref">binary</a>, and they are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a>. Leaving out <span class="math inline">\(C\)</span>, the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> of <span class="math inline">\(Y\)</span> is 0.19 at <span class="math inline">\(X= 1\)</span> and 0.14 at <span class="math inline">\(X= 0\)</span>. According to <a href="#/cor-marginal-difference-independent" class="quarto-xref">Corollary&nbsp;2</a>, their <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a> is <span class="math inline">\(\beta_X(1 - 0) = 0.05\)</span>.</p>
 </div>
 <p>The same proof, up to its last step, covers a <a href="https://morrison-lab.github.io/sds/data.html#def-categorical-var" class="cross-site-xref">categorical covariate</a>: replace <span class="math inline">\(\beta_Xa\)</span> and <span class="math inline">\(\beta_Xb\)</span> by the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> of the <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator variables</a> for the two levels (zero for the <a href="https://morrison-lab.github.io/sds/data.html#def-reference-level" class="cross-site-xref">reference level</a>), and the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a> is the first coefficient minus the second.</p>
 </section><section class="slide level2"><div id="exr-marginal-model-non-indep" class="theorem exercise">
@@ -684,7 +802,7 @@ Figure&nbsp;1: Mean of <span class="math inline">\(Y\)</span> against <span clas
 <p><span class="proof-title"><em>Proof</em>. </span>This proof is the solution to <a href="#/exr-marginal-model-non-indep" class="quarto-xref">Exercise&nbsp;1</a>, worked in <a href="#/sol-marginal-model-non-indep" class="quarto-xref">Solution&nbsp;1</a>. <!-- check-solution-citations: allow --></p>
 </div>
 </section><section class="slide level2"><div id="exm-marginal-mean-nonindep" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (A marginal mean under an identity link)</strong></span> Suppose that the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> of the <a href="../chapters/Intro-to-GLMs.html#def-link-function">identity-link</a> model in <a href="#/eq-or-objections-identity-model" class="quarto-xref">Equation&nbsp;6</a> are <span class="math inline">\(\eta_0 = 0.1\)</span>, <span class="math inline">\(\beta_X= 0.05\)</span>, and <span class="math inline">\(\beta_C = 0.1\)</span>. Suppose also that the <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">conditional mean</a> of <span class="math inline">\(C\)</span> has <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a> <span class="math inline">\(\gamma_0 = 1\)</span> and <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> <span class="math inline">\(\gamma_x= 0.5\)</span>. Then <a href="#/thm-marginal-mean-nonindep" class="quarto-xref">Theorem&nbsp;2</a> gives the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal" class="cross-site-xref">marginal</a> mean at <span class="math inline">\(x= 2\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 5 (A marginal mean under an identity link)</strong></span> Suppose that the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> of the <a href="../chapters/Intro-to-GLMs.html#def-link-function">identity-link</a> model in <a href="#/eq-or-objections-identity-model" class="quarto-xref">Equation&nbsp;6</a> are <span class="math inline">\(\eta_0 = 0.1\)</span>, <span class="math inline">\(\beta_X= 0.05\)</span>, and <span class="math inline">\(\beta_C = 0.1\)</span>. Suppose also that the <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">conditional mean</a> of <span class="math inline">\(C\)</span> has <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a> <span class="math inline">\(\gamma_0 = 1\)</span> and <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> <span class="math inline">\(\gamma_x= 0.5\)</span>. Then <a href="#/thm-marginal-mean-nonindep" class="quarto-xref">Theorem&nbsp;2</a> gives the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal" class="cross-site-xref">marginal</a> mean at <span class="math inline">\(x= 2\)</span>:</p>
 <p><span id="eq-exm-marginal-mean-nonindep"><span class="math display">\[
 \begin{aligned}
 {{\mathbb{E}\mathopen{}\left[Y \mid X=2\right]\mathclose{}}}
@@ -701,41 +819,41 @@ Figure&nbsp;1: Mean of <span class="math inline">\(Y\)</span> against <span clas
 \end{aligned}
 \tag{20}\]</span></span></p>
 <p>We can check this value in the model itself. At <span class="math inline">\(x= 2\)</span>, the mean of <span class="math inline">\(C\)</span> is <span class="math inline">\(1 + 0.5 \cdot 2 = 2\)</span>. The <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> at <span class="math inline">\(c = 2\)</span> is <span class="math inline">\(0.1 + 0.05 \cdot 2 + 0.1 \cdot 2 = 0.4\)</span>, the same number.</p>
-<p><a href="#/fig-marginal-mean-nonindep" class="quarto-xref">Figure&nbsp;2</a> shows why the marginal slope is larger than the slope <span class="math inline">\(\beta_X\)</span> at one value of <span class="math inline">\(C\)</span>. As <span class="math inline">\(x\)</span> grows, the mean of <span class="math inline">\(C\)</span> grows too, so the marginal mean climbs from the line for <span class="math inline">\(c = 1\)</span> to the line for <span class="math inline">\(c = 3\)</span>.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb4-2"><a aria-label="2"></a>marg_x <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">4</span>, <span class="at">by =</span> <span class="fl">0.05</span>)</span>
-<span id="cb4-3"><a aria-label="3"></a>marg_linetypes <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb4-4"><a aria-label="4"></a>  <span class="st">"At c = 1"</span> <span class="ot">=</span> <span class="st">"dashed"</span>,</span>
-<span id="cb4-5"><a aria-label="5"></a>  <span class="st">"At c = 2"</span> <span class="ot">=</span> <span class="st">"dotted"</span>,</span>
-<span id="cb4-6"><a aria-label="6"></a>  <span class="st">"At c = 3"</span> <span class="ot">=</span> <span class="st">"dotdash"</span>,</span>
-<span id="cb4-7"><a aria-label="7"></a>  <span class="st">"Averaged over C"</span> <span class="ot">=</span> <span class="st">"solid"</span></span>
-<span id="cb4-8"><a aria-label="8"></a>)</span>
-<span id="cb4-9"><a aria-label="9"></a>marg_lines <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">c =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">x =</span> marg_x) <span class="sc">|&gt;</span></span>
-<span id="cb4-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb4-11"><a aria-label="11"></a>    <span class="at">mean =</span> ex_eta0 <span class="sc">+</span> ex_bX <span class="sc">*</span> x <span class="sc">+</span> ex_bC <span class="sc">*</span> c,</span>
-<span id="cb4-12"><a aria-label="12"></a>    <span class="at">line =</span> <span class="fu">paste</span>(<span class="st">"At c ="</span>, c)</span>
-<span id="cb4-13"><a aria-label="13"></a>  )</span>
-<span id="cb4-14"><a aria-label="14"></a>marg_average <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb4-15"><a aria-label="15"></a>  <span class="at">x =</span> marg_x,</span>
-<span id="cb4-16"><a aria-label="16"></a>  <span class="at">mean =</span> ex_int <span class="sc">+</span> ex_slope <span class="sc">*</span> x,</span>
-<span id="cb4-17"><a aria-label="17"></a>  <span class="at">line =</span> <span class="st">"Averaged over C"</span></span>
-<span id="cb4-18"><a aria-label="18"></a>)</span>
-<span id="cb4-19"><a aria-label="19"></a>dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(marg_lines, marg_average) <span class="sc">|&gt;</span></span>
-<span id="cb4-20"><a aria-label="20"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb4-21"><a aria-label="21"></a>  <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> mean, <span class="at">color =</span> line, <span class="at">linetype =</span> line) <span class="sc">+</span></span>
-<span id="cb4-22"><a aria-label="22"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb4-23"><a aria-label="23"></a>  <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb4-24"><a aria-label="24"></a>  <span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> marg_linetypes) <span class="sc">+</span></span>
-<span id="cb4-25"><a aria-label="25"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Covariate, x"</span>, <span class="at">y =</span> <span class="st">"Mean outcome"</span>, <span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">linetype =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb4-26"><a aria-label="26"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="#/fig-marginal-mean-nonindep" class="quarto-xref">Figure&nbsp;3</a> shows why the marginal slope is larger than the slope <span class="math inline">\(\beta_X\)</span> at one value of <span class="math inline">\(C\)</span>. As <span class="math inline">\(x\)</span> grows, the mean of <span class="math inline">\(C\)</span> grows too, so the marginal mean climbs from the line for <span class="math inline">\(c = 1\)</span> to the line for <span class="math inline">\(c = 3\)</span>.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb6-2"><a aria-label="2"></a>marg_x <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">4</span>, <span class="at">by =</span> <span class="fl">0.05</span>)</span>
+<span id="cb6-3"><a aria-label="3"></a>marg_linetypes <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb6-4"><a aria-label="4"></a>  <span class="st">"At c = 1"</span> <span class="ot">=</span> <span class="st">"dashed"</span>,</span>
+<span id="cb6-5"><a aria-label="5"></a>  <span class="st">"At c = 2"</span> <span class="ot">=</span> <span class="st">"dotted"</span>,</span>
+<span id="cb6-6"><a aria-label="6"></a>  <span class="st">"At c = 3"</span> <span class="ot">=</span> <span class="st">"dotdash"</span>,</span>
+<span id="cb6-7"><a aria-label="7"></a>  <span class="st">"Averaged over C"</span> <span class="ot">=</span> <span class="st">"solid"</span></span>
+<span id="cb6-8"><a aria-label="8"></a>)</span>
+<span id="cb6-9"><a aria-label="9"></a>marg_lines <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">c =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">x =</span> marg_x) <span class="sc">|&gt;</span></span>
+<span id="cb6-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb6-11"><a aria-label="11"></a>    <span class="at">mean =</span> ex_eta0 <span class="sc">+</span> ex_bX <span class="sc">*</span> x <span class="sc">+</span> ex_bC <span class="sc">*</span> c,</span>
+<span id="cb6-12"><a aria-label="12"></a>    <span class="at">line =</span> <span class="fu">paste</span>(<span class="st">"At c ="</span>, c)</span>
+<span id="cb6-13"><a aria-label="13"></a>  )</span>
+<span id="cb6-14"><a aria-label="14"></a>marg_average <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb6-15"><a aria-label="15"></a>  <span class="at">x =</span> marg_x,</span>
+<span id="cb6-16"><a aria-label="16"></a>  <span class="at">mean =</span> ex_int <span class="sc">+</span> ex_slope <span class="sc">*</span> x,</span>
+<span id="cb6-17"><a aria-label="17"></a>  <span class="at">line =</span> <span class="st">"Averaged over C"</span></span>
+<span id="cb6-18"><a aria-label="18"></a>)</span>
+<span id="cb6-19"><a aria-label="19"></a>dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(marg_lines, marg_average) <span class="sc">|&gt;</span></span>
+<span id="cb6-20"><a aria-label="20"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb6-21"><a aria-label="21"></a>  <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> mean, <span class="at">color =</span> line, <span class="at">linetype =</span> line) <span class="sc">+</span></span>
+<span id="cb6-22"><a aria-label="22"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb6-23"><a aria-label="23"></a>  <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb6-24"><a aria-label="24"></a>  <span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> marg_linetypes) <span class="sc">+</span></span>
+<span id="cb6-25"><a aria-label="25"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Covariate, x"</span>, <span class="at">y =</span> <span class="st">"Mean outcome"</span>, <span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">linetype =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb6-26"><a aria-label="26"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-marginal-mean-nonindep" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-marginal-mean-nonindep-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Mean of <span class="math inline">\(Y\)</span> against <span class="math inline">\(x\)</span> in an <a href="../chapters/Intro-to-GLMs.html#def-link-function">identity-link</a> model, at three values of <span class="math inline">\(C\)</span> and averaged over <span class="math inline">\(C\)</span>. The mean of <span class="math inline">\(C\)</span> rises from 1 at <span class="math inline">\(x= 0\)</span> to 3 at <span class="math inline">\(x= 4\)</span>.
+Figure&nbsp;3: Mean of <span class="math inline">\(Y\)</span> against <span class="math inline">\(x\)</span> in an <a href="../chapters/Intro-to-GLMs.html#def-link-function">identity-link</a> model, at three values of <span class="math inline">\(C\)</span> and averaged over <span class="math inline">\(C\)</span>. The mean of <span class="math inline">\(C\)</span> rises from 1 at <span class="math inline">\(x= 0\)</span> to 3 at <span class="math inline">\(x= 4\)</span>.
 </figcaption><div aria-describedby="fig-marginal-mean-nonindep-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="odds-ratio-objections_files/figure-revealjs/marginal-mean-nonindep-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Mean of Y against x in an identity-link model, at three values of C and averaged over C. The mean of C rises from 1 at x= 0 to 3 at x= 4."><img data-src="odds-ratio-objections_files/figure-revealjs/marginal-mean-nonindep-plot-1.png" alt="Four straight lines of the mean outcome against x from 0 to 4. Three are parallel: at c = 1 from 0.2 to 0.4, at c = 2 from 0.3 to 0.5, and at c = 3 from 0.4 to 0.6. The fourth, averaged over C and drawn solid, is steeper. It starts on the c = 1 line at x = 0, crosses the c = 2 line at x = 2, and ends on the c = 3 line at x = 4." width="672"></a></p>
+<figure><p><a href="odds-ratio-objections_files/figure-revealjs/marginal-mean-nonindep-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Mean of Y against x in an identity-link model, at three values of C and averaged over C. The mean of C rises from 1 at x= 0 to 3 at x= 4."><img data-src="odds-ratio-objections_files/figure-revealjs/marginal-mean-nonindep-plot-1.png" alt="Four straight lines of the mean outcome against x from 0 to 4. Three are parallel: at c = 1 from 0.2 to 0.4, at c = 2 from 0.3 to 0.5, and at c = 3 from 0.4 to 0.6. The fourth, averaged over C and drawn solid, is steeper. It starts on the c = 1 line at x = 0, crosses the c = 2 line at x = 2, and ends on the c = 3 line at x = 4." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -752,9 +870,9 @@ Figure&nbsp;2: Mean of <span class="math inline">\(Y\)</span> against <span clas
 <p><span class="proof-title"><em>Proof</em>. </span>This proof is the solution to <a href="#/exr-marginal-model-non-indep" class="quarto-xref">Exercise&nbsp;1</a>, worked in <a href="#/sol-marginal-model-non-indep" class="quarto-xref">Solution&nbsp;1</a>. <!-- check-solution-citations: allow --></p>
 </div>
 </section><section class="slide level2"><div id="exm-marginal-slope-nonindep" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (A marginal slope under an identity link)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 6 (A marginal slope under an identity link)</strong></span> &nbsp;</p>
 <!-- no-figure: the example computes one number, a slope, from three given numbers -->
-<p>Take the values of <a href="#/exm-marginal-mean-nonindep" class="quarto-xref">Example&nbsp;4</a>, where <span class="math inline">\(\beta_X= 0.05\)</span>, <span class="math inline">\(\beta_C = 0.1\)</span>, and <span class="math inline">\(\gamma_x= 0.5\)</span>. Then <a href="#/cor-marginal-slope-nonindep" class="quarto-xref">Corollary&nbsp;3</a> gives the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal" class="cross-site-xref">marginal</a> <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a>:</p>
+<p>Take the values of <a href="#/exm-marginal-mean-nonindep" class="quarto-xref">Example&nbsp;5</a>, where <span class="math inline">\(\beta_X= 0.05\)</span>, <span class="math inline">\(\beta_C = 0.1\)</span>, and <span class="math inline">\(\gamma_x= 0.5\)</span>. Then <a href="#/cor-marginal-slope-nonindep" class="quarto-xref">Corollary&nbsp;3</a> gives the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal" class="cross-site-xref">marginal</a> <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a>:</p>
 <p><span id="eq-exm-marginal-slope-nonindep"><span class="math display">\[
 \begin{aligned}
 \frac{\partial}{\partial x}{{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}
@@ -826,7 +944,7 @@ Figure&nbsp;2: Mean of <span class="math inline">\(Y\)</span> against <span clas
 <p><span class="proof-title"><em>Proof</em>. </span>This proof is the solution to <a href="#/exr-marginal-model-non-indep-interaction" class="quarto-xref">Exercise&nbsp;2</a>, worked in <a href="#/sol-marginal-model-non-indep-interaction" class="quarto-xref">Solution&nbsp;2</a>. <!-- check-solution-citations: allow --></p>
 </div>
 </section><section class="slide level2"><div id="exm-marginal-mean-nonindep-interaction" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (A marginal mean under an identity link with an interaction)</strong></span> Take the values of <a href="#/exm-marginal-mean-nonindep" class="quarto-xref">Example&nbsp;4</a>, and add an <a href="../chapters/Intro-to-GLMs.html#def-interaction-term">interaction term</a> with <a href="../chapters/Intro-to-GLMs.html#def-interaction-coefficient">coefficient</a> <span class="math inline">\(\beta_{XC} = 0.02\)</span>. Then <a href="#/thm-marginal-mean-nonindep-interaction" class="quarto-xref">Theorem&nbsp;3</a> gives the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal" class="cross-site-xref">marginal</a> mean at <span class="math inline">\(x= 2\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 7 (A marginal mean under an identity link with an interaction)</strong></span> Take the values of <a href="#/exm-marginal-mean-nonindep" class="quarto-xref">Example&nbsp;5</a>, and add an <a href="../chapters/Intro-to-GLMs.html#def-interaction-term">interaction term</a> with <a href="../chapters/Intro-to-GLMs.html#def-interaction-coefficient">coefficient</a> <span class="math inline">\(\beta_{XC} = 0.02\)</span>. Then <a href="#/thm-marginal-mean-nonindep-interaction" class="quarto-xref">Theorem&nbsp;3</a> gives the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal" class="cross-site-xref">marginal</a> mean at <span class="math inline">\(x= 2\)</span>:</p>
 <p><span id="eq-exm-marginal-mean-nonindep-interaction"><span class="math display">\[
 \begin{aligned}
 &amp;{{\mathbb{E}\mathopen{}\left[Y \mid X=2\right]\mathclose{}}}
@@ -847,27 +965,27 @@ Figure&nbsp;2: Mean of <span class="math inline">\(Y\)</span> against <span clas
 \end{aligned}
 \tag{27}\]</span></span></p>
 <p>We can check this value in the model itself. At <span class="math inline">\(x= 2\)</span>, the mean of <span class="math inline">\(C\)</span> is 2. The <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> at <span class="math inline">\(c = 2\)</span> is <span class="math inline">\(0.1 + 0.05 \cdot 2 + 0.1 \cdot 2 + 0.02 \cdot 2 \cdot 2 = 0.48\)</span>, the same number.</p>
-<p>In <a href="#/fig-marginal-mean-nonindep-interaction" class="quarto-xref">Figure&nbsp;3</a>, the mean is a straight line at each value of <span class="math inline">\(c\)</span>, but it curves upward after averaging over <span class="math inline">\(C\)</span>.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>marg_lines_int <span class="ot">&lt;-</span> marg_lines <span class="sc">|&gt;</span></span>
-<span id="cb5-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">mean =</span> mean <span class="sc">+</span> ex_bXC <span class="sc">*</span> x <span class="sc">*</span> c)</span>
-<span id="cb5-3"><a aria-label="3"></a>marg_average_int <span class="ot">&lt;-</span> marg_average <span class="sc">|&gt;</span></span>
-<span id="cb5-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">mean =</span> ex_int <span class="sc">+</span> ex_slope0 <span class="sc">*</span> x <span class="sc">+</span> ex_quad <span class="sc">*</span> x<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb5-5"><a aria-label="5"></a>dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(marg_lines_int, marg_average_int) <span class="sc">|&gt;</span></span>
-<span id="cb5-6"><a aria-label="6"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb5-7"><a aria-label="7"></a>  <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> mean, <span class="at">color =</span> line, <span class="at">linetype =</span> line) <span class="sc">+</span></span>
-<span id="cb5-8"><a aria-label="8"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb5-9"><a aria-label="9"></a>  <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb5-10"><a aria-label="10"></a>  <span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> marg_linetypes) <span class="sc">+</span></span>
-<span id="cb5-11"><a aria-label="11"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Covariate, x"</span>, <span class="at">y =</span> <span class="st">"Mean outcome"</span>, <span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">linetype =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb5-12"><a aria-label="12"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>In <a href="#/fig-marginal-mean-nonindep-interaction" class="quarto-xref">Figure&nbsp;4</a>, the mean is a straight line at each value of <span class="math inline">\(c\)</span>, but it curves upward after averaging over <span class="math inline">\(C\)</span>.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>marg_lines_int <span class="ot">&lt;-</span> marg_lines <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">mean =</span> mean <span class="sc">+</span> ex_bXC <span class="sc">*</span> x <span class="sc">*</span> c)</span>
+<span id="cb7-3"><a aria-label="3"></a>marg_average_int <span class="ot">&lt;-</span> marg_average <span class="sc">|&gt;</span></span>
+<span id="cb7-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">mean =</span> ex_int <span class="sc">+</span> ex_slope0 <span class="sc">*</span> x <span class="sc">+</span> ex_quad <span class="sc">*</span> x<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb7-5"><a aria-label="5"></a>dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(marg_lines_int, marg_average_int) <span class="sc">|&gt;</span></span>
+<span id="cb7-6"><a aria-label="6"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb7-7"><a aria-label="7"></a>  <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> mean, <span class="at">color =</span> line, <span class="at">linetype =</span> line) <span class="sc">+</span></span>
+<span id="cb7-8"><a aria-label="8"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb7-9"><a aria-label="9"></a>  <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb7-10"><a aria-label="10"></a>  <span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> marg_linetypes) <span class="sc">+</span></span>
+<span id="cb7-11"><a aria-label="11"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Covariate, x"</span>, <span class="at">y =</span> <span class="st">"Mean outcome"</span>, <span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">linetype =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb7-12"><a aria-label="12"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-marginal-mean-nonindep-interaction" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-marginal-mean-nonindep-interaction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: Mean of <span class="math inline">\(Y\)</span> against <span class="math inline">\(x\)</span> in an <a href="../chapters/Intro-to-GLMs.html#def-link-function">identity-link</a> model with an <a href="../chapters/Intro-to-GLMs.html#def-interaction-term">interaction</a>, at three values of <span class="math inline">\(C\)</span> and averaged over <span class="math inline">\(C\)</span>. The mean of <span class="math inline">\(C\)</span> rises from 1 at <span class="math inline">\(x= 0\)</span> to 3 at <span class="math inline">\(x= 4\)</span>.
+Figure&nbsp;4: Mean of <span class="math inline">\(Y\)</span> against <span class="math inline">\(x\)</span> in an <a href="../chapters/Intro-to-GLMs.html#def-link-function">identity-link</a> model with an <a href="../chapters/Intro-to-GLMs.html#def-interaction-term">interaction</a>, at three values of <span class="math inline">\(C\)</span> and averaged over <span class="math inline">\(C\)</span>. The mean of <span class="math inline">\(C\)</span> rises from 1 at <span class="math inline">\(x= 0\)</span> to 3 at <span class="math inline">\(x= 4\)</span>.
 </figcaption><div aria-describedby="fig-marginal-mean-nonindep-interaction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="odds-ratio-objections_files/figure-revealjs/marginal-mean-nonindep-interaction-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Mean of Y against x in an identity-link model with an interaction, at three values of C and averaged over C. The mean of C rises from 1 at x= 0 to 3 at x= 4."><img data-src="odds-ratio-objections_files/figure-revealjs/marginal-mean-nonindep-interaction-plot-1.png" alt="Mean outcome against x from 0 to 4. Three straight lines fan out: at c = 1 from 0.2 to 0.48, at c = 2 from 0.3 to 0.66, and at c = 3 from 0.4 to 0.84. A fourth, solid curve, averaged over C, bends upward. It starts on the c = 1 line at x = 0, crosses the c = 2 line at x = 2, and ends on the c = 3 line at x = 4." width="672"></a></p>
+<figure><p><a href="odds-ratio-objections_files/figure-revealjs/marginal-mean-nonindep-interaction-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Mean of Y against x in an identity-link model with an interaction, at three values of C and averaged over C. The mean of C rises from 1 at x= 0 to 3 at x= 4."><img data-src="odds-ratio-objections_files/figure-revealjs/marginal-mean-nonindep-interaction-plot-1.png" alt="Mean outcome against x from 0 to 4. Three straight lines fan out: at c = 1 from 0.2 to 0.48, at c = 2 from 0.3 to 0.66, and at c = 3 from 0.4 to 0.84. A fourth, solid curve, averaged over C, bends upward. It starts on the c = 1 line at x = 0, crosses the c = 2 line at x = 2, and ends on the c = 3 line at x = 4." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -887,7 +1005,7 @@ Figure&nbsp;3: Mean of <span class="math inline">\(Y\)</span> against <span clas
 <p><span class="proof-title"><em>Proof</em>. </span>This proof is the solution to <a href="#/exr-marginal-model-non-indep-interaction" class="quarto-xref">Exercise&nbsp;2</a>, worked in <a href="#/sol-marginal-model-non-indep-interaction" class="quarto-xref">Solution&nbsp;2</a>. <!-- check-solution-citations: allow --></p>
 </div>
 </section><section class="slide level2"><div id="exm-marginal-slope-nonindep-interaction" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (A marginal slope under an identity link with an interaction)</strong></span> Take the values of <a href="#/exm-marginal-mean-nonindep-interaction" class="quarto-xref">Example&nbsp;6</a>. Then <a href="#/cor-marginal-slope-nonindep-interaction" class="quarto-xref">Corollary&nbsp;4</a> gives the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal" class="cross-site-xref">marginal</a> <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a>:</p>
+<p><span class="theorem-title"><strong>Example 8 (A marginal slope under an identity link with an interaction)</strong></span> Take the values of <a href="#/exm-marginal-mean-nonindep-interaction" class="quarto-xref">Example&nbsp;7</a>. Then <a href="#/cor-marginal-slope-nonindep-interaction" class="quarto-xref">Corollary&nbsp;4</a> gives the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal" class="cross-site-xref">marginal</a> <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a>:</p>
 <p><span id="eq-exm-marginal-slope-nonindep-interaction"><span class="math display">\[
 \begin{aligned}
 &amp;\frac{\partial}{\partial x}{{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}
@@ -899,35 +1017,35 @@ Figure&nbsp;3: Mean of <span class="math inline">\(Y\)</span> against <span clas
 \\ &amp;\quad \text{(simplify each coefficient)}
 \end{aligned}
 \tag{29}\]</span></span></p>
-<p>The slope is 0.16 at <span class="math inline">\(x= 2\)</span> and 0.2 at <span class="math inline">\(x= 4\)</span>. <a href="#/fig-marginal-slope-nonindep-interaction" class="quarto-xref">Figure&nbsp;4</a> shows the lines with these slopes that touch the curve of the marginal mean at those two values.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>tangents <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
-<span id="cb6-2"><a aria-label="2"></a>  <span class="sc">~</span>at, <span class="sc">~</span>slope,</span>
-<span id="cb6-3"><a aria-label="3"></a>  ex_x, ex_slope_small,</span>
-<span id="cb6-4"><a aria-label="4"></a>  ex_x_big, ex_slope_large</span>
-<span id="cb6-5"><a aria-label="5"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb6-6"><a aria-label="6"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb6-7"><a aria-label="7"></a>    <span class="at">mean =</span> ex_int <span class="sc">+</span> ex_slope0 <span class="sc">*</span> at <span class="sc">+</span> ex_quad <span class="sc">*</span> at<span class="sc">^</span><span class="dv">2</span>,</span>
-<span id="cb6-8"><a aria-label="8"></a>    <span class="at">intercept =</span> mean <span class="sc">-</span> slope <span class="sc">*</span> at</span>
-<span id="cb6-9"><a aria-label="9"></a>  )</span>
-<span id="cb6-10"><a aria-label="10"></a><span class="fu">ggplot</span>(marg_average_int) <span class="sc">+</span></span>
-<span id="cb6-11"><a aria-label="11"></a>  <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> mean) <span class="sc">+</span></span>
-<span id="cb6-12"><a aria-label="12"></a>  <span class="fu">geom_abline</span>(</span>
-<span id="cb6-13"><a aria-label="13"></a>    <span class="at">data =</span> tangents,</span>
-<span id="cb6-14"><a aria-label="14"></a>    <span class="fu">aes</span>(<span class="at">slope =</span> slope, <span class="at">intercept =</span> intercept),</span>
-<span id="cb6-15"><a aria-label="15"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
-<span id="cb6-16"><a aria-label="16"></a>  ) <span class="sc">+</span></span>
-<span id="cb6-17"><a aria-label="17"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb6-18"><a aria-label="18"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> tangents, <span class="fu">aes</span>(<span class="at">x =</span> at), <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb6-19"><a aria-label="19"></a>  <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb6-20"><a aria-label="20"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Covariate, x"</span>, <span class="at">y =</span> <span class="st">"Mean outcome, averaged over C"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The slope is 0.16 at <span class="math inline">\(x= 2\)</span> and 0.2 at <span class="math inline">\(x= 4\)</span>. <a href="#/fig-marginal-slope-nonindep-interaction" class="quarto-xref">Figure&nbsp;5</a> shows the lines with these slopes that touch the curve of the marginal mean at those two values.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>tangents <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb8-2"><a aria-label="2"></a>  <span class="sc">~</span>at, <span class="sc">~</span>slope,</span>
+<span id="cb8-3"><a aria-label="3"></a>  ex_x, ex_slope_small,</span>
+<span id="cb8-4"><a aria-label="4"></a>  ex_x_big, ex_slope_large</span>
+<span id="cb8-5"><a aria-label="5"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb8-6"><a aria-label="6"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb8-7"><a aria-label="7"></a>    <span class="at">mean =</span> ex_int <span class="sc">+</span> ex_slope0 <span class="sc">*</span> at <span class="sc">+</span> ex_quad <span class="sc">*</span> at<span class="sc">^</span><span class="dv">2</span>,</span>
+<span id="cb8-8"><a aria-label="8"></a>    <span class="at">intercept =</span> mean <span class="sc">-</span> slope <span class="sc">*</span> at</span>
+<span id="cb8-9"><a aria-label="9"></a>  )</span>
+<span id="cb8-10"><a aria-label="10"></a><span class="fu">ggplot</span>(marg_average_int) <span class="sc">+</span></span>
+<span id="cb8-11"><a aria-label="11"></a>  <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> mean) <span class="sc">+</span></span>
+<span id="cb8-12"><a aria-label="12"></a>  <span class="fu">geom_abline</span>(</span>
+<span id="cb8-13"><a aria-label="13"></a>    <span class="at">data =</span> tangents,</span>
+<span id="cb8-14"><a aria-label="14"></a>    <span class="fu">aes</span>(<span class="at">slope =</span> slope, <span class="at">intercept =</span> intercept),</span>
+<span id="cb8-15"><a aria-label="15"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb8-16"><a aria-label="16"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-17"><a aria-label="17"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb8-18"><a aria-label="18"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> tangents, <span class="fu">aes</span>(<span class="at">x =</span> at), <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb8-19"><a aria-label="19"></a>  <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb8-20"><a aria-label="20"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Covariate, x"</span>, <span class="at">y =</span> <span class="st">"Mean outcome, averaged over C"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-marginal-slope-nonindep-interaction" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-marginal-slope-nonindep-interaction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal" class="cross-site-xref">Marginal</a> mean of <span class="math inline">\(Y\)</span> against <span class="math inline">\(x\)</span> (solid curve) in an <a href="../chapters/Intro-to-GLMs.html#def-link-function">identity-link</a> model with an <a href="../chapters/Intro-to-GLMs.html#def-interaction-term">interaction</a>, with its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line" class="cross-site-xref">tangent lines</a> (dashed) at <span class="math inline">\(x= 2\)</span> and <span class="math inline">\(x= 4\)</span>.
+Figure&nbsp;5: <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal" class="cross-site-xref">Marginal</a> mean of <span class="math inline">\(Y\)</span> against <span class="math inline">\(x\)</span> (solid curve) in an <a href="../chapters/Intro-to-GLMs.html#def-link-function">identity-link</a> model with an <a href="../chapters/Intro-to-GLMs.html#def-interaction-term">interaction</a>, with its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line" class="cross-site-xref">tangent lines</a> (dashed) at <span class="math inline">\(x= 2\)</span> and <span class="math inline">\(x= 4\)</span>.
 </figcaption><div aria-describedby="fig-marginal-slope-nonindep-interaction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="odds-ratio-objections_files/figure-revealjs/marginal-slope-nonindep-interaction-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Marginal mean of Y against x (solid curve) in an identity-link model with an interaction, with its tangent lines (dashed) at x= 2 and x= 4."><img data-src="odds-ratio-objections_files/figure-revealjs/marginal-slope-nonindep-interaction-plot-1.png" alt="The marginal mean outcome against x from 0 to 4, a curve that bends upward from 0.2 to 0.84. Points mark x = 2, where the mean is 0.48, and x = 4. A dashed tangent line passes through each point, and the line at x = 4 is steeper than the line at x = 2." width="672"></a></p>
+<figure><p><a href="odds-ratio-objections_files/figure-revealjs/marginal-slope-nonindep-interaction-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Marginal mean of Y against x (solid curve) in an identity-link model with an interaction, with its tangent lines (dashed) at x= 2 and x= 4."><img data-src="odds-ratio-objections_files/figure-revealjs/marginal-slope-nonindep-interaction-plot-1.png" alt="The marginal mean outcome against x from 0 to 4, a curve that bends upward from 0.2 to 0.84. Points mark x = 2, where the mean is 0.48, and x = 4. A dashed tangent line passes through each point, and the line at x = 4 is steeper than the line at x = 2." width="672"></a></p>
 </figure>
 </div>
 </div>
