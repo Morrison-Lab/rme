@@ -599,17 +599,24 @@ $$
 r_i^D = \signf{r_i^M}\sqrt{-2\sb{r_i^M+\delta_i\lnf{r_i^{CS}}}}
 $$ {#eq-deviance-residual-cox-snell}
 
-::: notes
-Deviance residuals are roughly centered on 0 with approximate [standard deviation](@pds:def-sd) 1.
-By symmetrizing the skewed martingale residuals,
-they make it equally easy to identify
-unexpectedly early events (large positive $r^D_i$)
-and unexpectedly long survival (large negative $r^D_i$).
-:::
+The sign of a [deviance residual](#def-deviance-residual) shows the direction of the surprise:
+
+- **Positive**: the subject failed earlier than the model [predicts](@pds:def-prediction).
+- **Negative**: the subject survived longer than the model predicts.
+
+When [censoring](#def-right-censor) is light to moderate,
+the deviance residuals should look like [Gaussian](@pds:def-normal) [noise](@sds:def-noise).
+When censoring is heavy,
+many of them are close to 0 [@klein2003survival, p. 382],
+as @exm-deviance-censoring shows.
 
 {{< slidebreak >}}
 
 {{< include _subfiles/cox-diagnostics/_exm-deviance-four.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_exm-deviance-censoring.qmd >}}
 
 ### Computing residuals
 
@@ -631,26 +638,33 @@ They are worth examining.
 
 ### dfbeta
 
-The [dfbeta](multiple-logistic-regression.qmd#def-dfbeta) for subject $i$ is the change in the
-[coefficient](Intro-to-GLMs.qmd#def-linear-predictor) [vector](@lads:def-column-vector) $\evb$
+The [dfbeta](#def-dfbeta) for subject $i$ is the change in the
+[coefficient](#def-linear-predictor) [vector](@lads:def-column-vector) $\evb$
 if subject $i$ were removed from the [data](@sds:def-data-set).
 `residuals()` approximates that change with one [Newton](@sds:def-newton-raphson) step instead of a new fit
 [@klein2003survival, §11.6]:
 
-$$\text{dfbeta}_i \approx \evb - \evb_{(-i)}$$
+$$
+\text{dfbeta}_i \approx \evb - \evb_{(-i)}
+$$ {#eq-cox-dfbeta}
 
-The [dfbetas](multiple-logistic-regression.qmd#def-dfbetas) divides each dfbeta
+The [dfbetas](#def-dfbetas) divides each dfbeta
 by the [estimated standard error](@sds:def-estimated-standard-error)
-of its [coefficient](Intro-to-GLMs.qmd#def-linear-predictor):
+of its coefficient:
 
-$$\text{dfbetas}_{ik} = \text{dfbeta}_{ik} / \ese{\eb_k}$$
+$$
+\text{dfbetas}_{ik} = \frac{\text{dfbeta}_{ik}}{\ese{\eb_k}}
+$$ {#eq-cox-dfbetas}
 
-::: notes
-A useful rule of thumb is to examine the observations whose dfbeta values
-stand out from the rest --- those whose removal would shift a coefficient
-the most --- analogous to influence diagnostics such as [Cook's distance](linear-model-diagnostics.qmd#def-cooks-distance) in
-linear regression.
-:::
+If a dfbeta is close to 0,
+the subject has little influence on that coefficient.
+A dfbeta far from 0 suggests a large influence.
+
+When we find an influential subject,
+we check the original data for recording errors, <!-- check-term-links: allow: recording errors are mistakes in the data, not the error term of a model -->
+and we decide together with the clinician whether to delete that subject
+[@klein2003survival, pp. 385--386].
+We recommend reporting the fit with the subject and the fit without the subject.
 
 {{< slidebreak >}}
 

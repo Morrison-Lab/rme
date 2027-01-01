@@ -1,0 +1,90 @@
+::::{#exm-deviance-censoring}
+#### Heavy censoring puts most deviance residuals close to 0
+
+We [simulate](@sds:def-simulation-study) 500 subjects from a [proportional hazards model](#def-ph-model) with one [covariate](@sds:def-covariate).
+Then we [censor](#def-right-censor) the same event times twice, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+once lightly and once heavily,
+and fit the correct model to each [data set](@sds:def-data-set).
+
+::: {#tbl-deviance-censoring}
+
+```{r}
+#| label: deviance-censoring
+#| code-fold: true
+set.seed(1)
+n_subjects <- 500
+censoring_rates <- c(Light = 0.3, Heavy = 15)
+deviance_sim <-
+  tibble::tibble(
+    covariate = rnorm(n_subjects),
+    risk_score = exp(0.5 * covariate),
+    event_time = rexp(n_subjects, rate = risk_score),
+    unit_censoring_time = rexp(n_subjects)
+  ) |>
+  tidyr::expand_grid(censoring = names(censoring_rates)) |>
+  dplyr::mutate(
+    censoring_time = unit_censoring_time / censoring_rates[censoring],
+    time = pmin(event_time, censoring_time),
+    failed = event_time <= censoring_time
+  )
+add_deviance <- function(patients) {
+  fit <- coxph(Surv(time, failed) ~ covariate, data = patients)
+  patients |>
+    dplyr::mutate(
+      linear_predictor = predict(fit),
+      deviance = residuals(fit, type = "deviance")
+    )
+}
+deviance_sim <- deviance_sim |>
+  split(~censoring) |>
+  purrr::map(add_deviance) |>
+  purrr::list_rbind()
+deviance_summary <- deviance_sim |>
+  dplyr::summarize(
+    .by = censoring,
+    `Percent censored` = 100 * mean(!failed),
+    `Standard deviation` = sd(deviance),
+    `Percent within 0.5 of 0` = 100 * mean(abs(deviance) < 0.5)
+  ) |>
+  dplyr::arrange(`Percent censored`) |>
+  dplyr::rename(Censoring = censoring)
+deviance_digits <- c(0, 0, 2, 0)
+knitr::kable(deviance_summary, digits = deviance_digits)
+```
+
+[Deviance residuals](#def-deviance-residual) of a correct model under light and heavy [censoring](#def-right-censor).
+
+:::
+
+@tbl-deviance-censoring summarizes the [deviance residuals](#def-deviance-residual),
+and @fig-deviance-censoring plots them.
+Both models are correct,
+so the cluster near 0 under heavy censoring does not show a lack of fit.
+
+::: {#fig-deviance-censoring}
+
+```{r}
+#| label: deviance-censoring-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >
+#|   Two panels of deviance residuals against the linear predictor.
+#|   Under light censoring, most points spread between about -2.5 and 3.
+#|   Under heavy censoring, most points form a band just below 0,
+#|   and the few failures are a separate group above 1.
+library(ggplot2)
+deviance_sim |>
+  dplyr::mutate(censoring = factor(censoring, names(censoring_rates))) |>
+  ggplot() +
+  aes(x = linear_predictor, y = deviance) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_point(alpha = 0.4) +
+  facet_wrap(~censoring, labeller = label_both) +
+  labs(x = "Linear predictor", y = "Deviance residual")
+```
+
+[Deviance residuals](#def-deviance-residual) against the [linear predictor](#def-linear-predictor) in @exm-deviance-censoring.
+
+:::
+
+::::
