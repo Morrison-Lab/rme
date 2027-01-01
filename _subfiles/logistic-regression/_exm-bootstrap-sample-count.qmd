@@ -12,7 +12,9 @@ and the [lower limit of a 95% confidence interval](@sds:def-confidence-interval)
 the [percentile limit](@sds:def-bootstrap-ci-percentile) and the [BCa limit](@sds:def-bootstrap-ci-bca).
 The [estimate](@sds:def-estimate) itself is 0,
 and we set the [acceleration](@sds:def-bca-acceleration) to 0,
-its value when the [distribution](@pds:def-distribution) is symmetric: <!-- check-term-links: allow: "symmetric" is the shape of a distribution here, not a property of a matrix -->
+its value when the [distribution](@pds:def-distribution) is symmetric. <!-- check-term-links: allow: "symmetric" is the shape of a distribution here, not a property of a matrix -->
+The table shows how much each of the three varies from run to run,
+as its standard deviation over the 2,000 repeats:
 
 ```{r}
 #| label: bootstrap-sample-count
@@ -24,7 +26,7 @@ summarize_one_bootstrap <- function(repeat_index, n_samples) {
   bootstrap_estimates <- rnorm(n_samples)
   lower_limit <- quantile(bootstrap_estimates, 0.025, names = FALSE)
   standard_error <- sd(bootstrap_estimates)
-  # the bias correction compares the bootstrap estimates with the estimate, 0
+  # bias correction: from the share of values below the estimate, 0
   share_below <- mean(bootstrap_estimates < 0)
   bias_correction <- qnorm(share_below)
   bca_z <- 2 * bias_correction + qnorm(0.025)
@@ -39,9 +41,9 @@ vary_between_repeats <- function(n_samples) {
     purrr::list_rbind() |>
     dplyr::summarize(
       bootstrap_samples = n_samples,
-      sd_of_standard_error = sd(standard_error),
-      sd_of_percentile_limit = sd(lower_limit),
-      sd_of_bca_limit = sd(bca_limit)
+      sd_se = sd(standard_error),
+      sd_percentile = sd(lower_limit),
+      sd_bca = sd(bca_limit)
     )
 }
 
@@ -51,17 +53,17 @@ bootstrap_variation <- bootstrap_sample_counts |>
   purrr::list_rbind()
 bootstrap_variation |>
   dplyr::mutate(
-    sd_of_standard_error = round(sd_of_standard_error, 3),
-    sd_of_percentile_limit = round(sd_of_percentile_limit, 3),
-    sd_of_bca_limit = round(sd_of_bca_limit, 3)
+    sd_se = round(sd_se, 3),
+    sd_percentile = round(sd_percentile, 3),
+    sd_bca = round(sd_bca, 3)
   )
 ```
 
 ```{r}
 #| include: false
-sd_se <- bootstrap_variation$sd_of_standard_error
-sd_limit <- bootstrap_variation$sd_of_percentile_limit
-sd_bca <- bootstrap_variation$sd_of_bca_limit
+sd_se <- bootstrap_variation$sd_se
+sd_limit <- bootstrap_variation$sd_percentile
+sd_bca <- bootstrap_variation$sd_bca
 bca_to_percentile <- sd_bca / sd_limit
 limit_to_se <- sd_limit / sd_se
 stopifnot(
