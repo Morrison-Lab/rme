@@ -1,0 +1,40 @@
+::: {#fig-smoothing-spline-parameter}
+
+```{r}
+#| label: smoothing-parameter-curves
+#| code-fold: true
+#| fig-height: 7
+#| fig-alt: >
+#|   Three scatterplots of head acceleration against time after impact, one above the other,
+#|   each with a fitted curve.
+#|   With a very small smoothing parameter the curve jumps up and down between measurements.
+#|   With the parameter chosen by GCV it stays near 0 until about 13 milliseconds,
+#|   falls to about -115 near 21 milliseconds, and rises above 30 near 32 milliseconds.
+#|   With a very large parameter it is a straight line from about -50 to about 10.
+impact_range <- range(impact$times)
+impact_times <- seq(impact_range[1], impact_range[2], length.out = 500)
+predict_impact <- function(fit) {
+  curve <- predict(fit, impact_times)
+  tibble::tibble(times = curve$x, accel = curve$y)
+}
+impact_curves <- impact_fits |>
+  dplyr::transmute(
+    choice = factor(choice, levels = choice_names),
+    curve = purrr::map(fit, predict_impact)
+  ) |>
+  tidyr::unnest(cols = curve)
+ggplot(impact) +
+  aes(x = times, y = accel) +
+  geom_point(alpha = 0.4) +
+  geom_line(data = impact_curves, color = "blue", linewidth = 0.8) +
+  facet_wrap(ggplot2::vars(choice), ncol = 1) +
+  labs(
+    x = "Time after impact (milliseconds)",
+    y = "Head acceleration (g)"
+  )
+```
+
+Head acceleration in the `mcycle` data, <!-- check-term-links: allow: "acceleration" is the physical quantity here, not the bootstrap constant -->
+with a [smoothing spline](#def-smoothing-spline) of time for three sizes of the [smoothing parameter](@sds:def-tuning-parameter).
+
+:::

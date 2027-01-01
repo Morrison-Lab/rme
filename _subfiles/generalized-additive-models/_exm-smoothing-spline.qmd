@@ -1,19 +1,86 @@
 ::::{#exm-smoothing-spline}
-#### Effect of the smoothing parameter on a fitted curve
+#### In the motorcycle data, a larger smoothing parameter moves the fit from interpolation to a straight line
 
-Consider fitting a smoothing spline to a scatterplot of 200
-observations from a U-shaped exposure--outcome relationship.
+A study measured the acceleration of a dummy's head <!-- check-term-links: allow: "acceleration" is the physical quantity here, not the bootstrap constant -->
+in a simulated motorcycle crash [@wood2017generalized, p. 383].
+Its measurements are the `mcycle` [data](@sds:def-data-set) in the `MASS` package [@venables2002modern].
+We fit a [smoothing spline](#def-smoothing-spline) of these measurements on time with three values of $\l$.
+[Generalized cross-validation (GCV)](@lds:def-gcv) chooses the middle one.
+The option `all.knots = TRUE` puts a [knot](#def-knot) at every distinct time:
 
-- With $\l$ very small (near zero), the fitted curve passes through
-  every point --- it wiggles through the noise and overfits.
-- With $\l$ very large, the fitted curve is a straight line ---
-  it misses the U-shape entirely.
-- At the GCV/REML-optimal $\est{\l}$, the effective degrees of freedom
-  lies somewhere between 2 (linear) and $n$ (interpolation),
-  capturing the U-shape without chasing individual data points.
+```{r}
+#| label: smoothing-parameter-fits
+#| code-fold: show
+impact <- MASS::mcycle
+gcv_fit <- smooth.spline(
+  impact$times,
+  impact$accel,
+  all.knots = TRUE
+)
+fit_impact <- function(lambda) {
+  smooth.spline(
+    impact$times,
+    impact$accel,
+    lambda = lambda,
+    all.knots = TRUE
+  )
+}
+lambda_values <- c(1e-10, gcv_fit$lambda, 10)
+choice_names <- c("Very small", "Chosen by GCV", "Very large")
+impact_fits <- tibble::tibble(
+  choice = choice_names,
+  lambda = lambda_values
+) |>
+  dplyr::mutate(
+    fit = purrr::map(lambda, fit_impact),
+    edf = purrr::map_dbl(fit, "df")
+  )
+impact_fits |> dplyr::select(choice, lambda, edf)
+```
 
-The optimal $\est{\l}$ is selected automatically by
-`smooth.spline(x, y)` (the default `cv = FALSE` uses GCV; pass
-`cv = TRUE` to switch to exact leave-one-out CV) or by
-`mgcv::gam(y ~ s(x), method = "REML")`.
+```{r}
+#| include: false
+impact_means <- impact |>
+  dplyr::summarize(accel = mean(accel), .by = times)
+impact_line <- lm(accel ~ times, data = impact)
+names(impact_fits$fit) <- choice_names
+small_fit <- impact_fits$fit[["Very small"]]
+large_fit <- impact_fits$fit[["Very large"]]
+small_curve <- predict(small_fit, impact_means$times)$y
+large_curve <- predict(large_fit, impact$times)$y
+largest_gap <- function(a, b) {
+  gaps <- abs(a - b)
+  max(gaps)
+}
+gap_from_means <- largest_gap(small_curve, impact_means$accel)
+gap_from_line <- largest_gap(large_curve, impact_line$fitted.values)
+n_times <- nrow(impact_means)
+stopifnot(
+  "the text says that the first curve nearly interpolates the means" =
+    gap_from_means < 2,
+  "the text says that the last curve is nearly the least-squares line" =
+    gap_from_line < 1
+)
+```
+
+`edf` is the [effective degrees of freedom](#def-effective-degrees-of-freedom). <!-- check-forward-crossrefs: allow: the example previews a measure of flexibility that this page defines after the penalized fit -->
+`lambda` is the internal version of $\l$ that `smooth.spline()` uses,
+and it depends on the measured times.
+@fig-smoothing-spline-parameter shows the three curves:
+
+- **Very small $\l$:** the curve jumps up and down from one time to the next.
+  Some times have several measurements,
+  and the curve passes within `r round(gap_from_means, 1)` g of the [mean](@sds:def-sample-mean) at each of the `r n_times` distinct times.
+- **$\l$ chosen by GCV:** the curve falls and then rises,
+  without following single measurements.
+- **Very large $\l$:** the curve is almost the [least-squares line](@sds:def-ols),
+  and misses the fall and the rise.
+  The largest gap between the two is `r round(gap_from_line, 1)` g.
+
+{{< include _subfiles/generalized-additive-models/_fig-smoothing-spline-parameter.qmd >}}
+
+`smooth.spline()` chooses $\l$ by GCV,
+unless we set `cv = TRUE`,
+which uses [leave-one-out cross-validation](@sds:def-loocv).
+In `mgcv`, `gam(y ~ s(x), method = "REML")` chooses $\l$ by [restricted maximum likelihood](@lds:def-reml).
 ::::
