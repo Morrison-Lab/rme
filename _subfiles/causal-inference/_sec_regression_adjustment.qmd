@@ -50,8 +50,9 @@ The identification result behind that adjustment is standardization:
 
 G-computation is model-based:
 it relies on the regression model being correctly specified.
-A misspecified model will produce [biased](@sds:def-bias) causal estimates
-even if [confounders](#def-confounder) are included.
+A misspecified model can produce [biased](@sds:def-bias) causal [estimates](@sds:def-estimate)
+even if it includes every [confounder](#def-confounder),
+as @exm-linear-adjustment-omitted shows. <!-- check-forward-crossrefs: allow: a later example on this page works through such a model -->
 
 G-computation is easily generalized to:
 
