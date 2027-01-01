@@ -1,0 +1,48 @@
+:::{#exm-fracture-prevented}
+#### Fractures prevented per 100 women
+
+<!-- no-figure: the example is two subtractions -->
+
+We multiply each [difference in](@mds:def-signed-difference) [rates](@pds:def-event-rate) from @exm-fracture-rates by 100 women and by their average years of [follow-up](@mds:def-follow-up).
+[The variance of a Poisson count equals its mean](@pds:thm-poisson-properties),
+so we [estimate](@sds:def-estimate) the [variance](@pds:def-variance) of each rate by its [count](@sds:def-count) divided by the [square](@mds:def-square) of its [person-years](@mds:def-person-years).
+The two rates come from different women,
+so [the variances add](@pds:cor-var-sum-indpt):
+
+```{r}
+#| code-fold: show
+years_followed <- mean(fracture_data$trialyrs)
+fracture_differences <- fracture_rates |>
+  dplyr::summarize(
+    .by = fall_risk,
+    difference = rate[2] - rate[1],
+    se = sqrt(sum(fractures / person_years^2))
+  ) |>
+  dplyr::mutate(
+    per_hundred = 100 * years_followed * difference,
+    margin = 100 * years_followed * z_crit * se,
+    low = per_hundred - margin,
+    high = per_hundred + margin
+  ) |>
+  dplyr::select(fall_risk, per_hundred, low, high)
+fracture_differences
+```
+
+```{r}
+#| include: false
+difference_low <- fracture_differences |> dplyr::filter(fall_risk == "Low")
+difference_high <- fracture_differences |> dplyr::filter(fall_risk == "High")
+stopifnot(
+  difference_high$low < difference_low$per_hundred,
+  difference_high$high > difference_low$per_hundred
+)
+```
+
+The women were followed for `r sprintf("%.1f", years_followed)` years on average.
+At low fall [risk](#def-risk-epi), the drug prevented about `r sprintf("%.1f", -difference_low$per_hundred)` fractures per 100 women.
+At high fall risk, the [estimate](@sds:def-estimate) is `r sprintf("%.1f", difference_high$per_hundred)` more fractures per 100 women,
+but the 95% [confidence interval](@sds:def-confidence-interval) runs from `r sprintf("%.1f", -difference_high$low)` fewer to `r sprintf("%.1f", difference_high$high)` more.
+The confidence interval for the high-risk women contains the low-risk estimate of `r sprintf("%.1f", -difference_low$per_hundred)` fewer fractures,
+so the high-risk women may have gained as much from the drug.
+
+:::
