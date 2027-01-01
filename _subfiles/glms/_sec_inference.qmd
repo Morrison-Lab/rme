@@ -21,7 +21,7 @@ of the [standard Gaussian distribution](@pds:def-std-normal).
 The [Wald statistic](@sds:def-wald-test) for the [null hypothesis](@sds:def-null-hypothesis) $\coef{j} = 0$ is:
 
 $$
-z_j \eqdef \frac{\ecoef{j}}{\eSEf{\ecoef{j}}}
+z_j \eqdef \frac{\ecoef{j}}{\eSEf{\ecoef{j}}} % <!-- check-informal-definitions: allow: this recalls the Wald statistic, whose definition on sds is linked -->
 $$ {#eq-glm-wald-statistic}
 
 {{< slidebreak >}}
