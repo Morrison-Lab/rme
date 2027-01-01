@@ -10,6 +10,6 @@ where every interacting [covariate](#def-predictors) is 0.
 G-computation takes the [average](@sds:def-sample-mean) of the treatment effect over the covariates,
 so it still [estimates](@sds:def-estimate) the ATE,
 which @thm-linear-adjustment-interaction gives.
-We recommend G-computation in that case.
+We recommend G-computation for models with interactions.
 
 :::
