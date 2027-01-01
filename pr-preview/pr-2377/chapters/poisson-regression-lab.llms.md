@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 7:17:22 (UTC)
+Last modified: 2027-01-01: 8:01:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -603,7 +603,7 @@ The exercises follow the [Poisson regression](../chapters/count-regression.llms.
 >
 > The [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) gives a negative [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) for 20 hours, which is impossible for the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of a [count](https://morrison-lab.github.io/sds/data.html#def-count).
 >
-> The [Poisson regression model](../chapters/count-regression.llms.md#def-poisson-reg) gives a negative fitted value for 0 hours, because its [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) is the [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of a [linear function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function), and the exponential function takes only positive values.
+> The [Poisson regression model](../chapters/count-regression.llms.md#def-poisson-reg) gives no negative fitted value, because its [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) is the [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of a [linear function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function), and the exponential function takes only positive values.
 
 Back to top
 

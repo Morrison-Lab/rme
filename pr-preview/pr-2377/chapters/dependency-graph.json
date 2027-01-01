@@ -6919,7 +6919,7 @@
    "kind": "cor",
    "title": "With independent truncation, the people under observation have the population's hazard",
    "external": false,
-   "position": 33
+   "position": 34
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-KM-estimator",
@@ -6949,7 +6949,7 @@
    "kind": "def",
    "title": "Risk set with delayed entry",
    "external": false,
-   "position": 30
+   "position": 31
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-emp-inv-surv-fn",
@@ -6959,7 +6959,7 @@
    "kind": "def",
    "title": "Empirical inverse survival function (empirical survival quantile function)",
    "external": false,
-   "position": 25
+   "position": 26
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-emp-surv-no-cens",
@@ -6979,7 +6979,7 @@
    "kind": "def",
    "title": "Independent truncation",
    "external": false,
-   "position": 31
+   "position": 32
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-interval-censoring",
@@ -6989,7 +6989,7 @@
    "kind": "def",
    "title": "Interval censoring",
    "external": false,
-   "position": 26
+   "position": 27
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-interval-fail-prob",
@@ -7009,7 +7009,7 @@
    "kind": "def",
    "title": "Kaplan-Meier estimator of the cumulative hazard",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-left-truncation",
@@ -7019,7 +7019,7 @@
    "kind": "def",
    "title": "Left truncation",
    "external": false,
-   "position": 27
+   "position": 28
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-logrank-expected",
@@ -7089,7 +7089,7 @@
    "kind": "def",
    "title": "Right truncation",
    "external": false,
-   "position": 29
+   "position": 30
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-risk-set",
@@ -7109,7 +7109,7 @@
    "kind": "def",
    "title": "Staggered entry",
    "external": false,
-   "position": 28
+   "position": 29
   },
   {
    "id": "rme/nonparametric-survival-analysis#lem-cond-surv-ratio",
@@ -7129,7 +7129,7 @@
    "kind": "prp",
    "title": "The Kaplan-Meier cumulative hazard estimate is a sum over the event times",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "rme/nonparametric-survival-analysis#prp-logrank-scores-sum",
@@ -7169,7 +7169,7 @@
    "kind": "thm",
    "title": "With independent truncation, the people under observation have the population's chance of an event",
    "external": false,
-   "position": 32
+   "position": 33
   },
   {
    "id": "rme/nonparametric-survival-analysis#thm-emp-surv-cdf",
@@ -7199,7 +7199,7 @@
    "kind": "thm",
    "title": "Ignoring delayed entry never lowers the Kaplan-Meier estimate",
    "external": false,
-   "position": 34
+   "position": 35
   },
   {
    "id": "rme/nonparametric-survival-analysis#thm-km-gaps",
@@ -7230,6 +7230,16 @@
    "title": "The Nelson-Aalen survival estimate is at least the Kaplan-Meier estimate",
    "external": false,
    "position": 22
+  },
+  {
+   "id": "rme/nonparametric-survival-analysis#thm-na-km-gap",
+   "site": "rme",
+   "page": "nonparametric-survival-analysis",
+   "div": "thm-na-km-gap",
+   "kind": "thm",
+   "title": "The Nelson-Aalen survival estimate minus the Kaplan-Meier estimate is at most half the sum of the squared hazard estimates",
+   "external": false,
+   "position": 23
   },
   {
    "id": "rme/nonparametric-survival-analysis#thm-na-surv-product",
@@ -15904,6 +15914,26 @@
   [
    "rme/nonparametric-survival-analysis#thm-na-above-km",
    "rme/nonparametric-survival-analysis#thm-na-surv-product"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-na-km-gap",
+   "rme/intro-to-survival-analysis#def-time-to-event"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-na-km-gap",
+   "rme/nonparametric-survival-analysis#def-KM-estimator"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-na-km-gap",
+   "rme/nonparametric-survival-analysis#def-na-surv-est"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-na-km-gap",
+   "rme/nonparametric-survival-analysis#def-number-at-risk"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-na-km-gap",
+   "rme/nonparametric-survival-analysis#thm-na-above-km"
   ],
   [
    "rme/nonparametric-survival-analysis#thm-na-surv-product",

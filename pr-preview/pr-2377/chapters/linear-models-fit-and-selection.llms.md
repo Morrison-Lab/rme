@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 7:17:22 (UTC)
+Last modified: 2027-01-01: 8:01:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1501,7 +1501,7 @@ When the binomial [data](https://morrison-lab.github.io/sds/model-validation.htm
 
 # 2 Model selection
 
-(adapted from Dobson and Barnett [\[8\]](#ref-dobson4e) §6.3.3; for more information on prediction, see James et al. [\[14\]](#ref-james2013introduction) and Harrell [\[15\]](#ref-rms2e)).
+We follow Dobson and Barnett [\[8, pp. 111–118\]](#ref-dobson4e) here. For more about [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction), see James et al. [\[14\]](#ref-james2021islr2e) and Harrell [\[15\]](#ref-rms2e).
 
 If we have a lot of [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) in our dataset, we might want to choose a small subset to use in our model.
 
@@ -1511,15 +1511,27 @@ There are a few possible metrics to consider for choosing a “best” model.
 
 For explanatory models, variable inclusion should not rely on automated algorithms alone. Directed acyclic graphs (DAGs) can help us encode substantive assumptions about which variables are [confounders](../chapters/causal-inference.llms.md#def-confounder), [mediators](../chapters/causal-inference.llms.md#def-mediator), or [colliders](../chapters/causal-inference.llms.md#def-collider).
 
-In a Dobson-style workflow, we use the DAG first to decide a defensible adjustment set, then compare candidate [regression models](../chapters/Intro-to-GLMs.llms.md#def-regression-model) within that set using predictive or likelihood-based criteria. This approach keeps model selection aligned with study design, rather than only with numerical fit.
+A DAG describes the time order of the variables and their hypothesized associations, which helps us decide which [explanatory variables](../chapters/Intro-to-GLMs.llms.md#def-predictors) to include [\[8, p. 116\]](#ref-dobson4e). We recommend two stages:
 
-In this workflow, the DAG encodes hypothesized time ordering and causal pathways. This structure helps us decide which variables belong in the candidate model set before we run [stepwise](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-stepwise), subset, or penalized selection methods. The key point is that a variable can improve apparent fit while still distorting the effect we care about if it sits on a causal pathway or induces collider bias [\[8, Sec. 6.3.3\]](#ref-dobson4e).
+1.  Use the DAG to choose which variables to adjust for.
+2.  Compare candidate [regression models](../chapters/Intro-to-GLMs.llms.md#def-regression-model) that adjust for those variables, using predictive or [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik)-based criteria.
+
+With this order, the adjustment variables come from the study question, not from the fit. We also recommend drawing the DAG before running any [stepwise](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-stepwise), subset, or penalized selection method.
+
+A variable can improve the fit of a model and still distort the effect that we want to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate):
+
+- **Mediator:** adjusting for it removes the part of the effect that passes through it, as [Example 2.2](#exm-mediator-improves-fit) shows.
+- **Collider:** adjusting for it can open a [backdoor path](../chapters/causal-inference.llms.md#def-backdoor-criterion) between the [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), which [biases](https://morrison-lab.github.io/sds/estimation.html#def-bias) the estimate [\[1, pp. 413–414\]](#ref-vittinghoff2e).
 
 > **NOTE:**
 >
 > **Example 2.1 (high temperatures and mortality)** Suppose the research question is: “What is the effect of high temperatures on deaths?”
 >
-> A plausible DAG ([Figure 2.1](#fig-dag-heat-deaths)) includes: high temperatures $\rightarrow$ deaths, high temperatures $\rightarrow$ blackouts, high temperatures $\rightarrow$ forest fires, blackouts $\rightarrow$ deaths, forest fires $\rightarrow$ air pollution, and both forest fires and air pollution $\rightarrow$ deaths [\[8, Sec. 6.3.3\]](#ref-dobson4e).
+> [Figure 2.1](#fig-dag-heat-deaths) shows a plausible DAG [\[8, pp. 116–117\]](#ref-dobson4e). High temperatures affect deaths in three ways:
+>
+> - **Directly:** high temperatures $\rightarrow$ deaths.
+> - **Through blackouts:** high temperatures $\rightarrow$ blackouts $\rightarrow$ deaths.
+> - **Through forest fires:** high temperatures $\rightarrow$ forest fires $\rightarrow$ deaths. Forest fires also act through air pollution: forest fires $\rightarrow$ air pollution $\rightarrow$ deaths.
 >
 > > **NOTE:**
 > >
@@ -1564,13 +1576,64 @@ In this workflow, the DAG encodes hypothesized time ordering and causal pathways
 > >
 > > Figure 2.1: DAG for the high temperatures and mortality example. Each cause is drawn higher than its effects.
 >
-> If our [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) is the total effect of high temperatures on deaths, then blackouts, forest fires, and air pollution are mediators on downstream pathways. Adjusting for them would remove part of the effect we are trying to estimate.
+> If our [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) is the total effect of high temperatures on deaths, then blackouts, forest fires, and air pollution are [mediators](../chapters/causal-inference.llms.md#def-mediator). Adjusting for them would remove part of the effect we are trying to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
 >
-> But if the estimand changes to the effect of blackouts on deaths, then high temperatures become a confounder because they are a common cause of both blackouts and deaths. So the same variable can be “adjust for” or “do not adjust for” depending on the causal question.
+> But if the estimand changes to the effect of blackouts on deaths, then high temperatures become a [confounder](../chapters/causal-inference.llms.md#def-confounder) because they are a common cause of both blackouts and deaths. So the same variable can be “adjust for” or “do not adjust for” depending on the causal question.
 
 > **NOTE:**
 >
-> **Example 2.2 (salmonellosis and weather)** [Figure 2.2](#fig-dag-salmonellosis-weather) shows plausible causes of the daily number of salmonellosis [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) in a city [\[8, pp. 116–118\]](#ref-dobson4e). High temperatures and heavy rainfall each make food poisoning more common, and both increase humidity. There is no reason why humidity itself would cause food poisoning, so no arrow joins humidity to salmonellosis.
+> **Example 2.2 (Adding blackouts improves the fit and halves the temperature effect)**
+>
+> We [simulate](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study) 1,000 days of [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) that follow the blackout part of [Figure 2.1](#fig-dag-heat-deaths). One unit of temperature raises the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) by 1 directly, and by another 1 through blackouts, so the total effect of temperature is 2. [Table 2.1](#tbl-mediator-improves-fit) compares two [linear models](../chapters/Linear-models-overview.llms.md#def-lm-general-form), both [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols).
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > set.seed(1)
+> > n_days <- 1000
+> > heat_days <- tibble::tibble(day = 1:n_days) |>
+> >   dplyr::mutate(
+> >     temperature = rnorm(n_days),
+> >     blackouts = temperature + rnorm(n_days),
+> >     deaths = temperature + blackouts + rnorm(n_days)
+> >   )
+> > fit_heat <- lm(deaths ~ temperature, data = heat_days)
+> > fit_heat_blackouts <- lm(deaths ~ temperature + blackouts, data = heat_days)
+> > effect_heat <- coef(fit_heat)[["temperature"]]
+> > effect_heat_blackouts <- coef(fit_heat_blackouts)[["temperature"]]
+> > aic_heat <- AIC(fit_heat)
+> > aic_heat_blackouts <- AIC(fit_heat_blackouts)
+> > summary_heat <- summary(fit_heat)
+> > summary_heat_blackouts <- summary(fit_heat_blackouts)
+> > stopifnot(
+> >   "the model with blackouts has the lower AIC" =
+> >     aic_heat_blackouts < aic_heat
+> > )
+> > heat_models <- tibble::tribble(
+> >   ~Covariates, ~`Temperature effect`, ~`Adjusted R-squared`, ~AIC,
+> >   "Temperature", effect_heat, summary_heat$adj.r.squared, aic_heat,
+> >   "Temperature, blackouts", effect_heat_blackouts,
+> >   summary_heat_blackouts$adj.r.squared, aic_heat_blackouts
+> > )
+> > table_digits <- c(NA, 2, 2, 0)
+> > heat_models |>
+> >   knitr::kable(digits = table_digits)
+> > ```
+> >
+> > | Covariates             | Temperature effect | Adjusted R-squared |  AIC |
+> > |:-----------------------|-------------------:|-------------------:|-----:|
+> > | Temperature            |               2.06 |               0.67 | 3627 |
+> > | Temperature, blackouts |               1.03 |               0.84 | 2903 |
+> >
+> > Table 2.1: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) temperature effect and fit of two models for one simulated [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The true effect through both routes is 2.
+>
+> The model with blackouts has the higher [adjusted](https://morrison-lab.github.io/sds/model-validation.html#def-adjusted-r-squared) $R^2$ and the [lower](https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality) [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), so both criteria prefer it. But its temperature [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is 1.03, about half of the total effect, because it leaves out the part of the effect that passes through blackouts. The model without blackouts [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the effect through both routes as 2.06.
+
+> **NOTE:**
+>
+> **Example 2.3 (salmonellosis and weather)** [Figure 2.2](#fig-dag-salmonellosis-weather) shows plausible causes of the daily number of salmonellosis [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) in a city [\[8, pp. 116–118\]](#ref-dobson4e). High temperatures and heavy rainfall each make food poisoning more common, and both increase humidity. There is no reason why humidity itself would cause food poisoning, so no arrow joins humidity to salmonellosis.
 >
 > > **NOTE:**
 > >
@@ -1616,7 +1679,7 @@ In this workflow, the DAG encodes hypothesized time ordering and causal pathways
 >
 > Suppose that we want the effects of temperature and rainfall. The diagram helps us decide about the other variables:
 >
-> - **Humidity:** leave it out. Humidity is a [collider](../chapters/causal-inference.llms.md#def-collider) of temperature and rainfall, and it is associated with salmonellosis only through them. If rainfall is in the model, adding humidity only makes the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) less [precise](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision). If rainfall is not in the model, adding humidity can [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) the temperature effect, as [Example 2.3](#exm-humidity-adjustment) shows.
+> - **Humidity:** leave it out. Humidity is a [collider](../chapters/causal-inference.llms.md#def-collider) of temperature and rainfall, and it is associated with salmonellosis only through them. If rainfall is in the model, adding humidity only makes the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) less [precise](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision). If rainfall is not in the model, adding humidity can [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) the temperature effect, as [Example 2.4](#exm-humidity-adjustment) shows.
 > - **Change in [test](https://morrison-lab.github.io/sds/classification.html#def-diagnostic-test):** including it is optional. During the study, the laboratories switched to a more sensitive test, so this variable [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) the number of cases. It is separate from the weather, so leaving it out does not invalidate the estimates of the weather effects [\[8, p. 117\]](#ref-dobson4e).
 > - **Season:** leave it out if temperature and rainfall are both in the model. Season causes both of them but has no arrow of its own to salmonellosis [\[8, pp. 117–118\]](#ref-dobson4e).
 >
@@ -1624,9 +1687,9 @@ In this workflow, the DAG encodes hypothesized time ordering and causal pathways
 
 > **NOTE:**
 >
-> **Example 2.3 (Humidity biases the temperature effect only if rainfall is missing from the model)**
+> **Example 2.4 (Humidity biases the temperature effect only if rainfall is missing from the model)**
 >
-> We [simulate](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study) a year of daily [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) that follow the diagram in [Figure 2.2](#fig-dag-salmonellosis-weather). The day-to-day [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of temperature and of rainfall within a season is 1, and one unit of temperature raises the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) by 0.5. [Table 2.1](#tbl-humidity-adjustment) gives the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) temperature effect from four [linear models](../chapters/Linear-models-overview.llms.md#def-lm-general-form).
+> We [simulate](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study) a year of daily [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) that follow the diagram in [Figure 2.2](#fig-dag-salmonellosis-weather). The day-to-day [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of temperature and of rainfall within a season is 1, and one unit of temperature raises the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) by 0.5. [Table 2.2](#tbl-humidity-adjustment) gives the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) temperature effect from four [linear models](../chapters/Linear-models-overview.llms.md#def-lm-general-form).
 >
 > > **NOTE:**
 > >
@@ -1693,7 +1756,7 @@ In this workflow, the DAG encodes hypothesized time ordering and causal pathways
 > > | Temperature, season             | 0.504 | 0.054 |
 > > | Temperature, season, humidity   | 0.250 | 0.067 |
 > >
-> > Table 2.1: [Mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) and [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) temperature effect in 500 simulated years. The true effect is 0.5. The last two models leave rainfall out.
+> > Table 2.2: [Mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) and [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) temperature effect in 500 simulated years. The true effect is 0.5. The last two models leave rainfall out.
 >
 > - **Rainfall is in the model:** the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is correct on average with or without humidity, because temperature and rainfall account for everything that humidity has in common with salmonellosis. Adding humidity makes the standard deviation of the estimate 1.6 times as large.
 > - **Rainfall was not recorded:** adding season gives a correct estimate on average, because temperature and rainfall are related only through season. Adding humidity as well gives 0.25 on average, which is about half the true effect. Among days of one season with equal humidity, the warmer days tend to have less rain.
@@ -1745,7 +1808,7 @@ This optimism in sample fit is one reason that $R^2$ is not enough for model sel
 
 > **NOTE:**
 >
-> **Example 2.4 (RSS of two models for birthweight)**
+> **Example 2.5 (RSS of two models for birthweight)**
 >
 > The model `bw_lm1` has sex and gestational age as [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors). The model `bw_lm2` adds their [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction):
 >
@@ -1766,7 +1829,7 @@ This optimism in sample fit is one reason that $R^2$ is not enough for model sel
 > $$R^2_2 \ge R^2_1
 > \tag{2.6}$$
 >
-> [\[16, p. 235\]](#ref-james2021islr2e)
+> [\[14, p. 235\]](#ref-james2021islr2e)
 
 > **NOTE:**
 >
@@ -1787,7 +1850,7 @@ This optimism in sample fit is one reason that $R^2$ is not enough for model sel
 
 > **NOTE:**
 >
-> **Example 2.5 (Pure noise raises** $R^2$) We add [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors), one at a time, to the `birthweight` model with sex and gestational age. Each one holds [random](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) numbers that have nothing to do with birthweight. [Figure 2.3](#fig-r2-added-predictors) shows $R^2$ and [adjusted](https://morrison-lab.github.io/sds/model-validation.html#def-adjusted-r-squared) $R^2$ after each addition.
+> **Example 2.6 (Pure noise raises** $R^2$) We add [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors), one at a time, to the `birthweight` model with sex and gestational age. Each one holds [random](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) numbers that have nothing to do with birthweight. [Figure 2.3](#fig-r2-added-predictors) shows $R^2$ and [adjusted](https://morrison-lab.github.io/sds/model-validation.html#def-adjusted-r-squared) $R^2$ after each addition.
 >
 > > **NOTE:**
 > >
@@ -1865,7 +1928,7 @@ $$\operatorname{sRMSE}= \sqrt{
 
 ## 2.3 Train/validation/test splits
 
-In many applications, we split the data into training, validation, and [test sets](https://morrison-lab.github.io/sds/model-validation.html#def-test-set). This validation approach extends the basic train/test split by separating model tuning from final model assessment. This framework follows [\[16, pp. 198–201\]](#ref-james2021islr2e).
+In many applications, we split the data into training, validation, and [test sets](https://morrison-lab.github.io/sds/model-validation.html#def-test-set). This validation approach extends the basic train/test split by separating model tuning from final model assessment. This framework follows [\[14, pp. 198–201\]](#ref-james2021islr2e).
 
 - Use the **[training set](https://morrison-lab.github.io/sds/model-validation.html#def-training-set)** to estimate model parameters.
 - Use the **[validation set](https://morrison-lab.github.io/sds/model-validation.html#def-validation-set)** to compare candidate models, choose transformations, or tune hyperparameters.
@@ -1989,7 +2052,7 @@ When the number of candidate [predictors](../chapters/Intro-to-GLMs.llms.md#def-
 
 Best subset selection yields at most $p+1$ candidate models to compare across model sizes, using criteria such as cross-validated [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error), $C_p$, [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic)/BIC, or adjusted $R^2$. In that sense, best subset selection is more exhaustive than one-path methods like forward or backward [stepwise selection](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-stepwise).
 
-For a full algorithmic treatment, including validation and criterion-based comparison across model size, see the ISLR treatment of best subset selection [\[14\]](#ref-james2013introduction).
+For the whole [algorithm](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm), including how to compare the best models of different sizes, see James et al. [\[14, pp. 227–228\]](#ref-james2021islr2e).
 
 Show R code
 
@@ -2012,7 +2075,7 @@ hers_best_subset$metrics |>
 
 ### 2.6.2 Stepwise regression
 
-[Stepwise](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-stepwise) methods are another common approach. Forward selection adds variables one at a time. Backward selection starts with the full model and removes variables sequentially. Both approaches can select different models from the same data.
+[Stepwise](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-stepwise) methods are another common approach. Forward selection adds variables one at a time. Backward selection starts with the full model and removes variables sequentially. The two approaches can select different variables from the same [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[8, p. 113\]](#ref-dobson4e).
 
 > **WARNING:**
 >
@@ -2024,7 +2087,7 @@ hers_best_subset$metrics |>
 > - **Wrong predictors:** small [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) often lead to a model that omits important predictors, and large ones to a model that includes unimportant predictors.
 > - **Instability:** adding or deleting a few [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) can change which predictors are selected.
 >
-> Consider using [subject-matter knowledge](../chapters/causal-inference.llms.md#sec-pred-sel-dag), [cross-validation](../chapters/predictor-selection.llms.md#sec-pred-sel-cv), or penalized methods (such as the [LASSO](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-lasso)) instead. See Harrell [\[15\]](#ref-rms2e) and Heinze et al. [\[17\]](#ref-heinze2018variable) for more discussion.
+> Consider using [subject-matter knowledge](../chapters/causal-inference.llms.md#sec-pred-sel-dag), [cross-validation](../chapters/predictor-selection.llms.md#sec-pred-sel-cv), or penalized methods (such as the [LASSO](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-lasso)) instead. See Harrell [\[15\]](#ref-rms2e) and Heinze et al. [\[16\]](#ref-heinze2018variable) for more discussion.
 
 Show R code
 
@@ -2302,7 +2365,7 @@ Suppose we have a [reduced](#def-reduced-model) and a [full](#def-full-model) [l
 >
 > **Definition 2.1 (Reduced model)**
 >
-> In a comparison of two [linear regression models](../chapters/Linear-models-overview.llms.md#def-lm-general-form), the **reduced model** is the one with fewer [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) [\[18\]](#ref-wiktionary_reduced), [\[19\]](#ref-wiktionary_model). The reduced model ([Equation 2.16](#eq-lm-reduced)) has $p_1$ parameters:
+> In a comparison of two [linear regression models](../chapters/Linear-models-overview.llms.md#def-lm-general-form), the **reduced model** is the one with fewer [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) [\[17\]](#ref-wiktionary_reduced), [\[18\]](#ref-wiktionary_model). The reduced model ([Equation 2.16](#eq-lm-reduced)) has $p_1$ parameters:
 >
 > $$\begin{aligned}
 > {{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}
@@ -2316,7 +2379,7 @@ Suppose we have a [reduced](#def-reduced-model) and a [full](#def-full-model) [l
 >
 > **Definition 2.2 (Full model)**
 >
-> The **full model** ([Equation 2.17](#eq-lm-full)) adds a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ of $q$ extra [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors), with [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}$, to the [reduced model](#def-reduced-model), so it has $p_2 = p_1 + q$ parameters [\[19\]](#ref-wiktionary_model), [\[20\]](#ref-wiktionary_full):
+> The **full model** ([Equation 2.17](#eq-lm-full)) adds a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ of $q$ extra [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors), with [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}$, to the [reduced model](#def-reduced-model), so it has $p_2 = p_1 + q$ parameters [\[18\]](#ref-wiktionary_model), [\[19\]](#ref-wiktionary_full):
 >
 > $$\begin{aligned}
 > {{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right]\mathclose{}}}
@@ -2346,7 +2409,7 @@ H_A &: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}
 
 > **NOTE:**
 >
-> **Example 2.6 (Nested models: `birthweight` data)**
+> **Example 2.7 (Nested models: `birthweight` data)**
 >
 > This example applies the [reduced model](#def-reduced-model), [full model](#def-full-model), and [nested models](#def-nested-lm) definitions to the `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The reduced model has $p_1 = 3$ parameters:
 >
@@ -2380,7 +2443,7 @@ H_A &: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}
 
 > **NOTE:**
 >
-> **Example 2.7 (The partial F-statistic of the birthweight interaction)**
+> **Example 2.8 (The partial F-statistic of the birthweight interaction)**
 >
 > Show R code
 >
@@ -2398,7 +2461,7 @@ H_A &: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}
 > tibble::tibble(pf_rss_0, pf_rss_1, pf_df, pf_stat)
 > ```
 >
-> The models in [Example 2.6](#exm-nested-lm-bw) have $p_1 = 3$ and $p_2 = 4$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), so $q = 1$. With $n= 24$ babies, the [full model](#def-nested-lm) has 20 [residual degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist). The [residual sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) are $\operatorname{RSS}_0 = 658771 \text{ g}^2$ and $\operatorname{RSS}_1 = 652425 \text{ g}^2$. So the [partial F-statistic](#def-partial-F-statistic) is
+> The models in [Example 2.7](#exm-nested-lm-bw) have $p_1 = 3$ and $p_2 = 4$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), so $q = 1$. With $n= 24$ babies, the [full model](#def-nested-lm) has 20 [residual degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist). The [residual sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) are $\operatorname{RSS}_0 = 658771 \text{ g}^2$ and $\operatorname{RSS}_1 = 652425 \text{ g}^2$. So the [partial F-statistic](#def-partial-F-statistic) is
 >
 > $$\begin{aligned}
 > F
@@ -2513,7 +2576,7 @@ To find the [distribution](https://morrison-lab.github.io/pds/random-variables.h
 
 > **NOTE:**
 >
-> **Example 2.8 (Two errors, rotated by 30 degrees)** Take two [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) with a [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of 2. Let the first [column of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) $\mathbf{U}$ be the horizontal [unit vector](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-unit-vector), and let the second be the vertical one, both turned by 30 degrees:
+> **Example 2.9 (Two errors, rotated by 30 degrees)** Take two [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) with a [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of 2. Let the first [column of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) $\mathbf{U}$ be the horizontal [unit vector](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-unit-vector), and let the second be the vertical one, both turned by 30 degrees:
 >
 > $$\mathbf{U} = \begin{pmatrix}\cos 30^\circ & -\sin 30^\circ \\ \sin 30^\circ & \cos 30^\circ\end{pmatrix}
 > \tag{2.28}$$
@@ -2651,7 +2714,7 @@ To find the [distribution](https://morrison-lab.github.io/pds/random-variables.h
 
 > **NOTE:**
 >
-> **Example 2.9 (Splitting the squared errors of a simulated birthweight sample)** In [Example 2.6](#exm-nested-lm-bw), the [reduced model](#def-nested-lm) has $p_1 = 3$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and the [full model](#def-nested-lm) has $p_2 = 4$. We [simulate](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study) 24 birthweights for which the reduced model holds, because then we know the [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise): the true [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) are the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) of `bw_lm1`, and $\sigma$ is its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate), 177 grams.
+> **Example 2.10 (Splitting the squared errors of a simulated birthweight sample)** In [Example 2.7](#exm-nested-lm-bw), the [reduced model](#def-nested-lm) has $p_1 = 3$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and the [full model](#def-nested-lm) has $p_2 = 4$. We [simulate](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study) 24 birthweights for which the reduced model holds, because then we know the [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise): the true [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) are the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) of `bw_lm1`, and $\sigma$ is its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate), 177 grams.
 >
 > Show R code
 >
@@ -2721,7 +2784,7 @@ To find the [distribution](https://morrison-lab.github.io/pds/random-variables.h
 
 > **NOTE:**
 >
-> **Theorem 2.2 (If the reduced model holds, the partial F-statistic has an F-distribution)** Suppose that the [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) $\varepsilon_i$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) 0 and the same positive [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$. Suppose that the [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) of the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) of the [full model](#def-nested-lm) is $p_2$, which is less than the number $n$ of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). If $H_0$ is true, so that the [reduced model](#def-nested-lm) holds, then the [partial F-statistic](#def-partial-F-statistic) has an [F-distribution](https://morrison-lab.github.io/sds/inference.html#def-f-dist). Its [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-f-dist) are the number $q$ of extra [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and the [residual degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) $n- p_2$ of the [full model](#def-nested-lm) [\[21, Sec. 3.2, p. 49\]](#ref-hastie2009esl2e):
+> **Theorem 2.2 (If the reduced model holds, the partial F-statistic has an F-distribution)** Suppose that the [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) $\varepsilon_i$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) 0 and the same positive [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$. Suppose that the [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) of the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) of the [full model](#def-nested-lm) is $p_2$, which is less than the number $n$ of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). If $H_0$ is true, so that the [reduced model](#def-nested-lm) holds, then the [partial F-statistic](#def-partial-F-statistic) has an [F-distribution](https://morrison-lab.github.io/sds/inference.html#def-f-dist). Its [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-f-dist) are the number $q$ of extra [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and the [residual degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) $n- p_2$ of the [full model](#def-nested-lm) [\[20, Sec. 3.2, p. 49\]](#ref-hastie2009esl2e):
 >
 > $$F \ \sim \ F_{q,\; n- p_2}
 > \tag{2.34}$$
@@ -2784,7 +2847,7 @@ The proof uses the [Gaussian](https://morrison-lab.github.io/pds/random-variable
 
 > **NOTE:**
 >
-> **Example 2.10 (Partial F-statistics in 10,000 simulated birthweight samples)** We repeat the [simulation](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study) in [Example 2.9](#exm-rss-rotated-bw) 10,000 times. The [reduced model](#def-nested-lm) holds in every simulated [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), so each rejection of $H_0$ is a false positive: a rejection of a [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) that is true.
+> **Example 2.11 (Partial F-statistics in 10,000 simulated birthweight samples)** We repeat the [simulation](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study) in [Example 2.10](#exm-rss-rotated-bw) 10,000 times. The [reduced model](#def-nested-lm) holds in every simulated [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), so each rejection of $H_0$ is a false positive: a rejection of a [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) that is true.
 >
 > Show R code
 >
@@ -2873,7 +2936,7 @@ The proof uses the [Gaussian](https://morrison-lab.github.io/pds/random-variable
 
 > **NOTE:**
 >
-> **Example 2.11 (The F-statistic of the birthweight interaction, from deviances)**
+> **Example 2.12 (The F-statistic of the birthweight interaction, from deviances)**
 >
 > Show R code
 >
@@ -2929,7 +2992,7 @@ The proof uses the [Gaussian](https://morrison-lab.github.io/pds/random-variable
 
 > **NOTE:**
 >
-> **Example 2.12 (The F-statistic of a line fitted to three points, from deviances)**
+> **Example 2.13 (The F-statistic of a line fitted to three points, from deviances)**
 >
 > The line in [Example 1.9](#exm-gaussian-deviance-no-replicates) has $\operatorname{RSS}_1 = 1.5$. The [null model](#def-null-model) gives each of the three [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) the same [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value), the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) 2, so $\operatorname{RSS}_0 = (1 - 2)^2 + (3 - 2)^2 + (2 - 2)^2$, which is 2. With $\hat{\sigma}^2 = 1$, the [deviances](#def-deviance) are $D_0 = 2$ and $D_1 = 1.5$. The line has $p_2 = 2$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), one more than the [null model](#def-null-model). By [Corollary 2.2](#cor-partial-F-from-deviance-no-replicates):
 >
@@ -3017,9 +3080,9 @@ $$\Lambda= n{\operatorname{log}\mathopen{}\left\{\frac{\operatorname{RSS}_0}{\op
 
 > **NOTE:**
 >
-> **Example 2.13 (The likelihood ratio statistic of a line fitted to three points)**
+> **Example 2.14 (The likelihood ratio statistic of a line fitted to three points)**
 >
-> The line in [Example 2.12](#exm-partial-F-from-deviance-no-replicates) has two [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), one more than the [null model](#def-null-model). It is [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to three [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). Its [partial F-statistic](#def-partial-F-statistic) is $F = 1/3$. By [Theorem 2.4](#thm-lrt-from-partial-F):
+> The line in [Example 2.13](#exm-partial-F-from-deviance-no-replicates) has two [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), one more than the [null model](#def-null-model). It is [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to three [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). Its [partial F-statistic](#def-partial-F-statistic) is $F = 1/3$. By [Theorem 2.4](#thm-lrt-from-partial-F):
 >
 > $$\begin{aligned}
 > \Lambda
@@ -3063,7 +3126,7 @@ $$\Lambda= n{\operatorname{log}\mathopen{}\left\{\frac{\operatorname{RSS}_0}{\op
 
 > **NOTE:**
 >
-> **Example 2.14 (The likelihood ratio statistic when the partial F-statistic is 4)**
+> **Example 2.15 (The likelihood ratio statistic when the partial F-statistic is 4)**
 >
 > Show R code
 >
@@ -3105,7 +3168,7 @@ So $\Lambda$ and $q F$ have the same approximate [distribution](https://morrison
 
 > **NOTE:**
 >
-> **Example 2.15 (False positives of the likelihood ratio test at the birthweight sample size)** We compute the [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) in [Equation 2.47](#eq-gaussian-LRT) for the 10,000 simulated [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) in [Example 2.10](#exm-partial-F-null-bw), in which $H_0$ is true.
+> **Example 2.16 (False positives of the likelihood ratio test at the birthweight sample size)** We compute the [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) in [Equation 2.47](#eq-gaussian-LRT) for the 10,000 simulated [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) in [Example 2.11](#exm-partial-F-null-bw), in which $H_0$ is true.
 >
 > Show R code
 >
@@ -3167,7 +3230,7 @@ So $\Lambda$ and $q F$ have the same approximate [distribution](https://morrison
 >
 > - The [F-test](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-partial-f-test) is **exact**. If the [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) are [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) and $H_0$ is true, then [Theorem 2.2](#thm-partial-F-null-dist) gives the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of its [statistic](#def-partial-F-statistic), which is $F_{q,\, n- p_2}$ in every [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) with $n> p_2$. The [residual degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) account for the [estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\sigma^2$.
 >
-> - The **LRT** is **approximate** — it relies on the asymptotic $\chi^2_q$ distribution, which requires large $n$ and ignores the uncertainty in the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\sigma^2$. In small [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), it therefore rejects a true $H_0$ too often ([Example 2.15](#exm-lrt-false-positives-bw)).
+> - The **LRT** is **approximate** — it relies on the asymptotic $\chi^2_q$ distribution, which requires large $n$ and ignores the uncertainty in the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\sigma^2$. In small [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), it therefore rejects a true $H_0$ too often ([Example 2.16](#exm-lrt-false-positives-bw)).
 >
 > Both tests give similar [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) for large $n$. For small to moderate $n$, the F-test is preferred because it is exact.
 >
@@ -3177,7 +3240,7 @@ So $\Lambda$ and $q F$ have the same approximate [distribution](https://morrison
 
 #### In R
 
-In R, the [partial F-test](#sec-partial-F-test) for two nested `lm` models is performed with [`anova()`](https://rdrr.io/r/stats/anova.html), as in [Table 2.2](#tbl-partial-F-bw).
+In R, the [partial F-test](#sec-partial-F-test) for two nested `lm` models is performed with [`anova()`](https://rdrr.io/r/stats/anova.html), as in [Table 2.3](#tbl-partial-F-bw).
 
 > **NOTE:**
 >
@@ -3193,13 +3256,13 @@ In R, the [partial F-test](#sec-partial-F-test) for two nested `lm` models is pe
 > |     21 | 658771 |  NA |        NA |    NA |      NA |
 > |     20 | 652425 |   1 |   6346.23 | 0.195 |   0.664 |
 >
-> Table 2.2: [Partial F-test](#sec-partial-F-test) of the parallel-slopes model (row 1) against the model with a sex-by-age [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction), for the birth weights of 24 babies. The first model has no [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests), so its last four cells are `NA`.
+> Table 2.3: [Partial F-test](#sec-partial-F-test) of the parallel-slopes model (row 1) against the model with a sex-by-age [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction), for the birth weights of 24 babies. The first model has no [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests), so its last four cells are `NA`.
 
 `anova(bw_lm1, bw_lm2)` performs the partial F-test comparing the reduced model `bw_lm1` (parallel slopes, no interaction) against the full model `bw_lm2` (with sex-age interaction). The output shows the RSS for each model, the difference, the F-statistic, and the p-value.
 
 ------------------------------------------------------------------------
 
-For comparison, [Table 2.3](#tbl-LRT-bw-compare) shows the approximate [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles) from the `lmtest` package.
+For comparison, [Table 2.4](#tbl-LRT-bw-compare) shows the approximate [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles) from the `lmtest` package.
 
 > **NOTE:**
 >
@@ -3215,7 +3278,7 @@ For comparison, [Table 2.3](#tbl-LRT-bw-compare) shows the approximate [likelih
 > |    4 | -156.695 |  NA |    NA |          NA |
 > |    5 | -156.579 |   1 | 0.232 |        0.63 |
 >
-> Table 2.3: Approximate [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles) of the parallel-slopes model (row 1) against the model with a sex-by-age [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction), for the birth weights of 24 babies. The first model has no [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests), so its last three cells are `NA`.
+> Table 2.4: Approximate [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles) of the parallel-slopes model (row 1) against the model with a sex-by-age [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction), for the birth weights of 24 babies. The first model has no [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests), so its last three cells are `NA`.
 
 Compare the p-values from [`anova()`](https://rdrr.io/r/stats/anova.html) (exact F-test) and [`lmtest::lrtest()`](https://rdrr.io/pkg/lmtest/man/lrtest.html) (approximate LRT). They are similar but not identical: the F-test uses the [F-distribution with](https://morrison-lab.github.io/sds/inference.html#def-f-dist) $1$ and $n- 4$ degrees of freedom, while the LRT uses the asymptotic $\chi^{2}_1$ [distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist). The two p-values get closer together as $n$ grows.
 
@@ -3223,7 +3286,7 @@ Compare the p-values from [`anova()`](https://rdrr.io/r/stats/anova.html) (exact
 
 ##### Extracting F-test components by hand
 
-To understand the computation, we can compute the [F-statistic](#def-partial-F-statistic) by hand, as in [Table 2.4](#tbl-F-manual).
+To understand the computation, we can compute the [F-statistic](#def-partial-F-statistic) by hand, as in [Table 2.5](#tbl-F-manual).
 
 > **NOTE:**
 >
@@ -3262,11 +3325,11 @@ To understand the computation, we can compute the [F-statistic](#def-partial-F-s
 > | $F$                    |      0.195 |
 > | p-value                |      0.664 |
 >
-> Table 2.4: Parts of the [partial F-statistic](#def-partial-F-statistic), computed by hand, for the sex-by-age [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) in the birth weights of 24 babies.
+> Table 2.5: Parts of the [partial F-statistic](#def-partial-F-statistic), computed by hand, for the sex-by-age [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) in the birth weights of 24 babies.
 
 The [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) is $\Lambda= n{\operatorname{log}\mathopen{}\left\{\operatorname{RSS}_0 / \operatorname{RSS}_1\right\}\mathclose{}}$, by [Equation 2.47](#eq-gaussian-LRT). For large $n$, it is close to $q \cdot F$.
 
-[Table 2.5](#tbl-LRT-manual) does the same for the [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles).
+[Table 2.6](#tbl-LRT-manual) does the same for the [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles).
 
 > **NOTE:**
 >
@@ -3291,7 +3354,7 @@ The [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.h
 > | $q \cdot F$                          | 0.195 |
 > | p-value of $\Lambda$ from $\chi^2_q$ | 0.630 |
 >
-> Table 2.5: [Likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat), computed by hand, beside $q \cdot F$, for the sex-by-age [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) in the birth weights of 24 babies.
+> Table 2.6: [Likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat), computed by hand, beside $q \cdot F$, for the sex-by-age [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) in the birth weights of 24 babies.
 
 The [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) $\Lambda$ and $q \cdot F$ are close in value, in agreement with [Corollary 2.3](#cor-lrt-partial-F-limit).
 
@@ -3393,7 +3456,7 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 
 > **NOTE:**
 >
-> **Example 2.16 (Setting the interaction coefficient to 0 in the birthweight model)** The [full model](#def-nested-lm) in [Example 2.6](#exm-nested-lm-bw) has a [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for the [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term), $\beta_{AM}$.
+> **Example 2.17 (Setting the interaction coefficient to 0 in the birthweight model)** The [full model](#def-nested-lm) in [Example 2.7](#exm-nested-lm-bw) has a [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for the [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term), $\beta_{AM}$.
 >
 > Show R code
 >
@@ -3487,7 +3550,7 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 
 > **NOTE:**
 >
-> **Example 2.17 (The two tests of the birthweight interaction)**
+> **Example 2.18 (The two tests of the birthweight interaction)**
 >
 > Show R code
 >
@@ -3497,7 +3560,7 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 > nu <- df.residual(bw_lm2)
 > ```
 >
-> For the [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) in [Example 2.16](#exm-rss-one-coef), the [t-statistic](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) is -0.441 with 20 df. Its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is 0.195, and the [partial F-statistic](#def-partial-F-statistic) is 0.195. The [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) are 0.6639 from the [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) and 0.6639 from the F-test.
+> For the [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) in [Example 2.17](#exm-rss-one-coef), the [t-statistic](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) is -0.441 with 20 df. Its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is 0.195, and the [partial F-statistic](#def-partial-F-statistic) is 0.195. The [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) are 0.6639 from the [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) and 0.6639 from the F-test.
 >
 > [Figure 2.14](#fig-partial-f-t) shows the two p-values as areas.
 >
@@ -3535,7 +3598,7 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 
 > **NOTE:**
 >
-> **Example 2.18 (An F-test that no single t-test can replace)** R includes a [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) called `PlantGrowth`, which gives the dry mass of 30 plants ([Figure 2.15](#fig-f-not-t)). Ten plants had no treatment, ten had treatment 1, and ten had treatment 2.
+> **Example 2.19 (An F-test that no single t-test can replace)** R includes a [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) called `PlantGrowth`, which gives the dry mass of 30 plants ([Figure 2.15](#fig-f-not-t)). Ten plants had no treatment, ten had treatment 1, and ten had treatment 2.
 >
 > Show R code
 >
@@ -3580,7 +3643,7 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 >
 > *Remark 2.1* (The same pattern in large samples).
 >
-> The z-test and the [chi-square test](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) have the same relationship ([Table 2.6](#tbl-t-f-z-chisq)). We use them when the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is known, or in large [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).
+> The z-test and the [chi-square test](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) have the same relationship ([Table 2.7](#tbl-t-f-z-chisq)). We use them when the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is known, or in large [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).
 >
 > > **NOTE:**
 > >
@@ -3589,7 +3652,7 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 > > | [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate), [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) errors | [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test), $\nu$ df | F-test, $q$ and $\nu$ df | $F = T^2$ |
 > > | Known, or large [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) | z-test | [chi-square test](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist), $q$ df | $\chi^2 = Z^2$ |
 > >
-> > Table 2.6: Methods for one [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) or several.
+> > Table 2.7: Methods for one [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) or several.
 >
 > As $\nu$ grows, the [t-distribution](https://morrison-lab.github.io/sds/inference.html#def-t-dist) approaches the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal), and the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $q$ times the F-statistic approaches the [chi-square distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) with $q$ df. With $q = 1$, the 5% critical value of the F-test is 4.96 for $\nu = 10$, 3.94 for $\nu = 100$, and 3.84 for $\nu = 10{,}000$. The [chi-square](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) critical value is 3.84, which is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the z critical value, 1.96.
 
@@ -3704,7 +3767,7 @@ P. K. Dunn and G. K. Smyth, *Generalized linear models with examples in R*, vol.
 
 \[14\]
 
-G. James, D. Witten, T. Hastie, R. Tibshirani, *et al.*, *An introduction to statistical learning*, vol. 112. Springer, 2013. Available: <https://www.statlearning.com/>
+G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
 
 \[15\]
 
@@ -3712,25 +3775,21 @@ F. E. Harrell, *Regression modeling strategies: With applications to linear mode
 
 \[16\]
 
-G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
+G. Heinze, C. Wallisch, and D. Dunkler, “Variable selection – A review and recommendations for the practicing statistician,” *Biometrical Journal*, vol. 60, no. 3, pp. 431–449, 2018, doi: [10.1002/bimj.201700067](https://doi.org/10.1002/bimj.201700067).
 
 \[17\]
 
-G. Heinze, C. Wallisch, and D. Dunkler, “Variable selection – A review and recommendations for the practicing statistician,” *Biometrical Journal*, vol. 60, no. 3, pp. 431–449, 2018, doi: [10.1002/bimj.201700067](https://doi.org/10.1002/bimj.201700067).
+Wiktionary contributors, “Reduced — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/reduced>
 
 \[18\]
 
-Wiktionary contributors, “Reduced — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/reduced>
+Wiktionary contributors, “Model — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/model>
 
 \[19\]
 
-Wiktionary contributors, “Model — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/model>
-
-\[20\]
-
 Wiktionary contributors, “Full — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/full>
 
-\[21\]
+\[20\]
 
 T. Hastie, R. Tibshirani, and J. Friedman, *The elements of statistical learning: Data mining, inference, and prediction*, 2nd ed. Springer, 2009. doi: [10.1007/978-0-387-84858-7](https://doi.org/10.1007/978-0-387-84858-7).
 

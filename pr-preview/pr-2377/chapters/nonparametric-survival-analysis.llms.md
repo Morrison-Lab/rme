@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 7:17:22 (UTC)
+Last modified: 2027-01-01: 8:01:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -3043,19 +3043,161 @@ Show R code
 
 > **NOTE:**
 >
+> **Theorem 4.4 (The Nelson-Aalen survival estimate minus the Kaplan-Meier estimate is at most half the sum of the squared hazard estimates)** Let $d_i$ be the [number of events](https://morrison-lab.github.io/sds/data.html#def-count) at the [event time](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) $t_i$, let $r_i$ be the [number at risk](#def-number-at-risk) at $t_i$, and let $\hat{{\mathbb{h}}}_i \stackrel{\text{def}}{=}d_i/r_i$ be the [estimated hazard](https://morrison-lab.github.io/sds/estimation.html#def-estimate) at $t_i$. At every time $t$, the [Nelson-Aalen estimate](#def-na-surv-est) ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}}$ minus the [Kaplan-Meier estimate](#def-KM-estimator) ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$ is at most half the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the estimated hazards up to $t$:
+>
+> $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}} - {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}} \le \frac{1}{2} {\sum_{t_i \le t} \mathopen{}\left(\hat{{\mathbb{h}}}_i^2\right)\mathclose{}}
+> \tag{4.15}$$
+
+> **NOTE:**
+>
+> *Proof*. First, we compare the two factors at one [event time](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) $t_i$. According to [Theorem 7 in Convexity Tests in Several Variables (Vector Calculus and Optimization for Data Science)](https://morrison-lab.github.io/vcods/optimization-convexity.html#thm-exp-above-tangent), $1 - u \le {\operatorname{exp}\mathopen{}\left\{-u\right\}\mathclose{}}$ [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $u$. We [integrate](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) both sides from 0 to $\hat{{\mathbb{h}}}_i$:
+>
+> $$\int_{u=0}^{\hat{{\mathbb{h}}}_i} \mathopen{}\left(1 - u\right)\mathclose{} \, du \le \int_{u=0}^{\hat{{\mathbb{h}}}_i} {\operatorname{exp}\mathopen{}\left\{-u\right\}\mathclose{}} \, du
+> \tag{4.16}$$
+>
+> Evaluating both sides gives:
+>
+> $$\hat{{\mathbb{h}}}_i - \frac{1}{2} \hat{{\mathbb{h}}}_i^2 \le 1 - {\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{h}}}_i\right\}\mathclose{}}
+> \tag{4.17}$$
+>
+> We add ${\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{h}}}_i\right\}\mathclose{}}$ to both sides:
+>
+> $${\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{h}}}_i\right\}\mathclose{}} + \hat{{\mathbb{h}}}_i - \frac{1}{2} \hat{{\mathbb{h}}}_i^2 \le 1
+> \tag{4.18}$$
+>
+> We add $\frac{1}{2} \hat{{\mathbb{h}}}_i^2$ to both sides:
+>
+> $${\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{h}}}_i\right\}\mathclose{}} + \hat{{\mathbb{h}}}_i \le 1 + \frac{1}{2} \hat{{\mathbb{h}}}_i^2
+> \tag{4.19}$$
+>
+> We subtract $1$ from both sides:
+>
+> $${\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{h}}}_i\right\}\mathclose{}} - \mathopen{}\left(1 - \hat{{\mathbb{h}}}_i\right)\mathclose{} \le \frac{1}{2} \hat{{\mathbb{h}}}_i^2 % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+> \tag{4.20}$$
+>
+> Next, we follow the gap from one event time to the next. Let $t_1, t_2, \ldots$ be the event times in increasing order, and let $\delta_i \stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t_i\right)\mathclose{}} - {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t_i\right)\mathclose{}}$ be the gap at $t_i$. Before $t_1$, both [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) are 1, so let $t_0 \stackrel{\text{def}}{=}0$ and $\delta_0 \stackrel{\text{def}}{=}0$. Let $a_i \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{h}}}_i\right\}\mathclose{}}$ be the [Nelson-Aalen](#def-na-surv-est) factor at $t_i$, and let $b_i \stackrel{\text{def}}{=}1 - \hat{{\mathbb{h}}}_i$ be the [Kaplan-Meier](#def-KM-estimator) factor. Each estimate at $t_i$ is its value at $t_{i-1}$ times its factor at $t_i$, so $\delta_i$ has two parts:
+>
+> $$\delta_i = a_i \delta_{i-1} + \mathopen{}\left(a_i - b_i\right)\mathclose{} {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t_{i-1}\right)\mathclose{}}
+> \tag{4.21}$$
+>
+> To check [Equation 4.21](#eq-na-km-gap-parts), we start from its right side:
+>
+> $$\begin{aligned}
+> &a_i \delta_{i-1} + \mathopen{}\left(a_i - b_i\right)\mathclose{} {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t_{i-1}\right)\mathclose{}}
+> \\
+> &= a_i \mathopen{}\left({\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t_{i-1}\right)\mathclose{}} - {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t_{i-1}\right)\mathclose{}}\right)\mathclose{} + \mathopen{}\left(a_i - b_i\right)\mathclose{} {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t_{i-1}\right)\mathclose{}}
+> \\
+> &\quad \text{(definition of } \delta_{i-1} \text{)}
+> \\
+> &= a_i {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t_{i-1}\right)\mathclose{}} - a_i {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t_{i-1}\right)\mathclose{}} + \mathopen{}\left(a_i - b_i\right)\mathclose{} {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t_{i-1}\right)\mathclose{}}
+> \\
+> &\quad \text{(distribute the first factor)}
+> \\
+> &= a_i {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t_{i-1}\right)\mathclose{}} - a_i {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t_{i-1}\right)\mathclose{}} + a_i {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t_{i-1}\right)\mathclose{}} - b_i {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t_{i-1}\right)\mathclose{}}
+> \\
+> &\quad \text{(distribute the last factor)}
+> \\
+> &= a_i {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t_{i-1}\right)\mathclose{}} - b_i {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t_{i-1}\right)\mathclose{}}
+> \\
+> &\quad \text{(the two middle terms add to 0)}
+> \\
+> &= {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t_i\right)\mathclose{}} - b_i {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t_{i-1}\right)\mathclose{}}
+> \\
+> &\quad \text{(one more Nelson-Aalen factor)}
+> \\
+> &= {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t_i\right)\mathclose{}} - {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t_i\right)\mathclose{}}
+> \\
+> &\quad \text{(one more Kaplan-Meier factor)}
+> \\
+> &= \delta_i
+> \\
+> &\quad \text{(definition of } \delta_i \text{)}
+> \end{aligned}
+> \tag{4.22}$$
+>
+> Each part has an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound):
+>
+> - **First part:** $\delta_{i-1} \ge 0$, according to [Theorem 4.3](#thm-na-above-km). The factor $a_i$ is at most 1, because $\hat{{\mathbb{h}}}_i$ is at least 0. So the first part is at most $\delta_{i-1}$.
+> - **Second part:** $a_i - b_i$ is at least 0, according to [Equation 4.12](#eq-na-km-factor-order). It is at most $\frac{1}{2} \hat{{\mathbb{h}}}_i^2$, according to [Equation 4.20](#eq-na-km-gap-factor). The factor ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t_{i-1}\right)\mathclose{}}$ is at most 1. So the second part is at most $\frac{1}{2} \hat{{\mathbb{h}}}_i^2$.
+>
+> Together, these [bounds](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) show how much the gap can grow at $t_i$:
+>
+> $$\delta_i \le \delta_{i-1} + \frac{1}{2} \hat{{\mathbb{h}}}_i^2
+> \tag{4.23}$$
+>
+> Finally, consider any time $t$. Before $t_1$, both sides of [Equation 4.15](#eq-na-km-gap) are 0. From $t_1$ on, let $t_k$ be the last event time up to $t$. We apply [Equation 4.23](#eq-na-km-gap-growth) at $t_k$, then at $t_{k-1}$, and so on back to $t_1$:
+>
+> $$\delta_k \le \delta_0 + \frac{1}{2} \sum_{i=1}^{k} \hat{{\mathbb{h}}}_i^2
+> \tag{4.24}$$
+>
+> Here $\delta_0 = 0$. Neither estimate changes between event times, so $\delta_k$ is the gap at $t$, and [Equation 4.24](#eq-na-km-gap-total) is [Equation 4.15](#eq-na-km-gap).
+
+> **NOTE:**
+>
+> **Example 4.6 (The two survival estimates for the placebo patients)** [Figure 4.4](#fig-na-km-gap) shows both [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for the 21 patients in the `drug6mp` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) who received the placebo. All of them relapsed.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > placebo_fit <- survival::survfit(survival::Surv(t1) ~ 1, data = drug6mp)
+> > placebo_gap <-
+> >   tibble::tibble(
+> >     week = placebo_fit$time,
+> >     at_risk = placebo_fit$n.risk,
+> >     relapses = placebo_fit$n.event
+> >   ) |>
+> >   dplyr::mutate(
+> >     hazard = relapses / at_risk,
+> >     na = exp(-cumsum(hazard)),
+> >     km = cumprod(1 - hazard),
+> >     gap = na - km,
+> >     bound = cumsum(hazard^2) / 2
+> >   )
+> > stopifnot(
+> >   "the gap is largest at week 12" =
+> >     placebo_gap$week[which.max(placebo_gap$gap)] == 12
+> > )
+> >
+> > placebo_gap |>
+> >   tibble::add_row(week = 0, na = 1, km = 1, .before = 1) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = week) +
+> >   ggplot2::geom_step(ggplot2::aes(y = na, colour = "Nelson-Aalen")) +
+> >   ggplot2::geom_step(ggplot2::aes(y = km, colour = "Kaplan-Meier")) +
+> >   ggplot2::labs(
+> >     x = "Time in remission (weeks)",
+> >     y = "Estimated probability of remission",
+> >     colour = "Estimate"
+> >   )
+> > ```
+> >
+> > [![Two decreasing step functions of time in weeks, both 1 at week 0. They nearly coincide for the first 4 weeks. The Nelson-Aalen curve is then higher, by up to 0.05 at week 12. At week 23 the Kaplan-Meier curve is 0 and the Nelson-Aalen curve is 0.03.](nonparametric-survival-analysis_files/figure-html/na-km-gap-placebo-1.png)](nonparametric-survival-analysis_files/figure-html/na-km-gap-placebo-1.png "Figure 4.4: Nelson-Aalen and Kaplan-Meier estimates of the survival function for the 21 placebo patients.")
+> >
+> > Figure 4.4: [Nelson-Aalen](#def-na-surv-est) and [Kaplan-Meier estimates](#def-KM-estimator) of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for the 21 placebo patients.
+>
+> - **Week 1:** 2 of 21 patients relapse. The [Nelson-Aalen estimate](#def-na-surv-est) is larger by 0.004, and the [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) in [Theorem 4.4](#thm-na-km-gap) is 0.005.
+> - **Week 12:** only 6 patients are still [at risk](#def-number-at-risk), and 2 of them relapse. The gap reaches its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum), 0.046, and the [bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) is 0.172.
+> - **Week 23:** the last patient relapses. The [Kaplan-Meier estimate](#def-KM-estimator) is 0. The Nelson-Aalen estimate is 0.029, because an [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) is never 0.
+>
+> The bound is close to the gap at week 1. Later, as fewer patients remain at risk, the bound is much larger than the gap.
+
+> **NOTE:**
+>
 > **Definition 4.3 (Kaplan-Meier estimator of the cumulative hazard)**
 >
 > Let ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$ be the [Kaplan-Meier estimator](#def-KM-estimator) of a [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) with [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) ${\mathbb{H}}(t)$, and let $t$ be a time at which ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$ is positive. The **Kaplan-Meier estimator of the cumulative hazard** is an [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) of ${\mathbb{H}}(t)$. It is minus the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$ [\[3, p. 93\]](#ref-klein2003survival):
 >
 > $$\hat{{\mathbb{H}}}_{KM}(t) \stackrel{\text{def}}{=}-{\operatorname{log}\mathopen{}\left\{{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}}
-> \tag{4.15}$$
+> \tag{4.25}$$
 
 > **NOTE:**
 >
 > **Proposition 4.1 (The Kaplan-Meier cumulative hazard estimate is a sum over the event times)** Let $t$ be a time at which the [Kaplan-Meier estimate](#def-KM-estimator) ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$ is positive. The [Kaplan-Meier estimator of the cumulative hazard](#def-km-cuhaz-est) $\hat{{\mathbb{H}}}_{KM}(t)$ is minus a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) with one term, ${\operatorname{log}\mathopen{}\left\{1 - d_i/r_i\right\}\mathclose{}}$, for each of the [event times](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) up to $t$:
 >
 > $$\hat{{\mathbb{H}}}_{KM}(t) = -{\sum_{t_i \le t} \mathopen{}\left({\operatorname{log}\mathopen{}\left\{1 - \frac{d_i}{r_i}\right\}\mathclose{}}\right)\mathclose{}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
-> \tag{4.16}$$
+> \tag{4.26}$$
 
 > **NOTE:**
 >
@@ -3070,11 +3212,11 @@ Show R code
 > &= -{\sum_{t_i \le t} \mathopen{}\left({\operatorname{log}\mathopen{}\left\{1 - \frac{d_i}{r_i}\right\}\mathclose{}}\right)\mathclose{}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 > && \text{(log of a product)}
 > \end{aligned}
-> \tag{4.17}$$
+> \tag{4.27}$$
 
 > **NOTE:**
 >
-> **Example 4.6 (Two cumulative hazard estimates for the 6-MP patients)**
+> **Example 4.7 (Two cumulative hazard estimates for the 6-MP patients)**
 >
 > At week 7, [Proposition 4.1](#prp-km-cuhaz-sum) gives:
 >
@@ -3089,11 +3231,11 @@ Show R code
 > &= 0.215
 > && \text{(add)}
 > \end{aligned}
-> \tag{4.18}$$
+> \tag{4.28}$$
 >
 > The [Nelson-Aalen estimate](#def-na-cuhaz-est) in [Example 4.1](#exm-na-cuhaz-est) is smaller, at $\hat{{\mathbb{H}}}_{NA}(7) \approx 0.202$. The order is the reverse of the order of the [survival](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate), because minus the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of a larger number is smaller.
 
-The [product-limit estimate](#def-KM-estimator) and the [Nelson-Aalen estimate](#def-na-surv-est) often do not [differ by](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) much. For the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz), the [Nelson-Aalen estimator](#def-na-cuhaz-est) performs better in small [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) than the [estimator](#def-km-cuhaz-est) based on the product-limit estimate [\[3, pp. 93–94\]](#ref-klein2003survival). It also directly [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the cumulative hazard. The `"fleming-harrington"` method for [`survfit()`](https://rdrr.io/pkg/survival/man/survfit.html) reduces to Nelson-Aalen when the data are unweighted.
+[Theorem 4.4](#thm-na-km-gap) gives an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) on how far the [Nelson-Aalen estimate](#def-na-surv-est) of [survival](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) can be from the [product-limit estimate](#def-KM-estimator). The two are close while the [estimated hazards](https://morrison-lab.github.io/sds/estimation.html#def-estimate) are small. For the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz), the [Nelson-Aalen estimator](#def-na-cuhaz-est) performs better in small [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) than the [estimator](#def-km-cuhaz-est) based on the product-limit estimate [\[3, pp. 93–94\]](#ref-klein2003survival). It also directly [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the cumulative hazard. The `"fleming-harrington"` method for [`survfit()`](https://rdrr.io/pkg/survival/man/survfit.html) reduces to Nelson-Aalen when the data are unweighted.
 
 ## 4.2 Application to `bmt` dataset
 
@@ -3139,11 +3281,11 @@ km_and_na <-
 >   theme(legend.position = "bottom")
 > ```
 >
-> [![Three panels, one for each disease group, with two decreasing step curves in each. The Nelson-Aalen curve lies just above the Kaplan-Meier curve, and the two are never more than about 0.01 apart.](nonparametric-survival-analysis_files/figure-html/km-na-bmt-plot-1.png)](nonparametric-survival-analysis_files/figure-html/km-na-bmt-plot-1.png "Figure 4.4: Kaplan-Meier and Nelson-Aalen estimates of the survival function for each disease group.")
+> [![Three panels, one for each disease group, with two decreasing step curves in each. The Nelson-Aalen curve lies just above the Kaplan-Meier curve, and the two are never more than about 0.01 apart.](nonparametric-survival-analysis_files/figure-html/km-na-bmt-plot-1.png)](nonparametric-survival-analysis_files/figure-html/km-na-bmt-plot-1.png "Figure 4.5: Kaplan-Meier and Nelson-Aalen estimates of the survival function for each disease group.")
 >
-> Figure 4.4: [Kaplan-Meier](#def-KM-estimator) and [Nelson-Aalen estimates](#def-na-cuhaz-est) of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for each disease group.
+> Figure 4.5: [Kaplan-Meier](#def-KM-estimator) and [Nelson-Aalen estimates](#def-na-cuhaz-est) of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for each disease group.
 
-In [Figure 4.4](#fig-km-na-bmt), the [Kaplan-Meier](#def-KM-estimator) and [Nelson-Aalen estimates](#def-na-cuhaz-est) of [survival](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) are very similar for this dataset.
+In [Figure 4.5](#fig-km-na-bmt), the [Kaplan-Meier](#def-KM-estimator) and [Nelson-Aalen estimates](#def-na-cuhaz-est) of [survival](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) are very similar for this dataset.
 
 > **NOTE:**
 >
@@ -3186,7 +3328,7 @@ In [Figure 4.4](#fig-km-na-bmt), the [Kaplan-Meier](#def-KM-estimator) and [Nel
 >
 > **Step 4: add up the values of** $\hat{{\mathbb{h}}}(y)$. The [Nelson-Aalen cumulative hazard estimate](#def-na-cuhaz-est) is $\hat{{\mathbb{H}}}_{NA}(y) = \sum_{{\mathopen{}\left\{j:\ y_j \le y\right\}\mathclose{}}} \hat{{\mathbb{h}}}(y_j)$. It starts at 0: let $y_0 \stackrel{\text{def}}{=}0$ and $\hat{{\mathbb{H}}}_{NA}(y_0) \stackrel{\text{def}}{=}0$. At each exit time $y_k$, add the new value of $\hat{{\mathbb{h}}}$ to the previous result:
 >
-> $$\hat{{\mathbb{H}}}_{NA}(y_k) = \hat{{\mathbb{H}}}_{NA}(y_{k-1}) + \hat{{\mathbb{h}}}(y_k) \tag{4.19}$$
+> $$\hat{{\mathbb{H}}}_{NA}(y_k) = \hat{{\mathbb{H}}}_{NA}(y_{k-1}) + \hat{{\mathbb{h}}}(y_k) \tag{4.29}$$
 >
 > [Table 4.1](#tbl-na-cuhaz) adds this quantity. The code keeps every digit and rounds only what it prints, so the last printed digit can be off by 1, as it is at $y= 10$.
 >
@@ -3212,11 +3354,11 @@ In [Figure 4.4](#fig-km-na-bmt), the [Kaplan-Meier](#def-KM-estimator) and [Nel
 >
 > **Step 5: convert the result.** The [Nelson-Aalen](#def-na-cuhaz-est) version of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) is:
 >
-> $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(y\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{H}}}_{NA}(y)\right\}\mathclose{}} \tag{4.20}$$
+> $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(y\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{H}}}_{NA}(y)\right\}\mathclose{}} \tag{4.30}$$
 >
 > The [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the [product of the exponentials](https://morrison-lab.github.io/mds/algebra-exponentials.html#cor-exp-sum), so this [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is also a product over the exit times up to $y$:
 >
-> $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(y\right)\mathclose{}} = \prod_{{\mathopen{}\left\{j:\ y_j \le y\right\}\mathclose{}}} {\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{h}}}(y_j)\right\}\mathclose{}} \tag{4.21}$$
+> $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(y\right)\mathclose{}} = \prod_{{\mathopen{}\left\{j:\ y_j \le y\right\}\mathclose{}}} {\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{h}}}(y_j)\right\}\mathclose{}} \tag{4.31}$$
 >
 > [Table 4.2](#tbl-na-curve) adds this quantity, and leaves out ${{\color{red}{d(y)}}}$ and ${{\color{teal}{r(y)}}}$.
 >
@@ -3281,7 +3423,7 @@ In [Figure 4.4](#fig-km-na-bmt), the [Kaplan-Meier](#def-KM-estimator) and [Nel
 
 > **NOTE:**
 >
-> *Solution 4.4*. [Figure 4.5](#fig-sol-km-na) draws both curves:
+> *Solution 4.4*. [Figure 4.6](#fig-sol-km-na) draws both curves:
 >
 > > **NOTE:**
 > >
@@ -3310,9 +3452,9 @@ In [Figure 4.4](#fig-km-na-bmt), the [Kaplan-Meier](#def-KM-estimator) and [Nel
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Two decreasing step curves from time 1 to 16, which drop at times 3, 7, 10, and 15. The Nelson-Aalen curve is always the higher one. The gap grows from less than 0.01 at time 1 to about 0.03 at time 15.](nonparametric-survival-analysis_files/figure-html/km-na-fig-1.png)](nonparametric-survival-analysis_files/figure-html/km-na-fig-1.png "Figure 4.5: Kaplan-Meier and Nelson-Aalen estimates of the survival function for the nine subjects of Table 1.4.")
+> > [![Two decreasing step curves from time 1 to 16, which drop at times 3, 7, 10, and 15. The Nelson-Aalen curve is always the higher one. The gap grows from less than 0.01 at time 1 to about 0.03 at time 15.](nonparametric-survival-analysis_files/figure-html/km-na-fig-1.png)](nonparametric-survival-analysis_files/figure-html/km-na-fig-1.png "Figure 4.6: Kaplan-Meier and Nelson-Aalen estimates of the survival function for the nine subjects of Table 1.4.")
 > >
-> > Figure 4.5: [Kaplan-Meier](#def-KM-estimator) and [Nelson-Aalen estimates](#def-na-cuhaz-est) of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for the nine subjects of [Table 1.4](#tbl-surv1).
+> > Figure 4.6: [Kaplan-Meier](#def-KM-estimator) and [Nelson-Aalen estimates](#def-na-cuhaz-est) of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for the nine subjects of [Table 1.4](#tbl-surv1).
 
 > **NOTE:**
 >
@@ -3459,7 +3601,7 @@ In R, both estimators are computed from a [`survfit()`](https://rdrr.io/pkg/surv
 > >   theme(legend.position = "top")
 > > ```
 > >
-> > [![Two decreasing step functions of time in remission in weeks, from 0 to 35. Both start at 1 and first drop at week 6. The Nelson-Aalen curve lies slightly above the Kaplan-Meier curve after that, and both fall below 0.5 at week 23.](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-27-1.png)](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-27-1.png "Figure 5.1: Estimated survival functions for 6-MP patients from the KM and Nelson-Aalen estimators.")
+> > [![Two decreasing step functions of time in remission in weeks, from 0 to 35. Both start at 1 and first drop at week 6. The Nelson-Aalen curve lies slightly above the Kaplan-Meier curve after that, and both fall below 0.5 at week 23.](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-28-1.png)](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-28-1.png "Figure 5.1: Estimated survival functions for 6-MP patients from the KM and Nelson-Aalen estimators.")
 > >
 > > Figure 5.1: Estimated survival functions for 6-MP patients from the KM and Nelson-Aalen estimators.
 >
@@ -3493,7 +3635,7 @@ In R, both estimators are computed from a [`survfit()`](https://rdrr.io/pkg/surv
 > >   theme(legend.position = "top")
 > > ```
 > >
-> > [![Two decreasing step functions of probability p, from about 0.45 to 1. Both start at 23 weeks on the left and step down to 6 weeks at p = 1. Both equal 23 weeks at p = 0.5.](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-28-1.png)](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-28-1.png "Figure 5.2: Empirical inverse survival function \mathop{\hat{\mathbb{S}}}\nolimits^{-1}(p) for 6-MP patients from the KM and Nelson-Aalen estimators.")
+> > [![Two decreasing step functions of probability p, from about 0.45 to 1. Both start at 23 weeks on the left and step down to 6 weeks at p = 1. Both equal 23 weeks at p = 0.5.](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-29-1.png)](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-29-1.png "Figure 5.2: Empirical inverse survival function \mathop{\hat{\mathbb{S}}}\nolimits^{-1}(p) for 6-MP patients from the KM and Nelson-Aalen estimators.")
 > >
 > > Figure 5.2: Empirical inverse survival function $\mathop{\hat{\mathbb{S}}}\nolimits^{-1}(p)$ for 6-MP patients from the KM and Nelson-Aalen estimators.
 >
@@ -3767,7 +3909,7 @@ Survival times are measured from some initial time, with more than one possible 
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Four horizontal lines, one for each patient, from entry to the end of follow-up. Patient A is observed from 0 to 4, B from 0 to 9, C from 2 to 6, and D from 7 to 8. A, C, and D end in death, and B is censored. Vertical dashed lines mark the death times 4, 6, and 8. The line at 6 crosses only patients B and C.](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-34-1.png)](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-34-1.png "Figure 7.1: Time from entry to exit for four patients, with dashed lines at the three death times")
+> > [![Four horizontal lines, one for each patient, from entry to the end of follow-up. Patient A is observed from 0 to 4, B from 0 to 9, C from 2 to 6, and D from 7 to 8. A, C, and D end in death, and B is censored. Vertical dashed lines mark the death times 4, 6, and 8. The line at 6 crosses only patients B and C.](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-35-1.png)](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-35-1.png "Figure 7.1: Time from entry to exit for four patients, with dashed lines at the three death times")
 > >
 > > Figure 7.1: Time from entry to exit for four patients, with dashed lines at the three death times
 >
@@ -3954,7 +4096,7 @@ Survival times are measured from some initial time, with more than one possible 
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Two Kaplan-Meier step curves from 0 to 9 years that both start at 1. The curve that ignores the entry times drops to 0.75, 0.50, and 0.25 at years 4, 6, and 8. The curve with delayed entry drops to 0.67, 0.33, and 0.17 at the same times, so it is lower after year 4.](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-36-1.png)](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-36-1.png "Figure 7.2: Kaplan-Meier curves for four patients, with and without their entry times")
+> > [![Two Kaplan-Meier step curves from 0 to 9 years that both start at 1. The curve that ignores the entry times drops to 0.75, 0.50, and 0.25 at years 4, 6, and 8. The curve with delayed entry drops to 0.67, 0.33, and 0.17 at the same times, so it is lower after year 4.](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-37-1.png)](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-37-1.png "Figure 7.2: Kaplan-Meier curves for four patients, with and without their entry times")
 > >
 > > Figure 7.2: [Kaplan-Meier curves](#def-KM-estimator) for four patients, with and without their entry times
 
@@ -4014,7 +4156,7 @@ Survival times are measured from some initial time, with more than one possible 
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Two Kaplan-Meier curves by age, from about 30 to 83 years. The curve that ignores the entry ages stays near 1 until age 40 and is about 0.65 at age 60. The curve with delayed entry falls much earlier, to about 0.8 at age 40 and 0.22 at age 60. It is the lower curve at every age after the first death.](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-38-1.png)](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-38-1.png "Figure 7.3: Kaplan-Meier estimates of survival by age in the PBC study, with and without the ages at enrollment")
+> > [![Two Kaplan-Meier curves by age, from about 30 to 83 years. The curve that ignores the entry ages stays near 1 until age 40 and is about 0.65 at age 60. The curve with delayed entry falls much earlier, to about 0.8 at age 40 and 0.22 at age 60. It is the lower curve at every age after the first death.](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-39-1.png)](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-39-1.png "Figure 7.3: Kaplan-Meier estimates of survival by age in the PBC study, with and without the ages at enrollment")
 > >
 > > Figure 7.3: [Kaplan-Meier estimates](#def-KM-estimator) of [survival](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) by age in the PBC study, with and without the ages at enrollment
 >
