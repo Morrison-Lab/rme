@@ -16,7 +16,7 @@ Poisson regression and variations
 
 Published
 
-Last modified: 2027-01-01: 11:34:03 (UTC)
+Last modified: 2027-01-01: 12:09:34 (UTC)
 
 # Acknowledgements
 
@@ -1631,7 +1631,7 @@ where $\hat{\ell}_1$ and $\hat{\ell}_0$ are the maximized [log-likelihoods](http
 
 Under $H_0$ that the additional $p_1 - p_0$ parameters are all zero, $G^2 \ \dot{\sim} \ \chi^2_{p_1 - p_0}$.
 
-See Dobson and Barnett [\[1, Ch. 9\]](#ref-dobson4e) and Vittinghoff et al. [\[2, Sec. 8.1\]](#ref-vittinghoff2e) for details.
+Dobson and Barnett [\[1, p. 201\]](#ref-dobson4e) use this [test statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) to [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) all the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) of a [Poisson model](#def-poisson-reg) at once. There, $M_0$ has only the [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor).
 
 ## 4.4 Prediction
 
@@ -1686,7 +1686,7 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> **Example 5.1 (Coronary deaths in the British doctors study)** In 1951, a study of British doctors asked each man about his smoking, and then recorded deaths from coronary heart disease for ten years [\[1, Sec. 9.2.1\]](#ref-dobson4e). The `doctors` [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) in the `dobson` package has one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) for each of ten groups. Each group is one ten-year age band of smokers or of non-smokers. Each row gives the number of deaths and the [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up):
+> **Example 5.1 (Coronary deaths in the British doctors study)** In 1951, a study of British doctors asked each man about his smoking, and then recorded deaths from coronary heart disease for ten years [\[1, p. 201\]](#ref-dobson4e). The `doctors` [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) in the `dobson` package has one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) for each of ten groups. Each group is one ten-year age band of smokers or of non-smokers. Each row gives the number of deaths and the [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up):
 >
 > Show R code
 >
@@ -2252,7 +2252,7 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> *Remark 5.5* (Exact methods extend to regression models). The same step, fixing the [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) that carry the unknown baseline [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter), such as an [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), gives [Fisher’s exact test](https://morrison-lab.github.io/sds/categorical-tests.html#def-fishers-exact) for a $2 \times 2$ table. The step also works for [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression). Vittinghoff et al. [\[2, Sec. 5.5.4\]](#ref-vittinghoff2e) recommends this kind of logistic regression for small [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), typically under 100 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), especially if the usual methods give [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) near the [significance level](https://morrison-lab.github.io/sds/inference.html#def-significance-level). With several [continuous covariates](https://morrison-lab.github.io/sds/data.html#def-continuous-var), its computations are often not feasible, even for a small sample.
+> *Remark 5.5* (Exact methods extend to regression models). The same step, fixing the [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) that carry the unknown baseline [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter), such as an [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), gives [Fisher’s exact test](https://morrison-lab.github.io/sds/categorical-tests.html#def-fishers-exact) for a $2 \times 2$ table. The step also works for [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression). Vittinghoff et al. [\[2, p. 188\]](#ref-vittinghoff2e) recommends this kind of logistic regression for small [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), typically under 100 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), especially if the usual methods give [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) near the [significance level](https://morrison-lab.github.io/sds/inference.html#def-significance-level). With several [continuous covariates](https://morrison-lab.github.io/sds/data.html#def-continuous-var), its computations are often not feasible, even for a small sample.
 
 # 6 Diagnostics
 
@@ -2276,7 +2276,7 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 > $$r_i \stackrel{\text{def}}{=}\frac{y_i - \hat{\mu}_i}{\sqrt{\hat{\mu}_i}}
 > \tag{6.2}$$
 >
-> where $\hat{\mu}_i$ is the [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) of observation $i$, which this page also calls $\hat{y}_i$ [\[6, Sec. 8.3.2\]](#ref-dunn2018generalized).
+> where $\hat{\mu}_i$ is the [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) of observation $i$, which this page also calls $\hat{y}_i$ [\[6, p. 299\]](#ref-dunn2018generalized).
 
 > **NOTE:**
 >
@@ -2721,7 +2721,7 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 > needles_small <- sum(fitted(glm1) < 1)
 > ```
 >
-> The [chi-squared distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) of the two [statistics](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) in [Table 6.1](#tbl-doctors-gof) is an approximation, so their [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) are approximate too. The approximation is likely to be poor if [fitted](../chapters/Linear-models-overview.llms.md#def-fitted-value) [counts](https://morrison-lab.github.io/sds/data.html#def-count) are less than 1 [\[1, Sec. 7.5\]](#ref-dobson4e). In the British doctors [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), the smallest fitted count is 6.8 deaths in the model with one [rate ratio](#def-rate-ratio-patterns), and 3.4 in the other. Both are well over 1. A stricter guideline asks for observed counts of at least 3 in every group [\[6, Sec. 7.5\]](#ref-dunn2018generalized), and one group has only 2 deaths, so we read these p-values as rough ones. In the needle-sharing model, 46 of the 109 participants have a fitted count under 1, because each [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) there is one person and not a group. So we do not read a p-value from the [deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) of that model. Its [Pearson residuals](../chapters/Intro-to-GLMs.llms.md#def-pearson-residual-glm) in [Example 6.4](#exm-needle-sharing-dx) still show that it fits badly.
+> The [chi-squared distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) of the two [statistics](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) in [Table 6.1](#tbl-doctors-gof) is an approximation, so their [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) are approximate too. The approximation is likely to be poor if [fitted](../chapters/Linear-models-overview.llms.md#def-fitted-value) [counts](https://morrison-lab.github.io/sds/data.html#def-count) are less than 1 [\[1, p. 163\]](#ref-dobson4e). In the British doctors [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), the smallest fitted count is 6.8 deaths in the model with one [rate ratio](#def-rate-ratio-patterns), and 3.4 in the other. Both are well over 1. A stricter guideline asks for [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) counts of at least 3 in every group [\[6, p. 277\]](#ref-dunn2018generalized), and one group has only 2 deaths, so we read these p-values as rough ones. In the needle-sharing model, 46 of the 109 participants have a fitted count under 1, because each [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) there is one person and not a group. So we do not read a p-value from the [deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) of that model. Its [Pearson residuals](../chapters/Intro-to-GLMs.llms.md#def-pearson-residual-glm) in [Example 6.4](#exm-needle-sharing-dx) still show that it fits badly.
 
 # 7 More on count regression
 

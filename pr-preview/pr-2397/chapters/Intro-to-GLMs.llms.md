@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 11:34:03 (UTC)
+Last modified: 2027-01-01: 12:09:34 (UTC)
 
 # 1 Introduction
 
@@ -246,7 +246,7 @@ Regression models are the family of models we use for these steps.
 
 ## 6.1 Uses of regression models
 
-Vittinghoff et al. [\[3, Sec. 1.3\]](#ref-vittinghoff2e) identifies three broad motivations for using multipredictor regression models:
+Vittinghoff et al. [\[3, pp. 3–4\]](#ref-vittinghoff2e) identify three broad motivations for using multipredictor regression models:
 
 > Multipredictor regression can be a powerful tool for addressing three important practical questions. … \[These\] include prediction, isolating the effect of a single predictor, and understanding multiple predictors.
 >
@@ -256,7 +256,7 @@ Vittinghoff et al. [\[3, Sec. 1.3\]](#ref-vittinghoff2e) identifies three broad
 >
 > 3.  **Understanding Multiple Predictors**: “Multipredictor regression can also be used when our aim is to identify multiple independent predictors of a study outcome — independent in the sense that they appear to have an effect over and above other measured variables.” (including mediation and interaction)
 
-Kleinbaum et al. [\[4, Sec. 4.1\]](#ref-kleinbaum2014applied) provides a more granular list of eight overlapping applications of regression analysis:
+Kleinbaum et al. [\[4, pp. 41–42\]](#ref-kleinbaum2014applied) provide a more granular account of eight overlapping applications of regression analysis:
 
 > In practice, a regression analysis is appropriate for several possibly overlapping situations, including the following:
 >
@@ -288,7 +288,7 @@ The two lists use different levels of granularity to describe the same landscape
 > | Isolating the Effect of a Single Predictor | Application 8 (adjusted coefficient estimation) |
 > | Understanding Multiple Predictors | Application 1 (characterize association), Application 3 (controlled description), Application 4 (variable selection), Application 5 (model selection), Application 6 (comparing regression relationships), Application 7 (interaction) |
 >
-> Table 6.1: Comparing the categorizations of regression model uses in Vittinghoff et al. [\[3, Sec. 1.3\]](#ref-vittinghoff2e) and Kleinbaum et al. [\[4, Sec. 4.1\]](#ref-kleinbaum2014applied)
+> Table 6.1: Comparing the categorizations of [regression model](#def-regression-model) uses in Vittinghoff et al. [\[3, pp. 3–4\]](#ref-vittinghoff2e) and Kleinbaum et al. [\[4, pp. 41–42\]](#ref-kleinbaum2014applied)
 
 Applications 6 and 7 are related but distinct: Application 6 asks whether a derived regression relationship (e.g., a coefficient or the overall model) differs across pre-defined groups, typically by comparing models fit separately for each group. Application 7 asks whether two predictors interact within a single model — that is, whether the effect of one predictor on the outcome depends on the value of another predictor. In that sense, Application 6 can be viewed as a special case of Application 7 where the grouping variable is the effect modifier.
 
@@ -1776,7 +1776,7 @@ Each [outcome distribution](#def-outcome-distribution) also singles out one [lin
 
 The four steps in this section are adapted from Dobson and Barnett [\[20, Ch. 2\]](#ref-dobson4e), and [Chapter 10](#sec-choosing-glm) is adapted from its Table 1.1 [\[20, p. 4\]](#ref-dobson4e) and its Section 2.3.2 [\[20, p. 36\]](#ref-dobson4e).
 
-Dobson and Barnett [\[20, Sec. 2.1\]](#ref-dobson4e) describes the model fitting process as follows:
+Dobson and Barnett [\[20, p. 21\]](#ref-dobson4e) describe the model fitting process as follows:
 
 > The model fitting process described in this book involves four steps:
 >
@@ -1788,11 +1788,11 @@ Dobson and Barnett [\[20, Sec. 2.1\]](#ref-dobson4e) describes the model fittin
 >
 > 4.  Inference—for classical or frequentist inference this involves calculating confidence intervals, testing hypotheses about the parameters in the model and interpreting the results.
 
-Note that Dobson and Barnett [\[20\]](#ref-dobson4e) omits exploratory data analysis (EDA) from this initial list, but describes it later as an important preliminary step (Dobson and Barnett [\[20, Sec. 2.3.1\]](#ref-dobson4e)). We will treat EDA as a “step 0” that precedes these four steps.
+Note that Dobson and Barnett [\[20\]](#ref-dobson4e) omit exploratory data analysis (EDA) from these initial steps, but describe it later as an important preliminary step [\[20, p. 35\]](#ref-dobson4e). We will treat EDA as a “step 0” that precedes these four steps.
 
 ## 9.1 Step 0: Exploratory data analysis
 
-Dobson and Barnett [\[20, Sec. 2.3.1\]](#ref-dobson4e):
+Dobson and Barnett [\[20, p. 35\]](#ref-dobson4e):
 
 > Any analysis of data should begin with a consideration of each variable separately, both to check on data quality (for example, are the values plausible?) and to help with model formulation.
 >
@@ -1830,7 +1830,7 @@ Dobson and Barnett [\[20, Sec. 2.3.1\]](#ref-dobson4e):
 > #>      26      23
 > ```
 >
-> Following the three questions of Dobson and Barnett [\[20, Sec. 2.3.1\]](#ref-dobson4e):
+> Following the three questions of Dobson and Barnett [\[20, p. 35\]](#ref-dobson4e):
 >
 > 1.  The [outcome](#def-outcome) $Y$ is a [count](https://morrison-lab.github.io/sds/data.html#def-count), so it is [discrete](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) and non-negative. The [predictor](#def-predictors) $x$ is an [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable), which is a [binary](https://morrison-lab.github.io/sds/data.html#def-binary-var) and [nominal variable](https://morrison-lab.github.io/sds/data.html#def-nominal-var).
 >
@@ -1884,7 +1884,7 @@ Dobson and Barnett [\[20, Sec. 2.3.1\]](#ref-dobson4e):
 
 ## 9.2 Step 1: Model specification
 
-Dobson and Barnett [\[20, Sec. 2.3.2\]](#ref-dobson4e) describes model specification as choosing two parts: an equation linking the expected outcome to the explanatory variables, and a probability distribution for the outcome. For a [generalized linear model](#def-glm), those two parts are the three components in the solution to [Exercise 7.3](#exr-glm-structure): an outcome distribution, a [linear predictor](#def-linear-predictor) $\eta= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, and a [link function](#def-link-function) $g$ with ${g\mathopen{}\left(\mu\right)\mathclose{}} = \eta$. We state a model as an [equation cascade](../chapters/common-mistakes.llms.md#def-equation-cascade) (defined on the Common Mistakes page), with one line for each part.
+Dobson and Barnett [\[20, p. 36\]](#ref-dobson4e) describe model specification as choosing two parts: an equation linking the expected outcome to the explanatory variables, and a probability distribution for the outcome. For a [generalized linear model](#def-glm), those two parts are the three components in the solution to [Exercise 7.3](#exr-glm-structure): an outcome distribution, a [linear predictor](#def-linear-predictor) $\eta= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, and a [link function](#def-link-function) $g$ with ${g\mathopen{}\left(\mu\right)\mathclose{}} = \eta$. We state a model as an [equation cascade](../chapters/common-mistakes.llms.md#def-equation-cascade) (defined on the Common Mistakes page), with one line for each part.
 
 > **NOTE:**
 >
@@ -1921,7 +1921,7 @@ Dobson and Barnett [\[20, Sec. 2.3.2\]](#ref-dobson4e) describes model specific
 
 ## 9.3 Step 2: Parameter estimation
 
-Dobson and Barnett [\[20, Sec. 2.3.3\]](#ref-dobson4e) describes the next step as estimating the model’s parameters, for example by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs) or by [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols). The model structure from Step 1 does not dictate the estimation method; in this chapter we use maximum likelihood, which chooses the parameter values that make the observed data most probable.
+Dobson and Barnett [\[20, p. 36\]](#ref-dobson4e) turn next to [estimating](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the model’s [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter), for example by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs) or by [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols). The model structure from Step 1 does not dictate the estimation method. In this chapter we use maximum likelihood, which chooses the parameter values that make the observed data most probable.
 
 > **NOTE:**
 >
@@ -2149,7 +2149,7 @@ Dobson and Barnett [\[20, Sec. 2.3.3\]](#ref-dobson4e) describes the next step 
 
 ## 9.4 Step 3: Checking model adequacy
 
-Dobson and Barnett [\[20, Sec. 2.3.4\]](#ref-dobson4e) describes checking a fitted model’s adequacy by examining [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted): summaries of how far each observation falls from its [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value). In a [generalized linear model](#def-glm) the outcome variance usually changes with the mean, so raw [differences](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) $y_{i}- \hat{\mu}_i$ are not on a common scale. Dividing by an [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) puts them on one.
+Dobson and Barnett [\[20, pp. 36–39\]](#ref-dobson4e) describe checking the adequacy of a [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by examining [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted): summaries of how far each observation falls from its [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value). In a [generalized linear model](#def-glm) the outcome variance usually changes with the mean, so raw [differences](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) $y_{i}- \hat{\mu}_i$ are not on a common scale. Dividing by an [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) puts them on one.
 
 For many of these models, the outcome [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is a function of the mean, its [variance function](../chapters/canonical-links.llms.md#def-variance-function) $V(\mu)$:
 
