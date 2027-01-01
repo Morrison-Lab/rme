@@ -87,7 +87,8 @@ $$
 = \sumto{i}{\nobs} \predvar_i^2 - \nobs\predbar^2
 $$ {#eq-slr-squared-deviations}
 
-This sum is positive, because the $\predvar_i$ are not all equal.
+This sum is positive,
+because the $\predvar_i$ are not all equal.
 So we can divide by it:
 
 $$
