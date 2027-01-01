@@ -15,8 +15,22 @@ w_i = \nobs_i \eprob_i \paren{1 - \eprob_i}
 $$ {#eq-centering-logistic-weight}
 
 The table also gives the [correlation](@pds:def-correlation) in the draws of the model with the centered dose.
-A draw that has [intercept term](@mds:def-intercept-term) $\beta_0^*$ and [slope](@mds:def-slope) $\b_1$ at the mean dose
-has intercept term $\beta_0^* + \b_1 \paren{c - \smean{x}}$ at the center $c$.
+A draw has an [intercept term](@mds:def-intercept-term) $\beta_0^*$ and a [slope](@mds:def-slope) $\b_1$ for the dose centered at its mean $\predbar$.
+Its [linear predictor](#def-linear-predictor) at dose $\predvar$ can also be centered at $c$:
+
+$$
+\ba
+\beta_0^* + \b_1 \paren{\predvar - \predbar}
+&= \beta_0^* + \b_1 \paren{\paren{c - \predbar} + \paren{\predvar - c}}
+\\ &\quad \text{(add } c - c = 0 \text{ inside the parentheses)}
+\\
+&= \teal{\beta_0^* + \b_1 \paren{c - \predbar}} + \b_1 \paren{\predvar - c}
+\\ &\quad \text{(distribute } \b_1 \text{)}
+\ea
+$$ {#eq-recentered-draw}
+
+So the draw has the same slope at the center $c$,
+and its intercept term there is $\teal{\beta_0^* + \b_1 \paren{c - \predbar}}$.
 
 ::: {#tbl-centering-correlation}
 
