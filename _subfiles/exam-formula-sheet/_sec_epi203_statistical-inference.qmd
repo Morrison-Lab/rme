@@ -40,20 +40,15 @@ $$
 Z_k \ddist \ndist{0,1}
 $$ {#eq-formula-wald-null}
 
-Let $z_k$ be the [observed value](@pds:def-realization) of $Z_k$,
-and let $Z \sim \ndist{0,1}$.
+Let $z_k$ be the [observed value](@pds:def-realization) of $Z_k$.
 
 $$
 \ba
 p\text{-value}
-&\eqdef \Prf{\abs{Z} \ge \abs{z_k}} % <!-- check-informal-definitions: allow: this recalls the p-value, which sds defines -->
+&= 2\Pr \paren{\abs{Z}\ge \abs{z_k}},\quad Z\sim \ndist{0,1}
 \\
-&= 2 \, \Prf{Z \ge \abs{z_k}}
-\\ &\quad \text{(the distribution is symmetric around 0)}
-\\
-&= 2\paren{1-\normcdf\paren{\abs{z_k}}}
-\\ &\quad \text{(complement of an event)}
+&= 2\paren{1-\Phi\paren{\abs{z_k}}}
 \ea
-$$ {#eq-formula-wald-p-value}
+$$
 
 :::

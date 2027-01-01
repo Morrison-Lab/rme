@@ -29,12 +29,12 @@ $$
 \ba
 \eprob_a(a)
 &= \frac{1}{\groupsize{a}} \sumover{i : \Trtvar_i = a} \eprobf{a, z_i}
-&& \text{[definition]}
+\\ &\quad \text{[definition]}
 \\
 &= \frac{1}{\groupsize{a}} \sumover{i : \Trtvar_i = a} \teal{\probf{a, z_i}}
 \\
 &\quad + \frac{1}{\groupsize{a}} \sumover{i : \Trtvar_i = a} \devof{\eprobf{a, z_i}}{\teal{\probf{a, z_i}}}
-&& \text{[split each fitted risk]}
+\\ &\quad \text{[split each fitted risk]}
 \ea
 $$ {#eq-subgroup-pm-split}
 
