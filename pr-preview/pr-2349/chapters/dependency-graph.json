@@ -9238,6 +9238,10 @@
    "rme/Intro-to-GLMs#def-regression-model"
   ],
   [
+   "rme/Intro-to-GLMs#def-glm",
+   "rme/canonical-links#def-exponential-dispersion-family"
+  ],
+  [
    "rme/Intro-to-GLMs#def-interaction",
    "rme/Intro-to-GLMs#def-linear-predictor"
   ],

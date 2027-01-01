@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 2:05:31 (UTC)
+Last modified: 2027-01-01: 3:04:46 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -138,7 +138,7 @@ Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vp
 \end{aligned}
 \tag{1.1}$$
 
-1.  Normality: given its [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$, each [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y_i$ has a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal).
+1.  Normality: given its [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$, each [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y_i$ has a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal).
 
 2.  Correct functional form of the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) (the [linear component](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor)): the mean is the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor),
 

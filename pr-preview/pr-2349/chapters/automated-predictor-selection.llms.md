@@ -16,7 +16,7 @@ Stepwise, criterion-based, and penalized methods
 
 Published
 
-Last modified: 2027-01-01: 2:05:31 (UTC)
+Last modified: 2027-01-01: 3:04:46 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -600,7 +600,7 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 
 > **NOTE:**
 >
-> **Definition 3.1 (Grouped binomial data)** **Grouped binomial data** have one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) for each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern). Row $i$ holds the number of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with pattern $i$, $n_i$, and the number of those with [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) 1, $y_i$.
+> **Definition 3.1 (Grouped binomial data)** **Grouped binomial data** have one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) for each [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern). Row $i$ holds the number of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with pattern $i$, $n_i$, and the number of those with [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) 1, $y_i$.
 
 > **NOTE:**
 >
@@ -642,13 +642,13 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 
 > **NOTE:**
 >
-> **Theorem 3.3 (Grouping binary data adds a constant to the log-likelihood)** Suppose that the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and binary, and that the $n_i$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $i$ share the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of outcome 1, $\pi_i$, for patterns $i = 1, \ldots, G$. Let $y_i$ be the number of those observations with outcome 1. Let $\ell_{\text{grouped}}$ be the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the [counts](https://morrison-lab.github.io/sds/data.html#def-count) $y_1, \ldots, y_G$, and let $\ell_{\text{ungrouped}}$ be the log-likelihood of the single outcomes. The two log-likelihoods differ by a constant that does not depend on the probabilities $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}$:
+> **Theorem 3.3 (Grouping binary data adds a constant to the log-likelihood)** Suppose that the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and binary, and that the $n_i$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $i$ share the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of outcome 1, $\pi_i$, for patterns $i = 1, \ldots, G$. Let $y_i$ be the number of those observations with outcome 1. Let $\ell_{\text{grouped}}$ be the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the [counts](https://morrison-lab.github.io/sds/data.html#def-count) $y_1, \ldots, y_G$, and let $\ell_{\text{ungrouped}}$ be the log-likelihood of the single outcomes. The two log-likelihoods differ by a constant that does not depend on the probabilities $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}$:
 >
 > $$\ell_{\text{grouped}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}) = \ell_{\text{ungrouped}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}) + \sum_{i=1}^{G} {\operatorname{log}\mathopen{}\left\{{\binom{n_i}{y_i}}\right\}\mathclose{}} \tag{3.16}$$
 
 > **NOTE:**
 >
-> *Proof*. Let $y_{ij}$ be [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $j$ with [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $i$, so that $y_i = \sum_{j=1}^{n_i} y_{ij}$ and $n_i - y_i = \sum_{j=1}^{n_i} (1 - y_{ij})$. Each [count](https://morrison-lab.github.io/sds/data.html#def-count) $y_i$ is [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial), so:
+> *Proof*. Let $y_{ij}$ be [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $j$ with [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $i$, so that $y_i = \sum_{j=1}^{n_i} y_{ij}$ and $n_i - y_i = \sum_{j=1}^{n_i} (1 - y_{ij})$. Each [count](https://morrison-lab.github.io/sds/data.html#def-count) $y_i$ is [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial), so:
 >
 > $$\begin{aligned}
 > \ell_{\text{grouped}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}})

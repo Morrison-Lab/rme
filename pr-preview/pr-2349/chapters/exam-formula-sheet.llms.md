@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 2:05:31 (UTC)
+Last modified: 2027-01-01: 3:04:46 (UTC)
 
 # 1 Epi 202: Probability
 
@@ -163,7 +163,7 @@ Generalized linear models have three components:
 
 3.  The **[linear component](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor)**: $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$
 
-The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) comparing [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ in a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) is:
+The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) comparing [covariate patterns](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ in a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) is:
 
 $${\text{ϙ}_{\omega}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
 \tag{4.1}$$
@@ -509,7 +509,7 @@ U&= \widehat{\Delta\eta}+ 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolim
 
 The [goodness of fit](../chapters/multiple-logistic-regression.llms.md#sec-gof) section has the details. The symbols are:
 
-- $q$ is the number of distinct [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern).
+- $q$ is the number of distinct [covariate patterns](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern).
 - $p$ is the number of $\beta$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor).
 - $\ell_{\mathrm{sat}}$ is the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the [saturated model](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model).
 
@@ -541,7 +541,7 @@ by [Wilks’ theorem](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-wil
 
 ## Residual-based diagnostics
 
-We compute one [residual](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) for each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$ in the grouped [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The [leverage](../chapters/multiple-logistic-regression.llms.md#def-leverage-glm) of pattern $k$ is $h_{k}$.
+We compute one [residual](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) for each [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $k$ in the grouped [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The [leverage](../chapters/multiple-logistic-regression.llms.md#def-leverage-glm) of pattern $k$ is $h_{k}$.
 
 **[Response residual](../chapters/multiple-logistic-regression.llms.md#def-response-residual-logistic)**
 

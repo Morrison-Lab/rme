@@ -16,7 +16,7 @@ Count models beyond Poisson regression
 
 Published
 
-Last modified: 2027-01-01: 2:05:31 (UTC)
+Last modified: 2027-01-01: 3:04:46 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -206,7 +206,7 @@ The [negative binomial](https://morrison-lab.github.io/pds/mixture-distributions
 > {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \mu+ \frac{\mu^2}{\rho}
 > \tag{1.7}$$
 >
-> which are the mean and the variance [Equation 1.5](#eq-nb-reg-var) that a negative binomial regression model ([Definition 1.2](#def-nb-reg)) specifies for a [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) and exposure with mean $\mu$.
+> which are the mean and the variance [Equation 1.5](#eq-nb-reg-var) that a negative binomial regression model ([Definition 1.2](#def-nb-reg)) specifies for a [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) and exposure with mean $\mu$.
 
 > **NOTE:**
 >
@@ -1145,7 +1145,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 >
 > **Example 2.1 (Structural zeros among 1000 observations)**
 >
-> Suppose that 1000 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) share a [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) and exposure at which a [zero-inflated Poisson regression model](#def-zip-reg) has $\pi= 0.3$ and $\mu_0 = 2$. About $0.3 \cdot 1000 = 300$ of the observations have $Z = 1$, so they are [structural zeros](#def-structural-zero). The other $0.7 \cdot 1000 = 700$ observations follow the [Poisson model](../chapters/count-regression.llms.md#def-poisson-reg) with mean $2$, and about $700 \cdot {\operatorname{exp}\mathopen{}\left\{-2\right\}\mathclose{}} \approx 700 \cdot 0.135 \approx 95$ of them are zero by chance. So about $300 + 95 = 395$ of the 1000 observations are zero, and only the first 300 are structural zeros.
+> Suppose that 1000 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) share a [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) and exposure at which a [zero-inflated Poisson regression model](#def-zip-reg) has $\pi= 0.3$ and $\mu_0 = 2$. About $0.3 \cdot 1000 = 300$ of the observations have $Z = 1$, so they are [structural zeros](#def-structural-zero). The other $0.7 \cdot 1000 = 700$ observations follow the [Poisson model](../chapters/count-regression.llms.md#def-poisson-reg) with mean $2$, and about $700 \cdot {\operatorname{exp}\mathopen{}\left\{-2\right\}\mathclose{}} \approx 700 \cdot 0.135 \approx 95$ of them are zero by chance. So about $300 + 95 = 395$ of the 1000 observations are zero, and only the first 300 are structural zeros.
 
 [Definition 2.1](#def-zip-reg) assumes a latent (unobserved) [binary variable](https://morrison-lab.github.io/sds/data.html#def-binary-var), $Z$. Let $\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(Z=1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}$ be its success [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), which we model using [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression):
 
@@ -1761,7 +1761,7 @@ The second part needs a [distribution](https://morrison-lab.github.io/pds/random
 > hurdle_mean0 <- 2
 > ```
 >
-> Let $Y$ be the number of syringes that a person shared in the past 30 days. Suppose that at one [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) a [hurdle Poisson regression model](#def-hurdle-reg) has $\pi_+ = 0.35$ and $\mu_0 = 2$. Then 35% of the people with that covariate pattern shared at least one syringe. The number that each of them shared has the [zero-truncated Poisson distribution](#def-zero-truncated-poisson) of [Example 3.1](#exm-zero-truncated-poisson). The other 65% shared none, and the model does not say why: it has no second group of people who could have shared but happened not to.
+> Let $Y$ be the number of syringes that a person shared in the past 30 days. Suppose that at one [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) a [hurdle Poisson regression model](#def-hurdle-reg) has $\pi_+ = 0.35$ and $\mu_0 = 2$. Then 35% of the people with that covariate pattern shared at least one syringe. The number that each of them shared has the [zero-truncated Poisson distribution](#def-zero-truncated-poisson) of [Example 3.1](#exm-zero-truncated-poisson). The other 65% shared none, and the model does not say why: it has no second group of people who could have shared but happened not to.
 
 > **NOTE:**
 >
@@ -1906,7 +1906,7 @@ The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describe
 > \end{aligned}
 > \tag{3.15}$$
 >
-> People with this [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) shared about 0.81 syringes on average.
+> People with this [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) shared about 0.81 syringes on average.
 
 > **NOTE:**
 >
@@ -2062,7 +2062,7 @@ The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describe
 > few_var <- few_mean * (1 + few_mean0 - few_mean)
 > ```
 >
-> Suppose that $\pi_+ = 0.95$ and $\mu_0 = 2$ at some [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern). The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a zero is 0.05, which is smaller than the $\operatorname{Pois}(2)$ probability, 0.135. By [Corollary 3.1](#cor-hurdle-dispersion), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is smaller than the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation). The code gives a mean of 2.2 and a variance of 1.76. [Figure 3.3](#fig-hurdle-few-zeros) shows the missing zeros.
+> Suppose that $\pi_+ = 0.95$ and $\mu_0 = 2$ at some [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern). The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a zero is 0.05, which is smaller than the $\operatorname{Pois}(2)$ probability, 0.135. By [Corollary 3.1](#cor-hurdle-dispersion), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is smaller than the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation). The code gives a mean of 2.2 and a variance of 1.76. [Figure 3.3](#fig-hurdle-few-zeros) shows the missing zeros.
 >
 > > **NOTE:**
 > >
@@ -2099,11 +2099,11 @@ The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describe
 
 ## 3.3 Hurdle and zero-inflated models compared
 
-A [zero-inflated Poisson regression model](#def-zip-reg) and a [hurdle Poisson regression model](#def-hurdle-reg) both change how many zeros a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) gives. At a single [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) and [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure), the first is a special case of the second.
+A [zero-inflated Poisson regression model](#def-zip-reg) and a [hurdle Poisson regression model](#def-hurdle-reg) both change how many zeros a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) gives. At a single [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) and [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure), the first is a special case of the second.
 
 > **NOTE:**
 >
-> **Exercise 3.3 (A zero-inflated Poisson distribution, written as a hurdle model)** Consider a [zero-inflated Poisson regression model](#def-zip-reg) at one [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) and [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure). Let $\pi$ be its [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a [structural zero](#def-zip-reg), and let $\mu_0$ be the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of its [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) part.
+> **Exercise 3.3 (A zero-inflated Poisson distribution, written as a hurdle model)** Consider a [zero-inflated Poisson regression model](#def-zip-reg) at one [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) and [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure). Let $\pi$ be its [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a [structural zero](#def-zip-reg), and let $\mu_0$ be the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of its [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) part.
 >
 > Find a [hurdle Poisson regression model](#def-hurdle-reg) that gives every [count](https://morrison-lab.github.io/sds/data.html#def-count) the same probability.
 
@@ -2139,7 +2139,7 @@ A [zero-inflated Poisson regression model](#def-zip-reg) and a [hurdle Poisson r
 
 > **NOTE:**
 >
-> **Theorem 3.5 (At one covariate pattern, a zero-inflated Poisson model is a hurdle Poisson model with extra zeros)** At one [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) and [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure), consider a [zero-inflated Poisson regression model](#def-zip-reg) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$ of a [structural zero](#def-zip-reg) and [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_0$. The [hurdle Poisson regression model](#def-hurdle-reg) with the same $\mu_0$ gives every [count](https://morrison-lab.github.io/sds/data.html#def-count) the same probability if its probability $\pi_+$ of a positive count is $1 - \pi$ times the $\operatorname{Pois}(\mu_0)$ probability of a positive count:
+> **Theorem 3.5 (At one covariate pattern, a zero-inflated Poisson model is a hurdle Poisson model with extra zeros)** At one [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) and [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure), consider a [zero-inflated Poisson regression model](#def-zip-reg) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$ of a [structural zero](#def-zip-reg) and [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_0$. The [hurdle Poisson regression model](#def-hurdle-reg) with the same $\mu_0$ gives every [count](https://morrison-lab.github.io/sds/data.html#def-count) the same probability if its probability $\pi_+$ of a positive count is $1 - \pi$ times the $\operatorname{Pois}(\mu_0)$ probability of a positive count:
 >
 > $$\pi_+ = (1 - \pi) \cdot \mathopen{}\left[1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}\right]\mathclose{}
 > \tag{3.25}$$
@@ -2217,7 +2217,7 @@ A [zero-inflated Poisson regression model](#def-zip-reg) and a [hurdle Poisson r
 
 > **NOTE:**
 >
-> **Theorem 3.6 (A hurdle Poisson model matches a zero-inflated Poisson model if and only if it has more zeros than its Poisson part)** At one [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) and [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure), consider a [hurdle Poisson regression model](#def-hurdle-reg) with parameters $\pi_+$ and $\mu_0$. Some [zero-inflated Poisson regression model](#def-zip-reg) gives every [count](https://morrison-lab.github.io/sds/data.html#def-count) the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the probability $\pi_+$ of a positive count is smaller than it is under $\operatorname{Pois}(\mu_0)$:
+> **Theorem 3.6 (A hurdle Poisson model matches a zero-inflated Poisson model if and only if it has more zeros than its Poisson part)** At one [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) and [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure), consider a [hurdle Poisson regression model](#def-hurdle-reg) with parameters $\pi_+$ and $\mu_0$. Some [zero-inflated Poisson regression model](#def-zip-reg) gives every [count](https://morrison-lab.github.io/sds/data.html#def-count) the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the probability $\pi_+$ of a positive count is smaller than it is under $\operatorname{Pois}(\mu_0)$:
 >
 > $$\pi_+ < 1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}
 > \tag{3.26}$$
@@ -2255,7 +2255,7 @@ A [zero-inflated Poisson regression model](#def-zip-reg) and a [hurdle Poisson r
 
 > **NOTE:**
 >
-> *Remark 3.2* (The two regression models differ once covariates enter). With [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), a [zero-inflated Poisson regression model](#def-zip-reg) and a [hurdle Poisson regression model](#def-hurdle-reg) are different models, even when they agree at some [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern). The first puts a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) on the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ of a [structural zero](#def-zip-reg). The second puts one on the probability $\pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ of a positive [count](https://morrison-lab.github.io/sds/data.html#def-count). When $\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ follows a logistic regression model, [Equation 3.25](#eq-zip-as-hurdle) makes the matching $\pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ depend on $\mu_0(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t)$ too, so it does not usually follow one. An exception is a single binary covariate in both parts, with everyone’s exposure equal: a logistic regression model can fit any two probabilities, so the two models then describe the same counts whenever there is a match.
+> *Remark 3.2* (The two regression models differ once covariates enter). With [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), a [zero-inflated Poisson regression model](#def-zip-reg) and a [hurdle Poisson regression model](#def-hurdle-reg) are different models, even when they agree at some [covariate patterns](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern). The first puts a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) on the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ of a [structural zero](#def-zip-reg). The second puts one on the probability $\pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ of a positive [count](https://morrison-lab.github.io/sds/data.html#def-count). When $\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ follows a logistic regression model, [Equation 3.25](#eq-zip-as-hurdle) makes the matching $\pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ depend on $\mu_0(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t)$ too, so it does not usually follow one. An exception is a single binary covariate in both parts, with everyone’s exposure equal: a logistic regression model can fit any two probabilities, so the two models then describe the same counts whenever there is a match.
 
 Choosing between a [zero-inflated Poisson regression model](#def-zip-reg) and a [hurdle Poisson regression model](#def-hurdle-reg) depends on what a zero stands for.
 
@@ -2366,7 +2366,7 @@ The 22 positive [counts](https://morrison-lab.github.io/sds/data.html#def-count)
 
 > **NOTE:**
 >
-> **Definition 3.3 (Hurdle negative binomial regression model)** A **hurdle negative binomial regression model** has the same first part as a [hurdle Poisson regression model](#def-hurdle-reg), and its second part uses a [negative binomial distribution](https://morrison-lab.github.io/pds/mixture-distributions.html#def-nb) in place of the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [\[3\]](#ref-wikipedia_negative_binomial_regression), [\[4\]](#ref-wiktionary_model), [\[15\]](#ref-wiktionary_hurdle), [\[16\]](#ref-wikipedia_negative_binomial_distribution). Let $W$ follow a [negative binomial regression model](#def-nb-reg). At each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) and [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure), a positive [count](https://morrison-lab.github.io/sds/data.html#def-count) $Y$ has the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) of $W$ given that $W > 0$:
+> **Definition 3.3 (Hurdle negative binomial regression model)** A **hurdle negative binomial regression model** has the same first part as a [hurdle Poisson regression model](#def-hurdle-reg), and its second part uses a [negative binomial distribution](https://morrison-lab.github.io/pds/mixture-distributions.html#def-nb) in place of the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [\[3\]](#ref-wikipedia_negative_binomial_regression), [\[4\]](#ref-wiktionary_model), [\[15\]](#ref-wiktionary_hurdle), [\[16\]](#ref-wikipedia_negative_binomial_distribution). Let $W$ follow a [negative binomial regression model](#def-nb-reg). At each [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) and [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure), a positive [count](https://morrison-lab.github.io/sds/data.html#def-count) $Y$ has the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) of $W$ given that $W > 0$:
 >
 > $${{\Pr\mathopen{}\left(Y= y \mid Y> 0\right)\mathclose{}}} \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(W = y \mid W > 0\right)\mathclose{}}}
 > \tag{3.31}$$

@@ -16,7 +16,7 @@ Risks, odds, odds ratios, and the logit and expit functions
 
 Published
 
-Last modified: 2027-01-01: 2:05:31 (UTC)
+Last modified: 2027-01-01: 3:04:46 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1591,7 +1591,7 @@ Now that we have defined [odds](#def-odds), we can introduce another way of comp
 >
 > $$\text{ϙ}(\omega_1, \omega_2) \stackrel{\text{def}}{=}\frac{\omega_1}{\omega_2}$$
 
-Two [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) have the same [odds](#def-odds) of an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) exactly when they have the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of that event. The reason is that no two probabilities share the same odds.
+Two [covariate patterns](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) have the same [odds](#def-odds) of an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) exactly when they have the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of that event. The reason is that no two probabilities share the same odds.
 
 > **NOTE:**
 >

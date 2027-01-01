@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 2:05:31 (UTC)
+Last modified: 2027-01-01: 3:04:46 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2836,7 +2836,7 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 
 > **NOTE:**
 >
-> **Proposition 5.1 (The odds ratio between a group and a typical group is the exponential of its random effect)** In the [random-intercept logistic regression model](#def-random-intercept-logistic), call a group with [random effect](#def-random-effect) $\alpha_j = 0$ a typical group. For the same [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij}$, the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) $\omega_{ij}$ in group $j$ are ${\operatorname{exp}\mathopen{}\left\{\alpha_j\right\}\mathclose{}}$ times the odds in a typical group:
+> **Proposition 5.1 (The odds ratio between a group and a typical group is the exponential of its random effect)** In the [random-intercept logistic regression model](#def-random-intercept-logistic), call a group with [random effect](#def-random-effect) $\alpha_j = 0$ a typical group. For the same [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij}$, the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) $\omega_{ij}$ in group $j$ are ${\operatorname{exp}\mathopen{}\left\{\alpha_j\right\}\mathclose{}}$ times the odds in a typical group:
 >
 > $$\omega_{ij} = {\operatorname{exp}\mathopen{}\left\{\alpha_j\right\}\mathclose{}} \cdot{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
 > \tag{5.2}$$
@@ -2900,7 +2900,7 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 
 > **NOTE:**
 >
-> **Proposition 5.3 (The odds ratio within a group is free of the random effect)** In the [random-intercept logistic regression model](#def-random-intercept-logistic), take two [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ and $k$ from the same group $j$. Their [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) depends on their [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{kj}$, but not on the [random effect](#def-random-effect) $\alpha_j$ of the group:
+> **Proposition 5.3 (The odds ratio within a group is free of the random effect)** In the [random-intercept logistic regression model](#def-random-intercept-logistic), take two [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ and $k$ from the same group $j$. Their [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) depends on their [covariate patterns](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{kj}$, but not on the [random effect](#def-random-effect) $\alpha_j$ of the group:
 >
 > $$\frac{\omega_{ij}}{\omega_{kj}} = {\operatorname{exp}\mathopen{}\left\{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{kj}\right)\mathclose{} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} % <!-- check-macro-expansions: allow: a difference of two covariate patterns, neither a fixed reference -->
 > \tag{5.6}$$
@@ -2929,7 +2929,7 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 >
 > **Example 5.4 (Period 4 versus period 1 in one herd)**
 >
-> In [Example 5.1](#exm-cbpp), the [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) of period 4 and period 1 [differ](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) only in the [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) of period 4. The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of its [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is $-1.58$. According to [Proposition 5.3](#prp-within-group-or), the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of a new [case](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) in period 4 are ${\operatorname{exp}\mathopen{}\left\{-1.58\right\}\mathclose{}} \approx 0.21$ times the odds in period 1 for the same herd. The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) has this value in all 15 herds.
+> In [Example 5.1](#exm-cbpp), the [covariate patterns](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) of period 4 and period 1 [differ](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) only in the [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) of period 4. The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of its [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is $-1.58$. According to [Proposition 5.3](#prp-within-group-or), the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of a new [case](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) in period 4 are ${\operatorname{exp}\mathopen{}\left\{-1.58\right\}\mathclose{}} \approx 0.21$ times the odds in period 1 for the same herd. The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) has this value in all 15 herds.
 
 > **NOTE:**
 >

@@ -16,7 +16,7 @@ A worked example with several continuous predictors
 
 Published
 
-Last modified: 2027-01-01: 2:05:31 (UTC)
+Last modified: 2027-01-01: 3:04:46 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -836,7 +836,7 @@ Centering a [covariate](https://morrison-lab.github.io/sds/model-validation.html
 
 > **NOTE:**
 >
-> **Proposition 1.1 (The estimated mean at each covariate pattern is the same after an invertible change of the covariates)** Suppose that the conditions of [Theorem 1.1](#thm-ols-invertible-change) hold. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ be a [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) in the original model, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}= {\mathbf{M}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ be the same pattern in the new model.
+> **Proposition 1.1 (The estimated mean at each covariate pattern is the same after an invertible change of the covariates)** Suppose that the conditions of [Theorem 1.1](#thm-ols-invertible-change) hold. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ be a [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) in the original model, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}= {\mathbf{M}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ be the same pattern in the new model.
 >
 > The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}}$ in the new model is equal to the estimated mean $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ in the original model:
 >
@@ -881,7 +881,7 @@ Centering a [covariate](https://morrison-lab.github.io/sds/model-validation.html
 >
 > *Proof*. According to [Proposition 1.1](#prp-mean-invertible-change), the two models have the same [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value). They then have the same [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) $\operatorname{RSS}$. They also have the same numbers $n$ and $p$, so the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\sigma}^2 = \operatorname{RSS}/ (n- p)$ of the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) $\sigma^2$ is the same.
 >
-> The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) of the [estimated coefficients](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) is $\hat{\sigma}^2 {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}$ in the original model. In the new model, $\mathbf{X}\mathbf{M}$ takes the place of $\mathbf{X}$. The [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) of an estimated [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is a [quadratic form](../chapters/linear-models-inference.llms.md#thm-est-se-mean) in the [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern):
+> The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) of the [estimated coefficients](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) is $\hat{\sigma}^2 {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}$ in the original model. In the new model, $\mathbf{X}\mathbf{M}$ takes the place of $\mathbf{X}$. The [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) of an estimated [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is a [quadratic form](../chapters/linear-models-inference.llms.md#thm-est-se-mean) in the [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern):
 >
 > $$\begin{aligned}
 > {\mathopen{}\left({\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}}\right)\mathclose{}}\right)\mathclose{}}^{2}
@@ -918,7 +918,7 @@ Centering a [covariate](https://morrison-lab.github.io/sds/model-validation.html
 
 > **NOTE:**
 >
-> **Corollary 1.2 (The prediction interval for each new observation is the same after an invertible change of the covariates)** Suppose that the conditions of [Corollary 1.1](#cor-ci-invertible-change) hold. Let $Y^*$ be a [new observation](https://morrison-lab.github.io/pds/loss-risk.html#def-new-observation) with the [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) that the models were [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to.
+> **Corollary 1.2 (The prediction interval for each new observation is the same after an invertible change of the covariates)** Suppose that the conditions of [Corollary 1.1](#cor-ci-invertible-change) hold. Let $Y^*$ be a [new observation](https://morrison-lab.github.io/pds/loss-risk.html#def-new-observation) with the [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) that the models were [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to.
 >
 > According to [Theorem 1.2](#thm-se-invertible-change), the 95% [prediction interval](https://morrison-lab.github.io/sds/prediction-intervals.html#def-prediction-interval) for $Y^*$ is the same in both models:
 >
@@ -1252,13 +1252,13 @@ Statin use was not randomized in HERS, so the statin terms, $\beta_V + \beta_{BV
 
 # 3 Estimated marginal means
 
-A model with several [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) gives a separate [fitted mean](../chapters/Linear-models-overview.llms.md#def-fitted-value) for every [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern). Often we want one number per group instead, such as one mean for each treatment. [Estimated marginal means](#def-emmean) are one way to get it.
+A model with several [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) gives a separate [fitted mean](../chapters/Linear-models-overview.llms.md#def-fitted-value) for every [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern). Often we want one number per group instead, such as one mean for each treatment. [Estimated marginal means](#def-emmean) are one way to get it.
 
 > **NOTE:**
 >
 > **Definition 3.1 (Reference grid)**
 >
-> The **reference grid** of a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) is a set of [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) [\[3\]](#ref-wiktionary_reference), [\[4\]](#ref-wiktionary_grid). It has one pattern for each combination of the levels of the [categorical covariates](https://morrison-lab.github.io/sds/data.html#def-categorical-var), and every [continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var) [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) is set to its [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) [\[5\]](#ref-emmeans).
+> The **reference grid** of a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) is a set of [covariate patterns](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) [\[3\]](#ref-wiktionary_reference), [\[4\]](#ref-wiktionary_grid). It has one pattern for each combination of the levels of the [categorical covariates](https://morrison-lab.github.io/sds/data.html#def-categorical-var), and every [continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var) [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) is set to its [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) [\[5\]](#ref-emmeans).
 
 > **NOTE:**
 >
@@ -1336,7 +1336,7 @@ A model with several [covariates](../chapters/Intro-to-GLMs.llms.md#def-predicto
 
 > **NOTE:**
 >
-> **Theorem 3.1 (An estimated marginal mean is the fitted mean at the average covariate pattern)** In a [linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression), let $\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}(a) \stackrel{\text{def}}{=}\frac{1}{K}\sum_{k=1}^{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k(a)$ be the average of the [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) in [Definition 3.2](#def-emmean). Then the [estimated marginal mean](#def-emmean) is the [fitted mean](../chapters/Linear-models-overview.llms.md#def-fitted-value) at that average pattern:
+> **Theorem 3.1 (An estimated marginal mean is the fitted mean at the average covariate pattern)** In a [linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression), let $\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}(a) \stackrel{\text{def}}{=}\frac{1}{K}\sum_{k=1}^{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k(a)$ be the average of the [covariate patterns](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) in [Definition 3.2](#def-emmean). Then the [estimated marginal mean](#def-emmean) is the [fitted mean](../chapters/Linear-models-overview.llms.md#def-fitted-value) at that average pattern:
 >
 > $$\bar{\hat{\mu}}(a) = \bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}(a) \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
 > \tag{3.3}$$

@@ -16,7 +16,7 @@ Models for the average over a population of clusters
 
 Published
 
-Last modified: 2027-01-01: 2:05:31 (UTC)
+Last modified: 2027-01-01: 3:04:46 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -271,7 +271,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 
 > **NOTE:**
 >
-> **Theorem 1.1 (The population-averaged log odds ratio is closer to zero than the cluster-specific one)** Compare two [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ in the model of [Lemma 1.1](#lem-averaged-logit-slope). Let $\eta$ and $\eta^*$ be their [linear components](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), and suppose that $\eta$ is greater than $\eta^*$.
+> **Theorem 1.1 (The population-averaged log odds ratio is closer to zero than the cluster-specific one)** Compare two [covariate patterns](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ in the model of [Lemma 1.1](#lem-averaged-logit-slope). Let $\eta$ and $\eta^*$ be their [linear components](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), and suppose that $\eta$ is greater than $\eta^*$.
 >
 > - In every cluster, the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is $\eta- \eta^*$.
 > - For the averaged [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), the logarithm of the odds ratio is ${\operatorname{logit}\mathopen{}\left\{\bar{\pi}(\eta)\right\}\mathclose{}} - {\operatorname{logit}\mathopen{}\left\{\bar{\pi}(\eta^*)\right\}\mathclose{}}$.
