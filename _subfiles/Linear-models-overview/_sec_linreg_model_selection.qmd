@@ -23,7 +23,8 @@ We recommend two stages:
    using predictive or [likelihood](@sds:def-lik)-based criteria.
 
 With this order, the adjustment variables come from the study question, not from the fit.
-It also comes before any [stepwise](#sec-pred-sel-stepwise), <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
+We also recommend drawing the DAG
+before running any [stepwise](#sec-pred-sel-stepwise), <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
 subset,
 or penalized selection method.
 

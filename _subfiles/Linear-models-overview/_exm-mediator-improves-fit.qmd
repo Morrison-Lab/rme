@@ -40,8 +40,9 @@ heat_models <- tibble::tribble(
   "Temperature, blackouts", effect_heat_blackouts,
   summary_heat_blackouts$adj.r.squared, aic_heat_blackouts
 )
+table_digits <- c(NA, 2, 2, 0)
 heat_models |>
-  knitr::kable(digits = c(NA, 2, 2, 0))
+  knitr::kable(digits = table_digits)
 ```
 
 [Estimated](@sds:def-estimate) temperature effect and fit of two models for one simulated [data set](@sds:def-data-set).
