@@ -1,9 +1,9 @@
 :::{#exm-fracture-rates}
 #### Fracture rates in the Fracture Intervention Trial
 
-The Fracture Intervention Trial assigned 6,369 postmenopausal women to alendronate,
+The Fracture Intervention Trial assigned postmenopausal women to alendronate,
 a drug that increases bone density, or to a placebo.
-Its analysis counted each woman's fractures outside the spine.
+This analysis counts the fractures outside the spine in 6,369 of them.
 A timed walking test split the women into those with a low and those with a high risk of falling.
 We copy the four fracture [rates](@pds:def-event-rate) per [person-year](@mds:def-person-years) and their [standard errors](@sds:def-SE)
 from the fitted [Poisson regression](#def-poisson-reg) in @vittinghoff2e [{Table 8.6}].
