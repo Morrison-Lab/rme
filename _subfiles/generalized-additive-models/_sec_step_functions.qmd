@@ -67,7 +67,7 @@ The fit is piecewise-constant --- a staircase rather than a curve.
   leads to serious [bias](@sds:def-bias) [@royston2006dichotomizing]
   and to many [false positives](@sds:def-false-positive) (@exm-cutpoint-from-data). <!-- check-forward-crossrefs: allow: the example comes right after this list -->
 - **Power loss.**
-  Within each bin, a step function ignores the value of $\Predvar$,
+  Within each bin, a [step function](#def-step-function-regression) ignores the value of $\Predvar$,
   so it wastes the information about where in the bin each [observation](@sds:def-observation) falls.
   Cutting a [predictor](#def-predictors) into only two groups can lose considerable [power](@sds:def-power)
   [@royston2006dichotomizing].
