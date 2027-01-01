@@ -45,7 +45,7 @@ n_negative_poisson = (poisson_fit.fittedvalues < 0).sum()
 The [linear regression](@sds:def-linear-regression) gives a negative [fitted value](#def-fitted-value) for `r n_negative_linear` hours,
 which is impossible for the [expected value](@pds:def-expectation) of a [count](@sds:def-count).
 
-The [Poisson regression model](#def-poisson-reg) gives a negative fitted value for `r n_negative_poisson` hours,
+The [Poisson regression model](#def-poisson-reg) gives no negative fitted value,
 because its [event rate](@pds:def-event-rate) is the [exponential function](@mds:def-exponential-function) of a [linear function](@mds:def-linear-function),
 and the exponential function takes only positive values.
 
