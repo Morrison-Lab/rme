@@ -6,10 +6,10 @@ we can do with the resulting model;
 it only makes it more computationally convenient to make inferences 
 about comparisons involving that reference group.
 
-$M$ and $F$ are called **[dummy variables](@sds:def-dummy-variable)**; 
-together, they are a numeric representation of the categorical variable $S$.
+$M$ and $F$ are called **[dummy variables](@sds:def-dummy-variable)**.
+Together, they are a numeric representation of the categorical variable $S$.
 Dummy variables with values 0 and 1 are also called **indicator variables**.
 There are other ways to construct dummy variables, 
 such as using the values -1 and 1
-(see @dobson4e §2.4 for details).
+[@dobson4e, p. 43].
 :::

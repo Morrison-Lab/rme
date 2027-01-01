@@ -1,6 +1,6 @@
 #### Example: PLOS Medicine title length data
 
-(Adapted from @dobson4e, §6.7.1)
+Adapted from @dobson4e [p. 138].
 
 {{< include _subfiles/Linear-models-overview/_exm-plot-fits_notes-fig-plos.qmd >}}
 
