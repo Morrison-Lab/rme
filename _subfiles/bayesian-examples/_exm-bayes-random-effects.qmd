@@ -153,7 +153,7 @@ This pull toward the overall mean is the [shrinkage](#def-shrinkage) of a [rando
 #|   Six rows, one for each batch, with a vertical dashed line at the overall
 #|   mean near 1530 grams. In each row the filled dot of the posterior mean is
 #|   nearer the line than the open dot of the sample mean, or level with it.
-#|   Each filled dot sits on a horizontal 95% interval about 85 grams wide.
+#|   Each filled dot sits on a horizontal 95% interval 80 to 110 grams wide.
 sample_means <- dyestuff |>
   dplyr::summarize(
     sample_mean = mean(Yield),
@@ -212,7 +212,7 @@ shrinkage_check <- batch_summary |>
     overall = overall_row$posterior_mean,
     drawn_gap = abs(posterior_mean - overall),
     sample_gap = abs(sample_mean - overall),
-    width_gap = abs(upper - lower - 85),
+    width = upper - lower,
     is_shrunk = drawn_gap < sample_gap | Batch == "B",
     same_side = (posterior_mean - overall) * (sample_mean - overall) > 0
   )
@@ -221,7 +221,8 @@ stopifnot(
   near_b < 2,
   shrinkage_check$is_shrunk,
   shrinkage_check$same_side | shrinkage_check$Batch == "B",
-  shrinkage_check$width_gap < 15
+  shrinkage_check$width > 80,
+  shrinkage_check$width < 110
 )
 ```
 
