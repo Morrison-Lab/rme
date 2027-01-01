@@ -61,10 +61,11 @@ Suppose that we want the effects of temperature and rainfall.
 The diagram helps us decide about the other variables:
 
 - **Humidity:** leave it out.
-  Humidity is a [collider](#def-collider) of temperature and rainfall, <!-- check-forward-crossrefs: allow: points ahead to the page on causal inference -->
+  Humidity is a [collider](#def-collider) of temperature and rainfall, <!-- check-forward-crossrefs: allow: the page on causal inference comes later because it builds on regression models -->
   and it is associated with salmonellosis only through them.
   If rainfall is in the model, adding humidity only makes the [estimates](@sds:def-estimate) less [precise](@pds:def-precision).
-  If rainfall is not in the model, adding humidity can [bias](@sds:def-bias) the temperature effect.
+  If rainfall is not in the model, adding humidity can [bias](@sds:def-bias) the temperature effect,
+  as @exm-humidity-adjustment shows. <!-- check-forward-crossrefs: allow: the simulation is the next item and uses this diagram -->
 - **Change in [test](@sds:def-diagnostic-test):** including it is optional.
   During the study, the laboratories switched to a more sensitive test,
   so this variable [predicts](@pds:def-prediction) the number of cases.

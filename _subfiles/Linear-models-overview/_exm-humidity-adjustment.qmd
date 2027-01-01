@@ -13,8 +13,9 @@ and one unit of temperature raises the [outcome](#def-outcome) by 0.5.
 ```{r}
 #| label: humidity-adjustment
 #| code-fold: true
-simulate_weather <- function(replicate) {
-  # Half of the days are in the warm season.
+# Each call makes one new year of data. The argument only numbers the years.
+simulate_weather <- function(year) {
+  # Half of the days are in the warm season, in every year.
   warm <- rep(0:1, length.out = 365)
   tibble::tibble(warm) |>
     dplyr::mutate(
@@ -68,6 +69,7 @@ weather_estimates |>
 [Mean](@sds:def-sample-mean) and [standard deviation](@pds:def-sd) of the [estimated](@sds:def-estimate) temperature effect
 in `r n_years` simulated years.
 The true effect is 0.5.
+The last two models leave rainfall out.
 
 :::
 
@@ -88,6 +90,7 @@ sd_ratio <- weather_sd[["Temperature, rainfall, humidity"]] /
 - **Rainfall was not recorded:**
   adding season gives a correct estimate on average,
   because temperature and rainfall are related only through season.
-  Adding humidity as well gives `r sprintf("%.2f", weather_mean[["Temperature, season, humidity"]])` on average, about half the true effect.
+  Adding humidity as well gives `r sprintf("%.2f", weather_mean[["Temperature, season, humidity"]])` on average,
+  which is about half the true effect.
   Among days of one season with equal humidity, the warmer days tend to have less rain.
 :::
