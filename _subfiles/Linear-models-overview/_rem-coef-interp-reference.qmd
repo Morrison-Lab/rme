@@ -1,7 +1,7 @@
 :::{#rem-coef-interp-reference}
 #### Only 0 leaves the coefficient alone
 
-Step 3 of the [general procedure](#def-coef-interp-procedure) substitutes 0 for each [covariate](#def-predictors),
+[Step](@pds:def-step) 3 of the [general procedure](#def-coef-interp-procedure) substitutes 0 for each [covariate](#def-predictors),
 even when 0 is not a typical value.
 In the birthweight model with an [interaction](#def-interaction) (@eq-BW-lm-interact),
 step 2 for sex gives $\b_M + \b_{AM} a$.
