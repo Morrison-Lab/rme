@@ -21,6 +21,10 @@ which is a different problem requiring a different remedy.
 When overdispersion is present but ignored,
 the point estimates $\evb$ remain consistent,
 but the [standard errors](@sds:def-SE) produced by standard [maximum likelihood estimation](@sds:def-mle)
-are severely underestimated.
-This underestimation leads to overly narrow [confidence intervals](@sds:def-confidence-interval)
-and inflated false-positive (type I error) rates during hypothesis testing.
+are underestimated.
+So [confidence intervals](@sds:def-confidence-interval) are too narrow,
+and hypothesis tests give too many [false positives](@sds:def-false-positive)
+[@dunn2018generalized, p. 397].
+The size of the error depends on how much the variance exceeds the mean:
+in @exm-quasipoisson, the estimated dispersion is 2, <!-- check-forward-crossrefs: allow: a later example on this page computes the size of the error -->
+and the corrected standard error is 1.41 times the uncorrected one. <!-- check-hardcoded-values: allow: the example computes this ratio by hand, as the square root of 2 -->

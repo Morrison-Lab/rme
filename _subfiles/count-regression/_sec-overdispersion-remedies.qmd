@@ -6,6 +6,11 @@ practitioners can address it by incorporating missing predictors,
 using [quasipoisson](#def-quasipoisson) [estimation](@sds:def-estimate) or [robust standard errors](#def-robust-se), or <!-- check-forward-crossrefs: allow: this list names the remedies that the next sections define -->
 fitting a [negative binomial regression model](#def-nb-reg).
 
+When the [counts](@sds:def-count) are very small,
+overdispersion can be hard to detect with these two [statistics](@sds:def-statistic),
+because their large-sample approximations are then unreliable
+[@dunn2018generalized, p. 397].
+
 ::: notes
 
 c.f.
