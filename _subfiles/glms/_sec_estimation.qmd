@@ -1,9 +1,9 @@
-@dobson4e [§2.3.3] describes the next step as estimating the model's parameters,
+@dobson4e [p. 36] turn next to [estimating](@sds:def-estimate) the model's [parameters](@sds:def-population-parameter),
 for example by [maximum likelihood](@sds:sec-intro-MLEs)
 or by [least squares](@sds:def-ols).
 The model structure from Step 1
-does not dictate the estimation method;
-in this chapter we use maximum likelihood,
+does not dictate the estimation method. <!-- check-term-links: allow: estimating is linked in the sentence before -->
+In this chapter we use maximum likelihood,
 which chooses the parameter values that make the observed data most probable.
 
 {{< slidebreak >}}
