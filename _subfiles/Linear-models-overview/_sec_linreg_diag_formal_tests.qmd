@@ -1,6 +1,8 @@
 
-Graphical diagnostics are usually the first step,
-but formal tests can provide numerical summaries.
+We look at the diagnostic plots first.
+A formal [test](@sds:sec-hypothesis-tests) adds a numerical summary,
+but its [p-value](@sds:def-p-value) depends on the [sample size](@sds:def-sample)
+as well as on the size of the departure from the assumption.
 
 For linear regression [residuals](#def-resid-fitted),
 five common tests are:
@@ -86,5 +88,13 @@ a small [p-value](@sds:def-p-value) is evidence against the corresponding model 
 {{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_rem-tests-vs-plots.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-normality-test-sample-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-normality-test-sample-size.qmd >}}
 
 ---
