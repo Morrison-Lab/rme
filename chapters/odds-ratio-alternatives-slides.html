@@ -253,13 +253,15 @@
   </style>
 <script>
   // Colour themes for the slide decks. Reads the choice the website's theme
-  // dropdown saved ("mln-theme"); a deck with nothing saved stays dark.
+  // dropdown saved ("lds-theme", or the older "mln-theme"); a deck with nothing
+  // saved stays dark.
   (function () {
-    var KEY = "mln-theme";
+    var KEY = "lds-theme";
+    var LEGACY_KEY = "mln-theme";
     var OPTIONS = [["dark", "Dark"], ["light", "Light"], ["offwhite", "Off-white"], ["parchment", "Parchment"]];
     var root = document.documentElement;
     function stored() {
-      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+      try { return localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY); } catch (e) { return null; }
     }
     function apply(choice) {
       if (choice === "dark") root.removeAttribute("data-palette");
@@ -2974,10 +2976,59 @@ r_{\text{M}} &lt; r
 </ul>
 <p>Non-collapsibility is not the same as <a href="../chapters/causal-inference.html#def-effect-measure-modification">effect-measure modification</a>. <!-- check-forward-crossrefs: allow: a contrast with a later topic, which this passage does not rely on --></p>
 </li>
-<li><p><strong>Bootstrap sample size</strong>: A <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> needs more bootstrap resamples than a <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a>, because it depends on the tails of the <a href="https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-distribution" class="cross-site-xref">bootstrap distribution</a> rather than just its spread <span class="citation" data-cites="efron1993introduction davison1997bootstrap"><a href="#/references" role="doc-biblioref" onclick="">[13, <span class="nocase">Ch. 6</span>]</a>, <a href="#/references" role="doc-biblioref" onclick="">[16, <span class="nocase">Ch. 2</span>]</a></span>. As a conservative rule of thumb, use at least 1000 iterations for standard errors and at least 2000 for confidence intervals. More iterations give more stable estimates but take longer to compute.</p></li>
+<li><p><strong>Number of <a href="https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-sample" class="cross-site-xref">bootstrap samples</a></strong>: A <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> needs more bootstrap resamples than a <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a>, because it depends on the tails of the <a href="https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-distribution" class="cross-site-xref">bootstrap distribution</a> rather than just its spread <span class="citation" data-cites="efron1993introduction davison1997bootstrap"><a href="#/references" role="doc-biblioref" onclick="">[13, <span class="nocase">Ch. 6</span>]</a>, <a href="#/references" role="doc-biblioref" onclick="">[16, <span class="nocase">Ch. 2</span>]</a></span>. <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[9]</a></span> recommend 500 or more bootstrap samples for <a href="https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-ci-percentile" class="cross-site-xref">percentile intervals</a> [p.&nbsp;119]. We recommend at least 1,000 for standard errors and at least 2,000 for confidence intervals. <a href="#/exm-bootstrap-sample-count" class="quarto-xref">Example&nbsp;29</a> shows how much both quantities then vary from run to run.</p></li>
 <li><p><strong>Alternative methods</strong>: The multivariate delta method can also be used to compute standard errors analytically, but the formulas are complex. The <a href="https://cran.r-project.org/package=margins"><code>margins</code></a> package in R provides implementations of the delta method for marginal effects.</p></li>
-<li><p><strong>Case-control studies</strong>: These methods are <strong>not valid</strong> for case-control studies, where sampling is stratified by outcome. In case-control designs, only odds ratios can be estimated consistently (see <a href="../chapters/binary-outcome-associations.html#sec-CC-studies">Odds Ratios in Case-Control Studies</a>).</p></li>
-</ol>
+<li><p><strong>Case-control studies</strong>: Do not apply these methods to a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression model</a> if the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> come from a case-control study. According to <a href="../chapters/logistic-regression.html#thm-logistic-case-control">Theorem: In a case-control study, only the intercept term of the logistic regression model is different</a>, the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">intercept term</a> of that model depends on the sampling <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probabilities</a> of the <a href="https://morrison-lab.github.io/sds/categorical-tests.html#def-case" class="cross-site-xref">cases</a> and the <a href="https://morrison-lab.github.io/sds/categorical-tests.html#def-control" class="cross-site-xref">controls</a>. If we do not know those probabilities, we cannot <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> the risks <span class="citation" data-cites="kleinbaum2010logistic"><a href="#/references" role="doc-biblioref" onclick="">[17, <span class="nocase">p.&nbsp;14</span>]</a></span>, so we cannot compute risk differences or risk ratios from the model. We can still estimate odds ratios (see <a href="../chapters/binary-outcome-associations.html#sec-CC-studies">Odds Ratios in Case-Control Studies</a>).</p></li>
+</ol></section><section class="slide level2"><div id="exm-bootstrap-sample-count" class="theorem example">
+<p><span class="theorem-title"><strong>Example 29 (Percentile limits vary more from run to run than bootstrap standard errors)</strong></span> &nbsp;</p>
+<!-- no-figure: the table compares two numbers for each number of bootstrap samples -->
+<p>Suppose that a <a href="https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-distribution" class="cross-site-xref">bootstrap distribution</a> is <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian</a> with <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> 0 and <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> 1, so that 1 is the <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> that we want. We repeat the whole computation 2,000 times for each number of <a href="https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-sample" class="cross-site-xref">bootstrap samples</a>. Each time, we compute the <a href="https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-se" class="cross-site-xref">bootstrap standard error</a> and the 2.5% <a href="https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-ci-percentile" class="cross-site-xref">percentile limit</a>:</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a aria-label="1"></a>n_repeats <span class="ot">&lt;-</span> <span class="dv">2000</span></span>
+<span id="cb50-2"><a aria-label="2"></a>bootstrap_sample_counts <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">200</span>, <span class="dv">500</span>, <span class="dv">1000</span>, <span class="dv">2000</span>)</span>
+<span id="cb50-3"><a aria-label="3"></a></span>
+<span id="cb50-4"><a aria-label="4"></a>summarize_one_bootstrap <span class="ot">&lt;-</span> <span class="cf">function</span>(repeat_index, n_samples) {</span>
+<span id="cb50-5"><a aria-label="5"></a>  bootstrap_estimates <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n_samples)</span>
+<span id="cb50-6"><a aria-label="6"></a>  lower_limit <span class="ot">&lt;-</span> <span class="fu">quantile</span>(bootstrap_estimates, <span class="fl">0.025</span>, <span class="at">names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb50-7"><a aria-label="7"></a>  standard_error <span class="ot">&lt;-</span> <span class="fu">sd</span>(bootstrap_estimates)</span>
+<span id="cb50-8"><a aria-label="8"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(standard_error, lower_limit)</span>
+<span id="cb50-9"><a aria-label="9"></a>}</span>
+<span id="cb50-10"><a aria-label="10"></a></span>
+<span id="cb50-11"><a aria-label="11"></a>vary_between_repeats <span class="ot">&lt;-</span> <span class="cf">function</span>(n_samples) {</span>
+<span id="cb50-12"><a aria-label="12"></a>  <span class="fu">seq_len</span>(n_repeats) <span class="sc">|&gt;</span></span>
+<span id="cb50-13"><a aria-label="13"></a>    purrr<span class="sc">::</span><span class="fu">map</span>(summarize_one_bootstrap, <span class="at">n_samples =</span> n_samples) <span class="sc">|&gt;</span></span>
+<span id="cb50-14"><a aria-label="14"></a>    purrr<span class="sc">::</span><span class="fu">list_rbind</span>() <span class="sc">|&gt;</span></span>
+<span id="cb50-15"><a aria-label="15"></a>    dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb50-16"><a aria-label="16"></a>      <span class="at">bootstrap_samples =</span> n_samples,</span>
+<span id="cb50-17"><a aria-label="17"></a>      <span class="at">sd_of_standard_error =</span> <span class="fu">sd</span>(standard_error),</span>
+<span id="cb50-18"><a aria-label="18"></a>      <span class="at">sd_of_lower_limit =</span> <span class="fu">sd</span>(lower_limit)</span>
+<span id="cb50-19"><a aria-label="19"></a>    )</span>
+<span id="cb50-20"><a aria-label="20"></a>}</span>
+<span id="cb50-21"><a aria-label="21"></a></span>
+<span id="cb50-22"><a aria-label="22"></a><span class="fu">set.seed</span>(<span class="dv">204</span>)</span>
+<span id="cb50-23"><a aria-label="23"></a>bootstrap_variation <span class="ot">&lt;-</span> bootstrap_sample_counts <span class="sc">|&gt;</span></span>
+<span id="cb50-24"><a aria-label="24"></a>  purrr<span class="sc">::</span><span class="fu">map</span>(vary_between_repeats) <span class="sc">|&gt;</span></span>
+<span id="cb50-25"><a aria-label="25"></a>  purrr<span class="sc">::</span><span class="fu">list_rbind</span>()</span>
+<span id="cb50-26"><a aria-label="26"></a>bootstrap_variation <span class="sc">|&gt;</span></span>
+<span id="cb50-27"><a aria-label="27"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb50-28"><a aria-label="28"></a>    <span class="at">sd_of_standard_error =</span> <span class="fu">round</span>(sd_of_standard_error, <span class="dv">3</span>),</span>
+<span id="cb50-29"><a aria-label="29"></a>    <span class="at">sd_of_lower_limit =</span> <span class="fu">round</span>(sd_of_lower_limit, <span class="dv">3</span>)</span>
+<span id="cb50-30"><a aria-label="30"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["bootstrap_samples"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["sd_of_standard_error"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["sd_of_lower_limit"],"name":[3],"type":["dbl"],"align":["right"]}],"data":[{"1":"200","2":"0.050","3":"0.182"},{"1":"500","2":"0.032","3":"0.116"},{"1":"1000","2":"0.022","3":"0.085"},{"1":"2000","2":"0.016","3":"0.058"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<ul>
+<li>
+<strong>Standard error:</strong> with 1,000 bootstrap samples, it varies from run to run by about 2% of its value.</li>
+<li>
+<strong>Percentile limit:</strong> for every number of bootstrap samples, the percentile limit varies more than 3 times as much as the standard error. With 2,000 bootstrap samples, it varies by about 6% of a standard error.</li>
+</ul>
+</div>
 <aside class="notes"><p>Counterparts in the lab’s other notes:</p>
 <ul>
 <li><p><a href="#/def-cond-rd">Conditional risk difference</a> and <a href="#/def-cond-rrr">conditional risk ratio</a>: <a href="https://morrison-lab.github.io/win/chapters/04-effect-modification.html#def-conditional-marginal-effect-measure">conditional effect measures in win</a>. Those definitions compare <a href="../chapters/causal-inference.html#def-potential-outcomes">potential outcomes</a> within a stratum. <!-- check-forward-crossrefs: allow: a pointer to the causal inference chapter --> The definitions here compare the <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risks</a> of people who had each exposure, so the two agree only under assumptions such as <a href="../chapters/causal-inference.html#def-consistency">consistency</a> <!-- check-forward-crossrefs: allow: a pointer to the causal inference chapter --> and <a href="../chapters/causal-inference.html#def-exchangeability">exchangeability</a>. <!-- check-forward-crossrefs: allow: a pointer to the causal inference chapter --></p></li>
@@ -3041,28 +3092,28 @@ r_{\text{M}} &lt; r
 \tag{96}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-logistic-rr-reference-risk" class="theorem example">
-<p><span class="theorem-title"><strong>Example 29 (One odds ratio, many risk ratios)</strong></span> Suppose that an exposure has an <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> of 3 at every age. In <a href="#/fig-logistic-rr-reference-risk" class="quarto-xref">Figure&nbsp;20</a>, its <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratio</a> is 2.94 where the reference <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> is 1%, 2.5 where it is 10%, and 1.5 where it is 50%.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb50-2"><a aria-label="2"></a>rr_grid <span class="ot">&lt;-</span></span>
-<span id="cb50-3"><a aria-label="3"></a>  <span class="fu">expand.grid</span>(</span>
-<span id="cb50-4"><a aria-label="4"></a>    <span class="at">risk_ref =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">by =</span> <span class="fl">0.01</span>),</span>
-<span id="cb50-5"><a aria-label="5"></a>    <span class="at">or =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">1.5</span>, <span class="dv">3</span>, <span class="dv">5</span>)</span>
-<span id="cb50-6"><a aria-label="6"></a>  )</span>
-<span id="cb50-7"><a aria-label="7"></a>rr_grid<span class="sc">$</span>rr <span class="ot">&lt;-</span> <span class="fu">rr_from_or</span>(rr_grid<span class="sc">$</span>or, rr_grid<span class="sc">$</span>risk_ref)</span>
-<span id="cb50-8"><a aria-label="8"></a>rr_grid<span class="sc">$</span>or <span class="ot">&lt;-</span> <span class="fu">factor</span>(rr_grid<span class="sc">$</span>or, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">3</span>, <span class="fl">1.5</span>, <span class="fl">0.5</span>))</span>
-<span id="cb50-9"><a aria-label="9"></a></span>
-<span id="cb50-10"><a aria-label="10"></a><span class="fu">ggplot</span>(rr_grid) <span class="sc">+</span></span>
-<span id="cb50-11"><a aria-label="11"></a>  <span class="fu">aes</span>(<span class="at">x =</span> risk_ref, <span class="at">y =</span> rr, <span class="at">color =</span> or, <span class="at">linetype =</span> or) <span class="sc">+</span></span>
-<span id="cb50-12"><a aria-label="12"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">1</span>, <span class="at">color =</span> <span class="st">"gray60"</span>) <span class="sc">+</span></span>
-<span id="cb50-13"><a aria-label="13"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb50-14"><a aria-label="14"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
-<span id="cb50-15"><a aria-label="15"></a>  <span class="fu">labs</span>(</span>
-<span id="cb50-16"><a aria-label="16"></a>    <span class="at">x =</span> <span class="st">"Risk at the reference pattern"</span>,</span>
-<span id="cb50-17"><a aria-label="17"></a>    <span class="at">y =</span> <span class="st">"Risk ratio"</span>,</span>
-<span id="cb50-18"><a aria-label="18"></a>    <span class="at">color =</span> <span class="st">"Odds ratio"</span>,</span>
-<span id="cb50-19"><a aria-label="19"></a>    <span class="at">linetype =</span> <span class="st">"Odds ratio"</span></span>
-<span id="cb50-20"><a aria-label="20"></a>  ) <span class="sc">+</span></span>
-<span id="cb50-21"><a aria-label="21"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">14</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span class="theorem-title"><strong>Example 30 (One odds ratio, many risk ratios)</strong></span> Suppose that an exposure has an <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> of 3 at every age. In <a href="#/fig-logistic-rr-reference-risk" class="quarto-xref">Figure&nbsp;20</a>, its <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratio</a> is 2.94 where the reference <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> is 1%, 2.5 where it is 10%, and 1.5 where it is 50%.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb51-2"><a aria-label="2"></a>rr_grid <span class="ot">&lt;-</span></span>
+<span id="cb51-3"><a aria-label="3"></a>  <span class="fu">expand.grid</span>(</span>
+<span id="cb51-4"><a aria-label="4"></a>    <span class="at">risk_ref =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">by =</span> <span class="fl">0.01</span>),</span>
+<span id="cb51-5"><a aria-label="5"></a>    <span class="at">or =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">1.5</span>, <span class="dv">3</span>, <span class="dv">5</span>)</span>
+<span id="cb51-6"><a aria-label="6"></a>  )</span>
+<span id="cb51-7"><a aria-label="7"></a>rr_grid<span class="sc">$</span>rr <span class="ot">&lt;-</span> <span class="fu">rr_from_or</span>(rr_grid<span class="sc">$</span>or, rr_grid<span class="sc">$</span>risk_ref)</span>
+<span id="cb51-8"><a aria-label="8"></a>rr_grid<span class="sc">$</span>or <span class="ot">&lt;-</span> <span class="fu">factor</span>(rr_grid<span class="sc">$</span>or, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">3</span>, <span class="fl">1.5</span>, <span class="fl">0.5</span>))</span>
+<span id="cb51-9"><a aria-label="9"></a></span>
+<span id="cb51-10"><a aria-label="10"></a><span class="fu">ggplot</span>(rr_grid) <span class="sc">+</span></span>
+<span id="cb51-11"><a aria-label="11"></a>  <span class="fu">aes</span>(<span class="at">x =</span> risk_ref, <span class="at">y =</span> rr, <span class="at">color =</span> or, <span class="at">linetype =</span> or) <span class="sc">+</span></span>
+<span id="cb51-12"><a aria-label="12"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">1</span>, <span class="at">color =</span> <span class="st">"gray60"</span>) <span class="sc">+</span></span>
+<span id="cb51-13"><a aria-label="13"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb51-14"><a aria-label="14"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
+<span id="cb51-15"><a aria-label="15"></a>  <span class="fu">labs</span>(</span>
+<span id="cb51-16"><a aria-label="16"></a>    <span class="at">x =</span> <span class="st">"Risk at the reference pattern"</span>,</span>
+<span id="cb51-17"><a aria-label="17"></a>    <span class="at">y =</span> <span class="st">"Risk ratio"</span>,</span>
+<span id="cb51-18"><a aria-label="18"></a>    <span class="at">color =</span> <span class="st">"Odds ratio"</span>,</span>
+<span id="cb51-19"><a aria-label="19"></a>    <span class="at">linetype =</span> <span class="st">"Odds ratio"</span></span>
+<span id="cb51-20"><a aria-label="20"></a>  ) <span class="sc">+</span></span>
+<span id="cb51-21"><a aria-label="21"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">14</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-logistic-rr-reference-risk" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-logistic-rr-reference-risk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;20: <a href="../chapters/binary-outcome-associations.html#def-RR">Risk ratio</a> by the <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> at the reference pattern, one curve for each <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a>. Each curve starts at the odds ratio and ends at 1.
@@ -3070,7 +3121,7 @@ Figure&nbsp;20: <a href="../chapters/binary-outcome-associations.html#def-RR">Ri
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-6-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-20" title="Figure&nbsp;20: Risk ratio by the risk at the reference pattern, one curve for each odds ratio. Each curve starts at the odds ratio and ends at 1."><img data-src="odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-6-1.png" alt="Four curves of the risk ratio against the reference risk, from 0 to 1, for odds ratios 0.5, 1.5, 3, and 5. Each curve starts at its odds ratio when the reference risk is 0 and moves steadily to a risk ratio of 1 when the reference risk is 1." width="672"></a></p>
+<figure><p><a href="odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-7-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-20" title="Figure&nbsp;20: Risk ratio by the risk at the reference pattern, one curve for each odds ratio. Each curve starts at the odds ratio and ends at 1."><img data-src="odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-7-1.png" alt="Four curves of the risk ratio against the reference risk, from 0 to 1, for odds ratios 0.5, 1.5, 3, and 5. Each curve starts at its odds ratio when the reference risk is 0 and moves steadily to a risk ratio of 1 when the reference risk is 1." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -3260,6 +3311,11 @@ Figure&nbsp;20: <a href="../chapters/binary-outcome-associations.html#def-RR">Ri
 <div id="ref-davison1997bootstrap" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[16] </div>
 <div class="csl-right-inline">A. C. Davison and D. V. Hinkley, <em>Bootstrap methods and their application</em>. in Cambridge series in statistical and probabilistic mathematics, no. 1. Cambridge: Cambridge University Press, 1997. Available: <a href="https://doi.org/10.1017/CBO9780511802843">https://doi.org/10.1017/CBO9780511802843</a>
+</div>
+</div>
+<div id="ref-kleinbaum2010logistic" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[17] </div>
+<div class="csl-right-inline">D. G. Kleinbaum and M. Klein, <em>Logistic regression: A self-learning text</em>, 3rd ed. Springer, 2010. Available: <a href="https://link.springer.com/book/10.1007/978-1-4419-1742-3">https://link.springer.com/book/10.1007/978-1-4419-1742-3</a>
 </div>
 </div>
 </div>

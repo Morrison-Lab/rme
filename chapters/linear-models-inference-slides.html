@@ -253,13 +253,15 @@
   </style>
 <script>
   // Colour themes for the slide decks. Reads the choice the website's theme
-  // dropdown saved ("mln-theme"); a deck with nothing saved stays dark.
+  // dropdown saved ("lds-theme", or the older "mln-theme"); a deck with nothing
+  // saved stays dark.
   (function () {
-    var KEY = "mln-theme";
+    var KEY = "lds-theme";
+    var LEGACY_KEY = "mln-theme";
     var OPTIONS = [["dark", "Dark"], ["light", "Light"], ["offwhite", "Off-white"], ["parchment", "Parchment"]];
     var root = document.documentElement;
     function stored() {
-      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+      try { return localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY); } catch (e) { return null; }
     }
     function apply(choice) {
       if (choice === "dark") root.removeAttribute("data-palette");

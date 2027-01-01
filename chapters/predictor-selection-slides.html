@@ -253,13 +253,15 @@
   </style>
 <script>
   // Colour themes for the slide decks. Reads the choice the website's theme
-  // dropdown saved ("mln-theme"); a deck with nothing saved stays dark.
+  // dropdown saved ("lds-theme", or the older "mln-theme"); a deck with nothing
+  // saved stays dark.
   (function () {
-    var KEY = "mln-theme";
+    var KEY = "lds-theme";
+    var LEGACY_KEY = "mln-theme";
     var OPTIONS = [["dark", "Dark"], ["light", "Light"], ["offwhite", "Off-white"], ["parchment", "Parchment"]];
     var root = document.documentElement;
     function stored() {
-      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+      try { return localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY); } catch (e) { return null; }
     }
     function apply(choice) {
       if (choice === "dark") root.removeAttribute("data-palette");
@@ -409,29 +411,30 @@ text-align: center;
 <p>In regression modeling, we often have many potential predictors available, but including too many predictors can cause problems:</p>
 <ul>
 <li>
-<strong><a href="#/def-overfitting">Overfitting</a></strong>: the model fits noise in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-training-set" class="cross-site-xref">training data</a> and predicts poorly for new data.</li>
+<strong><a href="#/def-overfitting">Overfitting</a></strong>: the model fits <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise" class="cross-site-xref">noise</a> in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-training-set" class="cross-site-xref">training data</a> and <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predicts</a> poorly for new <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">p.&nbsp;397</span>]</a></span>.</li>
 <li>
-<strong><a href="#/def-collinearity">Multicollinearity</a></strong>: highly <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlated</a> predictors make coefficients unstable and hard to interpret.</li>
+<strong><a href="#/def-collinearity">Multicollinearity</a></strong>: when two <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> are highly <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlated</a>, their <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated coefficients</a> can become quite imprecise <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">p.&nbsp;421</span>]</a></span>.</li>
 <li>
-<strong>Loss of precision</strong>: including unnecessary predictors increases <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a>.</li>
+<strong>Less <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-precision" class="cross-site-xref">precision</a></strong>: adding less important predictors can increase the <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a> without reducing <a href="https://morrison-lab.github.io/sds/estimation.html#def-bias" class="cross-site-xref">bias</a> by a similar amount <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">p.&nbsp;397</span>]</a></span>. <!-- check-redundant-citations: allow: the page supports this item and the first one -->
+</li>
 </ul>
-<p>On the other hand, excluding important predictors can lead to:</p>
+<p>Excluding important predictors can also cause problems:</p>
 <ul>
 <li>
-<strong><a href="../chapters/causal-inference.html#def-confounding-obs">Confounding</a> bias</strong>: omitting a common cause of the exposure and outcome distorts the estimated association.</li>
+<strong><a href="../chapters/causal-inference.html#def-confounding-obs">Confounding</a> bias</strong>: omitting a common cause of the exposure and outcome distorts the estimated association. Ruling out confounding is “the main problem” when we evaluate one predictor in observational data <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">p.&nbsp;407</span>]</a></span>.</li>
 <li>
-<strong>Reduced power</strong>: failing to adjust for strong predictors of the outcome can reduce statistical power.</li>
+<strong>Less precision and <a href="https://morrison-lab.github.io/sds/mle-data-examples.html#def-power" class="cross-site-xref">power</a></strong>: in an experiment with a <a href="https://morrison-lab.github.io/sds/data.html#def-continuous-var" class="cross-site-xref">continuous</a> outcome, adjusting for important predictors measured before <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">treatment</a> can make the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> of the treatment effect less variable, because it reduces the unexplained variation in the outcome <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">pp.&nbsp;416–417</span>]</a></span>.</li>
 </ul></section><section id="sec-pred-sel-strategies" class="slide level2 scrollable" data-number="1.2"><h2>
 <span class="header-section-number">1.2</span> Strategies for predictor selection</h2>
-<p><span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">Ch. 10</span>]</a></span> describes several general approaches to predictor selection:</p>
+<p>There are four main ways to select <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a>:</p>
 <ol type="1">
-<li><p><strong>Science-driven (purposeful) selection</strong>: Use subject-matter knowledge and a <a href="../chapters/causal-inference.html#sec-pred-sel-dag">causal diagram (DAG)</a> to identify which variables to include. Science-driven selection is the preferred approach when the goal is causal inference.</p></li>
-<li><p><strong>Testing-based selection</strong>: Use statistical tests to decide which predictors to include. Examples include forward selection, backward elimination, and stepwise selection. These methods have well-known problems and should be used with caution (see <a href="../chapters/automated-predictor-selection.html#sec-pred-sel-stepwise">stepwise selection</a>). <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection --></p></li>
-<li><p><strong>Criterion-based selection</strong>: Compare models using information criteria such as <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a> or <a href="https://morrison-lab.github.io/sds/model-validation.html#def-bic" class="cross-site-xref">BIC</a>. These criteria balance model fit against complexity (see <a href="../chapters/automated-predictor-selection.html#sec-pred-sel-aic-bic">AIC and BIC</a>). <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection --></p></li>
-<li><p><strong>Penalized regression</strong>: Use regularization methods (such as the LASSO) that shrink coefficients toward zero, effectively performing selection and estimation simultaneously (see <a href="../chapters/automated-predictor-selection.html#sec-pred-sel-lasso">the LASSO</a>). <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection --></p></li>
+<li><p><strong>Science-driven (purposeful) selection</strong>: Use subject-matter knowledge and a <a href="../chapters/causal-inference.html#sec-pred-sel-dag">causal diagram (DAG)</a> to identify which variables to include. Vittinghoff et al.&nbsp;recommend specifying the hypothesized relationships in a DAG when the goal is to evaluate one predictor of primary interest <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">p.&nbsp;427</span>]</a></span>.</p></li>
+<li><p><strong>Testing-based selection</strong>: Use statistical tests to decide which predictors to include. Examples include forward selection, backward elimination, and stepwise selection. These methods have several problems <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">pp.&nbsp;425–426</span>]</a></span> (see <a href="../chapters/automated-predictor-selection.html#sec-pred-sel-stepwise">stepwise selection</a>). <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection --></p></li>
+<li><p><strong>Criterion-based selection</strong>: Compare models using information criteria such as <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a> or <a href="https://morrison-lab.github.io/sds/model-validation.html#def-bic" class="cross-site-xref">BIC</a>. These criteria add a penalty for each additional variable <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">p.&nbsp;398</span>]</a></span> (see <a href="../chapters/automated-predictor-selection.html#sec-pred-sel-aic-bic">AIC and BIC</a>). <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection --></p></li>
+<li><p><strong>Penalized regression</strong>: Use a method that shrinks the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> toward zero. The <a href="../chapters/automated-predictor-selection.html#def-lasso">LASSO</a> drops the least important variables <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection --> and shrinks the less precisely <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated coefficients</a> of the others <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">p.&nbsp;419</span>]</a></span>, so one fit both selects predictors and <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> their coefficients (see <a href="../chapters/automated-predictor-selection.html#sec-pred-sel-lasso">the LASSO</a>). <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection --></p></li>
 </ol></section><section id="sec-pred-sel-subject-matter" class="slide level2 scrollable" data-number="1.3"><h2>
 <span class="header-section-number">1.3</span> The role of subject-matter knowledge</h2>
-<aside class="notes"><p>Regardless of which selection strategy is used, subject-matter knowledge should guide model building.</p>
+<aside class="notes"><p>Regardless of which selection strategy is used, subject-matter knowledge should guide model building <span class="citation" data-cites="heinze2018variable"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">Sec. 2.2.5</span>]</a></span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -3907,10 +3910,10 @@ Table&nbsp;16: <a href="#/def-testimation-bias">Testimation bias</a> of an <a hr
 <div class="callout-content">
 <p>When selection procedures are used:</p>
 <ol type="1">
-<li>Report the <strong>full candidate predictor list</strong>.</li>
-<li>Report the <strong>selection criterion and procedure</strong> used.</li>
-<li>Interpret <strong>novel, weak, and borderline significant</strong> findings with explicit caution.</li>
-<li>Examine <strong>alternative models</strong> with different predictor subsets and report consistency of key results.</li>
+<li>Report every one of the <a href="../chapters/Intro-to-GLMs.html#def-predictors">candidate predictors</a>, and the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> and <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a> of the model that includes them all <span class="citation" data-cites="heinze2018variable"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">Sec. 3.2</span>]</a></span>.</li>
+<li>Report the selection criterion and procedure used. Item 10b of the TRIPOD checklist asks for them <span class="citation" data-cites="collins2015tripod"><a href="#/references" role="doc-biblioref" onclick="">[34]</a></span>.</li>
+<li>Interpret novel, weak, and borderline <a href="https://morrison-lab.github.io/sds/inference.html#def-statistically-significant" class="cross-site-xref">significant</a> findings with explicit caution <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">p.&nbsp;426</span>]</a></span>.</li>
+<li>Fit other models with different <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a>, and report whether the main findings stay the same <span class="citation" data-cites="heinze2018variable"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">Sec. 3.1.3</span>]</a></span>.</li>
 </ol>
 </div>
 </div>
@@ -4121,6 +4124,10 @@ Table&nbsp;16: <a href="#/def-testimation-bias">Testimation bias</a> of an <a hr
 <div id="ref-dickson1989prognosis" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[33] </div>
 <div class="csl-right-inline">E. R. Dickson, P. M. Grambsch, T. R. Fleming, L. D. Fisher, and A. Langworthy, <span>“Prognosis in primary biliary cirrhosis: Model for decision making,”</span> <em>Hepatology</em>, vol. 10, no. 1, pp. 1–7, 1989, doi: <a href="https://doi.org/10.1002/hep.1840100102">10.1002/hep.1840100102</a>.</div>
+</div>
+<div id="ref-collins2015tripod" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[34] </div>
+<div class="csl-right-inline">G. S. Collins, J. B. Reitsma, D. G. Altman, and K. G. M. Moons, <span>“Transparent reporting of a multivariable prediction model for individual prognosis or diagnosis (<span>TRIPOD</span>): The <span>TRIPOD</span> statement,”</span> <em>BMC Medicine</em>, vol. 13, p. 1, 2015, doi: <a href="https://doi.org/10.1186/s12916-014-0241-z">10.1186/s12916-014-0241-z</a>.</div>
 </div>
 </div>
 

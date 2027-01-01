@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 21:36:50 (UTC)
+Last modified: 2026-12-31: 22:54:23 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -802,11 +802,13 @@ If you want to understand a coefficient in a model with interactions, collect te
 
 > **NOTE:**
 >
-> *Remark 2.1* (Interactions and the number of subgroups). If every subgroup has its own line, then each line is estimated from less data: the more subgroups we compare, the fewer observations each one has. When there are too many subgroups, we restrict how they may differ. The parallel-lines model without an interaction ([Equation 2.20](#eq-BW-lm-interact) with $\beta_{AM} = 0$) is one such restriction: the subgroups share one slope, and only their intercepts differ. Adding the interaction term relaxes the restriction, so that the slopes can also differ.
+> *Remark 2.1* (Interactions and the number of subgroups). If every subgroup has its own line, then each line is estimated from less data: the more subgroups we compare, the fewer observations each one has. When there are too many subgroups, we restrict how they may differ. The parallel-lines model without an [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) ([Equation 2.20](#eq-BW-lm-interact) with $\beta_{AM} = 0$) is one such restriction: the subgroups share one slope, and only their intercepts differ. Adding the interaction term relaxes the restriction, so that the slopes can also differ.
 >
-> This relaxation is symmetric. If the slope of birthweight with respect to age differs by sex, then the difference in mean birthweight between the sexes differs by age, which is visible in [Figure 2.4](#fig-bw-interaction) as vertical gaps that are narrower at some ages than at others.
+> [Remark: An interaction term between numeric covariates assumes a linear change in slope](../chapters/Intro-to-GLMs.llms.md#rem-interaction-product-shape) describes the restriction for two numeric [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors).
+
+> **NOTE:**
 >
-> The same idea applies to two numeric covariates. The slope of the outcome with respect to one numeric covariate $A$ may depend on the value of another numeric covariate $Z$. Then each value of $Z$ defines its own subgroup and its own slope, so there are as many subgroups as there are distinct values of $Z$, and most of them contain no observations at all. To make progress, we have to assume a restrictive shape for how the slope changes with $Z$; a product term $\beta_{AZ}\, a \cdot z$ assumes that the slope changes linearly with $Z$.
+> *Remark 2.2* (An interaction works in both directions). If the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of birthweight with respect to age differs by sex, then the [difference in](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) birthweight between the sexes differs by age. In [Figure 2.4](#fig-bw-interaction), the vertical gaps between the lines are narrower at some ages than at others.
 
 To learn what this model is assuming, let’s plug in a few values.
 
@@ -1226,7 +1228,7 @@ That’s how the lines in the graph ended up non-parallel.
 
 > **NOTE:**
 >
-> *Remark 2.2* (The intercept term skips step 2). The [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) $\beta_0$ has no [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) to compare. To interpret it with the [general procedure](#def-coef-interp-procedure), skip step 2 and set every covariate to its [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level) in step 3. The intercept term is then the value of the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) at the reference levels.
+> *Remark 2.3* (The intercept term skips step 2). The [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) $\beta_0$ has no [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) to compare. To interpret it with the [general procedure](#def-coef-interp-procedure), skip step 2 and set every covariate to its [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level) in step 3. The intercept term is then the value of the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) at the reference levels.
 
 > **NOTE:**
 >
@@ -1247,15 +1249,15 @@ That’s how the lines in the graph ended up non-parallel.
 
 > **NOTE:**
 >
-> *Remark 2.3* (An interaction coefficient takes step 2 twice). For an [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) $\beta_{jk}$, apply step 2 of the [general procedure](#def-coef-interp-procedure) once for each of the two [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors). First [differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) or [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) with respect to $x_j$. The result is the [slope of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $x_j$, as a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of $x_k$. Then differentiate or difference that [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) with respect to $x_k$. The result is the change in slopes, which equals $\beta_{jk}$.
+> *Remark 2.4* (An interaction coefficient takes step 2 twice). For an [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) $\beta_{jk}$, apply step 2 of the [general procedure](#def-coef-interp-procedure) once for each of the two [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors). First [differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) or [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) with respect to $x_j$. The result is the [slope of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $x_j$, as a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of $x_k$. Then differentiate or difference that [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) with respect to $x_k$. The result is the change in slopes, which equals $\beta_{jk}$.
 
 > **NOTE:**
 >
-> *Remark 2.4* (The result is on the scale of the linear predictor). The [general procedure](#def-coef-interp-procedure) interprets a [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) on the scale of the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). In [Gaussian linear regression](#def-lm-general-form), the [link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) is the [identity function](https://en.wikipedia.org/wiki/Identity_function). The linear predictor is then the [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}$, so the interpretation is already in the units of the mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome).
+> *Remark 2.5* (The result is on the scale of the linear predictor). The [general procedure](#def-coef-interp-procedure) interprets a [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) on the scale of the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). In [Gaussian linear regression](#def-lm-general-form), the [link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) is the [identity function](https://en.wikipedia.org/wiki/Identity_function). The linear predictor is then the [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}$, so the interpretation is already in the units of the mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome).
 
 > **NOTE:**
 >
-> *Remark 2.5* (Other models need one more step). In other [GLMs](../chapters/Intro-to-GLMs.llms.md#def-glm) and in [proportional hazards models](../chapters/proportional-hazards-models.llms.md#def-ph-model), the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is a transformed version of the [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) or of the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard). After the [general procedure](#def-coef-interp-procedure), apply the [inverse link](../chapters/Intro-to-GLMs.llms.md#def-inverse-link), or exponentiate, to interpret the result in the units of the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome). The transformed versions include:
+> *Remark 2.6* (Other models need one more step). In other [GLMs](../chapters/Intro-to-GLMs.llms.md#def-glm) and in [proportional hazards models](../chapters/proportional-hazards-models.llms.md#def-ph-model), the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is a transformed version of the [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) or of the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard). After the [general procedure](#def-coef-interp-procedure), apply the [inverse link](../chapters/Intro-to-GLMs.llms.md#def-inverse-link), or exponentiate, to interpret the result in the units of the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome). The transformed versions include:
 >
 > - the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds), for [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression);
 > - the log-rate, for [Poisson regression](../chapters/count-regression.llms.md#def-poisson-reg);
@@ -1263,7 +1265,7 @@ That’s how the lines in the graph ended up non-parallel.
 
 > **NOTE:**
 >
-> *Remark 2.6* (The reference level need not be 0). Step 3 of the [general procedure](#def-coef-interp-procedure) substitutes 0 for a [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) only if 0 is its [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level) as coded in the model. If the reference level is another value, substitute that value.
+> *Remark 2.7* (The reference level need not be 0). Step 3 of the [general procedure](#def-coef-interp-procedure) substitutes 0 for a [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) only if 0 is its [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level) as coded in the model. If the reference level is another value, substitute that value.
 
 ## 2.6 Stratified regression
 

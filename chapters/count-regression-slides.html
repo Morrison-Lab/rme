@@ -253,13 +253,15 @@
   </style>
 <script>
   // Colour themes for the slide decks. Reads the choice the website's theme
-  // dropdown saved ("mln-theme"); a deck with nothing saved stays dark.
+  // dropdown saved ("lds-theme", or the older "mln-theme"); a deck with nothing
+  // saved stays dark.
   (function () {
-    var KEY = "mln-theme";
+    var KEY = "lds-theme";
+    var LEGACY_KEY = "mln-theme";
     var OPTIONS = [["dark", "Dark"], ["light", "Light"], ["offwhite", "Off-white"], ["parchment", "Parchment"]];
     var root = document.documentElement;
     function stored() {
-      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+      try { return localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY); } catch (e) { return null; }
     }
     function apply(choice) {
       if (choice === "dark") root.removeAttribute("data-palette");
@@ -906,23 +908,23 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
 </figcaption><div aria-describedby="tbl-needles-demographics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
-<div id="mpmkaoxuek" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#mpmkaoxuek table {
+<div id="sreznqqhhm" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#sreznqqhhm table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#mpmkaoxuek thead, #mpmkaoxuek tbody, #mpmkaoxuek tfoot, #mpmkaoxuek tr, #mpmkaoxuek td, #mpmkaoxuek th {
+#sreznqqhhm thead, #sreznqqhhm tbody, #sreznqqhhm tfoot, #sreznqqhhm tr, #sreznqqhhm td, #sreznqqhhm th {
   border-style: none;
 }
 
-#mpmkaoxuek p {
+#sreznqqhhm p {
   margin: 0;
   padding: 0;
 }
 
-#mpmkaoxuek .gt_table {
+#sreznqqhhm .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -948,12 +950,12 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-left-color: #D3D3D3;
 }
 
-#mpmkaoxuek .gt_caption {
+#sreznqqhhm .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#mpmkaoxuek .gt_title {
+#sreznqqhhm .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -965,7 +967,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-bottom-width: 0;
 }
 
-#mpmkaoxuek .gt_subtitle {
+#sreznqqhhm .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -977,7 +979,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-top-width: 0;
 }
 
-#mpmkaoxuek .gt_heading {
+#sreznqqhhm .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -989,13 +991,13 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-right-color: #D3D3D3;
 }
 
-#mpmkaoxuek .gt_bottom_border {
+#sreznqqhhm .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#mpmkaoxuek .gt_col_headings {
+#sreznqqhhm .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1010,7 +1012,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-right-color: #D3D3D3;
 }
 
-#mpmkaoxuek .gt_col_heading {
+#sreznqqhhm .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1030,7 +1032,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   overflow-x: hidden;
 }
 
-#mpmkaoxuek .gt_column_spanner_outer {
+#sreznqqhhm .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1042,15 +1044,15 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   padding-right: 4px;
 }
 
-#mpmkaoxuek .gt_column_spanner_outer:first-child {
+#sreznqqhhm .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#mpmkaoxuek .gt_column_spanner_outer:last-child {
+#sreznqqhhm .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#mpmkaoxuek .gt_column_spanner {
+#sreznqqhhm .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1062,11 +1064,11 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   width: 100%;
 }
 
-#mpmkaoxuek .gt_spanner_row {
+#sreznqqhhm .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#mpmkaoxuek .gt_group_heading {
+#sreznqqhhm .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1092,7 +1094,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   text-align: left;
 }
 
-#mpmkaoxuek .gt_empty_group_heading {
+#sreznqqhhm .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1107,15 +1109,15 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   vertical-align: middle;
 }
 
-#mpmkaoxuek .gt_from_md > :first-child {
+#sreznqqhhm .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#mpmkaoxuek .gt_from_md > :last-child {
+#sreznqqhhm .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#mpmkaoxuek .gt_row {
+#sreznqqhhm .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1134,7 +1136,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   overflow-x: hidden;
 }
 
-#mpmkaoxuek .gt_stub {
+#sreznqqhhm .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1147,7 +1149,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   padding-right: 5px;
 }
 
-#mpmkaoxuek .gt_stub_row_group {
+#sreznqqhhm .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1161,15 +1163,15 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   vertical-align: top;
 }
 
-#mpmkaoxuek .gt_row_group_first td {
+#sreznqqhhm .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#mpmkaoxuek .gt_row_group_first th {
+#sreznqqhhm .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#mpmkaoxuek .gt_summary_row {
+#sreznqqhhm .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1179,16 +1181,16 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   padding-right: 5px;
 }
 
-#mpmkaoxuek .gt_first_summary_row {
+#sreznqqhhm .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#mpmkaoxuek .gt_first_summary_row.thick {
+#sreznqqhhm .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#mpmkaoxuek .gt_last_summary_row {
+#sreznqqhhm .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1198,7 +1200,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-bottom-color: #D3D3D3;
 }
 
-#mpmkaoxuek .gt_grand_summary_row {
+#sreznqqhhm .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1208,7 +1210,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   padding-right: 5px;
 }
 
-#mpmkaoxuek .gt_first_grand_summary_row {
+#sreznqqhhm .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1218,7 +1220,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-top-color: #D3D3D3;
 }
 
-#mpmkaoxuek .gt_last_grand_summary_row_top {
+#sreznqqhhm .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1228,11 +1230,11 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-bottom-color: #D3D3D3;
 }
 
-#mpmkaoxuek .gt_striped {
+#sreznqqhhm .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#mpmkaoxuek .gt_table_body {
+#sreznqqhhm .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1241,7 +1243,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-bottom-color: #D3D3D3;
 }
 
-#mpmkaoxuek .gt_footnotes {
+#sreznqqhhm .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1255,7 +1257,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-right-color: #D3D3D3;
 }
 
-#mpmkaoxuek .gt_footnote {
+#sreznqqhhm .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1264,7 +1266,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   padding-right: 5px;
 }
 
-#mpmkaoxuek .gt_sourcenotes {
+#sreznqqhhm .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1278,7 +1280,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-right-color: #D3D3D3;
 }
 
-#mpmkaoxuek .gt_sourcenote {
+#sreznqqhhm .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1286,72 +1288,72 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   padding-right: 5px;
 }
 
-#mpmkaoxuek .gt_left {
+#sreznqqhhm .gt_left {
   text-align: left;
 }
 
-#mpmkaoxuek .gt_center {
+#sreznqqhhm .gt_center {
   text-align: center;
 }
 
-#mpmkaoxuek .gt_right {
+#sreznqqhhm .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#mpmkaoxuek .gt_font_normal {
+#sreznqqhhm .gt_font_normal {
   font-weight: normal;
 }
 
-#mpmkaoxuek .gt_font_bold {
+#sreznqqhhm .gt_font_bold {
   font-weight: bold;
 }
 
-#mpmkaoxuek .gt_font_italic {
+#sreznqqhhm .gt_font_italic {
   font-style: italic;
 }
 
-#mpmkaoxuek .gt_super {
+#sreznqqhhm .gt_super {
   font-size: 65%;
 }
 
-#mpmkaoxuek .gt_footnote_marks {
+#sreznqqhhm .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#mpmkaoxuek .gt_asterisk {
+#sreznqqhhm .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#mpmkaoxuek .gt_indent_1 {
+#sreznqqhhm .gt_indent_1 {
   text-indent: 5px;
 }
 
-#mpmkaoxuek .gt_indent_2 {
+#sreznqqhhm .gt_indent_2 {
   text-indent: 10px;
 }
 
-#mpmkaoxuek .gt_indent_3 {
+#sreznqqhhm .gt_indent_3 {
   text-indent: 15px;
 }
 
-#mpmkaoxuek .gt_indent_4 {
+#sreznqqhhm .gt_indent_4 {
   text-indent: 20px;
 }
 
-#mpmkaoxuek .gt_indent_5 {
+#sreznqqhhm .gt_indent_5 {
   text-indent: 25px;
 }
 
-#mpmkaoxuek .katex-display {
+#sreznqqhhm .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#mpmkaoxuek div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#sreznqqhhm div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>

@@ -253,13 +253,15 @@
   </style>
 <script>
   // Colour themes for the slide decks. Reads the choice the website's theme
-  // dropdown saved ("mln-theme"); a deck with nothing saved stays dark.
+  // dropdown saved ("lds-theme", or the older "mln-theme"); a deck with nothing
+  // saved stays dark.
   (function () {
-    var KEY = "mln-theme";
+    var KEY = "lds-theme";
+    var LEGACY_KEY = "mln-theme";
     var OPTIONS = [["dark", "Dark"], ["light", "Light"], ["offwhite", "Off-white"], ["parchment", "Parchment"]];
     var root = document.documentElement;
     function stored() {
-      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+      try { return localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY); } catch (e) { return null; }
     }
     function apply(choice) {
       if (choice === "dark") root.removeAttribute("data-palette");
@@ -2535,15 +2537,21 @@ Figure&nbsp;13: <a href="https://morrison-lab.github.io/sds/model-validation.htm
 <p><strong>Caution about stepwise selection</strong></p>
 </div>
 <div class="callout-content">
-<p><a href="../chapters/automated-predictor-selection.html#sec-pred-sel-stepwise">Stepwise regression</a> has several known problems: <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection --></p>
+<p>Selecting <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> by their <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-values</a> causes several problems. They arise when software does the selection, and also when a person does it by hand <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">pp.&nbsp;425–426</span>]</a></span>:</p>
 <ul>
-<li>It tends to select too many variables (<a href="../chapters/predictor-selection.html#def-overfitting">overfitting</a>)</li>
 <li>
-<a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">P-values</a> and <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a> are biased after selection</li>
-<li>It ignores model uncertainty</li>
-<li>Results can be unstable across different samples</li>
+<strong><a href="https://morrison-lab.github.io/sds/classification.html#def-false-positive" class="cross-site-xref">False positives</a>:</strong> the chance of at least one false positive can be much larger than the <a href="https://morrison-lab.github.io/sds/inference.html#def-significance-level" class="cross-site-xref">significance level</a> of each <a href="https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests" class="cross-site-xref">test</a>.</li>
+<li>
+<strong>Overconfident inference:</strong> the p-values are too small and the <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a> are too narrow, because their <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">formulas</a> assume that the predictors were chosen before anyone saw the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>.</li>
+<li>
+<strong><a href="../chapters/predictor-selection.html#def-testimation-bias">Testimation bias</a>:</strong> the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated coefficients</a> can be too far from zero. <!-- check-forward-crossrefs: allow: points ahead to the chapters on selection and causal inference -->
+</li>
+<li>
+<strong>Wrong predictors:</strong> small <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">samples</a> often lead to a model that omits important predictors, and large ones to a model that includes unimportant predictors.</li>
+<li>
+<strong>Instability:</strong> adding or deleting a few <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> can change which predictors are selected.</li>
 </ul>
-<p>Consider using <a href="../chapters/predictor-selection.html#sec-pred-sel-cv">cross-validation</a>, <a href="../chapters/automated-predictor-selection.html#sec-pred-sel-lasso">penalized methods</a> (like <a href="../chapters/automated-predictor-selection.html#def-lasso">Lasso</a>), <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection --> or subject-matter knowledge instead. See <span class="citation" data-cites="rms2e">Harrell <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span> and <span class="citation" data-cites="heinze2018variable">Heinze et al. <a href="#/references" role="doc-biblioref" onclick="">[16]</a></span> for more discussion.</p>
+<p>Consider using <a href="../chapters/causal-inference.html#sec-pred-sel-dag">subject-matter knowledge</a>, <!-- check-forward-crossrefs: allow: points ahead to the chapters on selection and causal inference --> <a href="../chapters/predictor-selection.html#sec-pred-sel-cv">cross-validation</a>, or penalized methods (such as the <a href="../chapters/automated-predictor-selection.html#sec-pred-sel-lasso">LASSO</a>) instead. <!-- check-forward-crossrefs: allow: points ahead to the chapters on selection and causal inference --> See <span class="citation" data-cites="rms2e">Harrell <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span> and <span class="citation" data-cites="heinze2018variable">Heinze et al. <a href="#/references" role="doc-biblioref" onclick="">[16]</a></span> for more discussion.</p>
 </div>
 </div>
 </div>

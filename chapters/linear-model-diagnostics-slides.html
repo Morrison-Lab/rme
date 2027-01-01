@@ -253,13 +253,15 @@
   </style>
 <script>
   // Colour themes for the slide decks. Reads the choice the website's theme
-  // dropdown saved ("mln-theme"); a deck with nothing saved stays dark.
+  // dropdown saved ("lds-theme", or the older "mln-theme"); a deck with nothing
+  // saved stays dark.
   (function () {
-    var KEY = "mln-theme";
+    var KEY = "lds-theme";
+    var LEGACY_KEY = "mln-theme";
     var OPTIONS = [["dark", "Dark"], ["light", "Light"], ["offwhite", "Off-white"], ["parchment", "Parchment"]];
     var root = document.documentElement;
     function stored() {
-      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+      try { return localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY); } catch (e) { return null; }
     }
     function apply(choice) {
       if (choice === "dark") root.removeAttribute("data-palette");
@@ -597,23 +599,23 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
 </figcaption><div aria-describedby="tbl-hers-with-int-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
-<div id="jemdnxfhcx" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#jemdnxfhcx table {
+<div id="woijatrjis" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#woijatrjis table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#jemdnxfhcx thead, #jemdnxfhcx tbody, #jemdnxfhcx tfoot, #jemdnxfhcx tr, #jemdnxfhcx td, #jemdnxfhcx th {
+#woijatrjis thead, #woijatrjis tbody, #woijatrjis tfoot, #woijatrjis tr, #woijatrjis td, #woijatrjis th {
   border-style: none;
 }
 
-#jemdnxfhcx p {
+#woijatrjis p {
   margin: 0;
   padding: 0;
 }
 
-#jemdnxfhcx .gt_table {
+#woijatrjis .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -639,12 +641,12 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-left-color: #D3D3D3;
 }
 
-#jemdnxfhcx .gt_caption {
+#woijatrjis .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#jemdnxfhcx .gt_title {
+#woijatrjis .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -656,7 +658,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-bottom-width: 0;
 }
 
-#jemdnxfhcx .gt_subtitle {
+#woijatrjis .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -668,7 +670,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-top-width: 0;
 }
 
-#jemdnxfhcx .gt_heading {
+#woijatrjis .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -680,13 +682,13 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-right-color: #D3D3D3;
 }
 
-#jemdnxfhcx .gt_bottom_border {
+#woijatrjis .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#jemdnxfhcx .gt_col_headings {
+#woijatrjis .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -701,7 +703,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-right-color: #D3D3D3;
 }
 
-#jemdnxfhcx .gt_col_heading {
+#woijatrjis .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -721,7 +723,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   overflow-x: hidden;
 }
 
-#jemdnxfhcx .gt_column_spanner_outer {
+#woijatrjis .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -733,15 +735,15 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 4px;
 }
 
-#jemdnxfhcx .gt_column_spanner_outer:first-child {
+#woijatrjis .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#jemdnxfhcx .gt_column_spanner_outer:last-child {
+#woijatrjis .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#jemdnxfhcx .gt_column_spanner {
+#woijatrjis .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -753,11 +755,11 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   width: 100%;
 }
 
-#jemdnxfhcx .gt_spanner_row {
+#woijatrjis .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#jemdnxfhcx .gt_group_heading {
+#woijatrjis .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -783,7 +785,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   text-align: left;
 }
 
-#jemdnxfhcx .gt_empty_group_heading {
+#woijatrjis .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -798,15 +800,15 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   vertical-align: middle;
 }
 
-#jemdnxfhcx .gt_from_md > :first-child {
+#woijatrjis .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#jemdnxfhcx .gt_from_md > :last-child {
+#woijatrjis .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#jemdnxfhcx .gt_row {
+#woijatrjis .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -825,7 +827,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   overflow-x: hidden;
 }
 
-#jemdnxfhcx .gt_stub {
+#woijatrjis .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -838,7 +840,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 5px;
 }
 
-#jemdnxfhcx .gt_stub_row_group {
+#woijatrjis .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -852,15 +854,15 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   vertical-align: top;
 }
 
-#jemdnxfhcx .gt_row_group_first td {
+#woijatrjis .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#jemdnxfhcx .gt_row_group_first th {
+#woijatrjis .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#jemdnxfhcx .gt_summary_row {
+#woijatrjis .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -870,16 +872,16 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 5px;
 }
 
-#jemdnxfhcx .gt_first_summary_row {
+#woijatrjis .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#jemdnxfhcx .gt_first_summary_row.thick {
+#woijatrjis .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#jemdnxfhcx .gt_last_summary_row {
+#woijatrjis .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -889,7 +891,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-bottom-color: #D3D3D3;
 }
 
-#jemdnxfhcx .gt_grand_summary_row {
+#woijatrjis .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -899,7 +901,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 5px;
 }
 
-#jemdnxfhcx .gt_first_grand_summary_row {
+#woijatrjis .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -909,7 +911,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-top-color: #D3D3D3;
 }
 
-#jemdnxfhcx .gt_last_grand_summary_row_top {
+#woijatrjis .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -919,11 +921,11 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-bottom-color: #D3D3D3;
 }
 
-#jemdnxfhcx .gt_striped {
+#woijatrjis .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#jemdnxfhcx .gt_table_body {
+#woijatrjis .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -932,7 +934,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-bottom-color: #D3D3D3;
 }
 
-#jemdnxfhcx .gt_footnotes {
+#woijatrjis .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -946,7 +948,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-right-color: #D3D3D3;
 }
 
-#jemdnxfhcx .gt_footnote {
+#woijatrjis .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -955,7 +957,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 5px;
 }
 
-#jemdnxfhcx .gt_sourcenotes {
+#woijatrjis .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -969,7 +971,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-right-color: #D3D3D3;
 }
 
-#jemdnxfhcx .gt_sourcenote {
+#woijatrjis .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -977,72 +979,72 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 5px;
 }
 
-#jemdnxfhcx .gt_left {
+#woijatrjis .gt_left {
   text-align: left;
 }
 
-#jemdnxfhcx .gt_center {
+#woijatrjis .gt_center {
   text-align: center;
 }
 
-#jemdnxfhcx .gt_right {
+#woijatrjis .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#jemdnxfhcx .gt_font_normal {
+#woijatrjis .gt_font_normal {
   font-weight: normal;
 }
 
-#jemdnxfhcx .gt_font_bold {
+#woijatrjis .gt_font_bold {
   font-weight: bold;
 }
 
-#jemdnxfhcx .gt_font_italic {
+#woijatrjis .gt_font_italic {
   font-style: italic;
 }
 
-#jemdnxfhcx .gt_super {
+#woijatrjis .gt_super {
   font-size: 65%;
 }
 
-#jemdnxfhcx .gt_footnote_marks {
+#woijatrjis .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#jemdnxfhcx .gt_asterisk {
+#woijatrjis .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#jemdnxfhcx .gt_indent_1 {
+#woijatrjis .gt_indent_1 {
   text-indent: 5px;
 }
 
-#jemdnxfhcx .gt_indent_2 {
+#woijatrjis .gt_indent_2 {
   text-indent: 10px;
 }
 
-#jemdnxfhcx .gt_indent_3 {
+#woijatrjis .gt_indent_3 {
   text-indent: 15px;
 }
 
-#jemdnxfhcx .gt_indent_4 {
+#woijatrjis .gt_indent_4 {
   text-indent: 20px;
 }
 
-#jemdnxfhcx .gt_indent_5 {
+#woijatrjis .gt_indent_5 {
   text-indent: 25px;
 }
 
-#jemdnxfhcx .katex-display {
+#woijatrjis .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#jemdnxfhcx div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#woijatrjis div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1099,23 +1101,23 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
 </figcaption><div aria-describedby="tbl-hers-no-int-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
-<div id="umkycruvvn" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#umkycruvvn table {
+<div id="uaqnphsnsh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#uaqnphsnsh table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#umkycruvvn thead, #umkycruvvn tbody, #umkycruvvn tfoot, #umkycruvvn tr, #umkycruvvn td, #umkycruvvn th {
+#uaqnphsnsh thead, #uaqnphsnsh tbody, #uaqnphsnsh tfoot, #uaqnphsnsh tr, #uaqnphsnsh td, #uaqnphsnsh th {
   border-style: none;
 }
 
-#umkycruvvn p {
+#uaqnphsnsh p {
   margin: 0;
   padding: 0;
 }
 
-#umkycruvvn .gt_table {
+#uaqnphsnsh .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1141,12 +1143,12 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-left-color: #D3D3D3;
 }
 
-#umkycruvvn .gt_caption {
+#uaqnphsnsh .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#umkycruvvn .gt_title {
+#uaqnphsnsh .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1158,7 +1160,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-bottom-width: 0;
 }
 
-#umkycruvvn .gt_subtitle {
+#uaqnphsnsh .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1170,7 +1172,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-top-width: 0;
 }
 
-#umkycruvvn .gt_heading {
+#uaqnphsnsh .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1182,13 +1184,13 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-right-color: #D3D3D3;
 }
 
-#umkycruvvn .gt_bottom_border {
+#uaqnphsnsh .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#umkycruvvn .gt_col_headings {
+#uaqnphsnsh .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1203,7 +1205,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-right-color: #D3D3D3;
 }
 
-#umkycruvvn .gt_col_heading {
+#uaqnphsnsh .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1223,7 +1225,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   overflow-x: hidden;
 }
 
-#umkycruvvn .gt_column_spanner_outer {
+#uaqnphsnsh .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1235,15 +1237,15 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 4px;
 }
 
-#umkycruvvn .gt_column_spanner_outer:first-child {
+#uaqnphsnsh .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#umkycruvvn .gt_column_spanner_outer:last-child {
+#uaqnphsnsh .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#umkycruvvn .gt_column_spanner {
+#uaqnphsnsh .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1255,11 +1257,11 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   width: 100%;
 }
 
-#umkycruvvn .gt_spanner_row {
+#uaqnphsnsh .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#umkycruvvn .gt_group_heading {
+#uaqnphsnsh .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1285,7 +1287,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   text-align: left;
 }
 
-#umkycruvvn .gt_empty_group_heading {
+#uaqnphsnsh .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1300,15 +1302,15 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   vertical-align: middle;
 }
 
-#umkycruvvn .gt_from_md > :first-child {
+#uaqnphsnsh .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#umkycruvvn .gt_from_md > :last-child {
+#uaqnphsnsh .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#umkycruvvn .gt_row {
+#uaqnphsnsh .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1327,7 +1329,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   overflow-x: hidden;
 }
 
-#umkycruvvn .gt_stub {
+#uaqnphsnsh .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1340,7 +1342,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 5px;
 }
 
-#umkycruvvn .gt_stub_row_group {
+#uaqnphsnsh .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1354,15 +1356,15 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   vertical-align: top;
 }
 
-#umkycruvvn .gt_row_group_first td {
+#uaqnphsnsh .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#umkycruvvn .gt_row_group_first th {
+#uaqnphsnsh .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#umkycruvvn .gt_summary_row {
+#uaqnphsnsh .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1372,16 +1374,16 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 5px;
 }
 
-#umkycruvvn .gt_first_summary_row {
+#uaqnphsnsh .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#umkycruvvn .gt_first_summary_row.thick {
+#uaqnphsnsh .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#umkycruvvn .gt_last_summary_row {
+#uaqnphsnsh .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1391,7 +1393,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-bottom-color: #D3D3D3;
 }
 
-#umkycruvvn .gt_grand_summary_row {
+#uaqnphsnsh .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1401,7 +1403,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 5px;
 }
 
-#umkycruvvn .gt_first_grand_summary_row {
+#uaqnphsnsh .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1411,7 +1413,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-top-color: #D3D3D3;
 }
 
-#umkycruvvn .gt_last_grand_summary_row_top {
+#uaqnphsnsh .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1421,11 +1423,11 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-bottom-color: #D3D3D3;
 }
 
-#umkycruvvn .gt_striped {
+#uaqnphsnsh .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#umkycruvvn .gt_table_body {
+#uaqnphsnsh .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1434,7 +1436,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-bottom-color: #D3D3D3;
 }
 
-#umkycruvvn .gt_footnotes {
+#uaqnphsnsh .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1448,7 +1450,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-right-color: #D3D3D3;
 }
 
-#umkycruvvn .gt_footnote {
+#uaqnphsnsh .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1457,7 +1459,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 5px;
 }
 
-#umkycruvvn .gt_sourcenotes {
+#uaqnphsnsh .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1471,7 +1473,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-right-color: #D3D3D3;
 }
 
-#umkycruvvn .gt_sourcenote {
+#uaqnphsnsh .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1479,72 +1481,72 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 5px;
 }
 
-#umkycruvvn .gt_left {
+#uaqnphsnsh .gt_left {
   text-align: left;
 }
 
-#umkycruvvn .gt_center {
+#uaqnphsnsh .gt_center {
   text-align: center;
 }
 
-#umkycruvvn .gt_right {
+#uaqnphsnsh .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#umkycruvvn .gt_font_normal {
+#uaqnphsnsh .gt_font_normal {
   font-weight: normal;
 }
 
-#umkycruvvn .gt_font_bold {
+#uaqnphsnsh .gt_font_bold {
   font-weight: bold;
 }
 
-#umkycruvvn .gt_font_italic {
+#uaqnphsnsh .gt_font_italic {
   font-style: italic;
 }
 
-#umkycruvvn .gt_super {
+#uaqnphsnsh .gt_super {
   font-size: 65%;
 }
 
-#umkycruvvn .gt_footnote_marks {
+#uaqnphsnsh .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#umkycruvvn .gt_asterisk {
+#uaqnphsnsh .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#umkycruvvn .gt_indent_1 {
+#uaqnphsnsh .gt_indent_1 {
   text-indent: 5px;
 }
 
-#umkycruvvn .gt_indent_2 {
+#uaqnphsnsh .gt_indent_2 {
   text-indent: 10px;
 }
 
-#umkycruvvn .gt_indent_3 {
+#uaqnphsnsh .gt_indent_3 {
   text-indent: 15px;
 }
 
-#umkycruvvn .gt_indent_4 {
+#uaqnphsnsh .gt_indent_4 {
   text-indent: 20px;
 }
 
-#umkycruvvn .gt_indent_5 {
+#uaqnphsnsh .gt_indent_5 {
   text-indent: 25px;
 }
 
-#umkycruvvn .katex-display {
+#uaqnphsnsh .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#umkycruvvn div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#uaqnphsnsh div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>

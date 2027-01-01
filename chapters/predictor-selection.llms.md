@@ -16,7 +16,7 @@ Choosing which variables to include in a regression model
 
 Published
 
-Last modified: 2026-12-31: 21:36:50 (UTC)
+Last modified: 2026-12-31: 22:54:23 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -122,30 +122,30 @@ This content is adapted from:
 
 In regression modeling, we often have many potential predictors available, but including too many predictors can cause problems:
 
-- **[Overfitting](#def-overfitting)**: the model fits noise in the [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set) and predicts poorly for new data.
-- **[Multicollinearity](#def-collinearity)**: highly [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation) predictors make coefficients unstable and hard to interpret.
-- **Loss of precision**: including unnecessary predictors increases [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE).
+- **[Overfitting](#def-overfitting)**: the model fits [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) in the [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set) and [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) poorly for new [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[1, p. 397\]](#ref-vittinghoff2e).
+- **[Multicollinearity](#def-collinearity)**: when two [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) are highly [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation), their [estimated coefficients](https://morrison-lab.github.io/sds/estimation.html#def-estimate) can become quite imprecise [\[1, p. 421\]](#ref-vittinghoff2e).
+- **Less [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision)**: adding less important predictors can increase the [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) without reducing [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) by a similar amount [\[1, p. 397\]](#ref-vittinghoff2e).
 
-On the other hand, excluding important predictors can lead to:
+Excluding important predictors can also cause problems:
 
-- **[Confounding](../chapters/causal-inference.llms.md#def-confounding-obs) bias**: omitting a common cause of the exposure and outcome distorts the estimated association.
-- **Reduced power**: failing to adjust for strong predictors of the outcome can reduce statistical power.
+- **[Confounding](../chapters/causal-inference.llms.md#def-confounding-obs) bias**: omitting a common cause of the exposure and outcome distorts the estimated association. Ruling out confounding is “the main problem” when we evaluate one predictor in observational data [\[1, p. 407\]](#ref-vittinghoff2e).
+- **Less precision and [power](https://morrison-lab.github.io/sds/mle-data-examples.html#def-power)**: in an experiment with a [continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var) outcome, adjusting for important predictors measured before [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) can make the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the treatment effect less variable, because it reduces the unexplained variation in the outcome [\[1, pp. 416–417\]](#ref-vittinghoff2e).
 
 ## 1.2 Strategies for predictor selection
 
-Vittinghoff et al. [\[1, Ch. 10\]](#ref-vittinghoff2e) describes several general approaches to predictor selection:
+There are four main ways to select [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors):
 
-1.  **Science-driven (purposeful) selection**: Use subject-matter knowledge and a [causal diagram (DAG)](../chapters/causal-inference.llms.md#sec-pred-sel-dag) to identify which variables to include. Science-driven selection is the preferred approach when the goal is causal inference.
+1.  **Science-driven (purposeful) selection**: Use subject-matter knowledge and a [causal diagram (DAG)](../chapters/causal-inference.llms.md#sec-pred-sel-dag) to identify which variables to include. Vittinghoff et al. recommend specifying the hypothesized relationships in a DAG when the goal is to evaluate one predictor of primary interest [\[1, p. 427\]](#ref-vittinghoff2e).
 
-2.  **Testing-based selection**: Use statistical tests to decide which predictors to include. Examples include forward selection, backward elimination, and stepwise selection. These methods have well-known problems and should be used with caution (see [stepwise selection](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-stepwise)).
+2.  **Testing-based selection**: Use statistical tests to decide which predictors to include. Examples include forward selection, backward elimination, and stepwise selection. These methods have several problems [\[1, pp. 425–426\]](#ref-vittinghoff2e) (see [stepwise selection](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-stepwise)).
 
-3.  **Criterion-based selection**: Compare models using information criteria such as [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) or [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic). These criteria balance model fit against complexity (see [AIC and BIC](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-aic-bic)).
+3.  **Criterion-based selection**: Compare models using information criteria such as [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) or [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic). These criteria add a penalty for each additional variable [\[1, p. 398\]](#ref-vittinghoff2e) (see [AIC and BIC](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-aic-bic)).
 
-4.  **Penalized regression**: Use regularization methods (such as the LASSO) that shrink coefficients toward zero, effectively performing selection and estimation simultaneously (see [the LASSO](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-lasso)).
+4.  **Penalized regression**: Use a method that shrinks the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) toward zero. The [LASSO](../chapters/automated-predictor-selection.llms.md#def-lasso) drops the least important variables and shrinks the less precisely [estimated coefficients](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the others [\[1, p. 419\]](#ref-vittinghoff2e), so one fit both selects predictors and [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) their coefficients (see [the LASSO](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-lasso)).
 
 ## 1.3 The role of subject-matter knowledge
 
-Regardless of which selection strategy is used, subject-matter knowledge should guide model building.
+Regardless of which selection strategy is used, subject-matter knowledge should guide model building [\[2, Sec. 2.2.5\]](#ref-heinze2018variable).
 
 A regression model can only tell us about *associations* — whether certain predictors are correlated with the outcome in our data. It cannot, on its own, tell us whether those associations reflect causal effects.
 
@@ -3164,10 +3164,10 @@ How much these issues matter depends on the inferential goal [\[1, p. 426\]](#r
 >
 > When selection procedures are used:
 >
-> 1.  Report the **full candidate predictor list**.
-> 2.  Report the **selection criterion and procedure** used.
-> 3.  Interpret **novel, weak, and borderline significant** findings with explicit caution.
-> 4.  Examine **alternative models** with different predictor subsets and report consistency of key results.
+> 1.  Report every one of the [candidate predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors), and the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the model that includes them all [\[2, Sec. 3.2\]](#ref-heinze2018variable).
+> 2.  Report the selection criterion and procedure used. Item 10b of the TRIPOD checklist asks for them [\[34\]](#ref-collins2015tripod).
+> 3.  Interpret novel, weak, and borderline [significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) findings with explicit caution [\[1, p. 426\]](#ref-vittinghoff2e).
+> 4.  Fit other models with different [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors), and report whether the main findings stay the same [\[2, Sec. 3.1.3\]](#ref-heinze2018variable).
 
 # 7 Summary
 
@@ -3348,5 +3348,9 @@ M. A. Hernán and J. M. Robins, *Causal inference: What if*. Chapman & Hall/CRC,
 \[33\]
 
 E. R. Dickson, P. M. Grambsch, T. R. Fleming, L. D. Fisher, and A. Langworthy, “Prognosis in primary biliary cirrhosis: Model for decision making,” *Hepatology*, vol. 10, no. 1, pp. 1–7, 1989, doi: [10.1002/hep.1840100102](https://doi.org/10.1002/hep.1840100102).
+
+\[34\]
+
+G. S. Collins, J. B. Reitsma, D. G. Altman, and K. G. M. Moons, “Transparent reporting of a multivariable prediction model for individual prognosis or diagnosis (TRIPOD): The TRIPOD statement,” *BMC Medicine*, vol. 13, p. 1, 2015, doi: [10.1186/s12916-014-0241-z](https://doi.org/10.1186/s12916-014-0241-z).
 
 Back to top
