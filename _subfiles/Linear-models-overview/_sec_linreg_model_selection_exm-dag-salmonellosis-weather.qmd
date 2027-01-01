@@ -5,7 +5,7 @@
 @fig-dag-salmonellosis-weather shows plausible causes of the daily number of salmonellosis [cases](@sds:def-case) in a city [@dobson4e, pp. 116--118].
 High temperatures and heavy rainfall each make food poisoning more common,
 and both increase humidity.
-Humidity itself has no reason to cause food poisoning,
+There is no reason why humidity itself would cause food poisoning,
 so no arrow joins humidity to salmonellosis.
 
 ::: {#fig-dag-salmonellosis-weather}

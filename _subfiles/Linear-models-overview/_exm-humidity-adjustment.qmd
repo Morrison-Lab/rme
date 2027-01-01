@@ -14,7 +14,9 @@ and one unit of temperature raises the [outcome](#def-outcome) by 0.5.
 #| label: humidity-adjustment
 #| code-fold: true
 simulate_weather <- function(replicate) {
-  tibble::tibble(warm = rep(0:1, length.out = 365)) |>
+  # Half of the days are in the warm season.
+  warm <- rep(0:1, length.out = 365)
+  tibble::tibble(warm) |>
     dplyr::mutate(
       temperature = warm + rnorm(365),
       rainfall = warm + rnorm(365),
