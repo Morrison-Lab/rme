@@ -91,7 +91,7 @@ Kaplan-Meier and Nelson-Aalen calculations for the Part 1 data
 
 ## Common mistake
 
-Reducing the [number at risk](#def-number-at-risk) by **one** at every [row](@lads:def-matrix-row),
+Reducing the [number at risk](#def-number-at-risk) by **one** at every row, <!-- check-term-links: allow: a row of the table of survival times, not a matrix row -->
 regardless of how many subjects actually left the study.
 This mistake skips the subject who was [censored](#def-right-censor) at $t = 14^+$,
 so every later number at risk is too large by one:
