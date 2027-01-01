@@ -46,7 +46,7 @@ The interpretation of $\expf{\coef{k}}$ depends on the [coefficient](#def-linear
   These baseline odds are not an odds ratio. <!-- check-term-links: allow: "baseline" is the covariate pattern of zeros here, not the baseline hazard -->
 
 To get a 95% [confidence interval](@sds:def-confidence-interval) for $\expf{\coef{k}}$,
-we [exponentiate](@mds:def-exponential-function) the two ends of a 95% interval for $\coef{k}$.
+we [exponentiate](@mds:def-exponential-function) the two ends of a 95% confidence interval for $\coef{k}$.
 @thm-ci-exp-coef shows that this step does not change the [coverage](@sds:def-coverage-probability).
 
 {{< slidebreak >}}

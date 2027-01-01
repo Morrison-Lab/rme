@@ -3,9 +3,11 @@
 #### Exponentiating an interval for a coefficient keeps its coverage
 
 Let $\sb{\cilo, \ciup}$ be a [confidence interval](@sds:def-confidence-interval)
-for a [coefficient](#def-linear-predictor) $\coef{k}$.
-Then the [interval](@mcs:def-interval) between the [exponentials](@mds:def-exponential-function) of its [endpoints](@mcs:def-interval)
-[covers](@sds:def-coverage-probability) $\expf{\coef{k}}$
+for $\coef{k}$,
+where $\coef{k}$ is a [coefficient](#def-linear-predictor).
+[Exponentiating](@mds:def-exponential-function) this interval keeps its [coverage](@sds:def-coverage-probability):
+the [interval](@mcs:def-interval) between the exponentials of its [endpoints](@mcs:def-interval)
+covers $\expf{\coef{k}}$
 as often as $\sb{\cilo, \ciup}$ covers $\coef{k}$:
 
 $$\Prf{\expf{\coef{k}} \in \sb{\expf{\cilo}, \expf{\ciup}}} = \Prf{\coef{k} \in \sb{\cilo, \ciup}}$$ {#eq-ci-exp-coef-coverage}

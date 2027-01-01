@@ -24,6 +24,6 @@ c(lower = or_lower, upper = or_upper)
 The exponentiated endpoints are very large.
 They compare the [odds](#def-odds) of death at two doses that are one unit apart,
 but the doses in the experiment run only from `r min(beetles$dose) |> round(2)` to `r max(beetles$dose) |> round(2)`.
-A comparison of two doses that the experiment covers, as in @exm-ci-OR, is more useful. <!-- check-forward-crossrefs: allow: a later example makes the comparison that this one cannot -->
+A comparison of two doses between these values, as in @exm-ci-OR, is more useful. <!-- check-forward-crossrefs: allow: a later example makes the comparison that this one cannot -->
 
 :::
