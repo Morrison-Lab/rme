@@ -39,12 +39,17 @@ impact_fits |> dplyr::select(choice, lambda, edf)
 impact_means <- impact |>
   dplyr::summarize(accel = mean(accel), .by = times)
 impact_line <- lm(accel ~ times, data = impact)
-small_fit <- impact_fits$fit[[which(impact_fits$choice == "Very small")]]
-large_fit <- impact_fits$fit[[which(impact_fits$choice == "Very large")]]
+names(impact_fits$fit) <- choice_names
+small_fit <- impact_fits$fit[["Very small"]]
+large_fit <- impact_fits$fit[["Very large"]]
 small_curve <- predict(small_fit, impact_means$times)$y
 large_curve <- predict(large_fit, impact$times)$y
-gap_from_means <- max(abs(small_curve - impact_means$accel))
-gap_from_line <- max(abs(large_curve - fitted(impact_line)))
+largest_gap <- function(a, b) {
+  gaps <- abs(a - b)
+  max(gaps)
+}
+gap_from_means <- largest_gap(small_curve, impact_means$accel)
+gap_from_line <- largest_gap(large_curve, impact_line$fitted.values)
 n_times <- nrow(impact_means)
 stopifnot(
   "the text says that the first curve nearly interpolates the means" =
