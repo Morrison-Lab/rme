@@ -7,13 +7,15 @@ here of females.
 The `survexp.us` table in the `survival` package gives one rate for each year of age [@therneau2026survival].
 Let $\haz_a$ be the rate for age $a$,
 and use it as the hazard at every time between ages $a$ and $a + 1$.
-Then the [survival function](#def-surv-fn) at a birthday $a \ge 1$ is:
+Then the [survival function](#def-surv-fn) at each whole age $a \ge 0$ is:
 
 $$
 \surv(a) = \expf{-\sumfrom{k}{0}{a - 1} \haz_k}
 $$ {#eq-us-age-death-surv}
 
-The [probability](@pds:def-probability) of death between ages $a$ and $a + 1$ comes from subtracting one [survival probability](#def-surv-fn) from another:
+At age 0 the [sum](@mds:def-summation) has no terms, and everyone is alive.
+
+The [probability](@pds:def-probability) of death between ages $a$ and $a + 1$ comes from subtracting one value of the survival function from another:
 
 $$
 \Prf{T \in [a, a + 1)} = \surv(a) - \surv(a + 1)
