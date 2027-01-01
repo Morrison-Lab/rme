@@ -1,0 +1,28 @@
+A modified backward selection procedure due to Allen and Cady
+[@AllenCady1982]
+aims to reduce [false-positive findings](@sds:def-false-positive) while still removing some variables
+[@vittinghoff2e, p. 420].
+
+The procedure works as follows:
+
+1. **Specify** a set of variables to be forced into the model:
+   predictors of primary interest
+   and variables needed for face validity.
+2. **Rank** the remaining candidate variables
+   in order of hypothesized importance.
+3. Start with a model containing all variables in both sets.
+4. Delete variables from the ranked set
+   in order of **ascending importance** (least important first),
+   stopping as soon as the first variable that meets the retention criterion
+   is encountered.
+
+::: notes
+
+This method makes [false positives](@sds:def-false-positive) less likely because
+there is a single pre-specified deletion sequence,
+and selection stops at the first retained variable
+[@vittinghoff2e, p. 420].
+In contrast, conventional [backward selection](@lds:def-backward-selection)
+considers *all* remaining [predictors](#def-predictors) at each step.
+
+:::

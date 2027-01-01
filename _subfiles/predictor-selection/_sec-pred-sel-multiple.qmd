@@ -5,11 +5,13 @@
 When the goal is to identify *all* important predictors of an outcome
 (Goal 3, @sec-pred-sel-goals),
 [confounding](causal-inference.qmd#def-confounding-obs) remains a primary concern for each predictor in turn,
-not just a single primary predictor of interest.
+not only a single primary predictor of interest
+[@vittinghoff2e, p. 418].
 
 :::
 
-This goal is the most challenging because:
+Choosing a model is harder for this goal than for a single [predictor](#def-predictors) of primary interest,
+for three reasons [@vittinghoff2e, p. 418]:
 
 - [Overfitting](#def-overfitting) and false-positive results are a greater concern
   (many predictors, many opportunities for spurious findings).
@@ -18,57 +20,42 @@ This goal is the most challenging because:
   can easily produce false positives.
 - [Collinear](#def-collinearity) predictors may be difficult to disentangle.
 
-The same strategies recommended for Goal 2
-(face validity, backward selection with liberal criterion)
-also apply here.
-However, cautious interpretation of novel and borderline findings
-becomes even more important.
+Some strategies for Goal 2 also apply here:
+we include the variables needed for face validity,
+and we use [backward selection](@lds:def-backward-selection) with a liberal criterion
+when the [sample](@sds:def-sample) is too small for every candidate,
+or when the candidates are highly [correlated](@pds:def-correlation)
+[@vittinghoff2e, pp. 418-419].
+For this goal, any association in the final model may need an interpretation,
+so cautious interpretation matters more.
 
 ## Allen--Cady modified backward selection {#sec-pred-sel-allen-cady}
 
-A modified backward selection procedure due to Allen and Cady
-[@AllenCady1982]
-limits false-positive findings while still allowing variable selection.
+{{< include _subfiles/predictor-selection/_prose-allen-cady-steps.qmd >}}
 
-The procedure works as follows:
+{{< slidebreak >}}
 
-1. **Specify** a set of variables to be forced into the model:
-   predictors of primary interest
-   and variables needed for face validity.
-2. **Rank** the remaining candidate variables
-   in order of hypothesized importance.
-3. Start with a model containing all variables in both sets.
-4. Delete variables from the ranked set
-   in order of **ascending importance** (least important first),
-   stopping as soon as the first variable that meets the retention criterion
-   is encountered.
-
-::: notes
-
-This procedure limits false positives because
-there is a single pre-specified deletion sequence,
-and selection stops at the first retained variable.
-In contrast, conventional backward selection
-considers *all* remaining predictors at each step,
-producing many more potential opportunities for false findings.
-
-:::
+{{< include _subfiles/predictor-selection/_exm-allen-cady-false-positives.qmd >}}
 
 ## Cautious interpretation {#sec-pred-sel-cautious-interp}
 
 For Goal 3 analyses,
-we do **not** recommend using only predictors significant at $p < 0.05$:
-in small samples, even important predictors may fail to meet this threshold,
-and a parsimonious model may have substantial residual [confounding](causal-inference.qmd#def-confounding-obs).
+we do **not** recommend using only [predictors](#def-predictors) [significant](@sds:def-statistically-significant) at $p < 0.05$.
+Such a model may leave substantial residual [confounding](#def-confounding-obs), <!-- check-term-links: allow: "residual confounding" is confounding that remains, not a residual of a model -->
+especially in a small [sample](@sds:def-sample)
+[@vittinghoff2e, p. 419].
+An important predictor may also fail to meet this threshold in a small sample.
 
-Instead, the recommended approach is:
+Instead, we recommend this approach, adapted from the same page:
 
 - Use a relatively **inclusive model**
   (liberal backward selection criterion: $p < 0.2$).
 - Interpret **novel, weak, and borderline significant** associations
   cautiously.
-- Report the **full list of candidate covariates** considered,
+- Report the selection procedure and the complete list of [candidate covariates](#def-predictors) considered,
   including those ultimately excluded.
+- Do not correct the [p-values](@sds:def-p-value) for multiple comparisons,
+  because in an exploratory analysis it is unclear how many comparisons to correct for.
 - Acknowledge inflated type-I error as a study limitation.
 
 ## Example: risk factors for CHD in HERS {#sec-pred-sel-chd-risk-factors}
