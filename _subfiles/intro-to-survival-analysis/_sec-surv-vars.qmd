@@ -17,7 +17,9 @@ or **[interval-censored](#def-interval-censoring)**, <!-- check-forward-crossref
 meaning that we only know that the event happened between times $t_1$ and $t_2$.
 -   Censoring can be more common in one [treatment group](@pds:def-exposure) than in another.
 [Estimates](@sds:def-estimate) for each group are still valid
-if the participants who are censored at a time are representative of those in their group who are still [at risk](#def-risk-set) then <!-- check-forward-crossrefs: allow: this list previews ideas that come later in the chapter -->
+if the participants who are censored at each time
+are representative of those in their group who are still [at risk](#def-risk-set) <!-- check-forward-crossrefs: allow: this list previews ideas that come later in the chapter -->
+at that time
 [@kleinbaum2012survival, pp. 38--41].
 -   If the censored participants are not representative,
 then the estimates can be [biased](@sds:def-bias), as in @exm-informative-censoring. <!-- check-forward-crossrefs: allow: this list previews an example that comes later in the chapter -->
