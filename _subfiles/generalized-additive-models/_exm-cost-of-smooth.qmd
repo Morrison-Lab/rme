@@ -1,0 +1,70 @@
+:::::{#exm-cost-of-smooth}
+#### A smooth estimates a straight line less accurately than a linear model does
+<!-- no-figure: the example compares two numbers for each model, which the table shows -->
+
+We [simulate](@sds:def-simulation-study) 300 [data sets](@sds:def-data-set) of 30 [observations](@sds:def-observation) each,
+where the mean [outcome](#def-outcome) is exactly $2 \predvar$ and the [noise](@sds:def-noise) has [standard deviation](@pds:def-sd) 1.
+To each one we fit a [linear model](#def-lm-general-form) by [least squares](@sds:def-ols),
+and a smooth by [REML](@lds:def-reml):
+
+```{r}
+#| label: cost-of-smooth
+#| code-fold: show
+n_line_sets <- 300
+x_line <- seq(0, 1, length.out = 30)
+mean_line <- 2 * x_line
+set.seed(2)
+compare_on_new_data <- function(set_number) {
+  noise_line <- rnorm(30)
+  line_set <- tibble::tibble(x = x_line, y = mean_line + noise_line)
+  fit_lm <- lm(y ~ x, data = line_set)
+  fit_gam <- mgcv::gam(y ~ s(x), data = line_set, method = "REML")
+  stopifnot("a smooth did not converge" = fit_gam$converged)
+  lm_table <- summary(fit_lm)$coefficients
+  gam_table <- summary(fit_gam)$s.table
+  error_lm <- mean((fitted(fit_lm) - mean_line)^2)
+  error_gam <- mean((fitted(fit_gam) - mean_line)^2)
+  p_lm <- lm_table["x", "Pr(>|t|)"]
+  p_gam <- gam_table["s(x)", "p-value"]
+  tibble::tribble(
+    ~model, ~error, ~p_value,
+    "line", error_lm, p_lm,
+    "smooth", error_gam, p_gam
+  )
+}
+cost_of_smooth <- purrr::map(1:n_line_sets, compare_on_new_data) |>
+  dplyr::bind_rows() |>
+  dplyr::summarize(
+    .by = model,
+    mean_squared_error = mean(error),
+    share_significant = mean(p_value < 0.05)
+  )
+cost_of_smooth
+```
+
+```{r}
+#| include: false
+cost_line <- dplyr::filter(cost_of_smooth, model == "line")
+cost_gam <- dplyr::filter(cost_of_smooth, model == "smooth")
+error_ratio <- cost_gam$mean_squared_error / cost_line$mean_squared_error
+percent_more_error <- 100 * (error_ratio - 1)
+percent_significant_line <- 100 * cost_line$share_significant
+percent_significant_smooth <- 100 * cost_gam$share_significant
+stopifnot(
+  "the text says that the smooth has the larger error" =
+    percent_more_error > 10,
+  "the text says that the two tests detect the slope about equally often" =
+    abs(percent_significant_line - percent_significant_smooth) < 3
+)
+```
+
+In the output, `mean_squared_error` is the [average](@sds:def-sample-mean) of the [square](@mds:def-square) of the [fitted value](#def-fitted-value) minus the true mean.
+It is `r round(percent_more_error)`% larger for the smooth,
+because in some data sets the smooth bends to follow the noise.
+
+`share_significant` is the [proportion](@mds:def-proportion) of the data sets
+where the [p-value](@sds:def-p-value) for $\predvar$ is less than 0.05.
+Here the two models are nearly equal:
+`r round(percent_significant_line)`% for the line
+and `r round(percent_significant_smooth)`% for the smooth.
+:::::
