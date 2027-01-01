@@ -6915,7 +6915,7 @@
    "kind": "cor",
    "title": "With independent truncation, the people under observation have the population's hazard",
    "external": false,
-   "position": 33
+   "position": 34
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-KM-estimator",
@@ -6945,7 +6945,7 @@
    "kind": "def",
    "title": "Risk set with delayed entry",
    "external": false,
-   "position": 30
+   "position": 31
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-emp-inv-surv-fn",
@@ -6955,7 +6955,7 @@
    "kind": "def",
    "title": "Empirical inverse survival function (empirical survival quantile function)",
    "external": false,
-   "position": 25
+   "position": 26
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-emp-surv-no-cens",
@@ -6975,7 +6975,7 @@
    "kind": "def",
    "title": "Independent truncation",
    "external": false,
-   "position": 31
+   "position": 32
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-interval-censoring",
@@ -6985,7 +6985,7 @@
    "kind": "def",
    "title": "Interval censoring",
    "external": false,
-   "position": 26
+   "position": 27
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-interval-fail-prob",
@@ -7005,7 +7005,7 @@
    "kind": "def",
    "title": "Kaplan-Meier estimator of the cumulative hazard",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-left-truncation",
@@ -7015,7 +7015,7 @@
    "kind": "def",
    "title": "Left truncation",
    "external": false,
-   "position": 27
+   "position": 28
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-logrank-expected",
@@ -7085,7 +7085,7 @@
    "kind": "def",
    "title": "Right truncation",
    "external": false,
-   "position": 29
+   "position": 30
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-risk-set",
@@ -7105,7 +7105,7 @@
    "kind": "def",
    "title": "Staggered entry",
    "external": false,
-   "position": 28
+   "position": 29
   },
   {
    "id": "rme/nonparametric-survival-analysis#lem-cond-surv-ratio",
@@ -7125,7 +7125,7 @@
    "kind": "prp",
    "title": "The Kaplan-Meier cumulative hazard estimate is a sum over the event times",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "rme/nonparametric-survival-analysis#prp-logrank-scores-sum",
@@ -7165,7 +7165,7 @@
    "kind": "thm",
    "title": "With independent truncation, the people under observation have the population's chance of an event",
    "external": false,
-   "position": 32
+   "position": 33
   },
   {
    "id": "rme/nonparametric-survival-analysis#thm-emp-surv-cdf",
@@ -7195,7 +7195,7 @@
    "kind": "thm",
    "title": "Ignoring delayed entry never lowers the Kaplan-Meier estimate",
    "external": false,
-   "position": 34
+   "position": 35
   },
   {
    "id": "rme/nonparametric-survival-analysis#thm-km-gaps",
@@ -7226,6 +7226,16 @@
    "title": "The Nelson-Aalen survival estimate is at least the Kaplan-Meier estimate",
    "external": false,
    "position": 22
+  },
+  {
+   "id": "rme/nonparametric-survival-analysis#thm-na-km-gap",
+   "site": "rme",
+   "page": "nonparametric-survival-analysis",
+   "div": "thm-na-km-gap",
+   "kind": "thm",
+   "title": "The Nelson-Aalen survival estimate minus the Kaplan-Meier estimate is at most half the sum of the squared hazard estimates",
+   "external": false,
+   "position": 23
   },
   {
    "id": "rme/nonparametric-survival-analysis#thm-na-surv-product",
@@ -9055,7 +9065,7 @@
    "kind": "cor",
    "title": "The prevalence odds ratio is the rate ratio times the ratio of the mean durations",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "rme/study-designs#def-case-cohort",
@@ -9085,7 +9095,7 @@
    "kind": "def",
    "title": "Conditional logistic regression",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "rme/study-designs#def-incidence-density-sampling",
@@ -9105,7 +9115,7 @@
    "kind": "def",
    "title": "Conditional likelihood for matched sets",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "rme/study-designs#def-matched-set",
@@ -9115,7 +9125,7 @@
    "kind": "def",
    "title": "Matched set",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "rme/study-designs#def-prevalence-ratio",
@@ -9125,7 +9135,17 @@
    "kind": "def",
    "title": "Prevalence ratio",
    "external": false,
-   "position": 17
+   "position": 18
+  },
+  {
+   "id": "rme/study-designs#def-rate-ratio",
+   "site": "rme",
+   "page": "study-designs",
+   "div": "def-rate-ratio",
+   "kind": "def",
+   "title": "Rate ratio",
+   "external": false,
+   "position": 8
   },
   {
    "id": "rme/study-designs#def-set-logistic",
@@ -9135,7 +9155,7 @@
    "kind": "def",
    "title": "Logistic model for matched sets",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "rme/study-designs#def-swimmer-plot",
@@ -9175,7 +9195,7 @@
    "kind": "thm",
    "title": "Incidence-density sampling gives the rate ratio",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "rme/study-designs#thm-matched-pairs-or",
@@ -9185,7 +9205,7 @@
    "kind": "thm",
    "title": "The conditional odds ratio for matched pairs is a ratio of discordant pairs",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "rme/study-designs#thm-matched-set-prob",
@@ -9195,7 +9215,7 @@
    "kind": "thm",
    "title": "Given one case per set, the case probabilities don't depend on the set intercept term",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "rme/study-designs#thm-or-sampled",
@@ -9215,7 +9235,7 @@
    "kind": "thm",
    "title": "Prevalence odds are the rate of new cases times the mean duration",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "rme/study-designs#thm-set-indicator-or",
@@ -9225,7 +9245,7 @@
    "kind": "thm",
    "title": "With one intercept term per pair, the estimated odds ratio is the square of the conditional estimate",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "rme/study-designs#thm-three-ratios-order",
@@ -9235,7 +9255,7 @@
    "kind": "thm",
    "title": "The rate ratio lies between the risk ratio and the odds ratio",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "sds/exponential-families#def-glm-deviance",
@@ -10065,6 +10085,10 @@
   ],
   [
    "rme/binary-outcome-link-functions#cor-modified-poisson-variance",
+   "rme/count-regression#def-poisson-reg"
+  ],
+  [
+   "rme/binary-outcome-link-functions#cor-modified-poisson-variance",
    "rme/linear-model-diagnostics#def-resid-fitted"
   ],
   [
@@ -10110,6 +10134,10 @@
   [
    "rme/binary-outcome-link-functions#def-modified-poisson",
    "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/binary-outcome-link-functions#def-modified-poisson",
+   "rme/count-regression#def-poisson-reg"
   ],
   [
    "rme/binary-outcome-link-functions#def-quasibinomial",
@@ -10178,6 +10206,10 @@
   [
    "rme/binary-outcome-link-functions#thm-poisson-rr-variance",
    "rme/binary-outcome-link-functions#def-log-binomial-model"
+  ],
+  [
+   "rme/binary-outcome-link-functions#thm-poisson-rr-variance",
+   "rme/count-regression#def-poisson-reg"
   ],
   [
    "rme/building-cox-models#cor-fine-gray-cif",
@@ -11642,6 +11674,10 @@
   [
    "rme/count-regression#def-poisson-reg",
    "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/count-regression#def-rate-ratio-patterns",
+   "rme/study-designs#def-rate-ratio"
   ],
   [
    "rme/count-regression#thm-pois-conditional-binomial",
@@ -15876,6 +15912,26 @@
    "rme/nonparametric-survival-analysis#thm-na-surv-product"
   ],
   [
+   "rme/nonparametric-survival-analysis#thm-na-km-gap",
+   "rme/intro-to-survival-analysis#def-time-to-event"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-na-km-gap",
+   "rme/nonparametric-survival-analysis#def-KM-estimator"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-na-km-gap",
+   "rme/nonparametric-survival-analysis#def-na-surv-est"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-na-km-gap",
+   "rme/nonparametric-survival-analysis#def-number-at-risk"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-na-km-gap",
+   "rme/nonparametric-survival-analysis#thm-na-above-km"
+  ],
+  [
    "rme/nonparametric-survival-analysis#thm-na-surv-product",
    "rme/nonparametric-survival-analysis#def-na-surv-est"
   ],
@@ -17853,6 +17909,10 @@
   ],
   [
    "rme/study-designs#cor-prevalence-odds-ratio",
+   "rme/study-designs#def-rate-ratio"
+  ],
+  [
+   "rme/study-designs#cor-prevalence-odds-ratio",
    "rme/study-designs#thm-prevalence-odds"
   ],
   [
@@ -17918,6 +17978,10 @@
   [
    "rme/study-designs#thm-incidence-density-sampling",
    "rme/nonparametric-survival-analysis#def-number-at-risk"
+  ],
+  [
+   "rme/study-designs#thm-incidence-density-sampling",
+   "rme/study-designs#def-rate-ratio"
   ],
   [
    "rme/study-designs#thm-matched-pairs-or",
@@ -18018,6 +18082,10 @@
   [
    "rme/study-designs#thm-three-ratios-order",
    "rme/binary-outcome-associations#def-risk-epi"
+  ],
+  [
+   "rme/study-designs#thm-three-ratios-order",
+   "rme/study-designs#def-rate-ratio"
   ]
  ],
  "cycles": [],

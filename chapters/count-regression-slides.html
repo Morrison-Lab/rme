@@ -451,8 +451,8 @@ text-align: center;
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="def-poisson-reg" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Poisson regression model)</strong></span> &nbsp;</p>
-<!-- local-definition-ok: restates the sds Poisson regression model with the coefficient and exposure notation this chapter uses (rme#1523) -->
-<p>Let <span class="math inline">\(Y\)</span> be a <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">count</a> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> a covariate vector, and <span class="math inline">\(T\)</span> the <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">exposure magnitude</a> (such as <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years" class="cross-site-xref">person-years</a> or observation time) over which the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">events</a> in <span class="math inline">\(Y\)</span> are counted. A <strong><a href="https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression" class="cross-site-xref">Poisson regression model</a></strong> assumes that, given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(T = t\)</span>, <span class="math inline">\(Y\)</span> has a <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson distribution</a> whose mean is the <a href="https://morrison-lab.github.io/pds/distributions.html#def-event-rate" class="cross-site-xref">event rate</a> <span class="math inline">\({\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> multiplied by the exposure magnitude <span class="math inline">\(t\)</span>, where the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> of the event rate is a <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> <span class="citation" data-cites="wikipedia_poisson_regression wiktionary_model"><a href="#/references" role="doc-biblioref" onclick="">[7]</a>, <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>:</p>
+<!-- local-definition-ok: the sds definition will redirect to this one (Morrison-Lab/sds#711) -->
+<p>Let <span class="math inline">\(Y\)</span> be a <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">count</a> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> a covariate vector, and <span class="math inline">\(T\)</span> the <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">exposure magnitude</a> (such as <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years" class="cross-site-xref">person-years</a> or observation time) over which the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">events</a> in <span class="math inline">\(Y\)</span> are counted. A <strong>Poisson regression model</strong> assumes that, given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(T = t\)</span>, <span class="math inline">\(Y\)</span> has a <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson distribution</a> whose mean is the <a href="https://morrison-lab.github.io/pds/distributions.html#def-event-rate" class="cross-site-xref">event rate</a> <span class="math inline">\({\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> multiplied by the exposure magnitude <span class="math inline">\(t\)</span>, where the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> of the event rate is a <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> <span class="citation" data-cites="wikipedia_poisson_regression wiktionary_model"><a href="#/references" role="doc-biblioref" onclick="">[7]</a>, <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>:</p>
 <p><span id="eq-log-rate-poisson"><span class="math display">\[
 {\operatorname{log}\mathopen{}\left\{{\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} = \beta_0 + \beta_1 x_1 + \dots + \beta_p x_p
 \tag{2}\]</span></span></p>
@@ -651,8 +651,8 @@ Table&nbsp;1: Exposure in Poisson and binomial models
 <p>So Poisson regression coefficients are naturally interpreted through rate ratios.</p>
 </section><section class="slide level2"><div id="def-rate-ratio-patterns" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Rate ratio between covariate patterns)</strong></span> &nbsp;</p>
-<!-- local-definition-ok: any model for the event rate, where sds defines the rate ratio within Poisson regression (rme#1523) -->
-<p>In a model for the <a href="https://morrison-lab.github.io/pds/distributions.html#def-event-rate" class="cross-site-xref">event rate</a> <span class="math inline">\({\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> as a function of the covariate pattern <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, the <strong><a href="https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio" class="cross-site-xref">rate ratio</a></strong> comparing covariate pattern <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> to covariate pattern <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> is</p>
+<!-- local-definition-ok: the rate ratio (#def-rate-ratio) as a function of two covariate patterns -->
+<p>In a model for the <a href="https://morrison-lab.github.io/pds/distributions.html#def-event-rate" class="cross-site-xref">event rate</a> <span class="math inline">\({\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> as a function of the covariate pattern <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, the <strong><a href="../chapters/study-designs.html#def-rate-ratio">rate ratio</a></strong> comparing covariate pattern <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> to covariate pattern <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> is</p>
 <p><span id="eq-rate-ratio-patterns"><span class="math display">\[\text{ϙ}_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{{\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{{\lambda}(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} \tag{11}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-rate-ratio-patterns" class="theorem example">
@@ -908,23 +908,23 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
 </figcaption><div aria-describedby="tbl-needles-demographics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
-<div id="oiijzdwxuc" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#oiijzdwxuc table {
+<div id="jekakvdyve" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#jekakvdyve table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#oiijzdwxuc thead, #oiijzdwxuc tbody, #oiijzdwxuc tfoot, #oiijzdwxuc tr, #oiijzdwxuc td, #oiijzdwxuc th {
+#jekakvdyve thead, #jekakvdyve tbody, #jekakvdyve tfoot, #jekakvdyve tr, #jekakvdyve td, #jekakvdyve th {
   border-style: none;
 }
 
-#oiijzdwxuc p {
+#jekakvdyve p {
   margin: 0;
   padding: 0;
 }
 
-#oiijzdwxuc .gt_table {
+#jekakvdyve .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -950,12 +950,12 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-left-color: #D3D3D3;
 }
 
-#oiijzdwxuc .gt_caption {
+#jekakvdyve .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#oiijzdwxuc .gt_title {
+#jekakvdyve .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -967,7 +967,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-bottom-width: 0;
 }
 
-#oiijzdwxuc .gt_subtitle {
+#jekakvdyve .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -979,7 +979,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-top-width: 0;
 }
 
-#oiijzdwxuc .gt_heading {
+#jekakvdyve .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -991,13 +991,13 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-right-color: #D3D3D3;
 }
 
-#oiijzdwxuc .gt_bottom_border {
+#jekakvdyve .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#oiijzdwxuc .gt_col_headings {
+#jekakvdyve .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1012,7 +1012,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-right-color: #D3D3D3;
 }
 
-#oiijzdwxuc .gt_col_heading {
+#jekakvdyve .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1032,7 +1032,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   overflow-x: hidden;
 }
 
-#oiijzdwxuc .gt_column_spanner_outer {
+#jekakvdyve .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1044,15 +1044,15 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   padding-right: 4px;
 }
 
-#oiijzdwxuc .gt_column_spanner_outer:first-child {
+#jekakvdyve .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#oiijzdwxuc .gt_column_spanner_outer:last-child {
+#jekakvdyve .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#oiijzdwxuc .gt_column_spanner {
+#jekakvdyve .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1064,11 +1064,11 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   width: 100%;
 }
 
-#oiijzdwxuc .gt_spanner_row {
+#jekakvdyve .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#oiijzdwxuc .gt_group_heading {
+#jekakvdyve .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1094,7 +1094,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   text-align: left;
 }
 
-#oiijzdwxuc .gt_empty_group_heading {
+#jekakvdyve .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1109,15 +1109,15 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   vertical-align: middle;
 }
 
-#oiijzdwxuc .gt_from_md > :first-child {
+#jekakvdyve .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#oiijzdwxuc .gt_from_md > :last-child {
+#jekakvdyve .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#oiijzdwxuc .gt_row {
+#jekakvdyve .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1136,7 +1136,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   overflow-x: hidden;
 }
 
-#oiijzdwxuc .gt_stub {
+#jekakvdyve .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1149,7 +1149,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   padding-right: 5px;
 }
 
-#oiijzdwxuc .gt_stub_row_group {
+#jekakvdyve .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1163,15 +1163,15 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   vertical-align: top;
 }
 
-#oiijzdwxuc .gt_row_group_first td {
+#jekakvdyve .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#oiijzdwxuc .gt_row_group_first th {
+#jekakvdyve .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#oiijzdwxuc .gt_summary_row {
+#jekakvdyve .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1181,16 +1181,16 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   padding-right: 5px;
 }
 
-#oiijzdwxuc .gt_first_summary_row {
+#jekakvdyve .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#oiijzdwxuc .gt_first_summary_row.thick {
+#jekakvdyve .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#oiijzdwxuc .gt_last_summary_row {
+#jekakvdyve .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1200,7 +1200,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-bottom-color: #D3D3D3;
 }
 
-#oiijzdwxuc .gt_grand_summary_row {
+#jekakvdyve .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1210,7 +1210,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   padding-right: 5px;
 }
 
-#oiijzdwxuc .gt_first_grand_summary_row {
+#jekakvdyve .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1220,7 +1220,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-top-color: #D3D3D3;
 }
 
-#oiijzdwxuc .gt_last_grand_summary_row_top {
+#jekakvdyve .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1230,11 +1230,11 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-bottom-color: #D3D3D3;
 }
 
-#oiijzdwxuc .gt_striped {
+#jekakvdyve .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#oiijzdwxuc .gt_table_body {
+#jekakvdyve .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1243,7 +1243,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-bottom-color: #D3D3D3;
 }
 
-#oiijzdwxuc .gt_footnotes {
+#jekakvdyve .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1257,7 +1257,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-right-color: #D3D3D3;
 }
 
-#oiijzdwxuc .gt_footnote {
+#jekakvdyve .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1266,7 +1266,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   padding-right: 5px;
 }
 
-#oiijzdwxuc .gt_sourcenotes {
+#jekakvdyve .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1280,7 +1280,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-right-color: #D3D3D3;
 }
 
-#oiijzdwxuc .gt_sourcenote {
+#jekakvdyve .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1288,72 +1288,72 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   padding-right: 5px;
 }
 
-#oiijzdwxuc .gt_left {
+#jekakvdyve .gt_left {
   text-align: left;
 }
 
-#oiijzdwxuc .gt_center {
+#jekakvdyve .gt_center {
   text-align: center;
 }
 
-#oiijzdwxuc .gt_right {
+#jekakvdyve .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#oiijzdwxuc .gt_font_normal {
+#jekakvdyve .gt_font_normal {
   font-weight: normal;
 }
 
-#oiijzdwxuc .gt_font_bold {
+#jekakvdyve .gt_font_bold {
   font-weight: bold;
 }
 
-#oiijzdwxuc .gt_font_italic {
+#jekakvdyve .gt_font_italic {
   font-style: italic;
 }
 
-#oiijzdwxuc .gt_super {
+#jekakvdyve .gt_super {
   font-size: 65%;
 }
 
-#oiijzdwxuc .gt_footnote_marks {
+#jekakvdyve .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#oiijzdwxuc .gt_asterisk {
+#jekakvdyve .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#oiijzdwxuc .gt_indent_1 {
+#jekakvdyve .gt_indent_1 {
   text-indent: 5px;
 }
 
-#oiijzdwxuc .gt_indent_2 {
+#jekakvdyve .gt_indent_2 {
   text-indent: 10px;
 }
 
-#oiijzdwxuc .gt_indent_3 {
+#jekakvdyve .gt_indent_3 {
   text-indent: 15px;
 }
 
-#oiijzdwxuc .gt_indent_4 {
+#jekakvdyve .gt_indent_4 {
   text-indent: 20px;
 }
 
-#oiijzdwxuc .gt_indent_5 {
+#jekakvdyve .gt_indent_5 {
   text-indent: 25px;
 }
 
-#oiijzdwxuc .katex-display {
+#jekakvdyve .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#oiijzdwxuc div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#jekakvdyve div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2120,7 +2120,7 @@ Figure&nbsp;4: <a href="../chapters/Linear-models-overview.html#def-fitted-value
 </div>
 </section><section id="interpreting-the-coefficients" class="slide level2 smaller" data-number="3.4"><h2>
 <span class="header-section-number">3.4</span> Interpreting the coefficients</h2>
-<p>For a <a href="#/def-poisson-reg">Poisson regression model</a>, <a href="#/thm-poisson-rate-ratio" class="quarto-xref">Theorem&nbsp;1</a> turns each <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> into a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expected counts</a>. <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> calls this ratio an <a href="https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio" class="cross-site-xref">incidence rate ratio</a> (IRR). <!-- check-forward-crossrefs: allow: the textbook's name for a ratio that this page has already defined --> <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}\)</span> is the ratio for two participants who <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">differ by</a> one unit in <span class="math inline">\(x_j\)</span> and have the same values of the other <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariates</a>.</p>
+<p>For a <a href="#/def-poisson-reg">Poisson regression model</a>, <a href="#/thm-poisson-rate-ratio" class="quarto-xref">Theorem&nbsp;1</a> turns each <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> into a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expected counts</a>. <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> calls this ratio an <a href="../chapters/study-designs.html#def-rate-ratio">incidence rate ratio</a> (IRR). <!-- check-forward-crossrefs: allow: the textbook's name for a ratio that this page has already defined --> <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}\)</span> is the ratio for two participants who <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">differ by</a> one unit in <span class="math inline">\(x_j\)</span> and have the same values of the other <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariates</a>.</p>
 <p>The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> that matters most here is the ratio for homelessness. The other coefficients adjust for <a href="../chapters/causal-inference.html#def-confounding-obs">confounding</a>, <!-- check-forward-crossrefs: allow: says why the covariates are in the model, and a later page studies confounding --> and their ratios are not effects of separate interest. The model leaves out the <a href="../chapters/causal-inference.html#def-mediator">mediator</a> <code>nivdu</code>, <!-- check-forward-crossrefs: allow: the diagram earlier on this page shows the role of this variable --> so the ratio for homelessness describes the whole effect of homelessness, including the part that acts through how often a person injects.</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a>irr <span class="ot">&lt;-</span> <span class="fu">coef</span>(glm1) <span class="sc">|&gt;</span> <span class="fu">exp</span>()</span>
@@ -2704,7 +2704,7 @@ D_0 D_1 &amp; 0 \\
 &amp;&amp; \text{(add and subtract)}
 \end{aligned}
 \tag{53}\]</span></span></p>
-<p><a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function" class="cross-site-xref">Exponentiating</a> both <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">endpoints</a> gives a 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> for the <a href="https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio" class="cross-site-xref">rate ratio</a>:</p>
+<p><a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function" class="cross-site-xref">Exponentiating</a> both <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">endpoints</a> gives a 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> for the <a href="../chapters/study-designs.html#def-rate-ratio">rate ratio</a>:</p>
 <p><span id="eq-exm-pois-two-group-rr-ci"><span class="math display">\[
 \mathopen{}\left[{\operatorname{exp}\mathopen{}\left\{-0.066\right\}\mathclose{}}, {\operatorname{exp}\mathopen{}\left\{1.452\right\}\mathclose{}}\right]\mathclose{} \approx \mathopen{}\left[0.94, 4.27\right]\mathclose{}
 \tag{54}\]</span></span></p>
@@ -2742,7 +2742,7 @@ z
 <p><span id="eq-pois-two-group-wald-p"><span class="math display">\[
 2 \cdot {\Pr\mathopen{}\left(Z &gt; 1.79\right)\mathclose{}} \approx 0.073
 \tag{57}\]</span></span></p>
-<p>At the 5% <a href="https://morrison-lab.github.io/sds/inference.html#def-significance-level" class="cross-site-xref">level</a>, these <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> do not reject equal <a href="https://morrison-lab.github.io/pds/distributions.html#def-event-rate" class="cross-site-xref">event rates</a>. The 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> for the <a href="https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio" class="cross-site-xref">rate ratio</a> in <a href="#/exm-pois-two-group-ci" class="quarto-xref">Example&nbsp;7</a> agrees, because it includes 1.</p>
+<p>At the 5% <a href="https://morrison-lab.github.io/sds/inference.html#def-significance-level" class="cross-site-xref">level</a>, these <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> do not reject equal <a href="https://morrison-lab.github.io/pds/distributions.html#def-event-rate" class="cross-site-xref">event rates</a>. The 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> for the <a href="../chapters/study-designs.html#def-rate-ratio">rate ratio</a> in <a href="#/exm-pois-two-group-ci" class="quarto-xref">Example&nbsp;7</a> agrees, because it includes 1.</p>
 <p>R reports the same <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test" class="cross-site-xref">statistic</a> and p-value:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a>fit_two_cohorts <span class="sc">|&gt;</span></span>
@@ -4090,7 +4090,7 @@ Figure&nbsp;13: <a href="../chapters/Intro-to-GLMs.html#def-pearson-residual-glm
 &amp;&amp; \text{(divide top and bottom by } {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}} \text{)}
 \end{aligned}
 \tag{89}\]</span></span></p>
-<p>So <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}\)</span> is the <strong><a href="https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio" class="cross-site-xref">rate ratio</a></strong> (or count ratio): <!-- check-term-links: allow: ordinary English in an exercise statement --> the multiplicative factor by which the expected count changes when <span class="math inline">\(x_i\)</span> increases from 0 to 1.</p>
+<p>So <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}\)</span> is the <strong><a href="../chapters/study-designs.html#def-rate-ratio">rate ratio</a></strong> (or count ratio): <!-- check-term-links: allow: ordinary English in an exercise statement --> the multiplicative factor by which the expected count changes when <span class="math inline">\(x_i\)</span> increases from 0 to 1.</p>
 <p>If <span class="math inline">\(\beta_1 &gt; 0\)</span>, the group with <span class="math inline">\(x_i = 1\)</span> has a higher expected count.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-glm-interp-fitted" class="theorem exercise">
