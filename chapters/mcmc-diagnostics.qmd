@@ -42,6 +42,18 @@ format:
 
 {{< include _subfiles/mcmc-diagnostics/_exm-centered-dose.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc-diagnostics/_thm-centering-correlation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc-diagnostics/_exm-centering-correlation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc-diagnostics/_prose-centering-weights.qmd >}}
+
 # Comparing MCMC estimates to maximum likelihood {#sec-mcmc-vs-mle}
 
 {{< include _subfiles/mcmc-diagnostics/_prose-mcmc-vs-mle.qmd >}}
