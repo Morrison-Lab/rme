@@ -99,8 +99,19 @@ cause the fitted line to "pivot" around that anchor,
 producing larger changes in the predicted mean
 the further $a$ is from $\smean{a}$.
 
-Additionally, there is typically more nearby data near the center of the covariate range,
-so we have more information about the true mean response there.
-Near the edges of the covariate range,
-there is less nearby data,
-leaving us less confident in our estimate of the mean response at those values.
+The [number of observations](@sds:def-observation) near $a$ does not explain the shape of the band.
+In @eq-se-fitted-slr,
+the [observations](@sds:def-observation) enter only through their number $\nobs$,
+their average $\smean{a}$,
+the [centered sum of squares](@sds:def-centered-sums) $S_{AA}$,
+and the [estimate](@sds:def-estimate) $\es$.
+@exm-ci-narrowest-no-data shows a band that is narrowest where there are no observations.
+The shape depends on the assumption that the [mean](@pds:def-expectation) is a line,
+which lets observations at every age inform the estimate at $a$.
+A method without that assumption,
+such as [local regression](#def-local-regression), <!-- check-forward-crossrefs: allow: a contrast with a method from a later chapter -->
+needs observations near $a$.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-ci-narrowest-no-data.qmd >}}

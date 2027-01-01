@@ -1,0 +1,67 @@
+:::{#exm-ci-narrowest-no-data}
+#### A confidence band can be narrowest where there are no observations
+
+We remove the babies born at 38 or 39 weeks,
+and refit the [regression](@sds:def-linear-regression) of birthweight on gestational age.
+@fig-ci-narrowest-no-data shows the new [fitted line](@sds:def-fitted-model) and its [confidence band](@sds:def-confidence-interval):
+
+::: {#fig-ci-narrowest-no-data}
+
+```{r}
+#| label: ci-narrowest-no-data-plot
+#| fig-alt: >-
+#|   Scatterplot of birthweight in grams against gestational age in weeks,
+#|   with no points between 37 and 40 weeks.
+#|   The 95% confidence band of the fitted line is narrowest
+#|   at a dashed vertical line inside that gap.
+bw_gap <- bw |> dplyr::filter(!(age %in% 38:39))
+gap_mean <- mean(bw_gap$age)
+ggplot2::ggplot(bw_gap, ggplot2::aes(x = age, y = weight)) +
+  ggplot2::geom_point(alpha = 0.6) +
+  ggplot2::geom_smooth(method = "lm", formula = y ~ x, level = 0.95) +
+  ggplot2::geom_vline(xintercept = gap_mean, linetype = "dashed") +
+  ggplot2::labs(x = "Gestational age (weeks)", y = "Birthweight (g)")
+```
+
+[Fitted line](@sds:def-fitted-model) of birthweight on gestational age without the babies born at 38 or 39 weeks, with its 95% [confidence band](@sds:def-confidence-interval) and a dashed line at the average age
+
+:::
+
+This code compares the [estimated standard error](@sds:def-estimated-standard-error) at the average age with the one at 40 weeks:
+
+```{r}
+#| label: ci-narrowest-no-data-se
+#| code-fold: show
+gap_fit <- lm(weight ~ age, data = bw_gap)
+two_ages <- c(gap_mean, 40)
+gap_rows <- tibble::tibble(age = two_ages)
+gap_predictions <- predict(gap_fit, newdata = gap_rows, se.fit = TRUE)
+gap_se <- unname(gap_predictions$se.fit)
+# count the babies less than one week from each age
+weeks_from_mean <- abs(bw_gap$age - gap_mean)
+weeks_from_40 <- abs(bw_gap$age - 40)
+near_mean <- sum(weeks_from_mean < 1)
+near_40 <- sum(weeks_from_40 < 1)
+babies_nearby <- c(near_mean, near_40)
+tibble::tibble(
+  age = two_ages,
+  babies_nearby = babies_nearby,
+  standard_error = gap_se
+)
+```
+
+```{r}
+#| include: false
+stopifnot(
+  "the text says that no baby was born less than one week from the average age" =
+    babies_nearby[1] == 0,
+  "the text says that the standard error is smaller at the average age" =
+    gap_se[1] < gap_se[2]
+)
+```
+
+No baby in these [data](@sds:def-data-set) was born less than one week from the average age, `r round(gap_mean, 1)` weeks.
+The [standard error](@sds:def-SE) there is `r round(gap_se[1])` grams.
+It is `r round(gap_se[2])` grams at 40 weeks,
+where there are `r babies_nearby[2]` babies.
+:::
