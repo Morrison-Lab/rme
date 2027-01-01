@@ -56,6 +56,7 @@ project:
     - chapters/mcmc.qmd
     - chapters/mcmc-diagnostics.qmd
     - chapters/bayesian-examples.qmd
+    - chapters/bayesian-model-averaging.qmd
     - chapters/midterm-2-review-session.qmd
     - chapters/top-ten-concepts.qmd
     - chapters/appendices-are-prereqs.qmd
@@ -211,6 +212,8 @@ website:
             href: chapters/mcmc-diagnostics.qmd
           - text: "Fitting Models with JAGS"
             href: chapters/bayesian-examples.qmd
+          - text: "Bayesian Model Averaging"
+            href: chapters/bayesian-model-averaging.qmd
           - text: "---"
           - text: "Review"
           - text: "Midterm 2 Review Session"
@@ -312,6 +315,7 @@ website:
           - chapters/mcmc.qmd
           - chapters/mcmc-diagnostics.qmd
           - chapters/bayesian-examples.qmd
+          - chapters/bayesian-model-averaging.qmd
       - section: "Review"
         contents:
           - chapters/midterm-2-review-session.qmd

@@ -1,0 +1,137 @@
+::: {#exm-bayes-bma}
+#### Averaging the expected carbohydrate intake over eight models
+
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
+We continue @exm-bic-weights.
+Take one man at his ideal weight:
+
+```{r}
+#| label: bma-new-man
+#| code-fold: show
+new_man <- tibble::tibble(
+  age = 40,
+  weight = 100,
+  protein = 15
+)
+new_man
+```
+
+Let $\estimand$ be the [expected](@pds:def-expectation) carbohydrate percentage of men like him.
+Every one of the eight models has a value for it.
+A [coefficient](@lads:def-lincom-coefficient) would be a poor choice,
+because its meaning depends on the other [covariates](@sds:def-covariate) in the model.
+
+Give the coefficients and the [log](@mds:def-natural-log) of the [standard deviation](@pds:def-sd) [flat priors](@sds:def-flat-prior).
+In each model, the [posterior](@sds:def-posterior) of $\estimand$ is then a [Student's t distribution](@sds:def-t-dist).
+It is centered at the [fitted value](#def-fitted-value) and scaled by the [standard error](@sds:def-SE).
+
+```{r}
+#| label: bma-average
+#| code-fold: show
+model_estimates <- model_fits |>
+  purrr::map(\(fit) {
+    prediction <- stats::predict(
+      object = fit,
+      newdata = new_man,
+      se.fit = TRUE
+    )
+    tibble::tibble(
+      estimate = prediction$fit,
+      std_error = prediction$se.fit,
+      df = prediction$df
+    )
+  }) |>
+  purrr::list_rbind() |>
+  dplyr::bind_cols(bic_table) |>
+  dplyr::mutate(
+    variance = std_error^2 * df / (df - 2),
+    second_moment = variance + estimate^2
+  )
+averaged <- model_estimates |>
+  dplyr::summarize(
+    posterior_mean = sum(weight * estimate),
+    mean_square = sum(weight * second_moment),
+    posterior_sd = sqrt(mean_square - posterior_mean^2)
+  )
+averaged |>
+  dplyr::select(posterior_mean, posterior_sd)
+```
+
+```{r}
+#| label: bma-average-check
+#| include: false
+top_model <- model_estimates |>
+  dplyr::filter(model == "weight + protein") |>
+  dplyr::mutate(posterior_sd = sqrt(variance))
+estimate_range <- range(model_estimates$estimate)
+sd_ratio <- averaged$posterior_sd / top_model$posterior_sd
+stopifnot(
+  abs(averaged$posterior_mean - top_model$estimate) < 0.05,
+  sd_ratio > 1.05
+)
+```
+
+The eight [estimates](@sds:def-estimate) run from `r sprintf("%.1f", estimate_range[1])` to `r sprintf("%.1f", estimate_range[2])`.
+The averaged [posterior mean](@sds:def-posterior-mean) is `r sprintf("%.1f", averaged$posterior_mean)`,
+the same to one decimal place as in the model with weight and protein.
+The averaged standard deviation is `r sprintf("%.2f", averaged$posterior_sd)`, against `r sprintf("%.2f", top_model$posterior_sd)` in that model.
+It is larger
+because it includes the uncertainty about the model.
+@fig-bma-density shows the averaged posterior and the eight parts that add up to it.
+
+::: {#fig-bma-density}
+
+```{r}
+#| label: bma-density-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: >-
+#|   One tall black bell-shaped curve centered near 38 and eight blue
+#|   curves below it. The tallest blue curve has about two thirds of the
+#|   height of the black one. Its center is almost the same. The second
+#|   tallest is centered a little to the right, at about 39. The other six
+#|   stay close to the axis.
+intake_label <- "Expected percentage of calories from carbohydrates"
+density_label <- "Density"
+intake_values <- seq(30, 48, by = 0.05)
+intake_grid <- tibble::tibble(intake = intake_values)
+density_parts <- model_estimates |>
+  tidyr::expand_grid(intake_grid) |>
+  dplyr::mutate(
+    standardized = (intake - estimate) / std_error,
+    part = weight * stats::dt(standardized, df = df) / std_error
+  )
+density_total <- density_parts |>
+  dplyr::summarize(
+    total = sum(part),
+    .by = intake
+  )
+density_parts |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = intake) +
+  ggplot2::geom_line(
+    ggplot2::aes(
+      y = part,
+      group = model
+    ),
+    colour = "#0072B2"
+  ) +
+  ggplot2::geom_line(
+    data = density_total,
+    mapping = ggplot2::aes(y = total),
+    linewidth = 1
+  ) +
+  ggplot2::labs(
+    x = intake_label,
+    y = density_label
+  )
+```
+
+The averaged [posterior density](@sds:def-posterior) (thick black)
+and its eight parts (blue).
+Each part is the posterior density in one model times the weight of that model.
+
+:::
+
+:::

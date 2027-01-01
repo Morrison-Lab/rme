@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#def-pip}
+#### Posterior inclusion probability
+
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
+Let each of the candidate models $M_1, \ldots, M_K$ include its own set of [covariates](@sds:def-covariate).
+The **posterior inclusion probability** of the covariate $\predvar_j$
+is the [sum](@mds:def-summation) of the [posterior model probabilities](#def-posterior-model-probability)
+of the models that include it
+[@dobson4e, {Section 14.8.2, p. 341}]:
+
+$$
+\text{PIP}_j \eqdef \sum_{k:\, \predvar_j \in M_k} \condp{M_k}{\vy}.
+$$ {#eq-pip}
+
+:::

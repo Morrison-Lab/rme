@@ -1,0 +1,145 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#exm-posterior-model-probability}
+#### Two models for a proportion
+
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
+We use the [data](@sds:def-data-set) of [the Beta-Bernoulli example](@sds:exm-beta-bernoulli):
+
+```{r}
+#| label: two-models-data
+#| code-fold: show
+bernoulli_data <- tibble::tibble(
+  successes = 55,
+  failures = 36
+)
+bernoulli_data
+```
+
+```{r}
+#| label: two-models-counts
+#| include: false
+n_successes <- bernoulli_data$successes
+n_failures <- bernoulli_data$failures
+n_trials <- n_successes + n_failures
+```
+
+Let $\prob$ be the success [probability](@pds:def-probability).
+We compare two models:
+
+- *Model $M_1$* fixes the success probability at 0.5.
+- *Model $M_2$* gives the success probability a [uniform prior](@sds:def-flat-prior).
+
+Model $M_1$ has no unknown [parameter](@sds:def-population-parameter),
+so its [marginal likelihood](@sds:def-marginal-likelihood) is the [likelihood](@sds:def-lik) of 0.5.
+The marginal likelihood of $M_2$ is the average of the likelihood over the [prior](@sds:def-prior),
+which is a value of the [Beta function](@pds:def-beta-function):
+
+$$
+\ba
+\condp{\vy}{M_1} &= 0.5^{`r n_trials`} \\
+\condp{\vy}{M_2} &= \int_0^1 \prob^{`r n_successes`} \paren{1 - \prob}^{`r n_failures`} \diffl \prob \\
+&= B(`r n_successes + 1`, `r n_failures + 1`)
+\ea
+$$ {#eq-two-marginal-likelihoods}
+
+Give each model the [prior probability](@pds:def-prior-probability) 0.5.
+
+```{r}
+#| label: two-model-probabilities
+#| code-fold: show
+fixed_likelihood <- 0.5^(
+  bernoulli_data$successes + bernoulli_data$failures
+)
+average_likelihood <- beta(
+  a = bernoulli_data$successes + 1,
+  b = bernoulli_data$failures + 1
+)
+likelihood_total <- fixed_likelihood + average_likelihood
+model_names <- c("M1: fixed at 0.5", "M2: uniform prior")
+marginal_likelihoods <- c(fixed_likelihood, average_likelihood)
+two_models <- tibble::tibble(
+  model = model_names,
+  marginal_likelihood = marginal_likelihoods,
+  posterior_probability = marginal_likelihood / likelihood_total
+)
+two_models
+```
+
+```{r}
+#| label: two-model-check
+#| include: false
+fixed_probability <- two_models$posterior_probability[1]
+average_ratio <- average_likelihood / fixed_likelihood
+observed_share <- n_successes / n_trials
+peak_likelihood <- observed_share^n_successes *
+  (1 - observed_share)^n_failures
+peak_ratio <- peak_likelihood / fixed_likelihood
+stopifnot(
+  fixed_probability > 0.5,
+  average_ratio < 1,
+  peak_ratio > 6
+)
+```
+
+The equal prior probabilities cancel,
+so the marginal likelihoods alone set the [posterior probabilities](#def-posterior-model-probability).
+Model $M_1$ ends slightly ahead, at `r sprintf("%.3f", fixed_probability)`.
+@fig-two-models shows the reason.
+The likelihood near the [observed](@pds:def-realization) share of successes is much larger than at 0.5.
+Model $M_2$ also spreads its prior over values that fit badly.
+Those values pull its average down.
+
+::: {#fig-two-models}
+
+```{r}
+#| label: two-models-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   A bell-shaped curve of the relative likelihood against the success
+#|   probability. It is near 0 below 0.4 and above 0.8 and peaks at about
+#|   7.4 near 0.6. A dashed horizontal line at 0.94 marks its average, just
+#|   below the height 1 of a dot at the success probability 0.5.
+success_label <- "Success probability"
+ratio_label <- "Likelihood relative to 0.5"
+success_grid <- seq(0, 1, by = 0.002)
+likelihood_curve <- tibble::tibble(
+  success = success_grid,
+  likelihood = success^n_successes * (1 - success)^n_failures,
+  relative = likelihood / fixed_likelihood
+)
+fixed_point <- tibble::tibble(
+  success = 0.5,
+  relative = 1
+)
+likelihood_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = success,
+    y = relative
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_hline(
+    yintercept = average_ratio,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_point(
+    data = fixed_point,
+    size = 2.5
+  ) +
+  ggplot2::labs(
+    x = success_label,
+    y = ratio_label
+  )
+```
+
+The [likelihood](@sds:def-lik) of each success [probability](@pds:def-probability), divided by the likelihood of 0.5.
+The dot is model $M_1$.
+The dashed line is the average height of the curve,
+which is model $M_2$.
+
+:::
+
+:::

@@ -1,0 +1,77 @@
+::: {#exm-pip}
+#### Inclusion probabilities for age, weight, and protein
+
+Each [covariate](@sds:def-covariate) is in four of the eight models of @exm-bic-weights.
+Its [posterior inclusion probability](#def-pip) is the [sum](@mds:def-summation) of their weights:
+
+```{r}
+#| label: bma-inclusion
+#| code-fold: show
+covariate_names <- c("age", "weight", "protein")
+inclusion <- tibble::tibble(covariate = covariate_names) |>
+  tidyr::expand_grid(bic_table) |>
+  dplyr::filter(
+    stringr::str_detect(
+      string = model,
+      pattern = covariate
+    )
+  ) |>
+  dplyr::summarize(
+    models = dplyr::n(),
+    probability = sum(weight),
+    .by = covariate
+  )
+inclusion
+```
+
+```{r}
+#| label: bma-inclusion-check
+#| include: false
+inclusion_values <- inclusion$probability
+stopifnot(
+  inclusion$models == 4,
+  inclusion_values[1] < 0.3,
+  inclusion_values[2:3] > 0.85
+)
+```
+
+Each covariate starts at 0.5,
+because it is in four of eight equally likely models.
+The [data](@sds:def-data-set) raise the [probability](@pds:def-probability) for weight and for protein.
+They reduce it for age,
+as @fig-inclusion shows.
+
+::: {#fig-inclusion}
+
+```{r}
+#| label: bma-inclusion-plot
+#| code-fold: true
+#| fig-height: 2.5
+#| fig-alt: >-
+#|   Three horizontal bars with a dashed line at 0.5. The bars for protein,
+#|   at 0.91, and weight, at 0.86, go past the line. The bar for age stops
+#|   at 0.28.
+inclusion_label <- "Posterior inclusion probability"
+inclusion |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = probability,
+    y = stats::reorder(covariate, probability)
+  ) +
+  ggplot2::geom_col(width = 0.6) +
+  ggplot2::geom_vline(
+    xintercept = 0.5,
+    linetype = "dashed"
+  ) +
+  ggplot2::labs(
+    x = inclusion_label,
+    y = NULL
+  )
+```
+
+The [posterior inclusion probabilities](#def-pip) of the three [covariates](@sds:def-covariate).
+The dashed line is the [prior](@sds:def-prior) value, 0.5.
+
+:::
+
+:::

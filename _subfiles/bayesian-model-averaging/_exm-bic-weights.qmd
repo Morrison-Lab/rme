@@ -1,0 +1,98 @@
+::: {#exm-bic-weights}
+#### Eight models for the carbohydrate data
+
+The `carbohydrate` [data set](@sds:def-data-set) records 20 men with diabetes [@dobson4e, {Section 6.3.1, Table 6.3}].
+The [outcome](#def-outcome) is the percentage of their calories that came from complex carbohydrates.
+The three [covariates](@sds:def-covariate) are age, body weight relative to the ideal, and the percentage of calories from protein.
+Each covariate can be in the model or not,
+which makes eight [linear models](#def-lm-general-form).
+
+```{r}
+#| label: bma-models
+#| code-fold: show
+model_terms <- c(
+  "1", "age", "weight", "protein",
+  "age + weight", "age + protein", "weight + protein",
+  "age + weight + protein"
+)
+model_formulas <- paste("carbohydrate ~", model_terms)
+model_fits <- purrr::map(
+  .x = model_formulas,
+  .f = \(formula_text) {
+    stats::lm(
+      formula = formula_text,
+      data = dobson::carbohydrate
+    )
+  }
+)
+bic_values <- purrr::map_dbl(
+  .x = model_fits,
+  .f = stats::BIC
+)
+bic_gaps <- bic_values - min(bic_values)
+bic_terms <- exp(-bic_gaps / 2)
+bic_table <- tibble::tibble(
+  model = model_terms,
+  bic = bic_values,
+  weight = bic_terms / sum(bic_terms)
+)
+bic_table
+```
+
+```{r}
+#| label: bma-models-check
+#| include: false
+ranked_models <- bic_table |>
+  dplyr::arrange(bic)
+top_weight <- ranked_models$weight[1]
+second_weight <- ranked_models$weight[2]
+stopifnot(
+  ranked_models$model[1] == "weight + protein",
+  ranked_models$model[2] == "age + weight + protein"
+)
+```
+
+The model named `1` has no covariates.
+The model with weight and protein has the largest weight, `r sprintf("%.2f", top_weight)`.
+The model that adds age has `r sprintf("%.2f", second_weight)`.
+Choosing the first model alone would ignore the other `r sprintf("%.2f", 1 - top_weight)` of the [probability](@pds:def-probability).
+With only 20 men, the approximation in @eq-bic-weights is rough.
+@fig-bic-weights shows all eight weights.
+
+::: {#fig-bic-weights}
+
+```{r}
+#| label: bma-weights-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   Eight horizontal bars, one for each model, from the largest weight at
+#|   the top to the smallest at the bottom. The model with weight and
+#|   protein is at 0.57 and the model with all three covariates at 0.24.
+#|   The other six bars are all below 0.1.
+weight_label <- "Approximate posterior model probability"
+ranked_models |>
+  dplyr::mutate(
+    model = dplyr::if_else(
+      condition = model == "1",
+      true = "(no covariates)",
+      false = model
+    )
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = weight,
+    y = stats::reorder(model, weight)
+  ) +
+  ggplot2::geom_col(width = 0.6) +
+  ggplot2::labs(
+    x = weight_label,
+    y = NULL
+  )
+```
+
+The approximate [posterior model probabilities](#def-posterior-model-probability) of the eight models.
+
+:::
+
+:::
