@@ -58,15 +58,17 @@ The fit is piecewise-constant --- a staircase rather than a curve.
 ## Limitations
 
 - **Discontinuous fit.**
-  Step functions can't represent a smooth relationship: the fitted curve jumps at each cutpoint, which is almost never the right scientific model for a continuous exposure.
+  [Step functions](#def-step-function-regression) can't represent a smooth relationship.
+  The fit jumps at each [cutpoint](#def-cutpoint),
+  which is unrealistic for a [continuous](@sds:def-continuous-var) [exposure](@pds:def-exposure) [@vittinghoff2e, p. 115].
 - **Bin choice is arbitrary.**
-  Different [cutpoints](#def-cutpoint) produce different fits.
+  Different cutpoints produce different fits.
   Choosing the cutpoint that gives the strongest association in the [data](@sds:def-data-set)
   leads to serious [bias](@sds:def-bias) [@royston2006dichotomizing]
   and to many [false positives](@sds:def-false-positive) (@exm-cutpoint-from-data). <!-- check-forward-crossrefs: allow: the example comes right after this list -->
 - **Power loss.**
-  Within each bin, all variation in $\Predvar$ becomes part of the [noise](@sds:def-noise),
-  so a step function wastes the information about where in the bin each [observation](@sds:def-observation) falls.
+  Within each bin, a step function ignores the value of $\Predvar$,
+  so it wastes the information about where in the bin each [observation](@sds:def-observation) falls.
   Cutting a [predictor](#def-predictors) into only two groups can lose considerable [power](@sds:def-power)
   [@royston2006dichotomizing].
 - **Effective parameter count.**
