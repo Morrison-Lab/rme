@@ -5576,7 +5576,7 @@ Figure&nbsp;25: <a href="#/def-KM-estimator">Kaplan-Meier estimates</a> of <a hr
 <span id="cb74-2"><a aria-label="2"></a>     <span class="at">time2 =</span> exit_time,</span>
 <span id="cb74-3"><a aria-label="3"></a>     <span class="at">event =</span> status)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>In Stata:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb75"><pre class="sourceCode numberSource stata number-lines code-with-copy"><code class="sourceCode stata"><span id="cb75-1"><a aria-label="1"></a><span class="kw">stset</span> years_since_diag, failure(status) entry(disease_dur)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb75"><pre class="sourceCode numberSource stata number-lines code-with-copy"><code class="sourceCode stata"><span id="cb75-1"><a aria-label="1"></a><span class="kw">stset</span> years_since_diag, failure(status) enter(time disease_dur)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">

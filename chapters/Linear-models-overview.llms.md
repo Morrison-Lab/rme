@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 15:38:02 (UTC)
+Last modified: 2027-01-01: 16:36:35 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -798,7 +798,7 @@ Here’s another way we could rewrite this model (by collecting terms involving 
 $${{\mathbb{E}\mathopen{}\left[Y \mid M, A\right]\mathclose{}}} = \beta_0 + \beta_M M+ (\beta_A + \beta_{AM} M) A
 \tag{2.21}$$
 
-If you want to understand a coefficient in a model with interactions, collect terms for the corresponding variable, and you will see which other covariates interact with the variable whose coefficient you are interested in. In this case, the association between $A$ (age) varies between males and females (that is, by sex $S$). [^4] So the slope of $Y$ with respect to $A$ depends on the value of $M$. According to this model, there is no such thing as “*the* slope of birthweight with respect to age”. There are two slopes, one for each sex. We can only talk about “the slope of birthweight with respect to age among males” and “the slope of birthweight with respect to age among females”. Then: each non-interaction slope coefficient is the difference in means per unit difference in its corresponding variable, when all interacting variables are set to 0.
+If you want to understand a coefficient in a model with interactions, collect terms for the corresponding variable, and you will see which other covariates interact with the variable whose coefficient you are interested in. In this case, the association between age $A$ and birthweight varies between males and females (that is, by sex $S$). [^4] So the slope of $Y$ with respect to $A$ depends on the value of $M$. According to this model, there is no such thing as “*the* slope of birthweight with respect to age”. There are two slopes, one for each sex. We can only talk about “the slope of birthweight with respect to age among males” and “the slope of birthweight with respect to age among females”. Then: each non-interaction slope coefficient is the difference in means per unit difference in its corresponding variable, when all interacting variables are set to 0.
 
 > **NOTE:**
 >
@@ -1133,7 +1133,7 @@ That’s how the lines in the graph ended up non-parallel.
 >
 >     2.  If $x_j$ is [discrete](https://morrison-lab.github.io/sds/data.html#def-discrete-var), find the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) for one unit, $\left.{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}\right|_{x_j = a+1} - \left.{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}\right|_{x_j = a}$.
 >
-> 3.  Set the other covariates to their [reference levels](https://morrison-lab.github.io/sds/data.html#def-reference-level). If the result of step 2 still contains other covariates, substitute the reference level of each one. This substitution removes the [interaction terms](../chapters/Intro-to-GLMs.llms.md#def-interaction-term) and leaves $\beta_j$ alone.
+> 3.  Set the other covariates to 0, as they are coded in the model. For a [categorical covariate](https://morrison-lab.github.io/sds/data.html#def-categorical-var), 0 stands for the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level). If the result of step 2 still contains other covariates, substitute 0 for each one. This substitution removes the [interaction terms](../chapters/Intro-to-GLMs.llms.md#def-interaction-term) and leaves $\beta_j$ alone.
 >
 > 4.  Identify $\beta_j$: the result of step 3 equals $\beta_j$.
 
@@ -1228,13 +1228,13 @@ That’s how the lines in the graph ended up non-parallel.
 
 > **NOTE:**
 >
-> *Remark 2.3* (The intercept term skips step 2). The [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) $\beta_0$ has no [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) to compare. To interpret it with the [general procedure](#def-coef-interp-procedure), skip step 2 and set every covariate to its [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level) in step 3. The intercept term is then the value of the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) at the reference levels.
+> *Remark 2.3* (The intercept term skips step 2). The [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) $\beta_0$ has no [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) to compare. To interpret it with the [general procedure](#def-coef-interp-procedure), skip [step](https://morrison-lab.github.io/pds/probability-basics.html#def-step) 2 and set every covariate to 0 in step 3. The intercept term is then the value of the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) when every covariate is 0.
 
 > **NOTE:**
 >
 > **Example 2.3 (Interpreting the intercept term of the parallel-lines model)**
 >
-> In [Model 2.3](#eq-lm-parallel), the [reference levels](https://morrison-lab.github.io/sds/data.html#def-reference-level) of sex and gestational age are both coded as 0. Set both [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) to these levels in the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor):
+> In [Model 2.3](#eq-lm-parallel), the sex [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) is 0 for females, the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level). Set both [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) to 0 in the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor):
 >
 > $$\begin{aligned}
 > \eta(0,0)
@@ -1265,7 +1265,7 @@ That’s how the lines in the graph ended up non-parallel.
 
 > **NOTE:**
 >
-> *Remark 2.7* (The reference level need not be 0). Step 3 of the [general procedure](#def-coef-interp-procedure) substitutes 0 for a [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) only if 0 is its [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level) as coded in the model. If the reference level is another value, substitute that value.
+> *Remark 2.7* (Only 0 leaves the coefficient alone). [Step](https://morrison-lab.github.io/pds/probability-basics.html#def-step) 3 of the [general procedure](#def-coef-interp-procedure) substitutes 0 for each [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors), even when 0 is not a typical value. In the birthweight model with an [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) ([Equation 2.20](#eq-BW-lm-interact)), step 2 for sex gives $\beta_M + \beta_{AM} a$. Only $a = 0$ leaves $\beta_M$. At 36 weeks, the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) is $\beta_M + 36 \beta_{AM}$ instead. To make the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of $m$ the difference at 36 weeks, subtract 36 from gestational age before fitting the model. Then 0 stands for 36 weeks.
 
 ## 2.6 Stratified regression
 

@@ -526,7 +526,12 @@ Table&nbsp;1: Kaplan-Meier and Nelson-Aalen calculations for the Part 1 data
 <p><strong>Common mistake</strong></p>
 </div>
 <div class="callout-content">
-<p>Reducing the <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">number at risk</a> by <strong>one</strong> at every row, regardless of how many subjects actually left the study. With this mistake, the number at risk after the two <a href="../chapters/intro-to-survival-analysis.html#def-right-censor">censored</a> subjects (at <span class="math inline">\(t = 14^+\)</span> and <span class="math inline">\(t = 15^+\)</span>) was computed as <span class="math inline">\(5\)</span> instead of <span class="math inline">\(4\)</span>.</p>
+<p>Reducing the <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">number at risk</a> by <strong>one</strong> at every row, <!-- check-term-links: allow: a row of the table of survival times, not a matrix row --> regardless of how many subjects actually left the study. This mistake skips the subject who was <a href="../chapters/intro-to-survival-analysis.html#def-right-censor">censored</a> at <span class="math inline">\(t = 14^+\)</span>, so every later number at risk is too large by one:</p>
+<ul>
+<li>
+<span class="math inline">\(5\)</span> instead of <span class="math inline">\(4\)</span> just before <span class="math inline">\(t = 15\)</span>,</li>
+<li>and <span class="math inline">\(4\)</span> instead of <span class="math inline">\(3\)</span> just before <span class="math inline">\(t = 18\)</span>.</li>
+</ul>
 </div>
 </div>
 </div>
@@ -682,7 +687,7 @@ Table&nbsp;2: <a href="../chapters/nonparametric-survival-analysis.html#def-numb
 <span id="cb5-3"><a aria-label="3"></a><span class="co">#&gt; 18</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>No distributional assumption (exponential or otherwise) is used: the <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan–Meier estimator</a> is a nonparametric read-off of the estimated curve.</p>
+<p>This method doesn’t assume that the <a href="../chapters/intro-to-survival-analysis.html#def-time-to-event">survival times</a> follow an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a>, or any other parametric <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a>. We read the median from the <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier curve</a>, which is a nonparametric <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a>.</p>
 </div>
 </section><section id="sec-censoring-role" class="slide level2" data-number="2.5"><h2>
 <span class="header-section-number">2.5</span> How censored times are used: denominator yes, numerator no</h2>

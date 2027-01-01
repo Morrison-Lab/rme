@@ -16,7 +16,7 @@ Poisson regression and variations
 
 Published
 
-Last modified: 2027-01-01: 15:38:02 (UTC)
+Last modified: 2027-01-01: 16:36:35 (UTC)
 
 # Acknowledgements
 
@@ -285,7 +285,7 @@ In contrast with the other covariates (represented by $\mathord{\smash[b]{\under
 
 # 2 Interpreting Poisson regression models
 
-Applying the [general procedure for interpreting a regression coefficient](../chapters/Linear-models-overview.llms.md#def-coef-interp-procedure) to the log-rate [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{log}\mathopen{}\left\{{\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$ shows that $\beta_j$ is the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in log-rates per one-unit increase in $x_j$, when every other [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) keeps the same value (its reference value, if the model has [interactions](../chapters/Intro-to-GLMs.llms.md#def-interaction)).
+Applying the [general procedure for interpreting a regression coefficient](../chapters/Linear-models-overview.llms.md#def-coef-interp-procedure) to the log-rate [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{log}\mathopen{}\left\{{\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$ shows that $\beta_j$ is the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in log-rates per one-unit increase in $x_j$, when every other [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) keeps the same value (0, if the model has [interactions](../chapters/Intro-to-GLMs.llms.md#def-interaction)).
 
 Differences on the log-rate scale become ratios on the rate scale, because exponentiating a difference yields a quotient:
 

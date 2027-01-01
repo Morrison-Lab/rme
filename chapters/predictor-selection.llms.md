@@ -16,7 +16,7 @@ Choosing which variables to include in a regression model
 
 Published
 
-Last modified: 2027-01-01: 15:38:02 (UTC)
+Last modified: 2027-01-01: 16:36:35 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1350,7 +1350,7 @@ Using cross-validation to select predictors avoids overfitting because the predi
 
 ## 3.5 Cross-validation for LASSO in the HERS data
 
-[The LASSO](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-lasso) uses [cross-validation](#def-kfold) to select the [penalty parameter](https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter) $\lambda$ that minimizes prediction error. The `cv.glmnet` function implements 10-fold cross-validation, fitting the LASSO for a grid of $\lambda$ values and evaluating [mean squared error](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-prediction-mse) on held-out folds. The fitted object provides two key $\lambda$ values: `lambda.min` (minimizes CV mean squared error) and `lambda.1se` (largest $\lambda$ within [one standard error](https://morrison-lab.github.io/sds/model-validation.html#def-one-se-rule) of the minimum). See [the LASSO section](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-lasso) for the HERS example with coefficient paths and CV results.
+[The LASSO](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-lasso) uses [cross-validation](#def-kfold) to select the [penalty parameter](https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter) $\lambda$ that minimizes prediction error. The `cv.glmnet` function implements 10-fold cross-validation, fitting the LASSO for a grid of $\lambda$ values and evaluating [mean squared error](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-prediction-mse) on held-out folds. The fitted object provides two key $\lambda$ values: `lambda.min` (minimizes CV mean squared error) and `lambda.1se` (largest $\lambda$ within [one standard error](https://morrison-lab.github.io/sds/model-validation.html#def-one-se-rule) of the minimum). See [the LASSO section](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-lasso) for the HERS example with coefficient paths and CV results.
 
 The two recommended values of $\lambda$ represent different points on the [bias–variance trade-off](https://morrison-lab.github.io/sds/model-validation.html#def-bias-variance-tradeoff):
 

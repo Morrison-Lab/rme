@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 15:38:02 (UTC)
+Last modified: 2027-01-01: 16:36:35 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1768,7 +1768,7 @@ We might want to [minimize](https://morrison-lab.github.io/mds/algebra-basics.ht
 $$\operatorname{pMSE}= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- \hat{y}\right)\mathclose{}}^{2}\right]\mathclose{}}
 \tag{2.1}$$
 
-We could average the [squared errors](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-squared-prediction-error) over the $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) that we used to fit the model:
+We could average the [squared errors](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-squared-prediction-error) over the $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) that we used to fit the model:
 
 $$\frac{1}{n}\sum_{i=1}^{n} {\mathopen{}\left(y_{i}- \hat{y}_i\right)\mathclose{}}^{2}
 \tag{2.2}$$

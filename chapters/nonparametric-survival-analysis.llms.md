@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 15:38:02 (UTC)
+Last modified: 2027-01-01: 16:36:35 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -4179,7 +4179,7 @@ Surv(time  = entry_time,
 **In Stata:**
 
 ``` stata
-stset years_since_diag, failure(status) entry(disease_dur)
+stset years_since_diag, failure(status) enter(time disease_dur)
 ```
 
 # References

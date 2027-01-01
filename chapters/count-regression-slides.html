@@ -634,7 +634,7 @@ Table&nbsp;1: Exposure in Poisson and binomial models
 </section></section><section><section id="interpreting-poisson-regression-models" class="title-slide slide level1 smaller center" data-number="2"><h1>
 <span class="header-section-number">2</span> Interpreting Poisson regression models</h1>
 
-</section><section class="slide level2"><p>Applying the <a href="../chapters/Linear-models-overview.html#def-coef-interp-procedure">general procedure for interpreting a regression coefficient</a> to the log-rate <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{log}\mathopen{}\left\{{\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\)</span> shows that <span class="math inline">\(\beta_j\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a> in log-rates per one-unit increase in <span class="math inline">\(x_j\)</span>, when every other <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> keeps the same value (its reference value, if the model has <a href="../chapters/Intro-to-GLMs.html#def-interaction">interactions</a>).</p>
+</section><section class="slide level2"><p>Applying the <a href="../chapters/Linear-models-overview.html#def-coef-interp-procedure">general procedure for interpreting a regression coefficient</a> to the log-rate <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{log}\mathopen{}\left\{{\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\)</span> shows that <span class="math inline">\(\beta_j\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a> in log-rates per one-unit increase in <span class="math inline">\(x_j\)</span>, when every other <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> keeps the same value (0, if the model has <a href="../chapters/Intro-to-GLMs.html#def-interaction">interactions</a>).</p>
 <aside class="notes"><p>Differences on the log-rate scale become ratios on the rate scale, because exponentiating a difference yields a quotient:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -906,23 +906,23 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
 </figcaption><div aria-describedby="tbl-needles-demographics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
-<div id="abkytfkowu" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#abkytfkowu table {
+<div id="perovrswxj" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#perovrswxj table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#abkytfkowu thead, #abkytfkowu tbody, #abkytfkowu tfoot, #abkytfkowu tr, #abkytfkowu td, #abkytfkowu th {
+#perovrswxj thead, #perovrswxj tbody, #perovrswxj tfoot, #perovrswxj tr, #perovrswxj td, #perovrswxj th {
   border-style: none;
 }
 
-#abkytfkowu p {
+#perovrswxj p {
   margin: 0;
   padding: 0;
 }
 
-#abkytfkowu .gt_table {
+#perovrswxj .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -948,12 +948,12 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-left-color: #D3D3D3;
 }
 
-#abkytfkowu .gt_caption {
+#perovrswxj .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#abkytfkowu .gt_title {
+#perovrswxj .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -965,7 +965,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-bottom-width: 0;
 }
 
-#abkytfkowu .gt_subtitle {
+#perovrswxj .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -977,7 +977,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-top-width: 0;
 }
 
-#abkytfkowu .gt_heading {
+#perovrswxj .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -989,13 +989,13 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-right-color: #D3D3D3;
 }
 
-#abkytfkowu .gt_bottom_border {
+#perovrswxj .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#abkytfkowu .gt_col_headings {
+#perovrswxj .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1010,7 +1010,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-right-color: #D3D3D3;
 }
 
-#abkytfkowu .gt_col_heading {
+#perovrswxj .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1030,7 +1030,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   overflow-x: hidden;
 }
 
-#abkytfkowu .gt_column_spanner_outer {
+#perovrswxj .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1042,15 +1042,15 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   padding-right: 4px;
 }
 
-#abkytfkowu .gt_column_spanner_outer:first-child {
+#perovrswxj .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#abkytfkowu .gt_column_spanner_outer:last-child {
+#perovrswxj .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#abkytfkowu .gt_column_spanner {
+#perovrswxj .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1062,11 +1062,11 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   width: 100%;
 }
 
-#abkytfkowu .gt_spanner_row {
+#perovrswxj .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#abkytfkowu .gt_group_heading {
+#perovrswxj .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1092,7 +1092,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   text-align: left;
 }
 
-#abkytfkowu .gt_empty_group_heading {
+#perovrswxj .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1107,15 +1107,15 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   vertical-align: middle;
 }
 
-#abkytfkowu .gt_from_md > :first-child {
+#perovrswxj .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#abkytfkowu .gt_from_md > :last-child {
+#perovrswxj .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#abkytfkowu .gt_row {
+#perovrswxj .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1134,7 +1134,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   overflow-x: hidden;
 }
 
-#abkytfkowu .gt_stub {
+#perovrswxj .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1147,7 +1147,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   padding-right: 5px;
 }
 
-#abkytfkowu .gt_stub_row_group {
+#perovrswxj .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1161,15 +1161,15 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   vertical-align: top;
 }
 
-#abkytfkowu .gt_row_group_first td {
+#perovrswxj .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#abkytfkowu .gt_row_group_first th {
+#perovrswxj .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#abkytfkowu .gt_summary_row {
+#perovrswxj .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1179,16 +1179,16 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   padding-right: 5px;
 }
 
-#abkytfkowu .gt_first_summary_row {
+#perovrswxj .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#abkytfkowu .gt_first_summary_row.thick {
+#perovrswxj .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#abkytfkowu .gt_last_summary_row {
+#perovrswxj .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1198,7 +1198,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-bottom-color: #D3D3D3;
 }
 
-#abkytfkowu .gt_grand_summary_row {
+#perovrswxj .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1208,7 +1208,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   padding-right: 5px;
 }
 
-#abkytfkowu .gt_first_grand_summary_row {
+#perovrswxj .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1218,7 +1218,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-top-color: #D3D3D3;
 }
 
-#abkytfkowu .gt_last_grand_summary_row_top {
+#perovrswxj .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1228,11 +1228,11 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-bottom-color: #D3D3D3;
 }
 
-#abkytfkowu .gt_striped {
+#perovrswxj .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#abkytfkowu .gt_table_body {
+#perovrswxj .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1241,7 +1241,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-bottom-color: #D3D3D3;
 }
 
-#abkytfkowu .gt_footnotes {
+#perovrswxj .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1255,7 +1255,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-right-color: #D3D3D3;
 }
 
-#abkytfkowu .gt_footnote {
+#perovrswxj .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1264,7 +1264,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   padding-right: 5px;
 }
 
-#abkytfkowu .gt_sourcenotes {
+#perovrswxj .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1278,7 +1278,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-right-color: #D3D3D3;
 }
 
-#abkytfkowu .gt_sourcenote {
+#perovrswxj .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1286,72 +1286,72 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   padding-right: 5px;
 }
 
-#abkytfkowu .gt_left {
+#perovrswxj .gt_left {
   text-align: left;
 }
 
-#abkytfkowu .gt_center {
+#perovrswxj .gt_center {
   text-align: center;
 }
 
-#abkytfkowu .gt_right {
+#perovrswxj .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#abkytfkowu .gt_font_normal {
+#perovrswxj .gt_font_normal {
   font-weight: normal;
 }
 
-#abkytfkowu .gt_font_bold {
+#perovrswxj .gt_font_bold {
   font-weight: bold;
 }
 
-#abkytfkowu .gt_font_italic {
+#perovrswxj .gt_font_italic {
   font-style: italic;
 }
 
-#abkytfkowu .gt_super {
+#perovrswxj .gt_super {
   font-size: 65%;
 }
 
-#abkytfkowu .gt_footnote_marks {
+#perovrswxj .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#abkytfkowu .gt_asterisk {
+#perovrswxj .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#abkytfkowu .gt_indent_1 {
+#perovrswxj .gt_indent_1 {
   text-indent: 5px;
 }
 
-#abkytfkowu .gt_indent_2 {
+#perovrswxj .gt_indent_2 {
   text-indent: 10px;
 }
 
-#abkytfkowu .gt_indent_3 {
+#perovrswxj .gt_indent_3 {
   text-indent: 15px;
 }
 
-#abkytfkowu .gt_indent_4 {
+#perovrswxj .gt_indent_4 {
   text-indent: 20px;
 }
 
-#abkytfkowu .gt_indent_5 {
+#perovrswxj .gt_indent_5 {
   text-indent: 25px;
 }
 
-#abkytfkowu .katex-display {
+#perovrswxj .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#abkytfkowu div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#perovrswxj div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>

@@ -16,7 +16,7 @@ Why values are missing, and what that does to an analysis
 
 Published
 
-Last modified: 2027-01-01: 15:38:02 (UTC)
+Last modified: 2027-01-01: 16:36:35 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1244,7 +1244,7 @@ Another approach fills in the missing values and then analyzes everyone.
 > >
 > > Table 6.1: [Standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of year 1 LDL among the HERS women, before some values are hidden and after each hidden value is [imputed](#def-imputation) by its [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value).
 >
-> We know the hidden values here, so the [average](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of their [squared prediction errors](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-squared-prediction-error) estimates the mean [conditional variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance) among them: 1181. Of the 2597 women, 1025 have a hidden value. [Equation 6.7](#eq-single-imputation-variance), with the [sample variance](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) of all the values in place of ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, gives the third [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) in [Table 6.1](#tbl-single-imputation-variance). That value is within 0.9 mg/dL of the second one, which comes from the completed [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+> We know the hidden values here, so the [average](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of their [squared prediction errors](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-squared-prediction-error) estimates the mean [conditional variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance) among them: 1181. Of the 2597 women, 1025 have a hidden value. [Equation 6.7](#eq-single-imputation-variance), with the [sample variance](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) of all the values in place of ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, gives the third [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) in [Table 6.1](#tbl-single-imputation-variance). That value is within 0.9 mg/dL of the second one, which comes from the completed [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 >
 > In this example, the recorded values alone understate how much [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is lost. Their average squared prediction error is only 867. Women with a baseline LDL above the [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) are hidden more often, and their year 1 values are more variable: their average squared prediction error is 1267, compared with 718 for the other women.
 
@@ -1371,7 +1371,7 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 > **Example 6.10 (Multiple imputation of year 1 LDL)** We [impute](#def-multiple-imputation) the hidden year 1 values $M = 20$ times from the [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) in [Example 6.4](#exm-single-imputation). Each [imputation](#def-imputation) draws two kinds of [random values](https://morrison-lab.github.io/pds/notation.html#def-random):
 >
 > - new values of the [residual standard error](https://morrison-lab.github.io/lds/chapters/linear-regression-error.html#def-residual-standard-error) and the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), because we only have [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of them
-> - a [residual](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual) for each woman, because her value wouldn’t fall exactly on the line
+> - a [residual](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-residual) for each woman, because her value wouldn’t fall exactly on the line
 >
 > Show R code
 >

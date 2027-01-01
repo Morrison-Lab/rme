@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 15:38:02 (UTC)
+Last modified: 2027-01-01: 16:36:35 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -4617,8 +4617,8 @@ We record two variables for each participant: the time when [follow-up](https://
 
 **Key properties:**
 
-- The numerator counts only events of type $k$
-- The denominator includes all participants who could have developed the event by time $t$
+- The [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) counts only events of type $k$
+- The [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) counts only the participants who are still [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) at time $t$: they have had no event of any type before $t$, and their [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) has not ended
 - Reduces to the ordinary [hazard function](../chapters/intro-to-survival-analysis.llms.md#def-hazard) when there is only one failure type, as [Theorem 2.1](#thm-cause-hazard-sum) shows with $K = 1$
 
 **Estimation:**

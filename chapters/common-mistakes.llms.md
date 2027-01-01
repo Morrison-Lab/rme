@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 15:38:02 (UTC)
+Last modified: 2027-01-01: 16:36:35 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -497,7 +497,7 @@ See <https://github.com/yihui/printr/issues/41>
 
 # 6 LaTeX
 
-- don’t use `align*` or `align*` in quarto; only `aligned`
+- don’t use `align` or `align*` in quarto; only `aligned`
 
 Double superscript issues: <https://www.overleaf.com/learn/latex/Errors/Double_superscript>
 
