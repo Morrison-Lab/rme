@@ -1,0 +1,91 @@
+:::{#exm-humidity-adjustment}
+#### Humidity biases the temperature effect only if rainfall is missing from the model
+
+<!-- no-figure: the diagram in exm-dag-salmonellosis-weather shows the causes, and a table compares the models -->
+
+We [simulate](@sds:def-simulation-study) a year of daily [data](@sds:def-data-set) that follow the diagram in @fig-dag-salmonellosis-weather.
+The day-to-day [standard deviation](@pds:def-sd) of temperature and of rainfall within a season is 1,
+and one unit of temperature raises the [outcome](#def-outcome) by 0.5.
+@tbl-humidity-adjustment gives the [estimated](@sds:def-estimate) temperature effect from four [linear models](#def-lm-general-form).
+
+::: {#tbl-humidity-adjustment}
+
+```{r}
+#| label: humidity-adjustment
+#| code-fold: true
+simulate_weather <- function(replicate) {
+  tibble::tibble(warm = rep(0:1, length.out = 365)) |>
+    dplyr::mutate(
+      temperature = warm + rnorm(365),
+      rainfall = warm + rnorm(365),
+      humidity = temperature + rainfall + rnorm(365),
+      salmonellosis = 0.5 * temperature + 0.5 * rainfall + rnorm(365)
+    )
+}
+temperature_estimate <- function(formula, data) {
+  fit <- formula |>
+    as.formula() |>
+    lm(data = data)
+  coef(fit)[["temperature"]]
+}
+weather_models <- tibble::tribble(
+  ~covariates, ~formula,
+  "Temperature, rainfall",
+  "salmonellosis ~ temperature + rainfall",
+  "Temperature, rainfall, humidity",
+  "salmonellosis ~ temperature + rainfall + humidity",
+  "Temperature, season",
+  "salmonellosis ~ temperature + warm",
+  "Temperature, season, humidity",
+  "salmonellosis ~ temperature + warm + humidity"
+)
+set.seed(1)
+n_years <- 500
+years <- seq_len(n_years)
+simulated_years <- purrr::map(years, simulate_weather)
+weather_estimates <- weather_models |>
+  tidyr::expand_grid(year = years) |>
+  dplyr::mutate(
+    data = simulated_years[year],
+    estimate = purrr::map2_dbl(formula, data, temperature_estimate)
+  ) |>
+  dplyr::summarize(
+    mean_estimate = mean(estimate),
+    sd_estimate = sd(estimate),
+    .by = covariates
+  )
+weather_estimates |>
+  dplyr::rename(
+    "Covariates" = covariates,
+    "Mean" = mean_estimate,
+    "SD" = sd_estimate
+  ) |>
+  knitr::kable(digits = 3)
+```
+
+[Mean](@sds:def-sample-mean) and [standard deviation](@pds:def-sd) of the [estimated](@sds:def-estimate) temperature effect
+in `r n_years` simulated years.
+The true effect is 0.5.
+
+:::
+
+```{r}
+#| include: false
+weather_mean <- weather_estimates$mean_estimate
+names(weather_mean) <- weather_estimates$covariates
+weather_sd <- weather_estimates$sd_estimate
+names(weather_sd) <- weather_estimates$covariates
+sd_ratio <- weather_sd[["Temperature, rainfall, humidity"]] /
+  weather_sd[["Temperature, rainfall"]]
+```
+
+- **Rainfall is in the model:**
+  the [estimate](@sds:def-estimate) is correct on average with or without humidity,
+  because temperature and rainfall account for everything that humidity has in common with salmonellosis.
+  Adding humidity makes the standard deviation of the estimate `r sprintf("%.1f", sd_ratio)` times as large.
+- **Rainfall was not recorded:**
+  adding season gives a correct estimate on average,
+  because temperature and rainfall are related only through season.
+  Adding humidity as well gives `r sprintf("%.2f", weather_mean[["Temperature, season, humidity"]])` on average, about half the true effect.
+  Among days of one season with equal humidity, the warmer days tend to have less rain.
+:::

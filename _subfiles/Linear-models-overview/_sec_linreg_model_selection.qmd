@@ -40,6 +40,10 @@ or induces collider bias
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_model_selection_exm-dag-salmonellosis-weather.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-humidity-adjustment.qmd >}}
+
 ## Mean squared error
 
 We might want to [minimize](@mds:def-minimum) the [expected squared prediction error](@sds:def-epe)
