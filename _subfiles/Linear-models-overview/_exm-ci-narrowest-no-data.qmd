@@ -40,7 +40,9 @@ gap_se <- unname(gap_predictions$se.fit)
 # count the babies less than one week from each age
 weeks_from_mean <- abs(bw_gap$age - gap_mean)
 weeks_from_40 <- abs(bw_gap$age - 40)
-babies_nearby <- c(sum(weeks_from_mean < 1), sum(weeks_from_40 < 1))
+near_mean <- sum(weeks_from_mean < 1)
+near_40 <- sum(weeks_from_40 < 1)
+babies_nearby <- c(near_mean, near_40)
 tibble::tibble(
   age = two_ages,
   babies_nearby = babies_nearby,
