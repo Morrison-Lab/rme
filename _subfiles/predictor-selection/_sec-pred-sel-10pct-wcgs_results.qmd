@@ -10,7 +10,8 @@ The [estimate](@sds:def-estimate) changes by `r sprintf("%.0f", change_all)`%.
 In practice, covariates with established biological relationships to the outcome
 (such as age, smoking, and blood pressure for CHD)
 are typically retained regardless of the change-in-estimate result,
-for reasons of face validity.
+for reasons of face validity
+[@vittinghoff2e, p. 408].
 
 For further reading on model selection strategies in epidemiologic analyses,
 see @vittinghoff2e [Chapter 10, pp. 395--429],

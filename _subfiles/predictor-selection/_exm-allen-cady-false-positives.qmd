@@ -1,0 +1,139 @@
+:::::{#exm-allen-cady-false-positives}
+#### With correlated predictors, Allen--Cady selection gives fewer false positives than backward selection
+
+<!-- no-figure: the example compares two numbers for each of three procedures, and the table shows them -->
+
+We [simulate](@sds:def-simulation-study) many [data sets](@sds:def-data-set) with 10 [candidate predictors](#def-predictors).
+Any two [predictors](#def-predictors) have the same [correlation](@pds:def-correlation), either 0 or 0.5,
+and no predictor is associated with the [outcome](#def-outcome).
+So a predictor in the final model with a [p-value](@sds:def-p-value) less than 0.05 is a [false positive](@sds:def-false-positive).
+[Backward selection](@lds:def-backward-selection) and Allen--Cady selection both keep a predictor
+when its p-value is less than 0.2.
+
+:::: {#tbl-allen-cady-false-positives}
+
+```{r}
+#| label: allen-cady-false-positives
+#| code-fold: true
+n_data_sets <- 500
+n_observations <- 150
+n_candidates <- 10
+retention_level <- 0.2
+correlations <- c(0, 0.5)
+
+predictor_p_values <- function(predictors, outcome) {
+  fit_summary <- lm(outcome ~ predictors) |> summary()
+  fit_summary$coefficients[-1, "Pr(>|t|)"]
+}
+
+# The columns are in order of importance, with the least important one first.
+# Allen-Cady selection tests only the first column at each step.
+# Backward selection tests the column with the largest p-value.
+select_predictors <- function(predictors, outcome, allen_cady) {
+  p_values <- predictor_p_values(predictors, outcome)
+  tested <- if (allen_cady) 1 else which.max(p_values)
+  if (p_values[[tested]] < retention_level) {
+    return(p_values)
+  }
+  if (ncol(predictors) == 1) {
+    return(p_values[-tested])
+  }
+  predictors[, -tested, drop = FALSE] |>
+    select_predictors(outcome, allen_cady)
+}
+
+describe_model <- function(p_values) {
+  has_false_positive <- any(p_values < 0.05)
+  n_kept <- length(p_values)
+  tibble::tibble(has_false_positive, n_kept)
+}
+
+simulate_selection <- function(data_set_index, correlation) {
+  shared_part <- rnorm(n_observations)
+  own_part <- rnorm(n_observations * n_candidates) |>
+    matrix(ncol = n_candidates)
+  predictors <- sqrt(correlation) * shared_part +
+    sqrt(1 - correlation) * own_part
+  outcome <- rnorm(n_observations)
+  all_predictors <- predictor_p_values(predictors, outcome)
+  allen_cady <- select_predictors(predictors, outcome, allen_cady = TRUE)
+  backward <- select_predictors(predictors, outcome, allen_cady = FALSE)
+  final_p_values <- list(
+    "All 10 predictors" = all_predictors,
+    "Allen-Cady selection" = allen_cady,
+    "Backward selection" = backward
+  )
+  final_p_values |>
+    purrr::map(describe_model) |>
+    purrr::list_rbind(names_to = "model") |>
+    dplyr::mutate(correlation = correlation)
+}
+
+set.seed(204)
+data_set_indices <- seq_len(n_data_sets)
+selection_summary <- tidyr::expand_grid(
+  correlation = correlations,
+  data_set_index = data_set_indices
+) |>
+  purrr::pmap(simulate_selection) |>
+  purrr::list_rbind() |>
+  dplyr::summarize(
+    false_positive_percent = 100 * mean(has_false_positive),
+    average_kept = mean(n_kept),
+    .by = c(correlation, model)
+  )
+selection_columns <- c(
+  "Correlation",
+  "Final model",
+  "False positive (%)",
+  "Average number kept"
+)
+selection_summary |>
+  knitr::kable(digits = 1, col.names = selection_columns)
+```
+
+[Percent](@mds:def-percent) of simulated [data sets](@sds:def-data-set) with at least one [false positive](@sds:def-false-positive), and average number of [predictors](#def-predictors) in the final model, for three ways to build the model, in `r n_data_sets` data sets for each [correlation](@pds:def-correlation), each with `r n_observations` [observations](@sds:def-observation)
+
+::::
+
+```{r}
+#| include: false
+pick_row <- function(model_name, correlation_value) {
+  selection_summary |>
+    dplyr::filter(model == model_name, correlation == correlation_value)
+}
+allen_cady_row <- pick_row("Allen-Cady selection", 0.5)
+backward_row <- pick_row("Backward selection", 0.5)
+all_row <- pick_row("All 10 predictors", 0.5)
+allen_cady_zero <- pick_row("Allen-Cady selection", 0)
+backward_zero <- pick_row("Backward selection", 0)
+stopifnot(
+  "the text says that the two procedures differ less at correlation 0" =
+    backward_zero$false_positive_percent -
+      allen_cady_zero$false_positive_percent <
+      (backward_row$false_positive_percent -
+        allen_cady_row$false_positive_percent) / 2,
+  "the text says that Allen-Cady selection has fewer false positives" =
+    backward_row$false_positive_percent >
+      allen_cady_row$false_positive_percent + 5,
+  "the text says that Allen-Cady selection keeps more predictors" =
+    allen_cady_row$average_kept > backward_row$average_kept + 2
+)
+```
+
+@tbl-allen-cady-false-positives shows what Allen--Cady selection changes:
+
+- **False positives with correlation 0.5:** backward selection reports at least one in `r round(backward_row$false_positive_percent)`% of the data sets,
+  and Allen--Cady selection in `r round(allen_cady_row$false_positive_percent)`%.
+  Without any selection, the percentage is `r round(all_row$false_positive_percent)`%.
+- **False positives with correlation 0:** the two percentages are closer,
+  at `r round(backward_zero$false_positive_percent)`% for backward selection
+  and `r round(allen_cady_zero$false_positive_percent)`% for Allen--Cady selection.
+- **Size of the final model with correlation 0.5:** Allen--Cady selection keeps `r round(allen_cady_row$average_kept, 1)` predictors on average,
+  and backward selection keeps `r round(backward_row$average_kept, 1)`.
+  When Allen--Cady selection stops,
+  it keeps every predictor that is ranked as more important,
+  whatever their p-values.
+
+So Allen--Cady selection does not make false positives rare at either correlation.
+:::::
