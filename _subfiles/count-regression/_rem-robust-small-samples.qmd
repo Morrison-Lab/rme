@@ -4,10 +4,10 @@
 <!-- one-point-remark-ok: the second paragraph gives numbers for the point of the first -->
 
 [Robust standard errors](#def-robust-se) are not a free improvement, though.
-For [linear regression](@sds:def-linear-regression), @vittinghoff2e [p. 122] reports [simulations](@sds:def-simulation-study)
+For [linear regression](@sds:def-linear-regression), @vittinghoff2e [p. 122] report [simulations](@sds:def-simulation-study)
 in which robust standard errors can be too small
 in samples as large as 250 [observations](@sds:def-observation),
-and recommends the more conservative HC3 [estimator](@sds:def-estimator) at those sizes, <!-- check-term-links: allow: conservative means larger here, and the next line says how -->
+and recommend the more conservative HC3 [estimator](@sds:def-estimator) at those sizes, <!-- check-term-links: allow: conservative means larger here, and the next line says how -->
 which makes the squared [residuals](#def-resid-fitted) of observations with high [leverage](linear-model-diagnostics.qmd#def-leverage) larger.
 The specific remedy is a linear-model construction,
 but the caution about small samples is worth carrying over
