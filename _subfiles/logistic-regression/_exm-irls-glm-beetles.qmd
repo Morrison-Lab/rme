@@ -1,0 +1,17 @@
+::: {#exm-irls-glm-beetles}
+
+#### R reports the number of Fisher scoring iterations
+
+<!-- no-figure: the example shows one line of text that R prints -->
+
+The summary of a `glm()` fit reports the number of [Fisher scoring](@sds:def-fisher-scoring) iterations:
+
+```{r}
+#| label: irls-glm-beetles
+#| code-fold: show
+beetles_summary <- summary(beetles_glm)
+summary_text <- capture.output(beetles_summary)
+summary_text[startsWith(summary_text, "Number of Fisher")]
+```
+
+:::

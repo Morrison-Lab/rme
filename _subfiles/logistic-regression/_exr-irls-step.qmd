@@ -1,0 +1,15 @@
+::: {#exr-irls-step}
+
+#### One step by hand
+
+<!-- local-definition-ok: this unit moves here from sds, whose logistic inference page then redirects here (Morrison-Lab/sds#711) -->
+
+Six patients join a trial.
+Three are [controls](@sds:def-control), and one of them recovers.
+Three get a new [treatment](@pds:def-exposure), and two of them recover.
+The [predictor](#def-predictors) $\predvar$ is $-1$ for a control and 1 for a [treated](@pds:def-exposure) patient.
+The [logistic regression model](#def-logistic-regression) for recovery has [linear predictor](#def-linear-predictor) $\regcoef_0 + \regcoef_1 \predvar$.
+
+Find the new guess that [one step of iteratively reweighted least squares](#def-irls) gives from $\esttmp{\vb} = \vzero$.
+
+:::

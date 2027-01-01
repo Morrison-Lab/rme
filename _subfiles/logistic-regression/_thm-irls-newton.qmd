@@ -1,0 +1,64 @@
+<!-- check-literal-math-letters: ignore-file: the weight, the working response and the row index are the standard letters for this algorithm -->
+::: {#thm-irls-newton}
+
+#### A step of iteratively reweighted least squares is a Newton-Raphson step
+
+<!-- local-definition-ok: this unit moves here from sds, whose logistic inference page then redirects here (Morrison-Lab/sds#711) -->
+
+Suppose that the [design matrix](@sds:def-design-matrix) $\mX$
+of a [logistic regression model](#def-logistic-regression) has [full column rank](@lads:def-full-column-rank).
+Then from any guess $\esttmp{\vb}$,
+[one step of iteratively reweighted least squares](#def-irls)
+gives the same new guess as [one step of the Newton-Raphson algorithm](@sds:def-newton-raphson):
+
+$$
+\argmin_{\vb} \sumin w_i \sqf{z_i - \tprod{\vx_i}{\vb}}
+= \esttmp{\vb} - \invf{\llik''(\esttmp{\vb})} \scorev(\esttmp{\vb})
+$$ {#eq-irls-newton}
+
+:::
+
+::: proof
+
+Let $\matr{W} \eqdef \diagf{w_i}$.
+The weight $w_i$ is the [conditional variance](@pds:def-cond-variance) of [outcome](#def-outcome) $i$ at the guess,
+so @thm-logistic-hess gives
+
+$$
+\llik''(\esttmp{\vb}) = -\qform{\matr{W}}{\mX}
+$$ {#eq-irls-hessian}
+
+Every weight is positive, and $\mX$ has [full column rank](@lads:def-full-column-rank),
+so $\qform{\matr{W}}{\mX}$ [is positive definite](@lads:def-positive-definite).
+
+Let $Q(\vb)$ be the [weighted sum](@lads:def-weighted-sum) of [squares](@mds:def-square) in @eq-irls-newton.
+[Differentiate](@vcods:def-vector-derivative) it with respect to $\vb$:
+
+$$
+\ba
+&\derivf{Q(\vb)}{\vb}
+\\ &\quad= -2 \sumin w_i \paren{z_i - \tprod{\vx_i}{\vb}} \vx_i
+\\ &\quad \quad \text{(chain rule)}
+\\ &\quad= -2 \sumin w_i \paren{\tprod{\vx_i}{\esttmp{\vb}} + \frac{\outvar_i - \esttmp{\prob}_i}{w_i} - \tprod{\vx_i}{\vb}} \vx_i
+\\ &\quad \quad \text{(definition of the working response)}
+\\ &\quad= -2 \sumin \paren{\outvar_i - \esttmp{\prob}_i} \vx_i + 2 \sumin w_i \, \tprod{\vx_i}{\paren{\vb - \esttmp{\vb}}} \, \vx_i
+\\ &\quad \quad \text{(distribute, and collect the terms with } w_i \text{)}
+\\ &\quad= -2 \scorev(\esttmp{\vb}) + 2 \, \qform{\matr{W}}{\mX} \paren{\vb - \esttmp{\vb}}
+\\ &\quad \quad \text{(logistic score function; matrix multiplication)}
+\ea
+$$ {#eq-irls-derivative}
+
+The [Hessian](@sds:def-hessian) of $Q$ is $2 \, \qform{\matr{W}}{\mX}$, which is positive definite.
+So $Q$ has exactly one [minimizer](@mds:def-minimum), where @eq-irls-derivative equals $\vzero$:
+
+$$
+\ba
+\vb
+&= \esttmp{\vb} + \invf{\qform{\matr{W}}{\mX}} \scorev(\esttmp{\vb})
+\\ &\quad \text{(solve for } \vb \text{)}
+\\ &= \esttmp{\vb} - \invf{\llik''(\esttmp{\vb})} \scorev(\esttmp{\vb})
+\\ &\quad \text{(Hessian of the log-likelihood at the guess)}
+\ea
+$$ {#eq-irls-solve}
+
+:::

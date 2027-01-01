@@ -28,7 +28,7 @@ which uses [data](@sds:def-data-set) from @bliss1935beetles:
 - **[Estimation](@sds:def-estimator) framework**:
   [maximum likelihood](@sds:sec-intro-MLEs).
 - **Computation**:
-  [iteratively reweighted least squares](@sds:def-irls),
+  [iteratively reweighted least squares](#def-irls), <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account -->
   which `glm()` uses.
 - **Numerical implementation**:
   a [QR factorization](@lads:thm-qr) at each step,

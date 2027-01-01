@@ -1,0 +1,29 @@
+<!-- check-literal-math-letters: ignore-file: the weight, the working response and the row index are the standard letters for this algorithm -->
+::: {#cor-irls-fisher-scoring}
+
+#### For logistic regression, iteratively reweighted least squares is Fisher scoring
+
+<!-- local-definition-ok: the case of logistic regression, which moves here from sds (Morrison-Lab/sds#711); sds states the general result for a generalized linear model -->
+
+Suppose that the [design matrix](@sds:def-design-matrix) $\mX$
+of a [logistic regression model](#def-logistic-regression) has [full column rank](@lads:def-full-column-rank).
+Then from any guess $\esttmp{\vb}$,
+[one step of iteratively reweighted least squares](#def-irls)
+gives the same new guess as [one step of Fisher scoring](@sds:def-fisher-scoring),
+which uses the [expected information](@sds:def-einf) $\einff{\esttmp{\vb}}$:
+
+$$
+\argmin_{\vb} \sumin w_i \sqf{z_i - \tprod{\vx_i}{\vb}}
+= \esttmp{\vb} + \invf{\einff{\esttmp{\vb}}} \scorev(\esttmp{\vb})
+$$ {#eq-irls-fisher-scoring}
+
+:::
+
+::: proof
+
+@thm-logistic-hess shows that the [Hessian](@sds:def-hessian) of the [logistic regression](#def-logistic-regression) [log-likelihood](@sds:def-loglik) does not depend on the [outcomes](#def-outcome).
+So the [expected information](@sds:def-einf) equals minus the Hessian,
+and a [Fisher scoring step](@sds:def-fisher-scoring) is a [Newton-Raphson step](@sds:def-newton-raphson).
+@thm-irls-newton shows that it is also [one step of iteratively reweighted least squares](#def-irls).
+
+:::

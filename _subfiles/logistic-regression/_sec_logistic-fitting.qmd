@@ -137,7 +137,38 @@ $$ {#eq-logistic-newton-step}
 
 {{< slidebreak >}}
 
-`glm()` takes [the same kind of step](@sds:thm-irls-newton) from a different starting guess.
+## Iteratively reweighted least squares {#sec-irls}
+
+Software usually finds the same guesses in another way.
+For each guess, it fits a [least squares line](@sds:def-ols) with a weight for each [observation](@sds:def-observation).
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_def-irls.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-irls-beetles.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_thm-irls-newton.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-irls-newton-beetles.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_cor-irls-fisher-scoring.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-irls-glm-beetles.qmd >}}
+
+{{< slidebreak >}}
+
+`glm()` uses [iteratively reweighted least squares](#def-irls) from a different starting guess.
 Setting `glm.control(trace = TRUE)` prints the [deviance](#def-deviance) after each iteration:
 
 ```{r}
@@ -170,3 +201,15 @@ the fitted model and the [covariance matrix](@pds:def-cov-vec-x) of the estimate
 {{< include _subfiles/logistic-regression/_tbl_beetles_glm.qmd >}}
 
 {{< include _subfiles/logistic-regression/_tbl_beetles_glm_vcov.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exr-irls-step.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_sol-irls-step.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_rem-source-irls.qmd >}}

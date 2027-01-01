@@ -3,6 +3,14 @@ the [maximum likelihood estimates](@sds:def-mle) $\ecoef{k}$ of the [coefficient
 in large [samples](@sds:def-sample).
 See also the [table of Gaussian vs. MLE-based tests](@sds:tbl-gaussian-vs-mle-tests).
 
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_thm-logistic-mle-distribution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-logistic-mle-distribution-beetles.qmd >}}
+
 #### Wald test statistic
 
 To [test](@sds:sec-hypothesis-tests) $H_0: \coef{k} = \coef{k,0}$ (typically $\coef{k,0} = 0$),
@@ -20,13 +28,11 @@ $$ {#eq-logistic-wald-null}
 
 #### Confidence intervals for regression coefficients
 
-The ends of the approximate 95% [Wald confidence interval](@sds:def-wald-ci) for $\coef{k}$ are:
+{{< include _subfiles/logistic-regression/_cor-logistic-wald.qmd >}}
 
-$$
-\ecoef{k} \pm 1.96 \cd \eSEf{\ecoef{k}}
-$$ {#eq-logistic-wald-ci}
+{{< slidebreak >}}
 
-[The sds result for a logistic coefficient](@sds:cor-logistic-wald) gives the [estimated standard error](@sds:def-estimated-standard-error) $\eSEf{\ecoef{k}}$ in terms of the [design matrix](@sds:def-design-matrix) and the [fitted values](#def-fitted-value).
+{{< include _subfiles/logistic-regression/_exm-logistic-wald-beetles.qmd >}}
 
 #### Confidence intervals for exponentiated coefficients
 
@@ -63,7 +69,7 @@ In R, `parameters()` from the `parameters` package computes
 [Wald tests](@sds:def-wald-test) for the [coefficients](#def-linear-predictor) of a [logistic regression model](#def-logistic-regression).
 Its `ci_method` setting chooses the kind of [confidence interval](@sds:def-confidence-interval):
 
-- **`ci_method = "wald"`** gives the [Wald confidence interval](@sds:def-wald-ci) in @eq-logistic-wald-ci,
+- **`ci_method = "wald"`** gives the [Wald confidence interval](@sds:def-wald-ci) in @cor-logistic-wald,
   as in @tbl-beetles-wald-tests.
 - **`ci_method = "profile"`**, the default for a `glm()` fit,
   finds the [interval](@sds:def-confidence-interval) from the [profile log-likelihood](@sds:def-profile-loglik) instead.

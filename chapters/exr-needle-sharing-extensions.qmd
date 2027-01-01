@@ -26,7 +26,7 @@ over the [coefficients](@lads:def-linear-combination)
 of the [linear predictor](#def-linear-predictor)
 and $\rho$ jointly.
 `MASS::glm.nb()` [@venables2002modern] instead alternates between
-[iteratively reweighted least squares](@sds:def-irls) for the coefficients
+[iteratively reweighted least squares](#def-irls) for the coefficients
 and a separate fit of $\rho$.
 On these data the [sequence](@mcs:def-sequence) of alternating fits does not
 [converge](@mds:def-convergent-sequence).

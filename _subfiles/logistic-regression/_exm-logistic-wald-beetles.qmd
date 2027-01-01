@@ -1,0 +1,35 @@
+:::{#exm-logistic-wald-beetles}
+
+#### Interval for the slope in the beetle model
+
+<!-- no-figure: the example computes one estimate and one interval, so there is no curve or data to plot -->
+
+@exm-logistic-mle-distribution-beetles found the [covariance matrix](@pds:def-cov-vec-x) for this [interval](@sds:def-confidence-interval):
+
+```{r}
+#| label: logistic-wald-beetles
+#| code-fold: show
+beetles_slope <- coef(beetles_glm_ungrouped)[["dose"]]
+beetles_slope_se <- sqrt(beetles_covariance["dose", "dose"])
+beetles_slope_ci <- beetles_slope + c(-1, 1) * 1.96 * beetles_slope_se
+c(
+  estimate = beetles_slope,
+  se = beetles_slope_se,
+  low = beetles_slope_ci[1],
+  high = beetles_slope_ci[2]
+)
+```
+
+```{r}
+#| include: false
+software_ci <- confint.default(beetles_glm_ungrouped)["dose", ]
+ci_gaps <- abs(software_ci - beetles_slope_ci)
+largest_ci_gap <- max(ci_gaps)
+stopifnot(length(ci_gaps) == 2)
+stopifnot(largest_ci_gap < 0.01)
+```
+
+The whole interval is above 0.
+In this model, every [slope](@mds:def-slope) in the interval gives a [risk](#def-risk-epi) of death that rises with the dose.
+
+:::

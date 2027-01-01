@@ -1,0 +1,29 @@
+<!-- check-literal-math-letters: ignore-file: the weight, the working response and the row index are the standard letters for this algorithm -->
+::: {#def-irls}
+
+#### Iteratively reweighted least squares for logistic regression
+
+<!-- local-definition-ok: this definition moves here from sds, whose logistic inference page then redirects here (Morrison-Lab/sds#711) -->
+
+In a [logistic regression model](#def-logistic-regression) for $\nobs$ [independent](@pds:def-indpt) [observations](@sds:def-observation),
+**iteratively reweighted least squares** (**IRLS**) is an [algorithm](@mcs:def-algorithm)
+for the [maximum likelihood estimate](@sds:def-mle) of the [coefficient vector](#def-linear-predictor) $\vb$.
+From a current guess $\esttmp{\vb}$, it computes three numbers for each observation $i$:
+
+- the [probability](@pds:def-probability) $\esttmp{\prob}_i = \expitf{\tprod{\vx_i}{\esttmp{\vb}}}$
+- the *weight* $w_i = \esttmp{\prob}_i \cd \paren{1 - \esttmp{\prob}_i}$
+- the *working response* $z_i = \tprod{\vx_i}{\esttmp{\vb}} + \devof{\outvar_i}{\esttmp{\prob}_i} / w_i$
+
+It keeps these numbers unchanged while it finds the next guess.
+The next guess is the coefficient vector
+with the smallest [weighted sum](@lads:def-weighted-sum) of [squares](@mds:def-square):
+
+$$
+\esttmp{\vb} \leftarrow \argmin_{\vb} \sumin w_i \sqf{z_i - \tprod{\vx_i}{\vb}}
+$$ {#eq-def-irls}
+
+It repeats both calculations until the guess stops changing.
+
+Sources: @dobson4e [Chapter 4], @zhou2025newton, and @wikipedia_iteratively_reweighted_least_squares.
+
+:::

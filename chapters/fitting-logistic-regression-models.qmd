@@ -62,6 +62,12 @@ shows how maximum likelihood estimation fits a logistic regression curve
 [@starmer-statquest].
 :::
 
+::: {.callout-tip title="Course notes"}
+[Hua Zhou](https://hua-zhou.github.io/)'s [course page for "UCLA Biostat 257 - Statistical Computing" (2025 Spring)](https://ucla-biostat-257.github.io/2025spring/)
+has lectures on fitting [generalized linear models](#def-glm) and on [quasi-Newton methods](@vcods:def-quasi-newton-method).
+The course files are [on GitHub](https://github.com/ucla-biostat-257/2025spring) under the MIT License.
+:::
+
 {{< include _subfiles/logistic-regression/_sec_logistic-fitting.qmd >}}
 
 # Inference for logistic regression models

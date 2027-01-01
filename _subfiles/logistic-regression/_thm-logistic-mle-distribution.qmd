@@ -1,0 +1,31 @@
+<!-- check-literal-math-letters: ignore-file: D is the diagonal matrix of variances that @thm-logistic-hess names -->
+:::{#thm-logistic-mle-distribution}
+
+#### The estimated logistic regression coefficients are approximately Gaussian for large samples
+
+<!-- local-definition-ok: this result moves here from sds, whose logistic inference page then redirects here (Morrison-Lab/sds#711) -->
+
+In a [logistic regression model](#def-logistic-regression) for $\nobs$ [independent](@pds:def-indpt) [observations](@sds:def-observation),
+let $\mX$ be the [design matrix](@sds:def-design-matrix), with [full column rank](@lads:def-full-column-rank),
+and let $\matr{D}$ be the [diagonal matrix](@lads:def-diagonal-matrix) of the [conditional variances](@pds:def-cond-variance) $\condVar{\Outvar_i}{\vX_i=\vx_i}$ of the [outcomes](#def-outcome), as in @thm-logistic-hess.
+Under [regularity conditions](@sds:thm-dist-mle),
+the [maximum likelihood estimate](@sds:def-mle) $\evb$ of the [coefficient vector](#def-linear-predictor) $\vb$ is approximately [Gaussian](@pds:def-mvn) for a large [sample](@sds:def-sample):
+
+$$
+\evb \dsim \ndist{\vb, \invf{\qform{\matr{D}}{\mX}}}
+$$ {#eq-logistic-mle-distribution}
+
+:::
+
+::: proof
+
+@thm-logistic-hess shows that the [Hessian](@sds:def-hessian) of the [log-likelihood](@sds:def-loglik) is $-\qform{\matr{D}}{\mX}$.
+It does not depend on the [observed outcomes](@pds:def-realization).
+So the [observed information](@sds:def-oinf) and the [expected information](@sds:def-einf) are both $\qform{\matr{D}}{\mX}$.
+The [central limit theorem for maximum likelihood estimates](@sds:thm-dist-mle) says
+that $\evb$ is approximately [Gaussian](@pds:def-mvn),
+with [mean](@pds:def-expectation) $\vb$ and with the [inverse](@lads:def-matrix-inverse) of the expected information as its [covariance matrix](@pds:def-cov-vec-x).
+The [observations](@sds:def-observation) here do not all have the same [distribution](@pds:def-distribution).
+@fahrmeir1985consistency show that the same approximation holds for [generalized linear models](#def-glm) under assumptions about the [covariates](@sds:def-covariate).
+
+:::

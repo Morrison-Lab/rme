@@ -1,0 +1,33 @@
+::: {#exm-irls-newton-beetles}
+
+#### The two algorithms give the same guesses for the beetles
+
+<!-- no-figure: the example compares two lists of numbers that agree -->
+
+@exm-newton-raphson-beetles and @exm-irls-beetles start from the same guess.
+This code finds the largest gap between their [coefficients](#def-linear-predictor) at each [step](#def-irls):
+
+```{r}
+#| label: irls-newton-beetles
+#| code-fold: show
+largest_gaps <- purrr::map2_dbl(
+  irls_guesses,
+  newton_guesses,
+  \(irls, newton) {
+    gaps <- abs(irls - newton)
+    max(gaps)
+  }
+)
+signif(largest_gaps, 1)
+```
+
+@thm-irls-newton shows that the two [algorithms](@mcs:def-algorithm) give equal guesses.
+The gaps are not all 0 because the computer rounds each number that it stores.
+
+```{r}
+#| include: false
+# The check behind the sentences above.
+stopifnot(largest_gaps < 1e-6)
+```
+
+:::
