@@ -16,7 +16,7 @@ The link that each outcome distribution singles out
 
 Published
 
-Last modified: 2027-01-01: 15:53:14 (UTC)
+Last modified: 2027-01-01: 16:28:56 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -556,63 +556,79 @@ The [link functions](../chapters/Intro-to-GLMs.llms.md#def-link-function) listed
 
 > **NOTE:**
 >
-> **Theorem 3.1 (Score function of a GLM with a canonical link)** Consider a [GLM](../chapters/Intro-to-GLMs.llms.md#def-glm) for [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y_1, \ldots, Y_{n}$ with [covariate vectors](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{n}$, whose outcome distribution is an exponential dispersion family ([Definition 1.1](#def-exponential-dispersion-family)) satisfying the conditions of [Theorem 1.1](#thm-edf-mean-variance), with natural parameters $\theta_i$ and a common dispersion parameter $\phi$, and whose link is the canonical link ([Definition 2.1](#def-canonical-link)). Let $\mu_i \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y_i | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right]\mathclose{}}$. Then the [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is
+> **Theorem 3.1 (Score function of a GLM with a canonical link)** Consider a [GLM](../chapters/Intro-to-GLMs.llms.md#def-glm) for [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y_1, \ldots, Y_{n}$ with [covariate vectors](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{n}$, whose outcome distribution is an exponential dispersion family ([Definition 1.1](#def-exponential-dispersion-family)) satisfying the conditions of [Theorem 1.1](#thm-edf-mean-variance), with [natural parameters](#def-natural-parameter) $\theta_i$ and a common [dispersion parameter](#def-dispersion-parameter) $\phi$, and whose link is the canonical link ([Definition 2.1](#def-canonical-link)). Let $\mu_i \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y_i | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right]\mathclose{}}$. Then the [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
-> = \frac{1}{\phi} \sum_{i=1}^n\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{(p+1) \times 1} \underbrace{(y_i - \mu_i)}_{1 \times 1}
+> = \frac{1}{\phi} \sum_{i=1}^n\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{(p+1) \times 1} \underbrace{(y_{i}- \mu_i)}_{1 \times 1}
 > \tag{3.1}$$
 >
 > [\[1, Ch. 4\]](#ref-dobson4e), [\[2, Ch. 6\]](#ref-dunn2018generalized).
 
 > **NOTE:**
 >
-> *Proof*. With the canonical link, the natural parameter of observation $i$ is its linear predictor:
+> *Proof*. With the [canonical link](#def-canonical-link), the [natural parameter](#def-natural-parameter) of observation $i$ is its [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor):
 >
 > $$\begin{aligned}
-> \theta_i &= g(\mu_i)
+> \theta_i &= {g\mathopen{}\left(\mu_i\right)\mathclose{}}
 > && \text{(definition of the canonical link)}
 > \\ &= \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)
 > && \text{(definition of the link function)}
-> \\ &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+> \\ &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 > && \text{(definition of the linear predictor)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{3.2}$$
 >
-> The log-likelihood contribution of observation $i$ is
->
-> $$\ell_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
-> \stackrel{\text{def}}{=}\frac{y_i \theta_i - b(\theta_i)}{\phi} + c(y_i, \phi),$$
->
-> and its derivative with respect to $\theta_i$ is
+> Let $\ell_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})$ be the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of observation $i$, which is the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) in [Equation 1.1](#eq-edf-density):
 >
 > $$\begin{aligned}
-> \frac{\partial}{\partial \theta_i} \ell_i
-> &= \frac{y_i - b'(\theta_i)}{\phi}
+> \ell_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
+> &\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mathbb{f}\mathopen{}\left(y_{i}; \theta_i, \phi\right)\mathclose{}\right\}\mathclose{}}
+> \\ &= \frac{y_{i}\theta_i - b(\theta_i)}{\phi} + c(y_{i}, \phi)
+> && \text{(logarithm of an exponential)}
+> \end{aligned}
+> \tag{3.3}$$
+>
+> [Theorem 1.1](#thm-edf-mean-variance) shows that the mean $\mu_i$ is $b'(\theta_i)$.
+>
+> With respect to $\theta_i$, the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is:
+>
+> $$\begin{aligned}
+> \frac{\partial \ell_i}{\partial \theta_i}
+> &= \frac{y_{i}- b'(\theta_i)}{\phi}
 > && \text{(differentiate term by term)}
-> \\ &= \frac{y_i - \mu_i}{\phi}
+> \\ &= \frac{y_{i}- \mu_i}{\phi}
 > && \text{(the mean is } b'(\theta_i)\text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{3.4}$$
 >
-> The derivative of $\theta_i = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ with respect to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is the vector $\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{(p+1) \times 1}$. So, by the chain rule:
+> The [derivative of](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-vector-derivative) the natural parameter $\theta_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ with respect to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{(p+1) \times 1}$ ([derivative of a linear combination](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#thm-deriv-lincom)). So, by the [chain rule](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#thm-chain-vec):
 >
 > $$\begin{aligned}
-> \underbrace{\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \ell_i}_{(p+1) \times 1}
-> &= \underbrace{\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \theta_i}_{(p+1) \times 1} \underbrace{\frac{\partial}{\partial \theta_i} \ell_i}_{1 \times 1}
+> \underbrace{\frac{\partial \ell_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}_{(p+1) \times 1}
+> &= \underbrace{\frac{\partial \theta_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}_{(p+1) \times 1} \underbrace{\frac{\partial \ell_i}{\partial \theta_i}}_{1 \times 1}
 > && \text{(chain rule)}
-> \\ &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \frac{y_i - \mu_i}{\phi}
+> \\ &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \frac{y_{i}- \mu_i}{\phi}
 > && \text{(substitute both derivatives)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{3.5}$$
 >
-> The outcomes are independent, so the log-likelihood is the sum $\ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = \sum_{i=1}^n\ell_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})$, and:
+> The outcomes are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), so the log-likelihood is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over the observations:
+>
+> $$\ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = \sum_{i=1}^n\ell_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
+> \tag{3.6}$$
+>
+> Its derivative is the score:
 >
 > $$\begin{aligned}
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
-> &= \sum_{i=1}^n\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \ell_i
+> &= \sum_{i=1}^n\frac{\partial \ell_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
 > && \text{(derivative of a sum)}
-> \\ &= \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \frac{y_i - \mu_i}{\phi}
+> \\ &= \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \frac{y_{i}- \mu_i}{\phi}
 > && \text{(substitute each term)}
-> \\ &= \frac{1}{\phi} \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i (y_i - \mu_i)
+> \\ &= \frac{1}{\phi} \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i (y_{i}- \mu_i)
 > && \text{(factor out } 1/\phi\text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{3.7}$$
 
 > **NOTE:**
 >
@@ -669,7 +685,7 @@ The [link functions](../chapters/Intro-to-GLMs.llms.md#def-link-function) listed
 > \\ &= \begin{pmatrix} -0.1119 \\ 0.5073 \end{pmatrix}
 > \\ &\quad \text{(add)}
 > \end{aligned}
-> \tag{3.2}$$
+> \tag{3.8}$$
 >
 > The second entry is positive, so a slightly larger $\beta_1$ would give a larger [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik).
 
@@ -690,7 +706,7 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 > \\ &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \frac{y_{i}- \mu_i}{\mu_i}
 > && \text{(common denominator)}
 > \end{aligned}
-> \tag{3.3}$$
+> \tag{3.9}$$
 >
 > Each $y_{i}- \mu_i$ is divided by $\mu_i$. [Table 3.2](#tbl-noncanonical-score) has two hypothetical [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) and their [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(1, 1)}^{\top}$.
 >

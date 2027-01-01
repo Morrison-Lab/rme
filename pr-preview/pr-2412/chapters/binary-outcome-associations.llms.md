@@ -16,7 +16,7 @@ Risks, odds, odds ratios, and the logit and expit functions
 
 Published
 
-Last modified: 2027-01-01: 15:53:14 (UTC)
+Last modified: 2027-01-01: 16:28:56 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -379,7 +379,7 @@ See the note about working with percentages in the [algebra page of the lab’s 
 >
 > **Definition 1.5 (Risk ratio, relative risk, probability ratio)**
 >
-> The **[risk ratio](https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-ratio)** of two [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), $\pi_1$ compared to $\pi_2$, is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of their values [\[10\]](#ref-wikipedia_risk_ratio), where $\pi_2$ is not 0:
+> The **[risk ratio](https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-ratio)** of two [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), $\pi_1$ compared to $\pi_2$, is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of their values [\[10\]](#ref-wikipedia_relative_risk), where $\pi_2$ is not 0:
 >
 > $${\text{ϙ}\mathopen{}\left(\pi_1, \pi_2\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{\pi_1}{\pi_2}
 > \tag{1.8}$$
@@ -3064,7 +3064,7 @@ Wikipedia contributors, “Risk difference — Wikipedia, the free encyclopedia.
 
 \[10\]
 
-Wikipedia contributors, “Risk ratio — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Risk_ratio>
+Wikipedia contributors, “Relative risk — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Relative_risk>
 
 \[11\]
 

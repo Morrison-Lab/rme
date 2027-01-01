@@ -10889,6 +10889,10 @@
   ],
   [
    "rme/canonical-links#thm-canonical-score",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/canonical-links#thm-canonical-score",
    "rme/Intro-to-GLMs#def-outcome"
   ],
   [
@@ -10897,7 +10901,15 @@
   ],
   [
    "rme/canonical-links#thm-canonical-score",
+   "rme/canonical-links#def-dispersion-parameter"
+  ],
+  [
+   "rme/canonical-links#thm-canonical-score",
    "rme/canonical-links#def-exponential-dispersion-family"
+  ],
+  [
+   "rme/canonical-links#thm-canonical-score",
+   "rme/canonical-links#def-natural-parameter"
   ],
   [
    "rme/canonical-links#thm-canonical-score",

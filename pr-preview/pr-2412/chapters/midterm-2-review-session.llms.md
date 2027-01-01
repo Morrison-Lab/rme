@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 15:53:14 (UTC)
+Last modified: 2027-01-01: 16:28:56 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -178,7 +178,10 @@ Here is the full table that everyone was trying to reproduce; we will refer back
 
 > **WARNING:**
 >
-> Reducing the [number at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) by **one** at every row, regardless of how many subjects actually left the study. With this mistake, the number at risk after the two [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) subjects (at $t = 14^+$ and $t = 15^+$) was computed as $5$ instead of $4$.
+> Reducing the [number at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) by **one** at every row, regardless of how many subjects actually left the study. This mistake skips the subject who was [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) at $t = 14^+$, so every later number at risk is too large by one:
+>
+> - $5$ instead of $4$ just before $t = 15$,
+> - and $4$ instead of $3$ just before $t = 18$.
 
 > **NOTE:**
 >
@@ -291,7 +294,7 @@ Here is the full table that everyone was trying to reproduce; we will refer back
 > #> 18
 > ```
 >
-> No distributional assumption (exponential or otherwise) is used: the [Kaplan–Meier estimator](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator) is a nonparametric read-off of the estimated curve.
+> This method doesn’t assume that the [survival times](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) follow an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), or any other parametric [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution). We read the median from the [Kaplan-Meier curve](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator), which is a nonparametric [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
 
 ## 2.5 How censored times are used: denominator yes, numerator no
 
