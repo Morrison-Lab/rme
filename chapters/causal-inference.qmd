@@ -90,10 +90,9 @@ under the [assumptions](#sec-causal-assumptions) that this chapter covers next.
 ::: notes
 Counterparts in the lab's other notes:
 [effect modifier in win](https://morrison-lab.github.io/win/chapters/04-effect-modification.html#def-effect-modification),
-which compares average causal effects instead of [observed outcomes](#def-observed-outcome),
-and [additive effect modification in cie](https://morrison-lab.github.io/cie/effect-modification.html#def-additive-effect-modification)
-and [multiplicative effect modification in cie](https://morrison-lab.github.io/cie/effect-modification.html#def-multiplicative-effect-modification),
-which do the same.
+[additive effect modification in cie](https://morrison-lab.github.io/cie/effect-modification.html#def-additive-effect-modification),
+and [multiplicative effect modification in cie](https://morrison-lab.github.io/cie/effect-modification.html#def-multiplicative-effect-modification).
+All three compare average causal effects instead of [observed outcomes](#def-observed-outcome).
 :::
 
 {{< slidebreak >}}
