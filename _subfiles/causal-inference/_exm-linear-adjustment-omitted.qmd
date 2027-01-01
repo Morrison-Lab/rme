@@ -1,5 +1,3 @@
-<!-- check-literal-math-letters: ignore-file -->
-
 :::{#exm-linear-adjustment-omitted}
 #### Leaving out an interaction that the model needs
 
