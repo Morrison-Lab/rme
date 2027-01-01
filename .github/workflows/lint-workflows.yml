@@ -27,3 +27,7 @@ jobs:
     permissions:
       contents: read
     uses: Morrison-Lab/gha/.github/workflows/lint-workflows.yml@v3
+    with:
+      # Without this, zizmor skips dependabot.yml, because the repository has a
+      # submodule whose files the job does not check out.
+      dependabot-with-submodules: true

@@ -1,46 +1,17 @@
+# Fails when the repository tracks a submodule that has no entry with a URL in
+# `.gitmodules`. `git add` of a folder that is itself a clone leaves one,
+# and it stops every checkout with submodules.
+# https://morrison-lab.github.io/gha/reference/check-orphaned-submodules.html
 name: Check orphaned submodules
 
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
 
+permissions: {}
+
 jobs:
   check-orphans:
-    runs-on: ubuntu-latest
     permissions:
       contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Check for orphaned submodule gitlinks
-        run: |
-          set -e
-
-          echo "Checking for tree entries of mode 160000..."
-
-          git ls-files -s | grep "^160000" || true
-
-          orphans_found=0
-
-          while IFS= read -r path; do
-            if [ -z "$path" ]; then
-              continue
-            fi
-
-            # Compare the extracted path field exactly rather than substring-matching
-            # Strip key prefix and match exact whole line with fixed strings
-            if ! git config --file .gitmodules --get-regexp "^submodule\..*\.path$" 2>/dev/null \
-                 | sed 's/^submodule\..*\.path //' \
-                 | grep -Fxq "$path"; then
-              echo "::error file=$path::Orphaned gitlink found at '$path' (no corresponding entry in .gitmodules). Fix with: git rm --cached \"$path\""
-              orphans_found=1
-            fi
-          done < <(git ls-files -s | grep "^160000" | cut -f2 || true)
-
-          if [ "$orphans_found" -eq 1 ]; then
-            bash -c "exit 1"
-          fi
-
-          echo "All gitlinks are correctly registered in .gitmodules."
+    uses: Morrison-Lab/gha/.github/workflows/check-orphaned-submodules.yml@v3

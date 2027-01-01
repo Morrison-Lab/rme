@@ -3,7 +3,7 @@
 
 Consider the [Hessian](@sds:def-hessian) $\hess(\rate; \vy)$ of [Exercise @exr-prac-mle-se].
 
-Derive the observed information $I(\rate; \vy) = -\hess(\rate; \vy)$. <!-- check-term-links: allow: ordinary English in an exercise statement -->
+Derive the [observed information](@sds:def-oinf) $\oinff{\rate; \vy} = -\hess(\rate; \vy)$.
 :::
 
 {{< slidebreak >}}
@@ -11,7 +11,17 @@ Derive the observed information $I(\rate; \vy) = -\hess(\rate; \vy)$. <!-- check
 ::: {.solution}
 
 $$
-I(\rate; \vy) = -\hess(\rate; \vy) = \frac{\nobs\outbar}{\rate^2}
+\ba
+\oinff{\rate; \vy}
+&= -\hess(\rate; \vy)
+&& \text{(definition of observed information)}
+\\
+&= -\paren{-\frac{\nobs\outbar}{\rate^2}}
+&& \text{(substitute the Hessian)}
+\\
+&= \frac{\nobs\outbar}{\rate^2}
+&& \text{(two negatives make a positive)}
+\ea
 $$ {#eq-prac-mle-se-information}
 
 :::

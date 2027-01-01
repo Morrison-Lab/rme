@@ -1,0 +1,77 @@
+---
+title: "Lab: Poisson Regression on Bike Rentals"
+format:
+  html: default
+  revealjs:
+    output-file: poisson-regression-lab-slides.html
+  pdf:
+    output-file: poisson-regression-lab-handout.pdf
+  docx:
+    output-file: poisson-regression-lab-handout.docx
+
+---
+
+{{< include shared-config.qmd >}}
+
+This lab fits a [Poisson regression model](#def-poisson-reg) to the number of bikes rented in each hour,
+and compares it with a [linear regression](@sds:def-linear-regression).
+
+# The data {#sec-bikeshare-lab}
+
+{{< include _subfiles/poisson-regression-lab/_prose-bikeshare-data.qmd >}}
+
+# Summaries and plots of the data {#sec-bikeshare-describe}
+
+{{< include _subfiles/poisson-regression-lab/_exr-bikeshare-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/poisson-regression-lab/_sol-bikeshare-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/poisson-regression-lab/_exr-bikeshare-weather.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/poisson-regression-lab/_sol-bikeshare-weather.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/poisson-regression-lab/_exr-bikeshare-histogram.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/poisson-regression-lab/_sol-bikeshare-histogram.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/poisson-regression-lab/_exr-bikeshare-temp.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/poisson-regression-lab/_sol-bikeshare-temp.qmd >}}
+
+# Fit and use the model {#sec-bikeshare-models}
+
+{{< include _subfiles/poisson-regression-lab/_exr-bikeshare-fit.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/poisson-regression-lab/_sol-bikeshare-fit.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/poisson-regression-lab/_exr-bikeshare-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/poisson-regression-lab/_sol-bikeshare-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/poisson-regression-lab/_exr-bikeshare-negative.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/poisson-regression-lab/_sol-bikeshare-negative.qmd >}}

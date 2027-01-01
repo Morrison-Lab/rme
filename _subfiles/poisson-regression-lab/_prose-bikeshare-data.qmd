@@ -1,0 +1,55 @@
+```{r}
+#| include: false
+bikeshare <- tibble::as_tibble(ISLR2::Bikeshare)
+bikeshare_n <- bikeshare |>
+  nrow() |>
+  format(big.mark = ",")
+```
+
+The `Bikeshare` [data](@sds:def-data-set) in the `ISLR2` R package hold the number of bikes rented from a bike-sharing program in Washington, D.C.,
+in each of `r bikeshare_n` hours [@james2021islr2e, Section 4.6.2].
+The exercises use these variables:
+
+- `bikers`: the [outcome](#def-outcome), the number of bikes rented in that hour.
+- `temp`: the temperature, scaled to run from $0$ to $1$.
+- `workingday`: `1` on a working day and `0` otherwise.
+- `weathersit`: the weather, one of `clear`, `cloudy/misty`, `light rain/snow`, and `heavy rain/snow`.
+
+::: {.panel-tabset group="language"}
+
+##### R
+
+```{r}
+#| code-fold: show
+bikeshare <- tibble::as_tibble(ISLR2::Bikeshare)
+# The first rows of the four columns that the exercises use.
+bikeshare |>
+  dplyr::select(bikers, temp, workingday, weathersit) |>
+  head()
+```
+
+##### Python
+
+The Python code on this page is shown but not run,
+because this site is rendered without Python.
+It needs the packages `ISLP`, `matplotlib`, `numpy`, and `statsmodels`.
+
+```{python}
+#| code-fold: show
+#| eval: false
+#| python.reticulate: false
+# Not run: the rme render has no Python environment.
+from ISLP import load_data
+
+bikeshare = load_data("Bikeshare")
+# The first rows of the four columns that the exercises use.
+bikeshare[["bikers", "temp", "workingday", "weathersit"]].head(6)
+```
+
+:::
+
+The exercises follow the [Poisson regression](#def-poisson-reg) part of the book's Chapter 4 lab [@james2021islr2e, Section 4.7.7].
+Each solution shows the code in R and in Python.
+The `R` tab uses the tidyverse.
+Where R code without the tidyverse is not the same,
+an `R (base)` tab follows it.

@@ -27,11 +27,17 @@ $$
 \ba
 \llik(\prob; \outvar)
 &= \logf{\binom{\nobs}{\outvar} \prob^{\outvar} (1-\prob)^{\nobs-\outvar}}
+&& \text{(log of the binomial probability mass function)}
+\\
+&= \logf{\binom{\nobs}{\outvar}} + \logf{\prob^{\outvar}} + \logf{(1-\prob)^{\nobs-\outvar}}
+&& \text{(log of a product)}
 \\
 &= \logf{\binom{\nobs}{\outvar}} + \outvar\logf{\prob} + (\nobs-\outvar)\logf{1-\prob}
-\\
-&\propto \outvar\logf{\prob} + (\nobs-\outvar)\logf{1-\prob}
+&& \text{(log of a power)}
 \ea
 $$ {#eq-prac-binom-lik-loglik}
+
+The first term does not depend on $\prob$,
+so its [derivative](@mds:def-derivative) with respect to $\prob$ is zero.
 
 :::

@@ -1,0 +1,20 @@
+::: {#exr-bikeshare-mean}
+
+#### The average hourly count of bike rentals
+
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#711) -->
+
+The [`Bikeshare` data](#sec-bikeshare-lab) give the number of bikes rented in each of many hours, as `bikers`.
+A first look at a [count](@sds:def-count) [outcome](#def-outcome) starts with its typical size.
+
+::: {.callout-tip}
+
+#### Hint
+
+`mean()` in R and the pandas `.mean()` method in Python compute a [sample mean](@sds:def-sample-mean).
+
+:::
+
+Compute the [sample mean](@sds:def-sample-mean) of `bikers`.
+
+:::

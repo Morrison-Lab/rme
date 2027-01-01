@@ -14,7 +14,7 @@ that is, it has the same direction at all of its values:
 - **If $\b_j < 0$**, raising $\predvar_j$ always decreases the linear predictor.
 - **If $\b_j = 0$**, $\predvar_j$ has no effect.
 
-Many epidemiologic [exposures](@pds:def-exposure) don't behave that way.
+@exm-age-mortality, @exm-bmi-mortality, and @exm-temperature-mortality show [exposures](@pds:def-exposure) that do not behave that way.
 
 {{< slidebreak >}}
 
@@ -28,8 +28,11 @@ Many epidemiologic [exposures](@pds:def-exposure) don't behave that way.
 
 {{< include _subfiles/generalized-additive-models/_exm-temperature-mortality.qmd >}}
 
-The pattern in @exm-age-mortality, @exm-bmi-mortality, and @exm-temperature-mortality is general: many epidemiologic exposures have an effect on outcome that is **smooth but not monotone**.
-We need a regression framework that lets the response depend on a continuous predictor through an arbitrary smooth function, while keeping the GLM machinery (link function, likelihood, inference) we have already built up.
+In all three examples,
+the relationship between the exposure and mortality is smooth but not monotone.
+We need a [regression framework](#def-regression-model)
+that lets the [outcome](#def-outcome) depend on a continuous predictor through an arbitrary [smooth function](@mds:def-smooth-function).
+The framework should keep the [link function](#def-link-function), [likelihood](@sds:def-lik), and inference of a [GLM](#def-glm).
 
 **Generalized additive models** (GAMs) provide exactly this.
 A GAM starts from the linear predictor in @eq-gam-motivation-glm,
@@ -51,11 +54,11 @@ The rest of this chapter builds up to GAMs in stages:
    ways to introduce nonlinearity, useful but limited.
 2. **Basis functions** --- the general framework that polynomial and
    step expansions both fit into, and the route to splines.
-3. **Regression splines** and **smoothing splines** --- the smoothers
-   most commonly used inside GAMs.
+3. **[Regression splines](@lds:def-regression-spline)** and **[smoothing splines](#def-smoothing-spline)** --- <!-- check-forward-crossrefs: allow: this list is an outline of the chapter -->
+   the smooth terms in `mgcv` are versions of these [@wood2026mgcv].
 4. **Local regression (LOESS)** --- an alternative smoother family.
-5. **GAMs** --- additive combinations of any of the smoothers listed in this section,
-   fit via penalized likelihood with automatic smoothness selection.
+5. **GAMs** --- sums of smooth functions,
+   which `mgcv` fits by penalized likelihood with automatic smoothness selection.
 
 We'll fit GAMs in R using the `mgcv` package [@wood2017generalized],
 which implements the modern penalized-regression approach with
