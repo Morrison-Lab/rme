@@ -15,8 +15,9 @@ The predictors' individual causal interpretations are secondary.
 
 For this goal, we use measures of **prediction error** (PE)
 to choose among candidate models.
-[Overfitting](#def-overfitting) --- the tendency of flexible models to fit noise --- is
-the central concern.
+[Overfitting](#def-overfitting) is the main concern:
+a model that fits the [noise](@sds:def-noise) in one [data set](@sds:def-data-set)
+can [predict](@pds:def-prediction) new observations poorly [@vittinghoff2e, p. 397].
 Strategies such as [cross-validation](#def-kfold) and penalized regression
 (see @sec-pred-sel-prediction and [the LASSO](automated-predictor-selection.qmd#sec-pred-sel-lasso)) <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
 protect against overfitting.
@@ -30,10 +31,12 @@ the association between a specific exposure and the outcome.
 
 {{< include _subfiles/predictor-selection/_exm-pred-sel-goal-eval.qmd >}}
 
-In observational studies, [confounding](#def-confounding-obs) is the primary concern.
-In randomized trials (like HERS), treatment is already unconfounded
-by design, but adjusting for strong prognostic covariates can
-improve precision.
+In observational studies, [confounding](#def-confounding-obs) is "a central problem" [@vittinghoff2e, p. 396].
+In randomized trials (like HERS),
+we do not usually need to adjust for confounding of the [treatment](@pds:def-exposure).
+For a [continuous](@sds:def-continuous-var) [outcome](#def-outcome),
+adjusting for strong prognostic [covariates](@sds:def-covariate)
+can still make the [estimated](@sds:def-estimate) treatment effect more [precise](@pds:def-precision) [@vittinghoff2e, pp. 416--417].
 DAGs (see the [causal inference chapter](causal-inference.qmd#sec-pred-sel-dag)) are especially useful for this goal.
 
 ### Goal 3: Identifying the important predictors of an outcome {#sec-pred-sel-goal-id}
@@ -45,12 +48,15 @@ with the outcome.
 
 {{< include _subfiles/predictor-selection/_exm-pred-sel-goal-id.qmd >}}
 
-Identifying important predictors is the most challenging goal because inferences about
-multiple predictors are of direct interest,
-making false-positive findings and unstable selections
-particular concerns.
-Inclusive models with cautious interpretation are preferred
-(see @sec-pred-sel-multiple).
+Most or all of the associations in the model are of interest,
+so [false-positive findings](@sds:def-false-positive) matter more than for the other goals [@vittinghoff2e, p. 418].
+@vittinghoff2e [p. 396] calls this goal "the most difficult of the three", and recommends:
+
+- inclusive models
+- a way of selecting [predictors](#def-predictors) that protects against false-positive findings
+- cautious interpretation of weak associations
+
+@sec-pred-sel-multiple gives the details.
 
 ::: notes
 
