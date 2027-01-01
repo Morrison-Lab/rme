@@ -45,3 +45,7 @@ format:
 {{< slidebreak >}}
 
 {{< include _subfiles/bayesian-model-averaging/_exm-pip.qmd >}}
+
+# Further reading {#sec-bma-reading}
+
+{{< include _subfiles/bayesian-model-averaging/_prose-reading.qmd >}}

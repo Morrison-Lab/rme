@@ -12,7 +12,10 @@ $$
 \frac{\expf{-\frac{1}{2} \text{BIC}_k}}{\sumto{l}{K} \expf{-\frac{1}{2} \text{BIC}_l}}.
 $$ {#eq-bic-weights}
 
+<!-- Dobson and Barnett (4e, p. 340) print the factor -0.5 outside the exponential, where it has no effect.
+That version would favor the models with the largest BIC, so the formula here keeps the factor inside. -->
+
 Here $\text{BIC}_k$ is the criterion of model $M_k$, one of the $K$ candidates.
-The code subtracts the smallest BIC from every BIC first.
+The code of @exm-bic-weights subtracts the smallest BIC from every BIC first.
 Doing so divides the [numerator](@mds:def-numerator) and the [denominator](@mds:def-denominator) by the same number,
 and it keeps the [exponentials](@mds:def-exponential-function) from rounding to 0.
