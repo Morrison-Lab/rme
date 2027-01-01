@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 16:36:35 (UTC)
+Last modified: 2027-01-01: 18:05:28 (UTC)
 
 Each dot is one definition or [result](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) in these notes. An arrow points from it to each one that uses it. In the radial layout, which is shown first, the dots near the center support the most others.
 

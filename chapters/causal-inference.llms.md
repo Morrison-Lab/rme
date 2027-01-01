@@ -16,7 +16,7 @@ Estimating causal effects from regression models
 
 Published
 
-Last modified: 2027-01-01: 16:36:35 (UTC)
+Last modified: 2027-01-01: 18:05:28 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1039,7 +1039,7 @@ Counterparts in the lab’s other notes: [confounding in win](https://morrison-l
 
 # 2 Causal Assumptions
 
-Three key assumptions are required to identify causal effects from observed data [\[2\]](#ref-hernan2020causal):
+Three key assumptions together let us identify causal effects from [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) by adjusting for measured [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) [\[2, p. 28\]](#ref-hernan2020causal): [consistency](#def-consistency), [exchangeability](#def-exchangeability), and [positivity](#def-positivity). They are [sufficient](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-sufficient-condition) but not [necessary](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-necessary-condition): other methods, such as those that use an [instrumental variable](../chapters/predictor-selection.llms.md#def-instrumental-variable), rely on a different set of assumptions. This section also covers [interference](#def-interference), which we assume is absent.
 
 ## 2.1 Consistency
 
@@ -1609,7 +1609,9 @@ Yet these favorable lipid changes did not translate into fewer CHD events overal
 
 Hulley et al. [\[8\]](#ref-HulleyStephen1998RToE) also noted that HT increased the rate of venous thromboembolic events (relative hazard 2.89; 95% CI: 1.50–5.58) and gallbladder disease (relative hazard 1.38; 95% CI: 1.00–1.92).
 
-The HERS result illustrates the gap between observational evidence and causal evidence: prior observational studies had suggested large benefits of HT, but these reflected confounding by the “healthy user” effect — women who voluntarily used HT tended to be healthier overall. Randomization in HERS removed this confounding.
+The HERS result illustrates the gap between observational evidence and causal evidence: earlier observational studies had suggested large benefits of HT. [Confounding](#def-confounding-obs) is one possible reason. In the “healthy user” effect, women who choose to use HT tend to be healthier overall, which may have exaggerated the apparent benefit [\[18\]](#ref-garbe2004hormone). Randomization in HERS removed this confounding.
+
+Confounding is not the only possible reason. Hernán et al. [\[19\]](#ref-hernan2008observational) reanalyzed a large observational study in the way that one would analyze a randomized trial, and their [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) were similar to those of a later trial, the Women’s Health Initiative. They suggest that the time since menopause and the length of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) could explain most of the remaining [difference between](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) the two studies.
 
 ## 3.2 Covariate adjustment in RCTs
 
@@ -1618,7 +1620,7 @@ Although randomization ensures no [confounding](#def-confounding-obs), adjusting
 - **Improved [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision)**: Adjusting for strong predictors of the outcome reduces residual variance and narrows [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 - **Covariate imbalance**: When randomization produces chance imbalances in small trials, adjustment can correct for these baseline differences.
 
-However, in an RCT, covariates that are **[mediators](#def-mediator)** of the treatment effect (i.e., variables affected by treatment) should generally **not** be adjusted for when estimating the **total** causal effect of treatment. Adjusting for a mediator removes the part of the effect that acts through it. What is left is the direct effect, the part that does not act through the mediator, only if nothing that we leave out affects both the mediator and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) [\[18\]](#ref-cole2002fallibility). Randomizing the treatment does not ensure that condition, because the mediator is not randomized. [Example 3.3](#exm-rct-mediator) shows what can go wrong.
+However, in an RCT, covariates that are **[mediators](#def-mediator)** of the treatment effect (i.e., variables affected by treatment) should generally **not** be adjusted for when estimating the **total** causal effect of treatment. Adjusting for a mediator removes the part of the effect that acts through it. What is left is the direct effect, the part that does not act through the mediator, only if nothing that we leave out affects both the mediator and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) [\[20\]](#ref-cole2002fallibility). Randomizing the treatment does not ensure that condition, because the mediator is not randomized. [Example 3.3](#exm-rct-mediator) shows what can go wrong.
 
 Two complications can remain even when we adjust for the variables that affect both. If the treatment works differently at different values of the [mediator](#def-mediator), there is one direct effect for each value, so the model needs an [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction). If the treatment itself affects one of those other variables, adjusting removes part of the direct effect too.
 
@@ -1706,7 +1708,7 @@ Two complications can remain even when we adjust for the variables that affect b
 
 > **TIP:**
 >
-> Richard McElreath’s [*Elemental Confounds I*](https://www.youtube.com/watch?v=lGR7D45Ww38) (Statistical Rethinking 2026, Lecture A06) accompanies Chapter 6 of McElreath [\[19\]](#ref-statrethink2e), which uses [directed acyclic graphs (DAGs)](#sec-pred-sel-dag) to describe [confounding](#def-confounding-obs) [\[20\]](#ref-mcelreath2026rethinking).
+> Richard McElreath’s [*Elemental Confounds I*](https://www.youtube.com/watch?v=lGR7D45Ww38) (Statistical Rethinking 2026, Lecture A06) accompanies Chapter 6 of McElreath [\[21\]](#ref-statrethink2e), which uses [directed acyclic graphs (DAGs)](#sec-pred-sel-dag) to describe [confounding](#def-confounding-obs) [\[22\]](#ref-mcelreath2026rethinking).
 
 In an **observational study**, treatment is not assigned by the investigator. Instead, individuals self-select into treatment, or treatment is assigned based on clinical or administrative criteria. As a result, treatment groups may differ systematically in ways that also affect the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) — this systematic difference is called **[confounding](#def-confounding-obs)**.
 
@@ -1754,7 +1756,7 @@ DAGs are used in causal inference to:
 >
 > **Definition 4.1 (Mediator)**
 >
-> A **mediator** $M$ is a variable that lies on a [causal path](https://morrison-lab.github.io/cie/causal-diagrams.html#def-causal-path) from the [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $X$ to the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ [\[21\]](#ref-wikipedia_mediation_statistics):
+> A **mediator** $M$ is a variable that lies on a [causal path](https://morrison-lab.github.io/cie/causal-diagrams.html#def-causal-path) from the [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $X$ to the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ [\[23\]](#ref-wikipedia_mediation_statistics):
 >
 > $$X\to M \to Y \tag{4.1}$$
 
@@ -1767,13 +1769,13 @@ DAGs are used in causal inference to:
 > Whether to adjust for mediators depends on the research question:
 >
 > - If you want the **total causal effect** of $X$ on $Y$, do **not** adjust for $M$.
-> - If you want the **direct effect** of $X$ on $Y$ not through $M$, adjust for $M$, and also for every variable that affects both $M$ and $Y$ [\[18\]](#ref-cole2002fallibility). If such a variable is left out, the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the direct effect is [biased](https://morrison-lab.github.io/sds/estimation.html#def-bias).
+> - If you want the **direct effect** of $X$ on $Y$ not through $M$, adjust for $M$, and also for every variable that affects both $M$ and $Y$ [\[20\]](#ref-cole2002fallibility). If such a variable is left out, the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the direct effect is [biased](https://morrison-lab.github.io/sds/estimation.html#def-bias).
 
 > **NOTE:**
 >
 > **Definition 4.2 (Collider)**
 >
-> A **collider** $L$ on a [path](https://morrison-lab.github.io/cie/causal-diagrams.html#def-path) is a variable that two arrows of the path lead into, so two variables on the path cause it [\[22\]](#ref-wiktionary_collider). On the shortest such path from the [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $X$ to the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$, it is the only variable between them:
+> A **collider** $L$ on a [path](https://morrison-lab.github.io/cie/causal-diagrams.html#def-path) is a variable that two arrows of the path lead into, so two variables on the path cause it [\[24\]](#ref-wiktionary_collider). On the shortest such path from the [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $X$ to the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$, it is the only variable between them:
 >
 > $$X\to L \leftarrow Y \tag{4.2}$$
 
@@ -1817,7 +1819,7 @@ DAGs are used in causal inference to:
 >
 > **Definition 4.3 (Collider bias)**
 >
-> **Collider bias** is the [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) from the noncausal [path](https://morrison-lab.github.io/cie/causal-diagrams.html#def-path) that adjusting for a [collider](#def-collider) opens between the [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $X$ and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ [\[23\]](#ref-catalogofbias_collider), [\[24\]](#ref-wikipedia_berksons_paradox).
+> **Collider bias** is the [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) from the noncausal [path](https://morrison-lab.github.io/cie/causal-diagrams.html#def-path) that adjusting for a [collider](#def-collider) opens between the [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $X$ and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ [\[25\]](#ref-catalogofbias_collider), [\[26\]](#ref-wikipedia_berksons_paradox).
 
 > **NOTE:**
 >
@@ -1894,11 +1896,11 @@ DAGs are used in causal inference to:
 
 > **NOTE:**
 >
-> *Remark 4.4* (Selecting on a collider). A study can also condition on a [collider](#def-collider) through its design, by enrolling only people with one value of it. Restricting a study to hospitalized patients conditions on hospital admission, so two diseases can be associated among the patients when they are not associated in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) [\[25, Ch. 14, “Berksonian Bias”\]](#ref-me4). The result of such a selection is also [collider bias](#def-collider-bias). When the exposure and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) themselves affect who is enrolled, as the two diseases do here, no choice of [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) in the [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) removes the collider bias. Removing it takes knowledge of how people were selected. The lab’s causal inference notes give [more examples and ways to prevent it](https://morrison-lab.github.io/cie/collider-bias.html).
+> *Remark 4.4* (Selecting on a collider). A study can also condition on a [collider](#def-collider) through its design, by enrolling only people with one value of it. Restricting a study to hospitalized patients conditions on hospital admission, so two diseases can be associated among the patients when they are not associated in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) [\[27, Ch. 14, “Berksonian Bias”\]](#ref-me4). The result of such a selection is also [collider bias](#def-collider-bias). When the exposure and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) themselves affect who is enrolled, as the two diseases do here, no choice of [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) in the [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) removes the collider bias. Removing it takes knowledge of how people were selected. The lab’s causal inference notes give [more examples and ways to prevent it](https://morrison-lab.github.io/cie/collider-bias.html).
 
 > **NOTE:**
 >
-> **Example 4.3 (Two diseases among hospitalized people)** Sackett compared locomotor and respiratory disease in two groups of people [\[23\]](#ref-catalogofbias_collider). [Figure 4.3](#fig-collider-selection) shows the published [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) for the two diseases.
+> **Example 4.3 (Two diseases among hospitalized people)** Sackett compared locomotor and respiratory disease in two groups of people [\[25\]](#ref-catalogofbias_collider). [Figure 4.3](#fig-collider-selection) shows the published [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) for the two diseases.
 >
 > > **NOTE:**
 > >
@@ -1926,7 +1928,7 @@ DAGs are used in causal inference to:
 > >
 > > [![Two points on a logarithmic odds ratio axis. The point for the general population, at about 1.06, lies next to the dashed line at 1. The point for the hospitalized people, at about 4.06, lies far to the right of it.](causal-inference_files/figure-revealjs/collider-selection-plot-1.png)](causal-inference_files/figure-revealjs/collider-selection-plot-1.png "Figure 4.3: Odds ratio for the association between locomotor disease and respiratory disease, among hospitalized people and in the general population [@catalogofbias_collider]. The dashed line marks no association.")
 > >
-> > Figure 4.3: [Odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) for the association between locomotor disease and respiratory disease, among hospitalized people and in the general [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) [\[23\]](#ref-catalogofbias_collider). The dashed line marks no association.
+> > Figure 4.3: [Odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) for the association between locomotor disease and respiratory disease, among hospitalized people and in the general [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) [\[25\]](#ref-catalogofbias_collider). The dashed line marks no association.
 >
 > The odds ratio was 4.06 among the hospitalized people and 1.06 in the general [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population). The first group holds only people with one value of a [collider](#def-collider), hospital admission ([Example 4.1](#exm-collider)). [Collider bias](#def-collider-bias) can create an association like the one in that group. Its direction and size depend on how the two diseases combine to affect admission, so in other settings it can make an association weaker or negative, as in [Example 4.2](#exm-collider-bias).
 
@@ -1934,7 +1936,7 @@ DAGs are used in causal inference to:
 >
 > **Definition 4.4 (Backdoor criterion)**
 >
-> A set of variables $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ satisfies the **backdoor criterion** for the effect of the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $A$ on the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ if two conditions hold in a [causal DAG](https://morrison-lab.github.io/cie/causal-diagrams.html#def-dag) [\[26\]](#ref-wikipedia_backdoor_criterion):
+> A set of variables $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ satisfies the **backdoor criterion** for the effect of the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $A$ on the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ if two conditions hold in a [causal DAG](https://morrison-lab.github.io/cie/causal-diagrams.html#def-dag) [\[28\]](#ref-wikipedia_backdoor_criterion):
 >
 > 1.  No variable in the set is a descendant of $A$, so no chain of arrows leads from $A$ to a variable in the set.
 > 2.  The set [blocks](https://morrison-lab.github.io/cie/causal-diagrams.html#def-blocked-path) every [backdoor path](https://morrison-lab.github.io/cie/confounding.html#def-backdoor-path), meaning every [path](https://morrison-lab.github.io/cie/causal-diagrams.html#def-path) between $A$ and $Y$ that has an arrow into $A$.
@@ -2329,7 +2331,7 @@ Counterparts in the lab’s other notes:
 
 > **TIP:**
 >
-> Richard McElreath’s [*Good and Bad Controls*](https://www.youtube.com/watch?v=sTieMzOcreQ) (Statistical Rethinking 2026, Lecture A07) also accompanies Chapter 6 of McElreath [\[19\]](#ref-statrethink2e), and discusses which [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) should and should not adjust for [\[20\]](#ref-mcelreath2026rethinking).
+> Richard McElreath’s [*Good and Bad Controls*](https://www.youtube.com/watch?v=sTieMzOcreQ) (Statistical Rethinking 2026, Lecture A07) also accompanies Chapter 6 of McElreath [\[21\]](#ref-statrethink2e), and discusses which [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) should and should not adjust for [\[22\]](#ref-mcelreath2026rethinking).
 
 Under the causal assumptions ([consistency](#def-consistency), conditional [exchangeability](#def-exchangeability), and [positivity](#def-positivity)), the causal effect can be estimated by adjusting for the [confounders](#def-confounder) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ in a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model). The identification result behind that adjustment is standardization:
 
@@ -2464,7 +2466,7 @@ Under the causal assumptions ([consistency](#def-consistency), conditional [exch
 >
 > **Definition 5.1 (G-computation estimator, direct standardization estimator)**
 >
-> Let $Y$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), $A$ the binary [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure), and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors). Fit a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) for the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y \mid A= a, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right]\mathclose{}}}$, and denote its [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) $\hat{\mu}(a, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}})$. The **G-computation estimator**, also called the **direct standardization estimator**, of the [mean potential outcome](../chapters/odds-ratio-alternatives.llms.md#def-potential-mean) ${\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}}$ is the [average](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the fitted values that all $n$ individuals would have at treatment [level](https://morrison-lab.github.io/sds/data.html#def-categorical-var) $a$, each with their own covariates $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i$ [\[2, Ch. 13\]](#ref-hernan2020causal), [\[27\]](#ref-robins1986new):
+> Let $Y$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), $A$ the binary [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure), and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors). Fit a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) for the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y \mid A= a, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right]\mathclose{}}}$, and denote its [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) $\hat{\mu}(a, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}})$. The **G-computation estimator**, also called the **direct standardization estimator**, of the [mean potential outcome](../chapters/odds-ratio-alternatives.llms.md#def-potential-mean) ${\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}}$ is the [average](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the fitted values that all $n$ individuals would have at treatment [level](https://morrison-lab.github.io/sds/data.html#def-categorical-var) $a$, each with their own covariates $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i$ [\[2, Ch. 13\]](#ref-hernan2020causal), [\[29\]](#ref-robins1986new):
 >
 > $$\widehat{{\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^{n} \hat{\mu}(a, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i)
 > \tag{5.7}$$
@@ -2854,7 +2856,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 
 > **NOTE:**
 >
-> **Definition 5.3 (Population least squares slope)** Let $X$ be a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) and let $Y$ be an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome). The **population least squares slope** of $Y$ on $X$ is the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) of $X$ and $Y$ divided by the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $X$ [\[28\]](#ref-wiktionary_population), [\[29\]](#ref-wiktionary_least_squares), [\[30\]](#ref-wiktionary_slope):
+> **Definition 5.3 (Population least squares slope)** Let $X$ be a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) and let $Y$ be an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome). The **population least squares slope** of $Y$ on $X$ is the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) of $X$ and $Y$ divided by the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $X$ [\[30\]](#ref-wiktionary_population), [\[31\]](#ref-wiktionary_least_squares), [\[32\]](#ref-wiktionary_slope):
 >
 > $$\beta_X\stackrel{\text{def}}{=}\frac{{\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}} \tag{5.20}$$
 
@@ -2901,7 +2903,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >
 > $$W = X+ U \tag{5.21}$$
 >
-> [\[31\]](#ref-berglund2012regression), [\[32\]](#ref-wiktionary_classical), [\[33\]](#ref-wiktionary_measurement_error).
+> [\[33\]](#ref-berglund2012regression), [\[34\]](#ref-wiktionary_classical), [\[35\]](#ref-wiktionary_measurement_error).
 
 > **NOTE:**
 >
@@ -2942,11 +2944,11 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 
 > **NOTE:**
 >
-> **Definition 5.5 (Regression dilution bias)** Let $\beta_X$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [population least squares slope](#def-population-slope) of an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ on a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$. Let $\beta_W$ denote the [slope of](#def-population-slope) $Y$ on a measured value $W$ of $X$. The **regression dilution bias** (also called **attenuation bias**) of $W$ is the [slope](#def-population-slope) for the measured value minus the slope for the true value [\[34\]](#ref-wikipedia_regression_dilution), [\[35\]](#ref-wiktionary_bias):
+> **Definition 5.5 (Regression dilution bias)** Let $\beta_X$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [population least squares slope](#def-population-slope) of an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ on a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$. Let $\beta_W$ denote the [slope of](#def-population-slope) $Y$ on a measured value $W$ of $X$. The **regression dilution bias** (also called **attenuation bias**) of $W$ is the [slope](#def-population-slope) for the measured value minus the slope for the true value [\[36\]](#ref-wikipedia_regression_dilution), [\[37\]](#ref-wiktionary_bias):
 >
 > $$\delta \stackrel{\text{def}}{=}\beta_W - \beta_X \tag{5.22}$$
 >
-> [\[31\]](#ref-berglund2012regression).
+> [\[33\]](#ref-berglund2012regression).
 
 > **NOTE:**
 >
@@ -2988,11 +2990,11 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >
 > **Definition 5.6 (Reliability ratio)**
 >
-> Let $W$ be a measured value of a variable $X$. The **reliability ratio** of $W$ is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the true value divided by the variance of the measured value [\[36\]](#ref-wiktionary_reliability), [\[37\]](#ref-wiktionary_ratio):
+> Let $W$ be a measured value of a variable $X$. The **reliability ratio** of $W$ is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the true value divided by the variance of the measured value [\[38\]](#ref-wiktionary_reliability), [\[39\]](#ref-wiktionary_ratio):
 >
 > $$\lambda \stackrel{\text{def}}{=}\frac{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(W\right)\mathclose{}}} \tag{5.23}$$
 >
-> [\[31\]](#ref-berglund2012regression).
+> [\[33\]](#ref-berglund2012regression).
 
 > **NOTE:**
 >
@@ -3265,7 +3267,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 
 > **NOTE:**
 >
-> *Remark 5.2* (Several predictors with error). [Theorem 5.5](#thm-regression-dilution) is about a model with one [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors). In a model with several predictors, classical error does not always move a [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) toward 0: “attenuation is not generally guaranteed in multivariable models – even with only [random](https://morrison-lab.github.io/pds/notation.html#def-random) error” [\[38\]](#ref-shaw2018epidemiologic). Dividing a coefficient from such a model by a [reliability ratio](#def-reliability-ratio) can therefore give the wrong answer. Frost and Thompson [\[39\]](#ref-frost2000correcting) compare methods for correcting the [slope](#def-population-slope) when there is one predictor.
+> *Remark 5.2* (Several predictors with error). [Theorem 5.5](#thm-regression-dilution) is about a model with one [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors). In a model with several predictors, classical error does not always move a [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) toward 0: “attenuation is not generally guaranteed in multivariable models – even with only [random](https://morrison-lab.github.io/pds/notation.html#def-random) error” [\[40\]](#ref-shaw2018epidemiologic). Dividing a coefficient from such a model by a [reliability ratio](#def-reliability-ratio) can therefore give the wrong answer. Frost and Thompson [\[41\]](#ref-frost2000correcting) compare methods for correcting the [slope](#def-population-slope) when there is one predictor.
 
 # 6 Propensity Score Methods
 
@@ -3273,7 +3275,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 
 > **NOTE:**
 >
-> **Definition 6.1 (Propensity score)** The **propensity score** is the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ of [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure), given the [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) [\[2, p. 103\]](#ref-hernan2020causal), [\[40\]](#ref-wikipedia_propensity_score):
+> **Definition 6.1 (Propensity score)** The **propensity score** is the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ of [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure), given the [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) [\[2, p. 103\]](#ref-hernan2020causal), [\[42\]](#ref-wikipedia_propensity_score):
 >
 > $$e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}) \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(A= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}} \tag{6.1}$$
 
@@ -3311,7 +3313,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >
 > **Definition 6.2 (Balancing score)**
 >
-> A **balancing score** is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $b(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ of the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ such that, given that function, the treatment is [conditionally independent](https://morrison-lab.github.io/pds/independence.html#def-cind) of the covariates [\[41\]](#ref-rosenbaum1983central): $A\perp\!\!\!\perp\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\mid b(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$.
+> A **balancing score** is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $b(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ of the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ such that, given that function, the treatment is [conditionally independent](https://morrison-lab.github.io/pds/independence.html#def-cind) of the covariates [\[43\]](#ref-rosenbaum1983central): $A\perp\!\!\!\perp\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\mid b(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$.
 
 > **NOTE:**
 >
@@ -3380,7 +3382,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 
 > **NOTE:**
 >
-> **Theorem 6.1 (The propensity score is a balancing score)** The [propensity score](#def-propensity-score) $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ is a [balancing score](#def-balancing-score) [\[41\]](#ref-rosenbaum1983central):
+> **Theorem 6.1 (The propensity score is a balancing score)** The [propensity score](#def-propensity-score) $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ is a [balancing score](#def-balancing-score) [\[43\]](#ref-rosenbaum1983central):
 >
 > $$A\perp\!\!\!\perp\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\mid e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}) \tag{6.4}$$
 
@@ -3414,7 +3416,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 
 > **NOTE:**
 >
-> **Theorem 6.2 (Exchangeability holds given the propensity score)** If the [treated](https://morrison-lab.github.io/pds/distributions.html#def-exposure) and the untreated are [exchangeable](#def-exchangeability) given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$, then they are also exchangeable given the [propensity score](#def-propensity-score) $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ [\[41\]](#ref-rosenbaum1983central):
+> **Theorem 6.2 (Exchangeability holds given the propensity score)** If the [treated](https://morrison-lab.github.io/pds/distributions.html#def-exposure) and the untreated are [exchangeable](#def-exchangeability) given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$, then they are also exchangeable given the [propensity score](#def-propensity-score) $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ [\[43\]](#ref-rosenbaum1983central):
 >
 > $$A\perp\!\!\!\perp(Y(0), Y(1)) \mid e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}) \tag{6.7}$$
 
@@ -3943,7 +3945,7 @@ Causal inference requires moving beyond statistical association to make statemen
 
 **Causal estimands** — [ATE](#def-ate), [ATT](#def-att), [ATU](#def-atu) — summarize the causal effect at the population level.
 
-**Three key assumptions** are needed to identify causal effects from observed data:
+**Three key assumptions** together let us identify causal effects from [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) by adjusting for measured [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate):
 
 1.  **[Consistency](#def-consistency)**: The [observed outcome](#def-observed-outcome) equals the potential outcome under the received treatment.
 2.  **[Exchangeability](#def-exchangeability)**: Treatment assignment is [independent](https://morrison-lab.github.io/pds/independence.html#def-cind) of potential outcomes, given measured [confounders](#def-confounder).
@@ -4053,97 +4055,105 @@ Wiktionary contributors, “Confounding — Wiktionary, the free dictionary.” 
 
 \[18\]
 
-S. R. Cole and M. A. Hernán, “Fallibility in estimating direct effects,” *International Journal of Epidemiology*, vol. 31, no. 1, pp. 163–165, 2002, doi: [10.1093/ije/31.1.163](https://doi.org/10.1093/ije/31.1.163).
+E. Garbe and S. Suissa, “Hormone replacement therapy and acute coronary outcomes: Methodological issues between randomized and observational studies,” *Human Reproduction*, vol. 19, no. 1, pp. 8–13, 2004, doi: [10.1093/humrep/deh022](https://doi.org/10.1093/humrep/deh022).
 
 \[19\]
 
-R. McElreath, *Statistical rethinking : A Bayesian course with examples in R and Stan*, Second edition. in Chapman & hall/CRC texts in statistical science series. Boca Raton, FL: CRC Press, 2020.
+M. A. Hernán *et al.*, “Observational studies analyzed like randomized experiments: An application to postmenopausal hormone therapy and coronary heart disease,” *Epidemiology*, vol. 19, no. 6, pp. 766–779, 2008, doi: [10.1097/EDE.0b013e3181875e61](https://doi.org/10.1097/EDE.0b013e3181875e61).
 
 \[20\]
 
-R. McElreath, “Statistical rethinking 2026.” Lecture videos, YouTube, 2026. Available: <https://github.com/rmcelreath/stat_rethinking_2026>
+S. R. Cole and M. A. Hernán, “Fallibility in estimating direct effects,” *International Journal of Epidemiology*, vol. 31, no. 1, pp. 163–165, 2002, doi: [10.1093/ije/31.1.163](https://doi.org/10.1093/ije/31.1.163).
 
 \[21\]
 
-Wikipedia contributors, “Mediation (statistics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Mediation_(statistics)>
+R. McElreath, *Statistical rethinking : A Bayesian course with examples in R and Stan*, Second edition. in Chapman & hall/CRC texts in statistical science series. Boca Raton, FL: CRC Press, 2020.
 
 \[22\]
 
-Wiktionary contributors, “Collider — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/collider>
+R. McElreath, “Statistical rethinking 2026.” Lecture videos, YouTube, 2026. Available: <https://github.com/rmcelreath/stat_rethinking_2026>
 
 \[23\]
 
-Catalog of Bias Collaboration, “Collider bias.” <https://catalogofbias.org/biases/collider-bias/>, 2024.
+Wikipedia contributors, “Mediation (statistics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Mediation_(statistics)>
 
 \[24\]
 
-Wikipedia contributors, “Berkson’s paradox — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Berkson%27s_paradox>
+Wiktionary contributors, “Collider — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/collider>
 
 \[25\]
 
-K. J. Rothman, T. L. Lash, T. J. VanderWeele, and S. Haneuse, *Modern epidemiology*, Fourth edition. Philadelphia: Wolters Kluwer, 2021.
+Catalog of Bias Collaboration, “Collider bias.” <https://catalogofbias.org/biases/collider-bias/>, 2024.
 
 \[26\]
 
-Wikipedia contributors, “Backdoor criterion — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Backdoor_criterion>
+Wikipedia contributors, “Berkson’s paradox — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Berkson%27s_paradox>
 
 \[27\]
 
-J. Robins, “A new approach to causal inference in mortality studies with a sustained exposure period—application to control of the healthy worker survivor effect,” *Mathematical Modelling*, vol. 7, no. 9–12, pp. 1393–1512, 1986, doi: [10.1016/0270-0255(86)90088-6](https://doi.org/10.1016/0270-0255(86)90088-6).
+K. J. Rothman, T. L. Lash, T. J. VanderWeele, and S. Haneuse, *Modern epidemiology*, Fourth edition. Philadelphia: Wolters Kluwer, 2021.
 
 \[28\]
 
-Wiktionary contributors, “Population — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/population>
+Wikipedia contributors, “Backdoor criterion — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Backdoor_criterion>
 
 \[29\]
 
-Wiktionary contributors, “Least squares — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/least_squares>
+J. Robins, “A new approach to causal inference in mortality studies with a sustained exposure period—application to control of the healthy worker survivor effect,” *Mathematical Modelling*, vol. 7, no. 9–12, pp. 1393–1512, 1986, doi: [10.1016/0270-0255(86)90088-6](https://doi.org/10.1016/0270-0255(86)90088-6).
 
 \[30\]
 
-Wiktionary contributors, “Slope — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/slope>
+Wiktionary contributors, “Population — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/population>
 
 \[31\]
 
-L. Berglund, “Regression dilution bias: Tools for correction methods and sample size calculation,” *Upsala Journal of Medical Sciences*, vol. 117, no. 3, pp. 279–283, 2012, doi: [10.3109/03009734.2012.668143](https://doi.org/10.3109/03009734.2012.668143).
+Wiktionary contributors, “Least squares — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/least_squares>
 
 \[32\]
 
-Wiktionary contributors, “Classical — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/classical>
+Wiktionary contributors, “Slope — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/slope>
 
 \[33\]
 
-Wiktionary contributors, “Measurement error — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/measurement_error>
+L. Berglund, “Regression dilution bias: Tools for correction methods and sample size calculation,” *Upsala Journal of Medical Sciences*, vol. 117, no. 3, pp. 279–283, 2012, doi: [10.3109/03009734.2012.668143](https://doi.org/10.3109/03009734.2012.668143).
 
 \[34\]
 
-Wikipedia contributors, “Regression dilution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Regression_dilution>
+Wiktionary contributors, “Classical — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/classical>
 
 \[35\]
 
-Wiktionary contributors, “Bias — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/bias>
+Wiktionary contributors, “Measurement error — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/measurement_error>
 
 \[36\]
 
-Wiktionary contributors, “Reliability — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/reliability>
+Wikipedia contributors, “Regression dilution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Regression_dilution>
 
 \[37\]
 
-Wiktionary contributors, “Ratio — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/ratio>
+Wiktionary contributors, “Bias — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/bias>
 
 \[38\]
 
-P. A. Shaw *et al.*, “Epidemiologic analyses with error-prone exposures: Review of current practice and recommendations,” *Annals of Epidemiology*, vol. 28, no. 11, pp. 821–828, 2018, doi: [10.1016/j.annepidem.2018.09.001](https://doi.org/10.1016/j.annepidem.2018.09.001).
+Wiktionary contributors, “Reliability — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/reliability>
 
 \[39\]
 
-C. Frost and S. G. Thompson, “Correcting for regression dilution bias: Comparison of methods for a single predictor variable,” *Journal of the Royal Statistical Society: Series A (Statistics in Society)*, vol. 163, no. 2, pp. 173–189, 2000, doi: [10.1111/1467-985X.00164](https://doi.org/10.1111/1467-985X.00164).
+Wiktionary contributors, “Ratio — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/ratio>
 
 \[40\]
 
-Wikipedia contributors, “Propensity score matching — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Propensity_score>
+P. A. Shaw *et al.*, “Epidemiologic analyses with error-prone exposures: Review of current practice and recommendations,” *Annals of Epidemiology*, vol. 28, no. 11, pp. 821–828, 2018, doi: [10.1016/j.annepidem.2018.09.001](https://doi.org/10.1016/j.annepidem.2018.09.001).
 
 \[41\]
+
+C. Frost and S. G. Thompson, “Correcting for regression dilution bias: Comparison of methods for a single predictor variable,” *Journal of the Royal Statistical Society: Series A (Statistics in Society)*, vol. 163, no. 2, pp. 173–189, 2000, doi: [10.1111/1467-985X.00164](https://doi.org/10.1111/1467-985X.00164).
+
+\[42\]
+
+Wikipedia contributors, “Propensity score matching — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Propensity_score>
+
+\[43\]
 
 P. R. Rosenbaum and D. B. Rubin, “The central role of the propensity score in observational studies for causal effects,” *Biometrika*, vol. 70, no. 1, pp. 41–55, 1983, doi: [10.1093/biomet/70.1.41](https://doi.org/10.1093/biomet/70.1.41).
 

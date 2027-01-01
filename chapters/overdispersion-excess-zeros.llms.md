@@ -16,7 +16,7 @@ Count models beyond Poisson regression
 
 Published
 
-Last modified: 2027-01-01: 16:36:35 (UTC)
+Last modified: 2027-01-01: 18:05:28 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -873,7 +873,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 >
 > *Remark 1.4* (Robust standard errors can be too small in small samples).
 >
-> [Robust standard errors](#def-robust-se) are not a free improvement, though. For [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression), Vittinghoff et al. [\[2, p. 122\]](#ref-vittinghoff2e) reports [simulations](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study) in which robust standard errors can be too small in samples as large as 250 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), and recommends the more conservative HC3 [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) at those sizes, which makes the squared [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) of observations with high [leverage](../chapters/linear-model-diagnostics.llms.md#def-leverage) larger. The specific remedy is a linear-model construction, but the caution about small samples is worth carrying over to the sample sizes many epidemiological studies actually have.
+> [Robust standard errors](#def-robust-se) are not a free improvement, though. For [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression), Vittinghoff et al. [\[2, p. 122\]](#ref-vittinghoff2e) report [simulations](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study) in which robust standard errors can be too small in samples as large as 250 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), and recommend the more conservative HC3 [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) at those sizes, which makes the squared [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) of observations with high [leverage](../chapters/linear-model-diagnostics.llms.md#def-leverage) larger. The specific remedy is a linear-model construction, but the caution about small samples is worth carrying over to the sample sizes many epidemiological studies actually have.
 >
 > The `sandwich` package also computes a version of that estimator for [generalized linear models](../chapters/Intro-to-GLMs.llms.md#def-glm). In the needle-sharing model, which has 109 participants, it raises the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) for homelessness from 0.92 to 1.19.
 
@@ -1573,7 +1573,7 @@ To combine flexible dispersion modeling with zero-inflation, we also fit a zero-
 
 Both zero-inflated models keep the zero-inflation (structural-zero) submodel parsimonious — just the exposure, `ziformula = ~ homeless` — matching Vittinghoff et al. [\[2\]](#ref-vittinghoff2e)’s `inflate(i.homeless)` \[p. 321\].
 
-A richer zero-inflation submodel is poorly identified here. With the [negative binomial](https://morrison-lab.github.io/pds/mixture-distributions.html#def-nb) in particular, the overdispersion parameter and the zero-inflation component both compete to explain the excess zeros. So adding several [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) to the submodel makes the [logistic](../chapters/logistic-regression.llms.md#def-logistic-regression) fit *separate*: its [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) diverge and the exponentiated estimates ([odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR)) run off to $\pm\infty$. Keeping the submodel small avoids that.
+A richer zero-inflation submodel is poorly identified here. With the [negative binomial](https://morrison-lab.github.io/pds/mixture-distributions.html#def-nb) in particular, the overdispersion parameter and the zero-inflation component both compete to explain the excess zeros. So adding several [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) to the submodel makes the [logistic](../chapters/logistic-regression.llms.md#def-logistic-regression) fit *separate*: its [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) diverge and the exponentiated estimates ([odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR)) run off to 0 or to $\infty$. Keeping the submodel small avoids that.
 
 # 3 Hurdle models
 

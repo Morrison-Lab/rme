@@ -16,7 +16,7 @@ Poisson regression and variations
 
 Published
 
-Last modified: 2027-01-01: 16:36:35 (UTC)
+Last modified: 2027-01-01: 18:05:28 (UTC)
 
 # Acknowledgements
 
@@ -2250,7 +2250,7 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> *Remark 5.5* (Exact methods extend to regression models). The same step, fixing the [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) that carry the unknown baseline [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter), such as an [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), gives [Fisher’s exact test](https://morrison-lab.github.io/sds/categorical-tests.html#def-fishers-exact) for a $2 \times 2$ table. The step also works for [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression). Vittinghoff et al. [\[2, p. 188\]](#ref-vittinghoff2e) recommends this kind of logistic regression for small [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), typically under 100 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), especially if the usual methods give [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) near the [significance level](https://morrison-lab.github.io/sds/inference.html#def-significance-level). With several [continuous covariates](https://morrison-lab.github.io/sds/data.html#def-continuous-var), its computations are often not feasible, even for a small sample.
+> *Remark 5.5* (Exact methods extend to regression models). The same step, fixing the [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) that carry the unknown baseline [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter), such as an [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), gives [Fisher’s exact test](https://morrison-lab.github.io/sds/categorical-tests.html#def-fishers-exact) for a $2 \times 2$ table. The step also works for [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression). Vittinghoff et al. [\[2, p. 188\]](#ref-vittinghoff2e) recommend this kind of logistic regression for small [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), typically under 100 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), especially if the usual methods give [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) near the [significance level](https://morrison-lab.github.io/sds/inference.html#def-significance-level). With several [continuous covariates](https://morrison-lab.github.io/sds/data.html#def-continuous-var), its computations are often not feasible, even for a small sample.
 
 # 6 Diagnostics
 

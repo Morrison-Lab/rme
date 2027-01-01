@@ -2688,8 +2688,14 @@ r_i \stackrel{\text{def}}{=}\frac{y_i - \hat{\mu}_i}{\sqrt{V(\hat{\mu}_i)}}.
 \tag{51}\]</span></span></p>
 <p><span class="citation" data-cites="dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[18, <span class="nocase">Ch. 7 and 8</span>]</a></span></p>
 </div>
-</section><section class="slide level2"><div id="def-pearson-chisq-glm" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 16 (Pearson chi-squared statistic)</strong></span> The <strong>Pearson chi-squared statistic</strong> of a generalized linear model (<a href="#/def-pearson-residual-glm" class="quarto-xref">Definition&nbsp;15</a>) is <span class="math inline">\(X^2 \stackrel{\text{def}}{=}\sum_{i=1}^n r_i^2\)</span> <span class="citation" data-cites="dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[18, <span class="nocase">Ch. 7 and 8</span>]</a></span>.</p>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: X^2 and r_i are the cited textbooks' symbols for the statistic and the residual --><div id="def-pearson-chisq-glm" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 16 (Pearson chi-squared statistic)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: allow: Pearson is a person's name, and the cited textbook defines the whole phrase -->
+<!-- local-definition-ok: this one sums over single observations; the logistic regression page's sums over covariate patterns -->
+<p>The <strong>Pearson chi-squared statistic</strong> <span class="math inline">\(X^2\)</span> of a <a href="#/def-glm">generalized linear model</a> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squared</a> <a href="#/def-pearson-residual-glm">Pearson residuals</a> <span class="math inline">\(r_i\)</span> of its <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> <span class="citation" data-cites="dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[18, <span class="nocase">pp.&nbsp;255, 299</span>]</a></span>:</p>
+<p><span id="eq-pearson-chisq-glm"><span class="math display">\[
+X^2 \stackrel{\text{def}}{=}\sum_{i=1}^{n} r_i^2
+\tag{52}\]</span></span></p>
 </div>
 <aside class="notes"><p>If the model is adequate and the fitted means are not too small, <!-- check-literal-math-letters: allow: X^2 is the usual name of the Pearson chi-squared statistic --> <span class="math inline">\(X^2\)</span> is approximately <a href="https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist" class="cross-site-xref">chi-squared distributed</a> with <span class="math inline">\(n- (p + 1)\)</span> <a href="https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist" class="cross-site-xref">degrees of freedom</a>, where <span class="math inline">\(p + 1\)</span> is the number of <a href="#/def-linear-predictor">regression coefficients</a>, <span class="math inline">\(\beta_0\)</span> through <span class="math inline">\(\beta_p\)</span>, <!-- check-literal-math-letters: allow: the notation of the linked definition --> so <span class="math inline">\(X^2 / (n- (p + 1))\)</span> should be close to 1. In some later chapters, <span class="math inline">\(p\)</span> already includes <span class="math inline">\(\beta_0\)</span>, so the degrees of freedom there are <span class="math inline">\(n- p\)</span>. A <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> well above 1 suggests <a href="../chapters/overdispersion-excess-zeros.html#def-overdispersion">overdispersion</a> <!-- check-forward-crossrefs: allow: the next sentence says that a later page covers it --> <span class="citation" data-cites="dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[18, <span class="nocase">Ch. 7</span>]</a></span>. The <a href="../chapters/overdispersion-excess-zeros.html">Overdispersion and Excess Zeros</a> page returns to overdispersion.</p>
 <style type="text/css">
@@ -2719,7 +2725,7 @@ r_i
 &amp;\approx 2.160
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{52}\]</span></span></p>
+\tag{53}\]</span></span></p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-label="1"></a>r_pearson <span class="ot">&lt;-</span> <span class="fu">residuals</span>(chronic_glm, <span class="at">type =</span> <span class="st">"pearson"</span>)</span>
 <span id="cb33-2"><a aria-label="2"></a>x2 <span class="ot">&lt;-</span> <span class="fu">sum</span>(r_pearson<span class="sc">^</span><span class="dv">2</span>)</span>
@@ -2758,11 +2764,11 @@ Figure&nbsp;23: Pearson residuals from the Poisson model for the chronic medical
 <p>By <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle" class="cross-site-xref">the central limit theorem for MLEs</a>, in large <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">samples</a> <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> is approximately <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian</a>, with covariance matrix approximated by the inverse of the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf" class="cross-site-xref">observed information</a> <span class="math inline">\(-{\ell''\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\)</span>. This approximation gives a 95% <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci" class="cross-site-xref">Wald confidence interval</a> for <span class="math inline">\(\beta_{j}\)</span>:</p>
 <p><span id="eq-glm-wald-ci"><span class="math display">\[
 \hat{\beta}_{j} \pm {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \cdot{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}
-\tag{53}\]</span></span></p>
+\tag{54}\]</span></span></p>
 <p>Here <span class="math inline">\({\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \approx 1.96\)</span> is the 97.5th <a href="https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function" class="cross-site-xref">percentile</a> of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-std-normal" class="cross-site-xref">standard Gaussian distribution</a>. The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test" class="cross-site-xref">Wald statistic</a> for the <a href="https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis" class="cross-site-xref">null hypothesis</a> <span class="math inline">\(\beta_{j} = 0\)</span> is:</p>
 <p><span id="eq-glm-wald-statistic"><span class="math display">\[
 z_j \stackrel{\text{def}}{=}\frac{\hat{\beta}_{j}}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}} % &lt;!-- check-informal-definitions: allow: this recalls the Wald statistic, whose definition on sds is linked --&gt;
-\tag{54}\]</span></span></p>
+\tag{55}\]</span></span></p>
 </section><section class="slide level2"><div id="exm-chronic-inference" class="theorem example">
 <p><span class="theorem-title"><strong>Example 30 (Comparing town and country women)</strong></span> &nbsp;</p>
 <!-- no-figure: one coefficient, whose interval and p-value the text gives -->
@@ -2783,7 +2789,7 @@ z_j \stackrel{\text{def}}{=}\frac{\hat{\beta}_{j}}{{\mathop{\widehat{\operatorna
 &amp;= 21
 &amp;&amp; \text{(conditions among the country women)}
 \end{aligned}
-\tag{55}\]</span></span></p>
+\tag{56}\]</span></span></p>
 <p>Substituting into the Hessian from <a href="#/exm-chronic-concavity" class="quarto-xref">Example&nbsp;28</a>, the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf" class="cross-site-xref">observed information matrix</a> is</p>
 <p><span id="eq-chronic-observed-information"><span class="math display">\[
 \begin{aligned}
@@ -2800,7 +2806,7 @@ z_j \stackrel{\text{def}}{=}\frac{\hat{\beta}_{j}}{{\mathop{\widehat{\operatorna
 &amp;= \underbrace{\begin{pmatrix}58 &amp; 21 \\ 21 &amp; 21\end{pmatrix}}_{2 \times 2}
 &amp;&amp; \text{(} 37 + 21 = 58 \text{)}
 \end{aligned}
-\tag{56}\]</span></span></p>
+\tag{57}\]</span></span></p>
 <p>Its <a href="https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant" class="cross-site-xref">determinant</a> is <span class="math inline">\(58 \cdot 21 - 21 \cdot 21 = 21 \cdot 37 = 777\)</span>, so its inverse is</p>
 <p><span id="eq-chronic-inverse-information"><span class="math display">\[
 \begin{aligned}
@@ -2808,7 +2814,7 @@ z_j \stackrel{\text{def}}{=}\frac{\hat{\beta}_{j}}{{\mathop{\widehat{\operatorna
 &amp;= \frac{1}{777} \begin{pmatrix}21 &amp; -21 \\ -21 &amp; 58\end{pmatrix}
 &amp;&amp; \text{(inverse of a } 2 \times 2 \text{ matrix)}
 \end{aligned}
-\tag{57}\]</span></span></p>
+\tag{58}\]</span></span></p>
 <p>The lower-right entry is the estimated variance of <span class="math inline">\(\hat{\beta}_1\)</span>:</p>
 <p><span id="eq-chronic-slope-variance"><span class="math display">\[
 \begin{aligned}
@@ -2828,7 +2834,7 @@ z_j \stackrel{\text{def}}{=}\frac{\hat{\beta}_{j}}{{\mathop{\widehat{\operatorna
 &amp;\approx 0.07465
 &amp;&amp; \text{(arithmetic)}
 \end{aligned}
-\tag{58}\]</span></span></p>
+\tag{59}\]</span></span></p>
 <p>so <span class="math inline">\({\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}} \approx \sqrt{0.07465} \approx 0.2732\)</span>.</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a>se_b1 <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="dv">21</span> <span class="sc">+</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">37</span>)</span>

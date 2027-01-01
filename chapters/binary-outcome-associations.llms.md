@@ -16,7 +16,7 @@ Risks, odds, odds ratios, and the logit and expit functions
 
 Published
 
-Last modified: 2027-01-01: 16:36:35 (UTC)
+Last modified: 2027-01-01: 18:05:28 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -377,14 +377,14 @@ See the note about working with percentages in the [algebra page of the lab’s 
 
 > **NOTE:**
 >
-> **Definition 1.5 (Risk ratio, relative risk ratio, probability ratio)**
+> **Definition 1.5 (Risk ratio, relative risk, probability ratio)**
 >
-> The **[risk ratio](https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-ratio)** of two [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), $\pi_1$ compared to $\pi_2$, is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of their values [\[10\]](#ref-wikipedia_risk_ratio), where $\pi_2$ is not 0:
+> The **[risk ratio](https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-ratio)** of two [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), $\pi_1$ compared to $\pi_2$, is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of their values [\[10\]](#ref-wikipedia_relative_risk), where $\pi_2$ is not 0:
 >
 > $${\text{ϙ}\mathopen{}\left(\pi_1, \pi_2\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{\pi_1}{\pi_2}
 > \tag{1.8}$$
 >
-> It is also called the **relative risk ratio** or the **probability ratio**. Some texts call it a [rate ratio](../chapters/count-regression.llms.md#def-rate-ratio-patterns), which is a different quantity in [count regression](../chapters/count-regression.llms.md).
+> It is also called the **relative risk** or the **probability ratio**. Some texts call it a [rate ratio](../chapters/count-regression.llms.md#def-rate-ratio-patterns), which is a different quantity in [count regression](../chapters/count-regression.llms.md).
 
 > **NOTE:**
 >
@@ -3064,7 +3064,7 @@ Wikipedia contributors, “Risk difference — Wikipedia, the free encyclopedia.
 
 \[10\]
 
-Wikipedia contributors, “Risk ratio — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Risk_ratio>
+Wikipedia contributors, “Relative risk — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Relative_risk>
 
 \[11\]
 

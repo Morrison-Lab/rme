@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 16:36:35 (UTC)
+Last modified: 2027-01-01: 18:05:28 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -179,7 +179,7 @@ type_palette <- c(
 type_palette[[other_site]] <- "#666666"
 ```
 
-There are 899 labeled definitions and results in the notes. They use 10 prerequisites from other sites, and there are 2236 direct dependency links in all.
+There are 899 labeled definitions and results in the notes. They use 394 prerequisites from other sites, and there are 5981 direct dependency links in all.
 
 # 1 Dependency diagram
 
@@ -313,72 +313,201 @@ There are 899 labeled definitions and results in the notes. They use 10 prerequi
 >
 > | Result | Type | Site | Direct descendants | Total descendants |
 > |:---|:---|:---|---:|---:|
+> | [Random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) | Definition | pds | 23 | 638 |
+> | [Distribution, probability distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) | Definition | pds | 36 | 619 |
 > | [Outcome (response variable, regressand, predicted variable, explained variable, experimental variable, output variable, dependent variable, endogenous variable, target, label)](../chapters/Intro-to-GLMs.llms.md#def-outcome) | Definition | rme | 147 | 588 |
+> | [Population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) | Definition | sds | 31 | 502 |
+> | [Conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) | Definition | pds | 13 | 498 |
 > | [Regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) | Definition | rme | 29 | 484 |
+> | [Column vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) | Definition | lads | 42 | 470 |
 > | [Predictors (regressors, covariates, independent variables, explanatory variables, risk factors, exposure variables, input variables, exogenous variables, candidate variables, carriers, manipulated variables, features)](../chapters/Intro-to-GLMs.llms.md#def-predictors) | Definition | rme | 125 | 458 |
+> | [Denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) | Definition | mcs | 66 | 387 |
+> | [Covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) | Definition | sds | 25 | 374 |
+> | [Linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) | Definition | lads | 36 | 364 |
+> | [Event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) | Definition | pds | 83 | 358 |
+> | [Probability measure (probability function)](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) | Definition | pds | 136 | 342 |
+> | [Intercept](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) | Definition | sds | 17 | 322 |
 > | [Linear predictor (linear component)](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) | Definition | rme | 148 | 317 |
+> | [Covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) | Definition | sds | 104 | 275 |
+> | [Expectation, expected value, population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) | Definition | pds | 112 | 256 |
+> | [Estimate/estimated value](https://morrison-lab.github.io/sds/estimation.html#def-estimate) | Definition | sds | 107 | 256 |
+> | [Observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) | Definition | sds | 141 | 256 |
+> | [Natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) | Definition | mds | 56 | 255 |
+> | [Statistical independence](https://morrison-lab.github.io/pds/independence.html#def-indpt) | Definition | pds | 79 | 242 |
+> | [Conditional expectation](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) | Definition | pds | 40 | 235 |
+> | [Data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) | Definition | sds | 53 | 203 |
+> | [Follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) | Definition | mds | 24 | 189 |
+> | [Variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) | Definition | pds | 89 | 182 |
+> | [Summation notation](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) | Definition | mds | 104 | 165 |
+> | [Conditional probability density function](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-pdf) | Definition | pds | 2 | 162 |
+> | [Exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) | Definition | mds | 26 | 158 |
 > | [Time-to-event variable](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) | Definition | rme | 27 | 156 |
+> | [Conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) | Definition | pds | 22 | 154 |
+> | [Occurrence of an event](https://morrison-lab.github.io/pds/probability-basics.html#def-occurs) | Definition | pds | 5 | 153 |
+> | [Odds](https://morrison-lab.github.io/pds/probability-basics.html#def-odds) | Definition | pds | 1 | 146 |
 > | [Odds](../chapters/binary-outcome-associations.llms.md#def-odds) | Definition | rme | 51 | 145 |
+> | [Fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) | Definition | sds | 33 | 142 |
+> | [Function, map, mapping, transformation](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) | Definition | mcs | 16 | 141 |
+> | [Normal distribution (Gaussian distribution)](https://morrison-lab.github.io/pds/random-variables.html#def-normal) | Definition | pds | 19 | 133 |
+> | [Probability density function (PDF)](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) | Definition | pds | 27 | 124 |
+> | [Binary variable](https://morrison-lab.github.io/sds/data.html#def-binary-var) | Definition | sds | 27 | 124 |
+> | [Exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) | Definition | pds | 62 | 122 |
 > | [Hazard function, hazard rate, hazard rate function](../chapters/intro-to-survival-analysis.llms.md#def-hazard) | Definition | rme | 41 | 113 |
+> | [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) | Definition | pds | 17 | 108 |
+> | [Conditional independence](https://morrison-lab.github.io/pds/independence.html#def-cind) | Definition | pds | 12 | 106 |
+> | [Log-odds (also called the logit)](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds) | Definition | pds | 1 | 101 |
 > | [Predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value) | Definition | rme | 12 | 101 |
 > | [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) | Definition | rme | 31 | 100 |
 > | [Right censoring](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) | Definition | rme | 16 | 100 |
+> | [Derivative (rate of change)](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) | Definition | mds | 54 | 99 |
+> | [Survival function (survivor function)](https://morrison-lab.github.io/pds/survival-hazard.html#def-surv-fn) | Definition | pds | 3 | 95 |
 > | [Survival function, survivor function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) | Definition | rme | 48 | 94 |
 > | [Fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) | Definition | rme | 38 | 94 |
+> | [Reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level) | Definition | sds | 8 | 94 |
+> | [Realization (observed value)](https://morrison-lab.github.io/pds/random-variables.html#def-realization) | Definition | pds | 25 | 91 |
 > | [Conditional hazard function, conditional hazard](../chapters/proportional-hazards-models.llms.md#def-cond-hazard) | Definition | rme | 8 | 91 |
+> | [Sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) | Definition | sds | 38 | 91 |
 > | [inverse odds function](../chapters/binary-outcome-associations.llms.md#def-inv-odds) | Definition | rme | 4 | 86 |
+> | [Ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) | Definition | mds | 31 | 85 |
+> | [Log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) | Definition | sds | 54 | 85 |
+> | [Logistic function, sigmoid, expit](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function) | Definition | mcs | 1 | 83 |
+> | [Signed difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) | Definition | mds | 39 | 83 |
 > | [expit function, logistic function, inverse-logit function](../chapters/binary-outcome-associations.llms.md#def-expit) | Definition | rme | 11 | 82 |
+> | [Count variable](https://morrison-lab.github.io/sds/data.html#def-count) | Definition | sds | 43 | 81 |
+> | [Sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) | Definition | sds | 23 | 80 |
+> | [Riemann integral (definite integral)](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) | Definition | mds | 15 | 79 |
 > | [Baseline hazard, base hazard, reference hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard) | Definition | rme | 17 | 79 |
 > | [Conditional log-hazard function, conditional log-hazard](../chapters/proportional-hazards-models.llms.md#def-cond-loghaz) | Definition | rme | 5 | 79 |
+> | [Probability mass function (PMF)](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) | Definition | pds | 2 | 75 |
 > | [Gaussian linear regression model, normal linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) | Definition | rme | 35 | 75 |
 > | [difference in log-hazards](../chapters/proportional-hazards-models.llms.md#def-diffloghaz) | Definition | rme | 5 | 75 |
+> | [Set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) | Definition | mcs | 1 | 74 |
 > | [Exponential dispersion family](../chapters/canonical-links.llms.md#def-exponential-dispersion-family) | Definition | rme | 8 | 74 |
 > | [Logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) | Definition | rme | 56 | 73 |
 > | [Risk set, at-risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) | Definition | rme | 15 | 73 |
 > | [difference in log-hazard from baseline](../chapters/proportional-hazards-models.llms.md#def-difflog-hazard-from-baseline) | Definition | rme | 5 | 72 |
+> | [Design matrix (model matrix)](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) | Definition | sds | 43 | 70 |
 > | [Cox proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model) | Definition | rme | 34 | 68 |
+> | [Maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) | Definition | sds | 40 | 68 |
+> | [Continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) | Definition | pds | 25 | 65 |
+> | [Population parameter](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) | Definition | sds | 14 | 63 |
+> | [Dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) | Definition | lads | 16 | 60 |
+> | [Differentiable function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) | Definition | mds | 3 | 60 |
+> | [Ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) | Definition | sds | 35 | 60 |
+> | [Deviation from a population or subpopulation mean](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) | Definition | pds | 32 | 59 |
+> | [Bernoulli distribution](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) | Definition | pds | 6 | 57 |
+> | [Link function](https://morrison-lab.github.io/sds/exponential-families.html#def-link-function) | Definition | sds | 1 | 57 |
+> | [Event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) | Definition | pds | 8 | 56 |
 > | [Link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) | Definition | rme | 14 | 56 |
 > | [Outcome event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) | Definition | rme | 15 | 56 |
 > | [Potential outcomes (counterfactual outcomes)](../chapters/causal-inference.llms.md#def-potential-outcomes) | Definition | rme | 22 | 54 |
+> | [Row of a matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) | Definition | lads | 19 | 52 |
+> | [Covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) | Definition | sds | 35 | 48 |
 > | [Outcome distribution, random component](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution) | Definition | rme | 2 | 47 |
+> | [Cumulative hazard function](https://morrison-lab.github.io/pds/survival-hazard.html#def-cuhaz) | Definition | pds | 1 | 46 |
+> | [Square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) | Definition | mds | 33 | 45 |
 > | [Cumulative hazard function, cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) | Definition | rme | 25 | 45 |
 > | [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) | Definition | rme | 36 | 45 |
 > | [Number at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) | Definition | rme | 22 | 44 |
-> | [Generalized linear model, GLM](../chapters/Intro-to-GLMs.llms.md#def-glm) | Definition | rme | 15 | 42 |
+> | [Generalized linear model, GLM](https://morrison-lab.github.io/sds/exponential-families.html#def-glm) | Definition | sds | 1 | 43 |
+> | [Generalized linear model, GLM](../chapters/Intro-to-GLMs.llms.md#def-glm) | Definition | rme | 16 | 42 |
+> | [Full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank) | Definition | lads | 20 | 41 |
 > | [Random effect](../chapters/intro-multilevel-models.llms.md#def-random-effect) | Definition | rme | 22 | 41 |
+> | [Reciprocal (multiplicative inverse)](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) | Definition | mcs | 18 | 40 |
 > | [Dispersion parameter](../chapters/canonical-links.llms.md#def-dispersion-parameter) | Definition | rme | 6 | 40 |
+> | [Risk of a binary outcome (also called the incidence proportion or cumulative incidence)](https://morrison-lab.github.io/sds/categorical-tests.html#def-outcome-risk) | Definition | sds | 1 | 40 |
+> | [Support of a distribution](https://morrison-lab.github.io/mds/indicator-functions.html#def-support) | Definition | mds | 8 | 39 |
 > | [Risk (incidence proportion, cumulative incidence)](../chapters/binary-outcome-associations.llms.md#def-risk-epi) | Definition | rme | 21 | 39 |
+> | [Covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) | Definition | pds | 19 | 38 |
+> | [Person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) | Definition | mds | 4 | 37 |
 > | [Risk score, hazard multiplier, partial hazard](../chapters/proportional-hazards-models.llms.md#def-risk-score) | Definition | rme | 16 | 37 |
+> | [Indicator variable](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) | Definition | sds | 15 | 37 |
+> | [Matrix inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) | Definition | lads | 16 | 36 |
+> | [Variance-covariance matrix (covariance matrix, variance matrix)](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) | Definition | pds | 24 | 34 |
+> | [Residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) | Definition | sds | 19 | 34 |
+> | [Estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) | Definition | sds | 27 | 33 |
+> | [Matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) | Definition | lads | 18 | 32 |
 > | [Poisson regression model](../chapters/count-regression.llms.md#def-poisson-reg) | Definition | rme | 19 | 32 |
 > | [Hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) | Definition | rme | 17 | 31 |
+> | [Universal quantifier](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) | Definition | mcs | 6 | 30 |
 > | [Conditional odds](../chapters/binary-outcome-associations.llms.md#def-c-odds) | Definition | rme | 2 | 30 |
+> | [Continuous function](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) | Definition | mds | 10 | 29 |
+> | [Interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) | Definition | mcs | 18 | 28 |
+> | [Noise of an outcome conditional on covariates](https://morrison-lab.github.io/sds/model-validation.html#def-noise) | Definition | sds | 19 | 28 |
+> | [Quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) | Definition | lads | 13 | 27 |
+> | [Second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) | Definition | mds | 10 | 27 |
 > | [Rate ratio](../chapters/study-designs.llms.md#def-rate-ratio) | Definition | rme | 4 | 27 |
+> | [Odds ratio](https://morrison-lab.github.io/sds/categorical-tests.html#def-odds-ratio) | Definition | sds | 1 | 27 |
+> | [Weighted average, weighted mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) | Definition | lads | 13 | 26 |
 > | [Odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) | Definition | rme | 25 | 26 |
+> | [Categorical variable (qualitative variable)](https://morrison-lab.github.io/sds/data.html#def-categorical-var) | Definition | sds | 19 | 26 |
+> | [Residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) | Definition | sds | 17 | 26 |
+> | [Score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) | Definition | sds | 14 | 25 |
+> | [Symmetric matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix) | Definition | lads | 7 | 24 |
+> | [Standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) | Definition | pds | 12 | 24 |
 > | [Confounder](../chapters/causal-inference.llms.md#def-confounder) | Definition | rme | 2 | 24 |
 > | [Rate ratio between covariate patterns](../chapters/count-regression.llms.md#def-rate-ratio-patterns) | Definition | rme | 6 | 24 |
+> | [Saturated model of a GLM, full model, maximal model](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-saturated-model) | Definition | sds | 1 | 24 |
+> | [Correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) | Definition | pds | 16 | 23 |
 > | [Non-informative censoring](../chapters/intro-to-survival-analysis.llms.md#def-noninformative-censoring) | Definition | rme | 8 | 23 |
 > | [Saturated model (full model, maximal model)](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model) | Definition | rme | 15 | 23 |
+> | [Predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) | Definition | sds | 11 | 23 |
+> | [Transpose](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-transpose) | Definition | lads | 9 | 22 |
+> | [Maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) | Definition | mds | 15 | 22 |
+> | [Square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) | Definition | mds | 17 | 22 |
+> | [Rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) | Definition | mds | 15 | 22 |
 > | [Confounding](../chapters/causal-inference.llms.md#def-confounding-obs) | Definition | rme | 1 | 22 |
 > | [Observed outcome](../chapters/causal-inference.llms.md#def-observed-outcome) | Definition | rme | 4 | 22 |
+> | [Linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) | Definition | sds | 15 | 22 |
+> | [Likelihood of a dataset](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) | Definition | sds | 18 | 22 |
+> | [Slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) | Definition | mds | 16 | 21 |
+> | [Fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) | Definition | mds | 10 | 21 |
+> | [Outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) | Definition | pds | 7 | 21 |
 > | [Exchangeability, no unmeasured confounding, ignorability](../chapters/causal-inference.llms.md#def-exchangeability) | Definition | rme | 9 | 21 |
 > | [Reduced model](../chapters/linear-models-fit-and-selection.llms.md#def-reduced-model) | Definition | rme | 8 | 21 |
+> | [Diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry) | Definition | lads | 9 | 20 |
+> | [Denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) | Definition | mds | 13 | 20 |
 > | [Consistency](../chapters/causal-inference.llms.md#def-consistency) | Definition | rme | 11 | 20 |
 > | [Risk-set score total](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-risk-set-score) | Definition | rme | 11 | 20 |
 > | [Full model](../chapters/linear-models-fit-and-selection.llms.md#def-full-model) | Definition | rme | 6 | 20 |
 > | [Conditional predicted risk, conditional risk](../chapters/odds-ratio-alternatives.llms.md#def-cond-predicted-risk) | Definition | rme | 11 | 20 |
+> | [Estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) | Definition | sds | 14 | 20 |
+> | [Unbiased estimator](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) | Definition | sds | 10 | 20 |
+> | [Proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) | Definition | mds | 11 | 19 |
+> | [Exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) | Definition | pds | 17 | 19 |
 > | [Positivity](../chapters/causal-inference.llms.md#def-positivity) | Definition | rme | 10 | 19 |
 > | [Causal marginal risk, counterfactual risk, potential probability, potential marginal risk](../chapters/odds-ratio-alternatives.llms.md#def-causal-marginal-risk) | Definition | rme | 10 | 19 |
+> | [Derivative of a dot product](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#thm-deriv-lincom) | Theorem | vcods | 2 | 19 |
+> | [Vector derivative, gradient](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-vector-derivative) | Definition | vcods | 7 | 19 |
+> | [Finite set](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) | Definition | mcs | 1 | 18 |
+> | [Independent and identically distributed](https://morrison-lab.github.io/pds/independence.html#def-iid) | Definition | pds | 9 | 18 |
+> | [Discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) | Definition | pds | 8 | 18 |
 > | [The hazard is minus the derivative of the log of survival](../chapters/intro-to-survival-analysis.llms.md#thm-h-logS) | Theorem | rme | 2 | 18 |
+> | [Risk ratio, relative risk, probability ratio](https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-ratio) | Definition | sds | 1 | 18 |
+> | [Vector chain rule](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#thm-chain-vec) | Theorem | vcods | 3 | 18 |
+> | [Diagonal matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix) | Definition | lads | 7 | 17 |
 > | [Odds function](../chapters/binary-outcome-associations.llms.md#def-odds-fn) | Definition | rme | 3 | 17 |
-> | [Risk ratio, relative risk ratio, probability ratio](../chapters/binary-outcome-associations.llms.md#def-RR) | Definition | rme | 15 | 17 |
+> | [Risk ratio, relative risk, probability ratio](../chapters/binary-outcome-associations.llms.md#def-RR) | Definition | rme | 15 | 17 |
 > | [Survival function from the cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#cor-surv-int-haz) | Corollary | rme | 9 | 17 |
 > | [Derivative of probability w.r.t. log-odds](../chapters/logistic-regression.llms.md#thm-d_prob-d_logodds) | Theorem | rme | 4 | 17 |
+> | [Natural parameter](https://morrison-lab.github.io/sds/exponential-families.html#def-natural-parameter) | Definition | sds | 1 | 17 |
+> | [Chi-square distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) | Definition | sds | 11 | 17 |
+> | [Stratum](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum) | Definition | sds | 9 | 17 |
+> | [Outer product](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-outer-product) | Definition | lads | 4 | 16 |
+> | [Intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) | Definition | mds | 15 | 16 |
 > | [Natural parameter](../chapters/canonical-links.llms.md#def-natural-parameter) | Definition | rme | 3 | 16 |
 > | [One-way random-effects model](../chapters/intro-multilevel-models.llms.md#def-one-way-re) | Definition | rme | 15 | 16 |
 > | [Nested linear models](../chapters/linear-models-fit-and-selection.llms.md#def-nested-lm) | Definition | rme | 8 | 16 |
+> | [Hessian](https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian) | Definition | sds | 10 | 16 |
 > | [The probability of a non-event is one over one plus the odds](../chapters/binary-outcome-associations.llms.md#lem-one-minus-odds-inv) | Lemma | rme | 1 | 15 |
 > | [Derivative of log-odds with respect to coefficients](../chapters/fitting-logistic-regression-models.llms.md#lem-d_logodds-d_vb) | Lemma | rme | 3 | 15 |
-> | [glm deviance](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-deviance) | Definition | sds | 1 | 15 |
+> | [Deviance of a GLM, residual deviance](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-deviance) | Definition | sds | 1 | 15 |
+> | [Score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) | Definition | sds | 8 | 15 |
+> | [Row-vector derivative](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#def-row-vector-derivative) | Definition | vcods | 3 | 15 |
+> | [Column of a matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) | Definition | lads | 12 | 14 |
+> | [Minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) | Definition | mds | 8 | 14 |
+> | [Convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) | Definition | mds | 7 | 14 |
+> | [Conditional variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance) | Definition | pds | 9 | 14 |
 > | [One plus odds in terms of non-event probability](../chapters/binary-outcome-associations.llms.md#cor-inverse-odds-nonevent) | Corollary | rme | 1 | 14 |
 > | [logit function](../chapters/binary-outcome-associations.llms.md#def-logit-fn) | Definition | rme | 11 | 14 |
 > | [The log-odds is the logarithm of the probability divided by one minus the probability](../chapters/binary-outcome-associations.llms.md#thm-logodds-pi) | Theorem | rme | 1 | 14 |
@@ -388,23 +517,63 @@ There are 899 labeled definitions and results in the notes. They use 10 prerequi
 > | [Baseline cumulative hazard, base cumulative hazard, reference cumulative hazard](../chapters/proportional-hazards-models.llms.md#def-base-cuhaz) | Definition | rme | 8 | 14 |
 > | [Baseline survival function](../chapters/proportional-hazards-models.llms.md#def-baseline-surv) | Definition | rme | 7 | 14 |
 > | [Hazard ratio versus baseline](../chapters/proportional-hazards-models.llms.md#def-hr-vs-baseline) | Definition | rme | 10 | 14 |
+> | [Leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) | Definition | sds | 9 | 14 |
+> | [Stationary points of a convex function are global minimizers](https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-convex-stationary) | Corollary | vcods | 6 | 14 |
+> | [Stationary point](https://morrison-lab.github.io/vcods/optimization-optimality.html#def-stationary-point) | Definition | vcods | 5 | 14 |
+> | [Zero vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-zero-vector) | Definition | lads | 5 | 13 |
+> | [Intercept, y-intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) | Definition | mds | 8 | 13 |
+> | [Numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) | Definition | mds | 9 | 13 |
+> | [Marginal distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) | Definition | pds | 6 | 13 |
+> | [Prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) | Definition | pds | 8 | 13 |
+> | [Discrete-time hazard](https://morrison-lab.github.io/pds/survival-hazard.html#def-discrete-hazard) | Definition | pds | 1 | 13 |
 > | [Per-observation log-likelihood component](../chapters/fitting-logistic-regression-models.llms.md#lem-logistic-loglik-component) | Lemma | rme | 1 | 13 |
 > | [The derivative of the odds with respect to the coefficients is the covariate vector times the odds](../chapters/fitting-logistic-regression-models.llms.md#thm-d_odds_d_beta) | Theorem | rme | 2 | 13 |
+> | [Risk difference (also called the absolute risk reduction)](https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-difference) | Definition | sds | 1 | 13 |
+> | [Estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) | Definition | sds | 5 | 13 |
+> | [Hessian matrix](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-hessian) | Definition | vcods | 5 | 13 |
+> | [Sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) | Definition | mcs | 4 | 12 |
+> | [Real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) | Definition | mcs | 7 | 12 |
+> | [Power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) | Definition | mds | 7 | 12 |
+> | [Deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation) | Definition | pds | 6 | 12 |
 > | [Risk difference](../chapters/binary-outcome-associations.llms.md#def-RD) | Definition | rme | 9 | 12 |
 > | [Chain rule applied to the score component](../chapters/fitting-logistic-regression-models.llms.md#lem-logistic-score-comp) | Lemma | rme | 1 | 12 |
 > | [Partial likelihood, Cox partial likelihood](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-partial-lik) | Definition | rme | 4 | 12 |
 > | [Imputation](../chapters/incomplete-data.llms.md#def-imputation) | Definition | rme | 7 | 12 |
 > | [Observation indicator, response indicator](../chapters/incomplete-data.llms.md#def-observation-indicator) | Definition | rme | 6 | 12 |
 > | [Discrete-time hazard](../chapters/intro-to-survival-analysis.llms.md#def-discrete-haz-risk) | Definition | rme | 5 | 12 |
+> | [Sample variance](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) | Definition | sds | 8 | 12 |
+> | [Confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) | Definition | sds | 11 | 12 |
+> | [Coefficient of determination](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-r-squared) | Definition | sds | 5 | 12 |
+> | [Positive semidefinite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-semidefinite) | Definition | lads | 4 | 11 |
+> | [The inverse of a symmetric matrix is symmetric](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#cor-inverse-symmetric) | Corollary | lads | 2 | 11 |
+> | [Invertible matrix, non-singular matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix) | Definition | lads | 5 | 11 |
+> | [Theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) | Definition | mcs | 5 | 11 |
+> | [Inverse function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function) | Definition | mcs | 5 | 11 |
+> | [Biconditional](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-biconditional) | Definition | mcs | 9 | 11 |
+> | [Linear function of one variable](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function) | Definition | mds | 6 | 11 |
+> | [Uncorrelated random variables](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) | Definition | pds | 6 | 11 |
+> | [Random](https://morrison-lab.github.io/pds/notation.html#def-random) | Definition | pds | 4 | 11 |
 > | [The probability is the odds divided by 1 plus the odds](../chapters/binary-outcome-associations.llms.md#thm-odds-to-prob) | Theorem | rme | 4 | 11 |
 > | [Individual causal effect](../chapters/causal-inference.llms.md#def-individual-causal-effect) | Definition | rme | 5 | 11 |
 > | [An observation’s score component is its covariate vector times its error](../chapters/fitting-logistic-regression-models.llms.md#thm-logistic-score-comp) | Theorem | rme | 2 | 11 |
 > | [Difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) | Definition | rme | 11 | 11 |
 > | [Zero-truncated Poisson distribution](../chapters/overdispersion-excess-zeros.llms.md#def-zero-truncated-poisson) | Definition | rme | 6 | 11 |
+> | [Slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) | Definition | sds | 11 | 11 |
+> | [Null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) | Definition | sds | 8 | 11 |
+> | [Observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) | Definition | sds | 7 | 11 |
+> | [Basis function](https://morrison-lab.github.io/lds/chapters/feature-expansion.html#def-basis-function) | Definition | lds | 3 | 10 |
+> | [Absolute value of a real number](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) | Definition | mds | 4 | 10 |
+> | [Standard normal distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) | Definition | pds | 7 | 10 |
 > | [Variance function](../chapters/canonical-links.llms.md#def-variance-function) | Definition | rme | 2 | 10 |
 > | [Score function decomposes over observations](../chapters/fitting-logistic-regression-models.llms.md#lem-score-logistic) | Lemma | rme | 2 | 10 |
 > | [Potential mean, mean potential outcome](../chapters/odds-ratio-alternatives.llms.md#def-potential-mean) | Definition | rme | 9 | 10 |
 > | [The causal marginal risk is an expectation over the whole population](../chapters/odds-ratio-alternatives.llms.md#thm-causal-marginal-risk) | Theorem | rme | 6 | 10 |
+> | [Mean squares](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-mean-squares) | Definition | sds | 3 | 10 |
+> | [Control](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) | Definition | sds | 6 | 10 |
+> | [Interaction term, product term](https://morrison-lab.github.io/sds/exponential-families.html#def-interaction-term) | Definition | sds | 1 | 10 |
+> | [Outcome vector](https://morrison-lab.github.io/sds/model-validation.html#def-outcome-vector) | Definition | sds | 4 | 10 |
+> | [Cumulative distribution function (CDF)](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-cdf) | Definition | pds | 4 | 9 |
+> | [Quantile function (population inverse CDF)](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) | Definition | pds | 9 | 9 |
 > | [Risk-set covariate mean](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-risk-set-mean) | Definition | rme | 6 | 9 |
 > | [Interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term) | Definition | rme | 5 | 9 |
 > | [Hazard equals density over survival](../chapters/intro-to-survival-analysis.llms.md#thm-hazard-dens-surv) | Theorem | rme | 3 | 9 |
@@ -413,7 +582,20 @@ There are 899 labeled definitions and results in the notes. They use 10 prerequi
 > | [Interval failure probability](../chapters/nonparametric-survival-analysis.llms.md#def-interval-fail-prob) | Definition | rme | 4 | 9 |
 > | [Kaplan-Meier estimator, product-limit estimator](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator) | Definition | rme | 8 | 9 |
 > | [Acceleration factor](../chapters/parametric-survival-models.llms.md#def-acceleration-factor) | Definition | rme | 8 | 9 |
+> | [Centered sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-centered-sums) | Definition | sds | 5 | 9 |
+> | [Continuous variable](https://morrison-lab.github.io/sds/data.html#def-continuous-var) | Definition | sds | 5 | 9 |
+> | [Tuning parameter](https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter) | Definition | sds | 3 | 9 |
 > | [standardization](https://morrison-lab.github.io/cie/competing-events.html#def-standardization) | Definition | cie | 2 | 8 |
+> | [Weighted sum](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-sum) | Definition | lads | 5 | 8 |
+> | [Ordered pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) | Definition | mcs | 8 | 8 |
+> | [Concave function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave) | Definition | mds | 7 | 8 |
+> | [Infimum, greatest lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) | Definition | mds | 2 | 8 |
+> | [Convergent sequence (converges)](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence) | Definition | mds | 2 | 8 |
+> | [Proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) | Definition | mds | 5 | 8 |
+> | [Chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule) | Theorem | mds | 5 | 8 |
+> | [Variance of a linear combination](https://morrison-lab.github.io/pds/covariance-matrix.html#thm-var-lincom) | Theorem | pds | 4 | 8 |
+> | [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull) | Definition | pds | 7 | 8 |
+> | [Bayes’ theorem: reversing a conditional probability multiplies it by a ratio of probabilities](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes) | Theorem | pds | 3 | 8 |
 > | [The log partial likelihood is a sum over the event times](../chapters/fitting-proportional-hazards-models.llms.md#thm-ph-partial-loglik) | Theorem | rme | 2 | 8 |
 > | [Basis expansion](../chapters/generalized-additive-models.llms.md#def-basis-expansion) | Definition | rme | 2 | 8 |
 > | [Knot](../chapters/generalized-additive-models.llms.md#def-knot) | Definition | rme | 5 | 8 |
@@ -421,6 +603,18 @@ There are 899 labeled definitions and results in the notes. They use 10 prerequi
 > | [Nelson-Aalen estimator](../chapters/nonparametric-survival-analysis.llms.md#def-na-cuhaz-est) | Definition | rme | 5 | 8 |
 > | [Hurdle Poisson regression model](../chapters/overdispersion-excess-zeros.llms.md#def-hurdle-reg) | Definition | rme | 8 | 8 |
 > | [Accelerated failure time model, AFT model](../chapters/parametric-survival-models.llms.md#def-aft) | Definition | rme | 6 | 8 |
+> | [One-way analysis of variance](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-one-way-anova) | Definition | sds | 2 | 8 |
+> | [Posterior distribution](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) | Definition | sds | 7 | 8 |
+> | [Test statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) | Definition | sds | 6 | 8 |
+> | [Second-derivative test for concavity](https://morrison-lab.github.io/vcods/optimization-convexity.html#thm-concave-hessian) | Theorem | vcods | 4 | 8 |
+> | [Second-derivative test for convexity](https://morrison-lab.github.io/vcods/optimization-convexity.html#thm-convex-hessian) | Theorem | vcods | 3 | 8 |
+> | [Partial derivative](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) | Definition | vcods | 5 | 8 |
+> | [g formula algorithm](https://morrison-lab.github.io/win/chapters/13-standardization-parametric-g-formula.html#def-g-formula-algorithm) | Definition | win | 1 | 8 |
+> | [Determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant) | Definition | lads | 4 | 7 |
+> | [Normal equations](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-normal-equations) | Definition | lads | 2 | 7 |
+> | [Degree of a polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) | Definition | mds | 6 | 7 |
+> | [Binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-binomial) | Definition | pds | 7 | 7 |
+> | [Law of iterated expectations: the mean of a conditional expectation is the mean](https://morrison-lab.github.io/pds/fubini-tonelli.html#thm-lie) | Theorem | pds | 6 | 7 |
 > | [Additive hazards model, Aalen’s additive model](../chapters/additive-hazards-models.llms.md#def-additive-haz) | Definition | rme | 5 | 7 |
 > | [Estimated risk score](../chapters/building-cox-models.llms.md#def-estimated-risk-score) | Definition | rme | 3 | 7 |
 > | [Average Treatment Effect (ATE)](../chapters/causal-inference.llms.md#def-ate) | Definition | rme | 7 | 7 |
@@ -431,6 +625,22 @@ There are 899 labeled definitions and results in the notes. They use 10 prerequi
 > | [Inverse survival function (survival quantile function)](../chapters/intro-to-survival-analysis.llms.md#def-inv-surv-fn) | Definition | rme | 4 | 7 |
 > | [Derivative of expit](../chapters/logistic-regression.llms.md#cor-deriv-expit) | Corollary | rme | 3 | 7 |
 > | [G-computation, g-formula](../chapters/odds-ratio-alternatives.llms.md#def-g-computation) | Definition | rme | 4 | 7 |
+> | [Case](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) | Definition | sds | 6 | 7 |
+> | [Hat matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-hat-matrix) | Definition | sds | 6 | 7 |
+> | [Binary random variable](https://morrison-lab.github.io/sds/data.html#def-binary) | Definition | sds | 3 | 7 |
+> | [Standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) | Definition | sds | 5 | 7 |
+> | [t-distribution (Student’s t-distribution)](https://morrison-lab.github.io/sds/inference.html#def-t-dist) | Definition | sds | 7 | 7 |
+> | [Mean function](https://morrison-lab.github.io/sds/model-validation.html#def-mean-function) | Definition | sds | 3 | 7 |
+> | [Nested linear regression models](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models) | Definition | sds | 7 | 7 |
+> | [Derivative of a dot product, transpose-product form](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#cor-deriv-lincom-tp) | Corollary | vcods | 2 | 7 |
+> | [Derivative of a quadratic form with a symmetric matrix](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#cor-quadratic-form-symmetric) | Corollary | vcods | 2 | 7 |
+> | [Positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) | Definition | lads | 3 | 6 |
+> | [Expanding a product](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-expand-product) | Definition | mds | 1 | 6 |
+> | [Polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) | Definition | mds | 5 | 6 |
+> | [Limit of a function at a point](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) | Definition | mds | 1 | 6 |
+> | [Alternative formula for covariance](https://morrison-lab.github.io/pds/covariance.html#thm-alt-cov) | Theorem | pds | 3 | 6 |
+> | [Prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) | Definition | pds | 6 | 6 |
+> | [A marginal density is a weighted sum of conditional densities](https://morrison-lab.github.io/pds/random-vectors.html#cor-total-prob-density) | Corollary | pds | 1 | 6 |
 > | [Gradient of fitted probability w.r.t. coefficients](../chapters/fitting-logistic-regression-models.llms.md#thm-d_pi_d_beta) | Theorem | rme | 1 | 6 |
 > | [Penalized residual sum of squares](../chapters/generalized-additive-models.llms.md#def-penalized-rss) | Definition | rme | 1 | 6 |
 > | [Spline](../chapters/generalized-additive-models.llms.md#def-spline) | Definition | rme | 5 | 6 |
@@ -445,7 +655,26 @@ There are 899 labeled definitions and results in the notes. They use 10 prerequi
 > | [Observed marginal risk](../chapters/odds-ratio-alternatives.llms.md#def-observed-marginal-risk) | Definition | rme | 6 | 6 |
 > | [The hazard is the baseline hazard times the hazard factor](../chapters/proportional-hazards-models.llms.md#thm-ph-haz-decomp) | Theorem | rme | 1 | 6 |
 > | [Matched set](../chapters/study-designs.llms.md#def-matched-set) | Definition | rme | 4 | 6 |
+> | [Simple linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr) | Definition | sds | 4 | 6 |
+> | [Closed-form OLS estimates](https://morrison-lab.github.io/sds/correlation-regression.html#thm-ols-slr) | Theorem | sds | 4 | 6 |
+> | [Bin](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) | Definition | sds | 5 | 6 |
+> | [Random sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-random-sample) | Definition | sds | 4 | 6 |
+> | [Training set](https://morrison-lab.github.io/sds/model-validation.html#def-training-set) | Definition | sds | 4 | 6 |
+> | [First-order necessary condition](https://morrison-lab.github.io/vcods/optimization-optimality.html#thm-first-order-condition) | Theorem | vcods | 1 | 6 |
 > | [path](https://morrison-lab.github.io/cie/causal-diagrams.html#def-path) | Definition | cie | 3 | 5 |
+> | [Cauchy-Schwarz inequality](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-cauchy-schwarz) | Theorem | lads | 2 | 5 |
+> | [Matrix multiplication](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult) | Definition | lads | 2 | 5 |
+> | [Inverse of a product](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#thm-inverse-product) | Theorem | lads | 1 | 5 |
+> | [Transpose of a product](https://morrison-lab.github.io/lads/linear-algebra-transposes.html#thm-transpose-product) | Theorem | lads | 1 | 5 |
+> | [real coordinate space](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) | Definition | lads | 5 | 5 |
+> | [Definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) | Definition | mcs | 4 | 5 |
+> | [Integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers) | Definition | mcs | 5 | 5 |
+> | [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) | Definition | mds | 4 | 5 |
+> | [exp log inverse](https://morrison-lab.github.io/mds/algebra-exponentials.html#thm-exp-log-inverse) | Theorem | mds | 1 | 5 |
+> | [Quadratic polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) | Definition | mds | 3 | 5 |
+> | [fubini tonelli](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli) | Theorem | mds | 1 | 5 |
+> | [Expectation of time-to-event variables](https://morrison-lab.github.io/pds/fubini-tonelli.html#thm-surv-mean) | Theorem | pds | 1 | 5 |
+> | [Simplified expression for variance](https://morrison-lab.github.io/pds/variance-covariance.html#thm-variance) | Theorem | pds | 2 | 5 |
 > | [Inverse-odds function inverts the odds function](../chapters/binary-outcome-associations.llms.md#cor-invodds-odds-inv) | Corollary | rme | 1 | 5 |
 > | [Competing Risks Data](../chapters/building-cox-models.llms.md#def-competing-risks) | Definition | rme | 1 | 5 |
 > | [Cumulative Incidence Function](../chapters/building-cox-models.llms.md#def-cumulative-incidence) | Definition | rme | 5 | 5 |
@@ -469,7 +698,29 @@ There are 899 labeled definitions and results in the notes. They use 10 prerequi
 > | [Variance inflation factor, VIF](../chapters/predictor-selection.llms.md#def-vif) | Definition | rme | 3 | 5 |
 > | [The population hazard is a mean over the people still at risk](../chapters/proportional-hazards-models.llms.md#thm-population-hazard) | Theorem | rme | 3 | 5 |
 > | [Logistic model for matched sets](../chapters/study-designs.llms.md#def-set-logistic) | Definition | rme | 3 | 5 |
-> | [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) | Definition | sds | 1 | 5 |
+> | [Sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity) | Definition | sds | 3 | 5 |
+> | [Specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity) | Definition | sds | 3 | 5 |
+> | [Deviations from the sample mean sum to zero](https://morrison-lab.github.io/sds/correlation-regression.html#lem-sum-deviations-zero) | Lemma | sds | 4 | 5 |
+> | [Canonical link function](https://morrison-lab.github.io/sds/exponential-families.html#def-canonical-link) | Definition | sds | 1 | 5 |
+> | [Interaction](https://morrison-lab.github.io/sds/exponential-families.html#def-interaction) | Definition | sds | 1 | 5 |
+> | [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) | Definition | sds | 4 | 5 |
+> | [Expected information matrix (Fisher information matrix, information matrix)](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) | Definition | sds | 4 | 5 |
+> | [The Gaussian log-likelihood is a decreasing linear function of the residual sum of squares](https://morrison-lab.github.io/sds/least-squares-likelihood.html#thm-gaussian-loglik-rss) | Theorem | sds | 1 | 5 |
+> | [Orthogonal vectors](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-orthogonal-vectors) | Definition | lads | 2 | 4 |
+> | [Projection matrix onto a column space](https://morrison-lab.github.io/lads/linear-algebra-projections.html#def-column-space-projector) | Definition | lads | 1 | 4 |
+> | [Idempotent matrix (projection matrix)](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-idempotent-matrix) | Definition | lads | 1 | 4 |
+> | [Linearly independent vectors](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent) | Definition | lads | 3 | 4 |
+> | [Expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) | Definition | mcs | 2 | 4 |
+> | [Constant of a function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant) | Definition | mcs | 3 | 4 |
+> | [Subset](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) | Definition | mcs | 2 | 4 |
+> | [Non-strict inequalities](https://morrison-lab.github.io/mds/algebra-basics.html#def-non-strict-inequality) | Definition | mds | 3 | 4 |
+> | [Strictly concave function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-concave) | Definition | mds | 2 | 4 |
+> | [Gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) | Definition | pds | 4 | 4 |
+> | [New observation](https://morrison-lab.github.io/pds/loss-risk.html#def-new-observation) | Definition | pds | 3 | 4 |
+> | [Multivariate normal distribution (multivariate Gaussian distribution)](https://morrison-lab.github.io/pds/multivariate-gaussian.html#def-mvn) | Definition | pds | 3 | 4 |
+> | [Probability of a subset’s intersection](https://morrison-lab.github.io/pds/probability-basics.html#thm-prob-subset) | Theorem | pds | 2 | 4 |
+> | [Range of a random variable](https://morrison-lab.github.io/pds/random-variables.html#def-range) | Definition | pds | 1 | 4 |
+> | [Law of total variance (conditional variance formula, Eve’s law, variance decomposition formula)](https://morrison-lab.github.io/pds/variance-covariance.html#thm-total-variance) | Theorem | pds | 4 | 4 |
 > | [Cumulative coefficient](../chapters/additive-hazards-models.llms.md#def-cumulative-coef) | Definition | rme | 2 | 4 |
 > | [The expit function is the inverse of the logit function](../chapters/binary-outcome-associations.llms.md#thm-logit-expit) | Theorem | rme | 1 | 4 |
 > | [The odds are the probability divided by 1 minus the probability](../chapters/binary-outcome-associations.llms.md#thm-prob-to-odds) | Theorem | rme | 3 | 4 |
@@ -505,9 +756,35 @@ There are 899 labeled definitions and results in the notes. They use 10 prerequi
 > | [The Weibull survival function is the exponential of a negative power of time](../chapters/parametric-survival-models.llms.md#thm-weibull-survfn) | Theorem | rme | 2 | 4 |
 > | [Log-hazard function, log-hazard](../chapters/proportional-hazards-models.llms.md#def-loghaz) | Definition | rme | 2 | 4 |
 > | [Given one case per set, the case probabilities don’t depend on the set intercept term](../chapters/study-designs.llms.md#thm-matched-set-prob) | Theorem | rme | 2 | 4 |
+> | [Discrete variable](https://morrison-lab.github.io/sds/data.html#def-discrete-var) | Definition | sds | 3 | 4 |
+> | [Scatter plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-scatterplot) | Definition | sds | 4 | 4 |
+> | [Statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) | Definition | sds | 4 | 4 |
 > | [blocked path](https://morrison-lab.github.io/cie/causal-diagrams.html#def-blocked-path) | Definition | cie | 1 | 3 |
 > | [dag](https://morrison-lab.github.io/cie/causal-diagrams.html#def-dag) | Definition | cie | 3 | 3 |
 > | [backdoor path](https://morrison-lab.github.io/cie/confounding.html#def-backdoor-path) | Definition | cie | 1 | 3 |
+> | [Norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) | Definition | lads | 2 | 3 |
+> | [Euclidean distance](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance) | Definition | lads | 2 | 3 |
+> | [Orthonormal vectors](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-orthonormal-vectors) | Definition | lads | 2 | 3 |
+> | [Orthogonal matrix (orthonormal matrix)](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-orthogonal-matrix) | Definition | lads | 2 | 3 |
+> | [Balanced accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-balanced-accuracy) | Definition | lds | 3 | 3 |
+> | [Natural cubic spline](https://morrison-lab.github.io/lds/chapters/natural-smoothing-splines.html#def-natural-spline) | Definition | lds | 1 | 3 |
+> | [Residual variance, residual noise variance, irreducible error](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance) | Definition | lds | 2 | 3 |
+> | [Knots](https://morrison-lab.github.io/lds/chapters/polynomial-step-functions.html#def-knot) | Definition | lds | 3 | 3 |
+> | [Algorithm](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm) | Definition | mcs | 1 | 3 |
+> | [Argument, input](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) | Definition | mcs | 1 | 3 |
+> | [Exponent of a power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) | Definition | mds | 2 | 3 |
+> | [Solution of an equation](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution) | Definition | mds | 2 | 3 |
+> | [Limit of a sequence](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) | Definition | mds | 2 | 3 |
+> | [The integral of a derivative is the net change of the function](https://morrison-lab.github.io/mds/calculus-ftc.html#cor-ftc-integral-of-deriv) | Corollary | mds | 2 | 3 |
+> | [Integral of a real-valued function](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) | Definition | mds | 1 | 3 |
+> | [Linearity of expectation](https://morrison-lab.github.io/pds/expectation.html#thm-linearity-expectation) | Theorem | pds | 2 | 3 |
+> | [Joint distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-distribution) | Definition | pds | 3 | 3 |
+> | [Convergence in probability](https://morrison-lab.github.io/pds/limit-theorems.html#def-convergence-in-probability) | Definition | pds | 1 | 3 |
+> | [Central Limit Theorem](https://morrison-lab.github.io/pds/limit-theorems.html#thm-clt) | Theorem | pds | 1 | 3 |
+> | [Weak law of large numbers](https://morrison-lab.github.io/pds/limit-theorems.html#thm-wlln) | Theorem | pds | 1 | 3 |
+> | [Negative binomial distribution](https://morrison-lab.github.io/pds/mixture-distributions.html#def-nb) | Definition | pds | 2 | 3 |
+> | [Prior probability](https://morrison-lab.github.io/pds/probability-basics.html#def-prior-probability) | Definition | pds | 1 | 3 |
+> | [Uniform distribution on an interval](https://morrison-lab.github.io/pds/random-variables.html#def-uniform) | Definition | pds | 3 | 3 |
 > | [The inverse odds are the reciprocal of 1 plus the reciprocal odds](../chapters/binary-outcome-associations.llms.md#lem-invodds-simplified) | Lemma | rme | 1 | 3 |
 > | [Log-binomial model](../chapters/binary-outcome-link-functions.llms.md#def-log-binomial-model) | Definition | rme | 2 | 3 |
 > | [Martingale residual](../chapters/building-cox-models.llms.md#def-martingale-residual) | Definition | rme | 3 | 3 |
@@ -553,7 +830,50 @@ There are 899 labeled definitions and results in the notes. They use 10 prerequi
 > | [The difference in log-hazards is the log of the hazard ratio](../chapters/proportional-hazards-models.llms.md#thm-diff-loghaz) | Theorem | rme | 2 | 3 |
 > | [Generalized least squares, GLS](../chapters/spatial-statistics.llms.md#def-gls) | Definition | rme | 3 | 3 |
 > | [Conditional likelihood for matched sets](../chapters/study-designs.llms.md#def-matched-conditional-lik) | Definition | rme | 2 | 3 |
-> | [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) | Definition | pds | 1 | 2 |
+> | [Marginal likelihood (evidence)](https://morrison-lab.github.io/sds/bayesian-inference.html#def-marginal-likelihood) | Definition | sds | 1 | 3 |
+> | [Normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations) | Definition | sds | 2 | 3 |
+> | [Expanded centered sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#lem-sxx-expand) | Lemma | sds | 1 | 3 |
+> | [Bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) | Definition | sds | 2 | 3 |
+> | [Consistent estimator](https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent) | Definition | sds | 3 | 3 |
+> | [Likelihood component (likelihood factor)](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-factor) | Definition | sds | 1 | 3 |
+> | [Likelihood of a single observation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-obs) | Definition | sds | 2 | 3 |
+> | [Likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) | Definition | sds | 3 | 3 |
+> | [Newton-Raphson algorithm](https://morrison-lab.github.io/sds/mle-data-examples.html#def-newton-raphson) | Definition | sds | 3 | 3 |
+> | [Akaike information criterion (AIC)](https://morrison-lab.github.io/sds/model-validation.html#def-aic) | Definition | sds | 3 | 3 |
+> | [Continuity at a point in several variables](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-continuous-several) | Definition | vcods | 2 | 3 |
+> | [Basis](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-basis) | Definition | lads | 1 | 2 |
+> | [An independent list extends to a basis](https://morrison-lab.github.io/lads/linear-algebra-bases.html#thm-extend-basis) | Theorem | lads | 1 | 2 |
+> | [Definite matrices are Gram matrices](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-pd-gram) | Theorem | lads | 1 | 2 |
+> | [Column space, range, image](https://morrison-lab.github.io/lads/linear-algebra-column-null-space.html#def-column-space) | Definition | lads | 1 | 2 |
+> | [A positive definite matrix has a positive definite inverse](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#thm-pd-inverse) | Theorem | lads | 1 | 2 |
+> | [matrix induced inner product](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-matrix-induced-inner-product) | Definition | lads | 1 | 2 |
+> | [Identity matrix](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix) | Definition | lads | 2 | 2 |
+> | [Gram-Schmidt process](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-gram-schmidt) | Definition | lads | 1 | 2 |
+> | [Orthonormal basis](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-orthonormal-basis) | Definition | lads | 1 | 2 |
+> | [What Gram-Schmidt produces](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#thm-gram-schmidt) | Theorem | lads | 1 | 2 |
+> | [Coordinates in an orthonormal basis are dot products](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#thm-orthonormal-expansion) | Theorem | lads | 1 | 2 |
+> | [gram invertible](https://morrison-lab.github.io/lads/linear-algebra-projections.html#thm-gram-invertible) | Theorem | lads | 1 | 2 |
+> | [Projecting with an orthonormal basis](https://morrison-lab.github.io/lads/linear-algebra-projections.html#thm-projector-onb) | Theorem | lads | 1 | 2 |
+> | [Orthogonal matrices preserve length](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#thm-orthogonal-norm) | Theorem | lads | 1 | 2 |
+> | [Rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) | Definition | lads | 2 | 2 |
+> | [Span](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-span) | Definition | lads | 1 | 2 |
+> | [Trace](https://morrison-lab.github.io/lads/linear-algebra-trace.html#def-trace) | Definition | lads | 1 | 2 |
+> | [Span](https://morrison-lab.github.io/lds/chapters/non-parametric-models.html#def-span) | Definition | lds | 1 | 2 |
+> | [Truncated power basis](https://morrison-lab.github.io/lds/chapters/splines.html#def-truncated-power-basis) | Definition | lds | 1 | 2 |
+> | [If and only if, iff](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) | Definition | mcs | 2 | 2 |
+> | [Positive integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) | Definition | mcs | 1 | 2 |
+> | [Strict inequalities](https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality) | Definition | mds | 2 | 2 |
+> | [Bounded](https://morrison-lab.github.io/mds/algebra-convexity.html#def-bounded) | Definition | mds | 1 | 2 |
+> | [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) | Definition | mds | 1 | 2 |
+> | [Affine function of one variable](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-affine-function) | Definition | mds | 1 | 2 |
+> | [Quotient rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-quotient-rule) | Theorem | mds | 1 | 2 |
+> | [Gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function) | Definition | mds | 2 | 2 |
+> | [Law of total covariance (covariance decomposition formula, conditional covariance formula)](https://morrison-lab.github.io/pds/covariance.html#thm-total-cov) | Theorem | pds | 2 | 2 |
+> | [Variance of the gamma distribution](https://morrison-lab.github.io/pds/distributions.html#cor-gamma-variance) | Corollary | pds | 2 | 2 |
+> | [Independence with densities: the joint density factors](https://morrison-lab.github.io/pds/independence.html#thm-indpt-density) | Theorem | pds | 1 | 2 |
+> | [Joint density-mass function](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-density-mass) | Definition | pds | 1 | 2 |
+> | [Complement of an event](https://morrison-lab.github.io/pds/probability-basics.html#def-complement) | Definition | pds | 2 | 2 |
+> | [Precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) | Definition | pds | 1 | 2 |
 > | [Aalen estimator](../chapters/additive-hazards-models.llms.md#def-aalen-est) | Definition | rme | 2 | 2 |
 > | [Posterior model probability](../chapters/bayesian-model-averaging.llms.md#def-posterior-model-probability) | Definition | rme | 2 | 2 |
 > | [Disease odds ratio](../chapters/binary-outcome-associations.llms.md#def-disease-OR) | Definition | rme | 2 | 2 |
@@ -634,8 +954,49 @@ There are 899 labeled definitions and results in the notes. They use 10 prerequi
 > | [Spatial weight](../chapters/spatial-statistics.llms.md#def-spatial-weights) | Definition | rme | 2 | 2 |
 > | [Conditional logistic regression](../chapters/study-designs.llms.md#def-conditional-logistic) | Definition | rme | 2 | 2 |
 > | [The odds in a sample are the population odds times a ratio of sampling probabilities](../chapters/study-designs.llms.md#prp-odds-sampled) | Proposition | rme | 1 | 2 |
+> | [Hat matrix times a vector is its orthogonal projection onto the column space](https://morrison-lab.github.io/sds/correlation-regression.html#thm-hat-matrix-projects) | Theorem | sds | 1 | 2 |
+> | [Replicates](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-replicates) | Definition | sds | 1 | 2 |
+> | [Sample median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) | Definition | sds | 2 | 2 |
+> | [Sample proportion](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) | Definition | sds | 2 | 2 |
+> | [Null deviance of a GLM](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-null-deviance) | Definition | sds | 1 | 2 |
+> | [F-distribution](https://morrison-lab.github.io/sds/inference.html#def-f-dist) | Definition | sds | 2 | 2 |
+> | [Central limit theorem for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle) | Theorem | sds | 1 | 2 |
+> | [Bayesian information criterion (BIC)](https://morrison-lab.github.io/sds/model-validation.html#def-bic) | Definition | sds | 2 | 2 |
+> | [Empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) | Definition | sds | 2 | 2 |
+> | [Prediction interval](https://morrison-lab.github.io/sds/prediction-intervals.html#def-prediction-interval) | Definition | sds | 2 | 2 |
+> | [The exponential function lies above its tangent line at zero](https://morrison-lab.github.io/vcods/optimization-convexity.html#thm-exp-above-tangent) | Theorem | vcods | 2 | 2 |
 > | [causal path](https://morrison-lab.github.io/cie/causal-diagrams.html#def-causal-path) | Definition | cie | 1 | 1 |
-> | [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) | Definition | pds | 1 | 1 |
+> | [Off-diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-off-diagonal-entry) | Definition | lads | 1 | 1 |
+> | [Coefficients of a linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-lincom-coefficient) | Definition | lads | 1 | 1 |
+> | [Area under the ROC curve (ROC AUC)](https://morrison-lab.github.io/lds/chapters/metrics.html#def-roc-auc) | Definition | lds | 1 | 1 |
+> | [Receiver operating characteristic (ROC) curve](https://morrison-lab.github.io/lds/chapters/metrics.html#def-roc-curve) | Definition | lds | 1 | 1 |
+> | [Derivation](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-derivation) | Definition | mcs | 1 | 1 |
+> | [Result](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-result) | Definition | mcs | 1 | 1 |
+> | [Graph of a function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) | Definition | mcs | 1 | 1 |
+> | [Intersection](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-intersection) | Definition | mcs | 1 | 1 |
+> | [A subset is its own intersection](https://morrison-lab.github.io/mcs/chapters/set-proofs.html#thm-subset-intersection) | Theorem | mcs | 1 | 1 |
+> | [Substituting equivalent expressions](https://morrison-lab.github.io/mds/algebra-basics.html#thm-substitution) | Theorem | mds | 1 | 1 |
+> | [Chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord) | Definition | mds | 1 | 1 |
+> | [Strictly convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex) | Definition | mds | 1 | 1 |
+> | [Logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) | Definition | mds | 1 | 1 |
+> | [Linear approximation (first-order Taylor approximation, first-order Taylor expansion)](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-linear-approximation) | Definition | mds | 1 | 1 |
+> | [Smooth function (infinitely differentiable function)](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-smooth-function) | Definition | mds | 1 | 1 |
+> | [Derivative of natural logarithm](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-deriv-log) | Theorem | mds | 1 | 1 |
+> | [The integral of an even function over a symmetric interval is twice its integral over the right half](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-integral-even-function) | Theorem | mds | 1 | 1 |
+> | [Measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) | Definition | mds | 1 | 1 |
+> | [Conditional expectation is linear](https://morrison-lab.github.io/pds/conditional-expectation.html#thm-cond-linearity) | Theorem | pds | 1 | 1 |
+> | [Variance of a sum of two random variables](https://morrison-lab.github.io/pds/covariance-matrix.html#cor-var-lincom2) | Corollary | pds | 1 | 1 |
+> | [Gaussian distributions are closed under affine transformations](https://morrison-lab.github.io/pds/cumulative-distributions.html#thm-normal-affine) | Theorem | pds | 1 | 1 |
+> | [The gamma distribution with shape 1 is the exponential](https://morrison-lab.github.io/pds/distributions.html#cor-gamma-exponential) | Corollary | pds | 1 | 1 |
+> | [Offset](https://morrison-lab.github.io/pds/distributions.html#def-offset) | Definition | pds | 1 | 1 |
+> | [Mean and variance of the binomial distribution](https://morrison-lab.github.io/pds/distributions.html#thm-binomial-moments) | Theorem | pds | 1 | 1 |
+> | [Law of the Unconscious Statistician (LOTUS)](https://morrison-lab.github.io/pds/expectation.html#thm-lotus) | Theorem | pds | 1 | 1 |
+> | [Functions of separate groups of independent random variables are independent](https://morrison-lab.github.io/pds/independence.html#thm-indpt-groups) | Theorem | pds | 1 | 1 |
+> | [Conditional density with respect to a measure](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-density) | Definition | pds | 1 | 1 |
+> | [Mean and variance of a sample mean of IID random variables](https://morrison-lab.github.io/pds/limit-theorems.html#cor-mean-iid-moments) | Corollary | pds | 1 | 1 |
+> | [p neg](https://morrison-lab.github.io/pds/probability-basics.html#cor-p-neg) | Corollary | pds | 1 | 1 |
+> | [Stochastic process, random process](https://morrison-lab.github.io/pds/random-variables.html#def-stochastic-process) | Definition | pds | 1 | 1 |
+> | [discrete hazard unit interval](https://morrison-lab.github.io/pds/survival-hazard.html#cor-discrete-hazard-unit-interval) | Corollary | pds | 1 | 1 |
 > | [LASSO estimate](../chapters/automated-predictor-selection.llms.md#def-lasso) | Definition | rme | 1 | 1 |
 > | [Prediction sum of squares (predicted residual sum of squares, PRESS)](../chapters/automated-predictor-selection.llms.md#def-press) | Definition | rme | 1 | 1 |
 > | [AIC compares nested models as a likelihood ratio test does](../chapters/automated-predictor-selection.llms.md#thm-aic-lrt) | Theorem | rme | 1 | 1 |
@@ -796,6 +1157,29 @@ There are 899 labeled definitions and results in the notes. They use 10 prerequi
 > | [The conditional odds ratio for matched pairs is a ratio of discordant pairs](../chapters/study-designs.llms.md#thm-matched-pairs-or) | Theorem | rme | 1 | 1 |
 > | [The odds ratio in a sample is the population odds ratio times a sampling factor](../chapters/study-designs.llms.md#thm-or-sampled) | Theorem | rme | 1 | 1 |
 > | [Prevalence odds are the rate of new cases times the mean duration](../chapters/study-designs.llms.md#thm-prevalence-odds) | Theorem | rme | 1 | 1 |
+> | [Prevalence](https://morrison-lab.github.io/sds/classification.html#def-prevalence) | Definition | sds | 1 | 1 |
+> | [Ordinal variable](https://morrison-lab.github.io/sds/data.html#def-ordinal-var) | Definition | sds | 1 | 1 |
+> | [Mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse) | Definition | sds | 1 | 1 |
+> | [Exponential family](https://morrison-lab.github.io/sds/exponential-families.html#def-exponential-family) | Definition | sds | 1 | 1 |
+> | [Coverage probability](https://morrison-lab.github.io/sds/inference.html#def-coverage-probability) | Definition | sds | 1 | 1 |
+> | [Margin of error, radius, half-width](https://morrison-lab.github.io/sds/inference.html#def-margin-error) | Definition | sds | 1 | 1 |
+> | [Significance level](https://morrison-lab.github.io/sds/inference.html#def-significance-level) | Definition | sds | 1 | 1 |
+> | [A sum of squared standard Gaussians has a chi-square distribution](https://morrison-lab.github.io/sds/inference.html#thm-chi-square-sum-squares) | Theorem | sds | 1 | 1 |
+> | [A ratio of independent scaled chi-squares has an F-distribution](https://morrison-lab.github.io/sds/inference.html#thm-f-ratio) | Theorem | sds | 1 | 1 |
+> | [Wald confidence interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci) | Definition | sds | 1 | 1 |
+> | [Wald test](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) | Definition | sds | 1 | 1 |
+> | [Wilks’ theorem](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-wilks) | Theorem | sds | 1 | 1 |
+> | [The Gaussian log-likelihood and the residual sum of squares have the same optimizers](https://morrison-lab.github.io/sds/least-squares-likelihood.html#cor-mle-ols) | Corollary | sds | 1 | 1 |
+> | [coef t test](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) | Definition | sds | 1 | 1 |
+> | [Fisher scoring (method of scoring)](https://morrison-lab.github.io/sds/mle-data-examples.html#def-fisher-scoring) | Definition | sds | 1 | 1 |
+> | [Power](https://morrison-lab.github.io/sds/mle-data-examples.html#def-power) | Definition | sds | 1 | 1 |
+> | [Adjusted coefficient of determination](https://morrison-lab.github.io/sds/model-validation.html#def-adjusted-r-squared) | Definition | sds | 1 | 1 |
+> | [Expected prediction error at a covariate value](https://morrison-lab.github.io/sds/model-validation.html#def-epe) | Definition | sds | 1 | 1 |
+> | [Contrast](https://morrison-lab.github.io/sds/multiple-testing.html#def-contrast) | Definition | sds | 1 | 1 |
+> | [Exchangeable random variables](https://morrison-lab.github.io/sds/permutation-tests.html#def-exchangeable) | Definition | sds | 1 | 1 |
+> | [Partial F-test](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-partial-f-test) | Definition | sds | 1 | 1 |
+> | [Total sum of squares](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-tss) | Definition | sds | 1 | 1 |
+> | [First-order characterization of convexity](https://morrison-lab.github.io/vcods/optimization-convexity.html#thm-convex-first-order) | Theorem | vcods | 1 | 1 |
 >
 > Table 2.1: All results with at least one descendant, sorted by number of total descendants (most-foundational first).
 

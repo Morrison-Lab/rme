@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 16:36:35 (UTC)
+Last modified: 2027-01-01: 18:05:28 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1308,7 +1308,7 @@ The [proportional hazards model](#def-ph-model) requires this property, so the p
 
 > **NOTE:**
 >
-> **Example 2.15 (White blood cells and leukemia relapse)** The `anderson` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) come from the [6-MP leukemia trial](../chapters/nonparametric-survival-analysis.llms.md#exm-6mp-leukemia). They record two [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) for each patient:
+> **Example 2.15 (White blood cells and leukemia relapse)** The `anderson` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) come from the [6-MP leukemia trial](../chapters/nonparametric-survival-analysis.llms.md#exm-6mp-leukemia). This example uses two of the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) that they record for each patient:
 >
 > - `rx`: the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure), which is `standard` for placebo and `new` for 6-MP
 > - `logwbc`: the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the patient’s white blood cell measurement

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 16:36:35 (UTC)
+Last modified: 2027-01-01: 18:05:28 (UTC)
 
 # 1 Introduction
 
@@ -2169,7 +2169,12 @@ For many of these models, the outcome [variance](https://morrison-lab.github.io/
 
 > **NOTE:**
 >
-> **Definition 9.2 (Pearson chi-squared statistic)** The **Pearson chi-squared statistic** of a generalized linear model ([Definition 9.1](#def-pearson-residual-glm)) is $X^2 \stackrel{\text{def}}{=}\sum_{i=1}^n r_i^2$ [\[18, Ch. 7 and 8\]](#ref-dunn2018generalized).
+> **Definition 9.2 (Pearson chi-squared statistic)**
+>
+> The **Pearson chi-squared statistic** $X^2$ of a [generalized linear model](#def-glm) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [Pearson residuals](#def-pearson-residual-glm) $r_i$ of its $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) [\[18, pp. 255, 299\]](#ref-dunn2018generalized):
+>
+> $$X^2 \stackrel{\text{def}}{=}\sum_{i=1}^{n} r_i^2
+> \tag{9.14}$$
 
 If the model is adequate and the fitted means are not too small, $X^2$ is approximately [chi-squared distributed](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) with $n- (p + 1)$ [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist), where $p + 1$ is the number of [regression coefficients](#def-linear-predictor), $\beta_0$ through $\beta_p$, so $X^2 / (n- (p + 1))$ should be close to 1. In some later chapters, $p$ already includes $\beta_0$, so the degrees of freedom there are $n- p$. A [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) well above 1 suggests [overdispersion](../chapters/overdispersion-excess-zeros.llms.md#def-overdispersion) [\[18, Ch. 7\]](#ref-dunn2018generalized). The [Overdispersion and Excess Zeros](../chapters/overdispersion-excess-zeros.llms.md) page returns to overdispersion.
 
@@ -2191,7 +2196,7 @@ If the model is adequate and the fitted means are not too small, $X^2$ is approx
 > &\approx 2.160
 > && \text{(divide)}
 > \end{aligned}
-> \tag{9.14}$$
+> \tag{9.15}$$
 >
 > Show R code
 >
@@ -2230,12 +2235,12 @@ We finish with inference. The two main tools of inference are [confidence interv
 By [the central limit theorem for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle), in large [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is approximately [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), with covariance matrix approximated by the inverse of the [observed information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) $-{\ell''\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}$. This approximation gives a 95% [Wald confidence interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci) for $\beta_{j}$:
 
 $$\hat{\beta}_{j} \pm {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \cdot{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}
-\tag{9.15}$$
+\tag{9.16}$$
 
 Here ${\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \approx 1.96$ is the 97.5th [percentile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) of the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal). The [Wald statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) for the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) $\beta_{j} = 0$ is:
 
 $$z_j \stackrel{\text{def}}{=}\frac{\hat{\beta}_{j}}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}} % <!-- check-informal-definitions: allow: this recalls the Wald statistic, whose definition on sds is linked -->
-\tag{9.16}$$
+\tag{9.17}$$
 
 > **NOTE:**
 >
@@ -2258,7 +2263,7 @@ $$z_j \stackrel{\text{def}}{=}\frac{\hat{\beta}_{j}}{{\mathop{\widehat{\operator
 > &= 21
 > && \text{(conditions among the country women)}
 > \end{aligned}
-> \tag{9.17}$$
+> \tag{9.18}$$
 >
 > Substituting into the Hessian from [Example 9.4](#exm-chronic-concavity), the [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) is
 >
@@ -2276,7 +2281,7 @@ $$z_j \stackrel{\text{def}}{=}\frac{\hat{\beta}_{j}}{{\mathop{\widehat{\operator
 > &= \underbrace{\begin{pmatrix}58 & 21 \\ 21 & 21\end{pmatrix}}_{2 \times 2}
 > && \text{(} 37 + 21 = 58 \text{)}
 > \end{aligned}
-> \tag{9.18}$$
+> \tag{9.19}$$
 >
 > Its [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant) is $58 \cdot 21 - 21 \cdot 21 = 21 \cdot 37 = 777$, so its inverse is
 >
@@ -2285,7 +2290,7 @@ $$z_j \stackrel{\text{def}}{=}\frac{\hat{\beta}_{j}}{{\mathop{\widehat{\operator
 > &= \frac{1}{777} \begin{pmatrix}21 & -21 \\ -21 & 58\end{pmatrix}
 > && \text{(inverse of a } 2 \times 2 \text{ matrix)}
 > \end{aligned}
-> \tag{9.19}$$
+> \tag{9.20}$$
 >
 > The lower-right entry is the estimated variance of $\hat{\beta}_1$:
 >
@@ -2306,7 +2311,7 @@ $$z_j \stackrel{\text{def}}{=}\frac{\hat{\beta}_{j}}{{\mathop{\widehat{\operator
 > &\approx 0.07465
 > && \text{(arithmetic)}
 > \end{aligned}
-> \tag{9.20}$$
+> \tag{9.21}$$
 >
 > so ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}} \approx \sqrt{0.07465} \approx 0.2732$.
 >

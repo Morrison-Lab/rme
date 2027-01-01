@@ -2930,7 +2930,9 @@ Figure&nbsp;10: <a href="#/def-KM-estimator">Kaplan-Meier curve</a> for the 6-MP
 </section><section class="slide level2"><div id="sol-compare-surv-ests" class="proof solution">
 <p><span class="proof-title"><em>Solution 5</em>. </span>One option is the <strong>log-rank test</strong>, which compares the <a href="#/def-KM-estimator">Kaplan-Meier estimates</a> of the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival functions</a> of those groups.</p>
 </div>
-</section><section class="slide level2"><aside class="notes"><p>Adapted from <span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[5, <span class="nocase">Sec. IV, pp.&nbsp;67–68</span>]</a></span>:</p>
+</section><section id="sec-logrank-notation" class="slide level2" data-number="3.1"><h2>
+<span class="header-section-number">3.1</span> Notation</h2>
+<aside class="notes"><p>Adapted from <span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[5, <span class="nocase">Sec. IV, pp.&nbsp;67–68</span>]</a></span>:</p>
 <ul>
 <li><p>The <a href="#/def-logrank-test">log-rank test</a> is a large-sample <a href="https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist" class="cross-site-xref">chi-square test</a>. <!-- check-forward-crossrefs: allow: this overview comes before the formal definition --></p></li>
 <li><p>The log-rank test uses a <a href="https://morrison-lab.github.io/sds/inference.html#def-test-statistic" class="cross-site-xref">test statistic</a> that compares KM curves <!-- check-forward-crossrefs: allow: this overview comes before the formal definition --> between groups across all survival times.</p></li>
@@ -2946,9 +2948,7 @@ Figure&nbsp;10: <a href="#/def-KM-estimator">Kaplan-Meier curve</a> for the 6-MP
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside></section><section id="sec-logrank-notation" class="slide level2" data-number="3.1"><h2>
-<span class="header-section-number">3.1</span> Notation</h2>
-<p>Suppose we are comparing <span class="math inline">\(G\ge 2\)</span> groups, indexed by <span class="math inline">\(g = 1, \ldots, G\)</span>. Pool the failure times across all groups and let</p>
+      }</style></aside><p>Suppose we are comparing <span class="math inline">\(G\ge 2\)</span> groups, indexed by <span class="math inline">\(g = 1, \ldots, G\)</span>. Pool the failure times across all groups and let</p>
 <ul>
 <li>
 <span class="math inline">\(t_1 &lt; t_2 &lt; \cdots &lt; t_k\)</span> be the <strong>distinct ordered failure times</strong> in the pooled data (<span class="math inline">\(i = 1, \ldots, k\)</span> indexes these times).</li>
