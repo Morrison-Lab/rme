@@ -1,0 +1,21 @@
+# Blocking check: a PR that adds a definition div, or changes its words or math,
+# compares it with two published definitions in its description:
+#   Definition compared: <term>: <link> "<its defining words>", <link> "<its
+#   defining words>". Difference: <none, or what differs and why>.
+# `edited` runs it again when the description changes.
+# The content-checks bundle does not run this check.
+# Needs contents: read and pull-requests: read, granted on the job.
+name: Check definition comparison
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions: {}
+
+jobs:
+  check:
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: Morrison-Lab/gha/.github/workflows/check-definition-comparison.yml@v3
