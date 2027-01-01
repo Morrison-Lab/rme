@@ -2,8 +2,12 @@
 Adapted from @james2021islr2e [§7.7] and @wood2017generalized [§4--7].
 :::
 
-We're now ready to assemble the **generalized additive model**.
-The idea is to take any of the nonlinear smoothers we've built up --- regression splines, smoothing splines, local regression --- and let **each predictor have its own smoother**, with the smoother contributions added together on the link scale.
+We're now ready to assemble the [generalized additive model](#def-gam).
+It gives each [predictor](#def-predictors) its own smoother,
+such as a [regression spline](#sec-regression-splines),
+a [smoothing spline](#sec-smoothing-splines),
+or a [local regression](#sec-local-regression),
+and adds the smoothers together to form the [linear predictor](#def-linear-predictor).
 
 {{< slidebreak >}}
 
