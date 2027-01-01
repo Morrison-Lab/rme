@@ -133,7 +133,8 @@ so that each bar is narrow compared with the peak.
 
 :::
 
-- **Mean:** the draws give `r sprintf("%.3f", drawn_mean)`, and the value found by hand is `r sprintf("%.3f", exact_mean)`.
+- **Mean:** the draws give `r sprintf("%.3f", drawn_mean)`,
+  and the value found by hand is `r sprintf("%.3f", exact_mean)`.
 - **95% [credible interval](@sds:def-credible-interval):** the draws give `r sprintf("%.3f", drawn_limits[1])` to `r sprintf("%.3f", drawn_limits[2])`.
   The values found by hand are `r sprintf("%.3f", exact_limits[1])` to `r sprintf("%.3f", exact_limits[2])`.
 

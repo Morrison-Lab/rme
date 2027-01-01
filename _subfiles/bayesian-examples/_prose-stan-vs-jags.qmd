@@ -4,8 +4,10 @@ take [data](@sds:def-data-set) from R
 and return draws from the [posterior](@sds:def-posterior).
 They [differ](@mds:def-signed-difference) in how they draw:
 
-- *JAGS* updates one unknown at a time, as a [Gibbs sampler](#def-gibbs-sampler) does [@plummer2017jagsmanual].
-  It draws from the [full conditional](#def-full-conditional) directly where it recognizes a [conjugate prior](@sds:def-conjugate-prior),
+- *JAGS* updates one unknown at a time,
+  as a [Gibbs sampler](#def-gibbs-sampler) does [@plummer2017jagsmanual].
+  It draws from the [full conditional](#def-full-conditional) directly
+  where it recognizes a [conjugate prior](@sds:def-conjugate-prior),
   and uses slice or Metropolis sampling otherwise.
 - *Stan* uses Hamiltonian Monte Carlo,
   which moves all the [parameters](@sds:def-population-parameter) together along the [gradient](@lds:def-gradient) of the [log](@mds:def-natural-log) of the [posterior density](@sds:def-posterior).
