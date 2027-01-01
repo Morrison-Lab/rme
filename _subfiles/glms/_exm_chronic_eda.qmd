@@ -32,7 +32,7 @@ chronic$residence <- chronic$place
 table(chronic$residence)
 ```
 
-Following the three questions of @dobson4e [§2.3.1]:
+Following the three questions of @dobson4e [p. 35]:
 
 1. The [outcome](#def-outcome) $\Outvar$ is a [count](@sds:def-count),
    so it is [discrete](@pds:def-discrete-rv) and non-negative.

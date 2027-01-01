@@ -1,6 +1,6 @@
 ## Uses of regression models
 
-@vittinghoff2e [§1.3] identifies three broad motivations
+@vittinghoff2e [pp. 3--4] identifies three broad motivations
 for using multipredictor regression models:
 
 > Multipredictor regression can be a powerful tool for addressing
@@ -28,7 +28,7 @@ for using multipredictor regression models:
 > over and above other measured variables."
 > (including mediation and interaction)
 
-@kleinbaum2014applied [§4.1] provides a more granular list
+@kleinbaum2014applied [pp. 41--42] provides a more granular account
 of eight overlapping applications of regression analysis:
 
 > In practice, a regression analysis is appropriate
@@ -93,8 +93,8 @@ Prediction | Application 2 (prediction)
 Isolating the Effect of a Single Predictor | Application 8 (adjusted coefficient estimation)
 Understanding Multiple Predictors | Application 1 (characterize association), Application 3 (controlled description), Application 4 (variable selection), Application 5 (model selection), Application 6 (comparing regression relationships), Application 7 (interaction)
 
-Comparing the categorizations of regression model uses in @vittinghoff2e [§1.3]
-and @kleinbaum2014applied [§4.1]
+Comparing the categorizations of [regression model](#def-regression-model) uses in @vittinghoff2e [pp. 3--4] <!-- check-forward-crossrefs: allow: the caption names the topic of this page, which the page defines in a later section -->
+and @kleinbaum2014applied [pp. 41--42]
 
 :::
 
