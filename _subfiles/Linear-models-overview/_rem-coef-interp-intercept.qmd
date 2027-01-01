@@ -3,6 +3,6 @@
 
 The [intercept term](@sds:def-slr-intercept) $\b_0$ has no [covariate](#def-predictors) to compare.
 To interpret it with the [general procedure](#def-coef-interp-procedure),
-skip step 2 and set every covariate to its [reference level](@sds:def-reference-level) in step 3.
-The intercept term is then the value of the [linear predictor](#def-linear-predictor) at the reference levels.
+skip step 2 and set every covariate to 0 in step 3.
+The intercept term is then the value of the [linear predictor](#def-linear-predictor) when every covariate is 0.
 :::

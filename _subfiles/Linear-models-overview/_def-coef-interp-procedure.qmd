@@ -21,9 +21,10 @@ its steps are:
       find the [difference](@mds:def-signed-difference) for one unit,
       $\evalAt{\lincomp(\vx)}{\predvar_j = a+1} - \evalAt{\lincomp(\vx)}{\predvar_j = a}$.
 
-3. Set the other covariates to their [reference levels](@sds:def-reference-level).
+3. Set the other covariates to 0, as they are coded in the model.
+   For a [categorical covariate](@sds:def-categorical-var), 0 stands for the [reference level](@sds:def-reference-level).
    If the result of step 2 still contains other covariates,
-   substitute the reference level of each one.
+   substitute 0 for each one.
    This substitution removes the [interaction terms](#def-interaction-term)
    and leaves $\b_j$ alone.
 
