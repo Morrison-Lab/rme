@@ -14,7 +14,9 @@ $$
 \pmat{1 & \predvar_i - c \\ \predvar_i - c & \sqf{\predvar_i - c}}
 $$ {#eq-centering-information}
 
-with positive weights $w_i$.
+where the weight $w_i$ is minus the [second derivative](@mds:def-second-derivative) $\llik_i''$
+of the [log-likelihood](@sds:def-loglik) of observation $i$ with respect to its linear predictor,
+and every weight is positive.
 Let $\predbar_w$ be the [weighted mean](@lads:def-weighted-average) of the covariate,
 and let $v$ be its weighted [variance](@pds:def-variance):
 
@@ -37,6 +39,13 @@ This correlation is 0 if the center is the weighted mean.
 :::
 
 ::: proof
+**The form of $\matr{J}$:**
+the [log-likelihood](@sds:def-loglik) of [observation](@sds:def-observation) $i$ depends on the two [coefficients](#def-linear-predictor)
+only through its [linear predictor](#def-linear-predictor).
+The [derivatives](@mds:def-derivative) of that linear predictor with respect to $\beta_0^*$ and $\b_1$ are 1 and $\predvar_i - c$,
+and its [second derivatives](@mds:def-second-derivative) are 0.
+So, by the [chain rule](@mds:thm-chain-rule), @eq-centering-information holds for every [link function](#def-link-function).
+
 Let $A \eqdef \sumto{i}{\nobs} w_i$ be the [sum](@mds:def-summation) of the weights.
 By @eq-centering-weighted-moments, $\sumto{i}{\nobs} w_i \predvar_i = A \predbar_w$,
 and $\sumto{i}{\nobs} w_i \sqf{\predvar_i - \predbar_w} = A v$.
