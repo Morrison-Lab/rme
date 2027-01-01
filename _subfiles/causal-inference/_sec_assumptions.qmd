@@ -1,5 +1,11 @@
-Three key assumptions are required to identify causal effects
-from observed data [@hernan2020causal]:
+Three key assumptions together let us identify causal effects
+from [observed](@pds:def-realization) [data](@sds:def-data-set) by adjusting for measured [covariates](@sds:def-covariate) [@hernan2020causal, p. 28]:
+[consistency](#def-consistency), [exchangeability](#def-exchangeability), and [positivity](#def-positivity).
+They are [sufficient](@mcs:def-sufficient-condition) but not [necessary](@mcs:def-necessary-condition):
+other methods, such as those that use an [instrumental variable](#def-instrumental-variable), <!-- check-forward-crossrefs: allow: names one other method, which this page does not use -->
+rely on a different set of assumptions.
+This section also covers [interference](#def-interference),
+which we assume is absent.
 
 ## Consistency {#sec-causal-consistency}
 

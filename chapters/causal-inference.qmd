@@ -312,8 +312,9 @@ the [individual causal effect](#def-individual-causal-effect) is their differenc
 **Causal estimands** --- [ATE](#def-ate), [ATT](#def-att), [ATU](#def-atu) ---
 summarize the causal effect at the population level.
 
-**Three key assumptions** are needed
-to identify causal effects from observed data:
+**Three key assumptions** together let us <!-- check-term-links: allow: a label for the list, not a term -->
+identify causal effects from [observed](@pds:def-realization) [data](@sds:def-data-set)
+by adjusting for measured [covariates](@sds:def-covariate):
 
 1. **[Consistency](#def-consistency)**: The [observed outcome](#def-observed-outcome) equals the potential outcome
    under the received treatment.
