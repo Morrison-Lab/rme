@@ -65,8 +65,17 @@ Its inverse link function is $\invlinkf{\lincomp} = \expf{\lincomp}$.
 
 * An alternative to fitting a generalized linear model with a log link
 is to apply a log transformation directly to the outcome.
-While log-transforming the outcome works well for positive continuous measurements,
-it cannot be applied directly to binary outcomes or to count outcomes that can equal zero.
+The two models describe different quantities:
+a log link models the log of the mean outcome,
+and the transformation models the mean of the log outcome.
+So transforming the [predictions](@pds:def-prediction) of the second model back with an [exponential function](@mds:def-exponential-function)
+does not [estimate](@sds:def-estimate) the mean outcome.
+If the log outcome has a [Gaussian distribution](@pds:def-normal),
+the back-transformed predictions estimate the [median](@pds:def-quantile-function) outcome
+[@vittinghoff2e, p. 314].
+@exm-gamma-vs-log-outcome compares the two models on the same [data](@sds:def-data-set). <!-- check-forward-crossrefs: allow: the worked example is on a later page, with gamma regression -->
+Also, log-transforming the outcome works for positive continuous measurements,
+but it cannot be applied directly to binary outcomes or to count outcomes that can equal zero.
 
 {{< slidebreak >}}
 
