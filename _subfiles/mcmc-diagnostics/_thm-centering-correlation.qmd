@@ -130,6 +130,10 @@ r
 \\
 &\quad \text{(covariance over the square root of the product of variances)}
 \\
+&= \frac{-A d / \paren{A^2 v}}{\sqrt{A^2 \paren{v + d^2} / \sqf{A^2 v}}}
+\\
+&\quad \text{(multiply the fractions)}
+\\
 &= \frac{-A d / \paren{A^2 v}}{\sqrt{A^2 \paren{v + d^2}} / \paren{A^2 v}}
 \\
 &\quad \text{(take } A^2 v \text{ out of the square root)}
