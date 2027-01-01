@@ -1,6 +1,5 @@
 ::: notes
-For a full algorithmic treatment,
-including validation and criterion-based comparison across model size,
-see the ISLR treatment of best subset selection
-[@james2013introduction].
+For the full [algorithm](@mcs:def-algorithm),
+including how to compare the best models of different sizes,
+see @james2021islr2e [pp. 227--228].
 :::
