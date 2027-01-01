@@ -13,18 +13,18 @@ $$
 \ba
 \condE{\Outvar}{\Trtvar = 1}
 &= \frac{120 \cd 10 + 280 \cd 20}{400}
-&& \text{(average over the 400 treated)} \\
+\\ &\quad \text{(average over the 400 treated)} \\
 &= \frac{1200 + 5600}{400}
-&& \text{(multiply)} \\
+\\ &\quad \text{(multiply)} \\
 &= \frac{6800}{400}
-&& \text{(add)} \\
+\\ &\quad \text{(add)} \\
 &= 17
-&& \text{(divide)} \\
+\\ &\quad \text{(divide)} \\
 \condE{\Outvar}{\Trtvar = 0}
 &= \condE{\Outvar(0)}{\Trtvar = 0}
-&& \text{(consistency)} \\
+\\ &\quad \text{(consistency)} \\
 &= 10
-&& \text{(already worked out)}
+\\ &\quad \text{(already worked out)}
 \ea
 $$ {#eq-rct-fails-means}
 
@@ -34,9 +34,9 @@ $$
 \ba
 \condE{\Outvar}{\Trtvar = 1} - \condE{\Outvar}{\Trtvar = 0}
 &= 17 - 10
-&& \text{(the two group means)} \\
+\\ &\quad \text{(the two group means)} \\
 &= 7
-&& \text{(subtract)}
+\\ &\quad \text{(subtract)}
 \ea
 $$ {#eq-rct-fails-contrast}
 
@@ -46,14 +46,14 @@ $$
 \ba
 \condE{\Outvar(1)}{\Adjcov = 0} - \condE{\Outvar(0)}{\Adjcov = 0}
 &= 10 - 8
-&& \text{(non-severe patients)} \\
+\\ &\quad \text{(non-severe patients)} \\
 &= 2
-&& \text{(subtract)} \\
+\\ &\quad \text{(subtract)} \\
 \condE{\Outvar(1)}{\Adjcov = 1} - \condE{\Outvar(0)}{\Adjcov = 1}
 &= 20 - 18
-&& \text{(severe patients)} \\
+\\ &\quad \text{(severe patients)} \\
 &= 2
-&& \text{(subtract)}
+\\ &\quad \text{(subtract)}
 \ea
 $$ {#eq-rct-fails-strata}
 

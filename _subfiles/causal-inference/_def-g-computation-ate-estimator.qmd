@@ -1,10 +1,9 @@
-<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates, and it has no macro -->
 :::{#def-g-computation-ate-estimator}
 #### G-computation estimator of the average treatment effect
 
 <!-- wiktionary-link: no-entry: G-computation estimator of the average treatment effect, G-computation estimator of the ATE -->
 
-The [G-computation estimator](#def-g-computation-estimator) gives an [estimate](@sds:def-estimate) $\Est{\E{\Outvar(a)}}$ of each [mean potential outcome](#def-potential-mean).
+The [G-computation estimator](#def-g-computation-estimator) gives an [estimate](@sds:def-estimate) $\Est{\E{\Outvar(\trtvar)}}$ of each [mean potential outcome](#def-potential-mean).
 The [difference](@mds:def-signed-difference) between the two estimates in turn estimates the [ATE](#def-ate).
 This difference is the **G-computation estimator of the ATE** $\eATE$:
 

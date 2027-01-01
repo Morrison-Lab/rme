@@ -11,7 +11,7 @@ and both [potential outcomes](#def-potential-outcomes) are higher for severe pat
 
 :::{#tbl-exchangeability-strata}
 
-| $\Adjcov$ | patients | $\condPr{\Trtvar = 1}{\Adjcov}$ | [treated](@pds:def-exposure) | untreated | $\condE{\Outvar(1)}{\Adjcov}$ | $\condE{\Outvar(0)}{\Adjcov}$ |
+| $\Adjcov$ | patients | $\condPr{\Trtvar = 1}{\Adjcov}$ | treated <!-- check-term-links: allow: a link splits the word in this narrow header, and the text before the table links treatment --> | untreated | $\condE{\Outvar(1)}{\Adjcov}$ | $\condE{\Outvar(0)}{\Adjcov}$ |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | 0 | 600 | 0.2 | 120 | 480 | 10 | 8 |
 | 1 | 400 | 0.7 | 280 | 120 | 20 | 18 |
@@ -33,22 +33,22 @@ $$
 \ba
 \condE{\Outvar(0)}{\Trtvar = 1}
 &= \frac{120 \cdot 8 + 280 \cdot 18}{400}
-&& \text{(average over the 400 treated)} \\
+\\ &\quad \text{(average over the 400 treated)} \\
 &= \frac{960 + 5040}{400}
-&& \text{(multiply)} \\
+\\ &\quad \text{(multiply)} \\
 &= \frac{6000}{400}
-&& \text{(add)} \\
+\\ &\quad \text{(add)} \\
 &= 15
-&& \text{(divide)} \\
+\\ &\quad \text{(divide)} \\
 \condE{\Outvar(0)}{\Trtvar = 0}
 &= \frac{480 \cdot 8 + 120 \cdot 18}{600}
-&& \text{(average over the 600 untreated)} \\
+\\ &\quad \text{(average over the 600 untreated)} \\
 &= \frac{3840 + 2160}{600}
-&& \text{(multiply)} \\
+\\ &\quad \text{(multiply)} \\
 &= \frac{6000}{600}
-&& \text{(add)} \\
+\\ &\quad \text{(add)} \\
 &= 10
-&& \text{(divide)}
+\\ &\quad \text{(divide)}
 \ea
 $$ {#eq-exchangeability-strata}
 
