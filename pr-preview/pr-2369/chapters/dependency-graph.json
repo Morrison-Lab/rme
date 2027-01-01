@@ -2913,7 +2913,7 @@
    "page": "fitting-logistic-regression-models",
    "div": "thm-ci-exp-coef",
    "kind": "thm",
-   "title": "Exponentiating an interval for a coefficient gives an interval for the exponentiated coefficient",
+   "title": "Exponentiating an interval for a coefficient keeps its coverage",
    "external": false,
    "position": 16
   },
@@ -6505,7 +6505,7 @@
    "kind": "def",
    "title": "Bayesian deviance",
    "external": false,
-   "position": 1
+   "position": 2
   },
   {
    "id": "rme/mcmc-diagnostics#def-dic",
@@ -6515,7 +6515,7 @@
    "kind": "def",
    "title": "Deviance information criterion",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "rme/mcmc-diagnostics#def-effective-parameters",
@@ -6525,7 +6525,7 @@
    "kind": "def",
    "title": "Effective number of parameters",
    "external": false,
-   "position": 3
+   "position": 4
   },
   {
    "id": "rme/mcmc-diagnostics#def-mean-bayes-deviance",
@@ -6535,7 +6535,7 @@
    "kind": "def",
    "title": "Posterior mean deviance",
    "external": false,
-   "position": 2
+   "position": 3
   },
   {
    "id": "rme/mcmc-diagnostics#def-psrf",
@@ -6555,7 +6555,17 @@
    "kind": "prp",
    "title": "The deviance information criterion is the posterior mean deviance plus the effective number of parameters",
    "external": false,
-   "position": 5
+   "position": 6
+  },
+  {
+   "id": "rme/mcmc-diagnostics#thm-centering-correlation",
+   "site": "rme",
+   "page": "mcmc-diagnostics",
+   "div": "thm-centering-correlation",
+   "kind": "thm",
+   "title": "Centering at the weighted mean makes the two estimated coefficients uncorrelated",
+   "external": false,
+   "position": 1
   },
   {
    "id": "rme/multiple-logistic-regression#cor-deviance-pearson-ratio",
@@ -11874,10 +11884,6 @@
    "rme/Intro-to-GLMs#def-linear-predictor"
   ],
   [
-   "rme/fitting-logistic-regression-models#thm-ci-exp-coef",
-   "rme/logistic-regression#def-logistic-regression"
-  ],
-  [
    "rme/fitting-logistic-regression-models#thm-ci-log-OR",
    "rme/Intro-to-GLMs#def-linear-predictor"
   ],
@@ -15180,6 +15186,18 @@
   [
    "rme/mcmc-diagnostics#prp-dic-mean-deviance",
    "rme/mcmc-diagnostics#def-mean-bayes-deviance"
+  ],
+  [
+   "rme/mcmc-diagnostics#thm-centering-correlation",
+   "rme/Intro-to-GLMs#def-glm"
+  ],
+  [
+   "rme/mcmc-diagnostics#thm-centering-correlation",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/mcmc-diagnostics#thm-centering-correlation",
+   "rme/Intro-to-GLMs#def-link-function"
   ],
   [
    "rme/multiple-logistic-regression#cor-deviance-pearson-ratio",

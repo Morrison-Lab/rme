@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 5:22:56 (UTC)
+Last modified: 2027-01-01: 5:59:20 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -356,7 +356,7 @@ A value near 1 does not prove [convergence](../chapters/mcmc.llms.md#def-mcmc): 
 
 Two ways to write the same model can give chains that move very differently [\[1, in Chapter 13, pp. 299–302\]](#ref-dobson4e). A strong [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) between two [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) in the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) slows a sampler down. Its candidates then mostly miss the narrow band that holds most of the [posterior probability](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior), as in the [Gibbs sampler](../chapters/mcmc.llms.md#def-gibbs-sampler) of [Example: Gibbs sampling from a correlated Gaussian target](../chapters/mcmc.llms.md#exm-gibbs-bivariate-normal) with correlation 0.99.
 
-Subtracting the mean of a [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), called *centering*, often removes most of the correlation between its [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) and the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term). It changes the interpretation of the intercept term. The slope and every [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) stay the same.
+Subtracting the mean of a [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) is called *centering*. If the values of the covariate are far from 0 compared with their spread, then centering removes most of the correlation between its [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) and the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), as [Theorem 3.1](#thm-centering-correlation) shows. Centering changes the interpretation of the intercept term. The slope and every [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) stay the same.
 
 > **NOTE:**
 >
@@ -404,6 +404,230 @@ Subtracting the mean of a [covariate](https://morrison-lab.github.io/sds/model-v
 > > Figure 3.1: [Trace plots](../chapters/mcmc.llms.md#def-trace-plot) of the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) with the centered dose: the first 500 iterations.
 >
 > Now both chains accept about 40% of the candidates, and they meet within 50 iterations. The [potential scale reduction factor](#def-psrf) of the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) falls from about 24 to 1.001.
+
+> **NOTE:**
+>
+> **Theorem 3.1 (Centering at the weighted mean makes the two estimated coefficients uncorrelated)** Let a [generalized linear model](../chapters/Intro-to-GLMs.llms.md#def-glm) have one [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), with [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_0^* + \beta_1 \mathopen{}\left(x_i - c\right)\mathclose{}$ for [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$, where the center $c$ is a number that we choose. Let the [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) of the two [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\beta}_0^*$ and $\hat{\beta}_1$ be
+>
+> $$\underbrace{\mathbf{J}}_{2 \times 2}
+> = \sum_{i=1}^{n} w_i
+> \begin{pmatrix}1 & x_i - c \\ x_i - c & {\mathopen{}\left(x_i - c\right)\mathclose{}}^{2}\end{pmatrix}
+> \tag{3.2}$$
+>
+> where the weight $w_i$ is minus the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $\ell_i''$ of the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of observation $i$ with respect to its linear predictor, and every weight is positive. Let ${\bar{x}}_w$ be the [weighted mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the covariate, and let $v$ be its weighted [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance):
+>
+> $$\begin{aligned}
+> {\bar{x}}_w &\stackrel{\text{def}}{=}\frac{\sum_{i=1}^{n} w_i x_i}{\sum_{i=1}^{n} w_i}
+> \\
+> v &\stackrel{\text{def}}{=}\frac{\sum_{i=1}^{n} w_i {\mathopen{}\left(x_i - {\bar{x}}_w\right)\mathclose{}}^{2}}{\sum_{i=1}^{n} w_i}
+> \end{aligned}
+> \tag{3.3}$$
+>
+> If the covariate takes at least two values, then the [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) $r$ that the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) ${\mathopen{}\left(\mathbf{J}\right)\mathclose{}}^{-1}$ gives for the two estimates is:
+>
+> $$r = \frac{c - {\bar{x}}_w}{\sqrt{{\mathopen{}\left(c - {\bar{x}}_w\right)\mathclose{}}^{2} + v}}
+> \tag{3.4}$$
+>
+> This correlation is 0 if the center is the weighted mean.
+
+> **NOTE:**
+>
+> *Proof*. **The form of** $\mathbf{J}$: the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ depends on the two [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) only through its [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). The [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of that linear predictor with respect to $\beta_0^*$ and $\beta_1$ are 1 and $x_i - c$, and its [second derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) are 0. So, by the [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule), [Equation 3.2](#eq-centering-information) holds for every [link function](../chapters/Intro-to-GLMs.llms.md#def-link-function).
+>
+> Let $A \stackrel{\text{def}}{=}\sum_{i=1}^{n} w_i$ be the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the weights. By [Equation 3.3](#eq-centering-weighted-moments), $\sum_{i=1}^{n} w_i x_i = A {\bar{x}}_w$, and $\sum_{i=1}^{n} w_i {\mathopen{}\left(x_i - {\bar{x}}_w\right)\mathclose{}}^{2} = A v$.
+>
+> **The [off-diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-off-diagonal-entry) of** $\mathbf{J}$:
+>
+> $$\begin{aligned}
+> \sum_{i=1}^{n} w_i \mathopen{}\left(x_i - c\right)\mathclose{}
+> &= \sum_{i=1}^{n} w_i x_i - c \sum_{i=1}^{n} w_i
+> && \text{(split the sum)}
+> \\
+> &= A {\bar{x}}_w - c A
+> && \text{(substitute the two sums)}
+> \\
+> &= A \mathopen{}\left({\bar{x}}_w - c\right)\mathclose{}
+> && \text{(factor out } A \text{)}
+> \end{aligned}
+> \tag{3.5}$$
+>
+> With $c = {\bar{x}}_w$, this calculation gives:
+>
+> $$\sum_{i=1}^{n} w_i \mathopen{}\left(x_i - {\bar{x}}_w\right)\mathclose{} = 0
+> \tag{3.6}$$
+>
+> **The lower-right entry of** $\mathbf{J}$: let $d \stackrel{\text{def}}{=}{\bar{x}}_w - c$. Then $x_i - c$ equals $\mathopen{}\left(x_i - {\bar{x}}_w\right)\mathclose{} + d$, and:
+>
+> $$\begin{aligned}
+> \sum_{i=1}^{n} w_i {\mathopen{}\left(x_i - c\right)\mathclose{}}^{2}
+> &= \sum_{i=1}^{n} w_i {\mathopen{}\left(\mathopen{}\left(x_i - {\bar{x}}_w\right)\mathclose{} + d\right)\mathclose{}}^{2}
+> \\
+> &\quad \text{(substitute)}
+> \\
+> &= \sum_{i=1}^{n} w_i \mathopen{}\left[{\mathopen{}\left(x_i - {\bar{x}}_w\right)\mathclose{}}^{2} + 2 d \mathopen{}\left(x_i - {\bar{x}}_w\right)\mathclose{} + d^2\right]\mathclose{}
+> \\
+> &\quad \text{(expand the square)}
+> \\
+> &= \sum_{i=1}^{n} w_i {\mathopen{}\left(x_i - {\bar{x}}_w\right)\mathclose{}}^{2}
+> \\
+> &\quad + 2 d \sum_{i=1}^{n} w_i \mathopen{}\left(x_i - {\bar{x}}_w\right)\mathclose{}
+> \\
+> &\quad + d^2 \sum_{i=1}^{n} w_i
+> \\
+> &\quad \text{(split the sum)}
+> \\
+> &= A v + 2 d \cdot 0 + d^2 A
+> \\
+> &\quad \text{(substitute the three sums)}
+> \\
+> &= A \mathopen{}\left(v + d^2\right)\mathclose{}
+> \\
+> &\quad \text{(factor out } A \text{)}
+> \end{aligned}
+> \tag{3.7}$$
+>
+> **The [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse):** the three entries are $A$, $A d$, and $A \mathopen{}\left(v + d^2\right)\mathclose{}$, so the [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant) is
+>
+> $$\begin{aligned}
+> &A \cdot A \mathopen{}\left(v + d^2\right)\mathclose{} - A d \cdot A d
+> \\
+> &\quad = A^2 v + A^2 d^2 - A^2 d^2
+> && \text{(distribute)}
+> \\
+> &\quad = A^2 v
+> && \text{(subtract the equal terms)}
+> \end{aligned}
+> \tag{3.8}$$
+>
+> It is positive, because the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) takes at least two values and every weight is positive. The inverse is:
+>
+> $$\underbrace{{\mathopen{}\left(\mathbf{J}\right)\mathclose{}}^{-1}}_{2 \times 2}
+> = \frac{1}{A^2 v}
+> \begin{pmatrix}A \mathopen{}\left(v + d^2\right)\mathclose{} & -A d \\ -A d & A\end{pmatrix}
+> \tag{3.9}$$
+>
+> **The [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation):**
+>
+> $$\begin{aligned}
+> r
+> &= \frac{-A d / \mathopen{}\left(A^2 v\right)\mathclose{}}{\sqrt{\mathopen{}\left[A \mathopen{}\left(v + d^2\right)\mathclose{} / \mathopen{}\left(A^2 v\right)\mathclose{}\right]\mathclose{} \cdot \mathopen{}\left[A / \mathopen{}\left(A^2 v\right)\mathclose{}\right]\mathclose{}}}
+> \\
+> &\quad \text{(covariance over the square root of the product of variances)}
+> \\
+> &= \frac{-A d / \mathopen{}\left(A^2 v\right)\mathclose{}}{\sqrt{A^2 \mathopen{}\left(v + d^2\right)\mathclose{} / {\mathopen{}\left(A^2 v\right)\mathclose{}}^{2}}}
+> \\
+> &\quad \text{(multiply the fractions)}
+> \\
+> &= \frac{-A d / \mathopen{}\left(A^2 v\right)\mathclose{}}{\sqrt{A^2 \mathopen{}\left(v + d^2\right)\mathclose{}} / \mathopen{}\left(A^2 v\right)\mathclose{}}
+> \\
+> &\quad \text{(take } A^2 v \text{ out of the square root)}
+> \\
+> &= \frac{-A d}{\sqrt{A^2 \mathopen{}\left(v + d^2\right)\mathclose{}}}
+> \\
+> &\quad \text{(multiply the top and bottom by } A^2 v \text{)}
+> \\
+> &= \frac{-A d}{A \sqrt{v + d^2}}
+> \\
+> &\quad \text{(} A > 0 \text{)}
+> \\
+> &= \frac{-d}{\sqrt{v + d^2}}
+> \\
+> &\quad \text{(divide the top and bottom by } A \text{)}
+> \\
+> &= \frac{c - {\bar{x}}_w}{\sqrt{{\mathopen{}\left(c - {\bar{x}}_w\right)\mathclose{}}^{2} + v}}
+> \\
+> &\quad \text{(substitute } -d = c - {\bar{x}}_w \text{)}
+> \end{aligned}
+> \tag{3.10}$$
+
+> **NOTE:**
+>
+> **Example 3.2 (Three centers for the beetle dose give three correlations)**
+>
+> [Table 3.1](#tbl-centering-correlation) compares three centers for the dose in the model of [Example 3.1](#exm-centered-dose). The model is a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for groups of beetles. The weight of group $i$ in [Theorem 3.1](#thm-centering-correlation) is the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of its number of deaths, where $n_i$ is the number of beetles in the group and $\hat{\pi}_i$ is its estimated [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of death:
+>
+> $$w_i = n_i \hat{\pi}_i \mathopen{}\left(1 - \hat{\pi}_i\right)\mathclose{}
+> \tag{3.11}$$
+>
+> The table also gives the [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) in the draws of the model with the centered dose. A draw has an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) $\beta_0^*$ and a [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\beta_1$ for the dose centered at its mean ${\bar{x}}$. Its [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) at dose $x$ can also be centered at $c$:
+>
+> $$\begin{aligned}
+> \beta_0^* + \beta_1 \mathopen{}\left(x- {\bar{x}}\right)\mathclose{}
+> &= \beta_0^* + \beta_1 \mathopen{}\left(\mathopen{}\left(c - {\bar{x}}\right)\mathclose{} + \mathopen{}\left(x- c\right)\mathclose{}\right)\mathclose{}
+> \\ &\quad \text{(add } c - c = 0 \text{ inside the parentheses)}
+> \\
+> &= {{\color{teal}{\beta_0^* + \beta_1 \mathopen{}\left(c - {\bar{x}}\right)\mathclose{}}}} + \beta_1 \mathopen{}\left(x- c\right)\mathclose{}
+> \\ &\quad \text{(distribute } \beta_1 \text{)}
+> \end{aligned}
+> \tag{3.12}$$
+>
+> So the draw has the same slope at the center $c$, and its intercept term there is ${{\color{teal}{\beta_0^* + \beta_1 \mathopen{}\left(c - {\bar{x}}\right)\mathclose{}}}}$.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > # Uses `beetle` and `mean_dose`, made in _code-beetle-chains.qmd, and
+> > # `kept_draws`, made in _exm-psrf.qmd.
+> > # nolint start: object_usage_linter.
+> > dose_fit <- beetle |>
+> >   dplyr::mutate(death_proportion = died / exposed) |>
+> >   glm(
+> >     formula = death_proportion ~ dose,
+> >     family = "binomial",
+> >     weights = exposed
+> >   )
+> > stopifnot("the fit converged" = dose_fit$converged)
+> > dose_weights <- weights(dose_fit, type = "working")
+> > weighted_mean <- weighted.mean(beetle$dose, dose_weights)
+> > squared_deviations <- (beetle$dose - weighted_mean)^2
+> > weighted_variance <- weighted.mean(squared_deviations, dose_weights)
+> > centered_draws <- kept_draws |>
+> >   dplyr::filter(version == "Logit, centered dose")
+> > posterior_correlation <- function(center) {
+> >   moved <- centered_draws$intercept +
+> >     centered_draws$slope * (center - mean_dose)
+> >   cor(moved, centered_draws$slope)
+> > }
+> > # nolint end
+> > centering_table <- tibble::tribble(
+> >   ~center, ~value,
+> >   "0 (raw dose)", 0,
+> >   "Mean dose", mean_dose,
+> >   "Weighted mean dose", weighted_mean
+> > ) |>
+> >   dplyr::mutate(
+> >     gap = value - weighted_mean,
+> >     theorem = gap / sqrt(gap^2 + weighted_variance),
+> >     posterior = purrr::map_dbl(value, posterior_correlation)
+> >   )
+> > centering_table |>
+> >   dplyr::select(
+> >     Center = center,
+> >     Value = value,
+> >     Theorem = theorem,
+> >     Posterior = posterior
+> >   ) |>
+> >   knitr::kable(digits = 4)
+> > ```
+> >
+> > | Center             |  Value | Theorem | Posterior |
+> > |:-------------------|-------:|--------:|----------:|
+> > | 0 (raw dose)       | 0.0000 | -0.9997 |   -0.9997 |
+> > | Mean dose          | 1.7934 |  0.3166 |    0.3170 |
+> > | Weighted mean dose | 1.7784 |  0.0000 |   -0.0019 |
+> >
+> > Table 3.1: The [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) between the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) and the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope), from [Theorem 3.1](#thm-centering-correlation) and from the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) draws.
+>
+> With the raw dose, the correlation is almost $-1$, because the doses are far from 0 compared with their spread. Centering at the mean dose leaves a correlation of about 0.32, and centering at the [weighted mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) leaves none, by [Theorem 3.1](#thm-centering-correlation).
+
+How much [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) remains after centering at the ordinary [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) depends on the model:
+
+- **[Linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression):** the correlation is 0. Every weight is 1 divided by the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance), by [the formula for the Fisher information](../chapters/linear-models-inference.llms.md#thm-lm-fisher-info). Equal weights make the [weighted mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) in [Theorem 3.1](#thm-centering-correlation) the ordinary mean.
+- **[Logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression):** some correlation can remain, as in [Example 3.2](#exm-centering-correlation), because the weights can be unequal.
+
+In large [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) is close to a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) whose [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) is the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of an [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) [\[4, pp. 83–84\]](#ref-gelman2013bda). The correlation in the draws is then close to the one in [Theorem 3.1](#thm-centering-correlation).
 
 # 4 Comparing MCMC estimates to maximum likelihood
 
@@ -485,7 +709,7 @@ With a weak [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#d
 >
 > **Definition 5.1 (Bayesian deviance)**
 >
-> The **Bayesian deviance** of a value $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$ of the [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) is $-2$ times its [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) for the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ [\[4\]](#ref-spiegelhalter2002bayesian):
+> The **Bayesian deviance** of a value $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$ of the [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) is $-2$ times its [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) for the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ [\[5\]](#ref-spiegelhalter2002bayesian):
 >
 > $${\operatorname{dev}_{\mathrm{DIC}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\right)\mathclose{}} \stackrel{\text{def}}{=}-2 {\operatorname{log}\mathopen{}\left\{\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})\right\}\mathclose{}}.
 > \tag{5.1}$$
@@ -639,7 +863,7 @@ With a weak [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#d
 >
 > **Definition 5.3 (Effective number of parameters)**
 >
-> Let ${\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}} \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right]\mathclose{}}}$ be the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) mean of the [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter). The **effective number of parameters** is the [posterior mean deviance](#def-mean-bayes-deviance) minus the [Bayesian deviance](#def-bayes-deviance) of the posterior mean [\[4\]](#ref-spiegelhalter2002bayesian):
+> Let ${\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}} \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right]\mathclose{}}}$ be the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) mean of the [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter). The **effective number of parameters** is the [posterior mean deviance](#def-mean-bayes-deviance) minus the [Bayesian deviance](#def-bayes-deviance) of the posterior mean [\[5\]](#ref-spiegelhalter2002bayesian):
 >
 > $$p_{\mathrm{DIC}}\stackrel{\text{def}}{=}\overline{\operatorname{dev}_{\mathrm{DIC}}}- {\operatorname{dev}_{\mathrm{DIC}}\mathopen{}\left({\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}\right)\mathclose{}}.
 > \tag{5.3}$$
@@ -654,7 +878,7 @@ With a weak [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#d
 >
 > **Definition 5.4 (Deviance information criterion)**
 >
-> The **deviance information criterion** of a model is the [Bayesian deviance](#def-bayes-deviance) of the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) mean ${\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}$ plus twice the [effective number of parameters](#def-effective-parameters) $p_{\mathrm{DIC}}$ [\[4\]](#ref-spiegelhalter2002bayesian), [\[5\]](#ref-wikipedia_deviance_information_criterion):
+> The **deviance information criterion** of a model is the [Bayesian deviance](#def-bayes-deviance) of the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) mean ${\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}$ plus twice the [effective number of parameters](#def-effective-parameters) $p_{\mathrm{DIC}}$ [\[5\]](#ref-spiegelhalter2002bayesian), [\[6\]](#ref-wikipedia_deviance_information_criterion):
 >
 > $$\operatorname{DIC}\stackrel{\text{def}}{=}{\operatorname{dev}_{\mathrm{DIC}}\mathopen{}\left({\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}\right)\mathclose{}} + 2 p_{\mathrm{DIC}}.
 > \tag{5.4}$$
@@ -817,8 +1041,12 @@ S. P. Brooks and A. Gelman, “General methods for monitoring convergence of ite
 
 \[4\]
 
-D. J. Spiegelhalter, N. G. Best, B. P. Carlin, and A. van der Linde, “Bayesian measures of model complexity and fit,” *Journal of the Royal Statistical Society: Series B (Statistical Methodology)*, vol. 64, no. 4, pp. 583–639, 2002, doi: [10.1111/1467-9868.00353](https://doi.org/10.1111/1467-9868.00353).
+A. Gelman, J. B. Carlin, H. S. Stern, D. B. Dunson, A. Vehtari, and D. B. Rubin, *Bayesian data analysis*, 3rd ed. in Chapman & hall/CRC texts in statistical science. Boca Raton, FL: CRC Press, 2013. doi: [10.1201/b16018](https://doi.org/10.1201/b16018).
 
 \[5\]
+
+D. J. Spiegelhalter, N. G. Best, B. P. Carlin, and A. van der Linde, “Bayesian measures of model complexity and fit,” *Journal of the Royal Statistical Society: Series B (Statistical Methodology)*, vol. 64, no. 4, pp. 583–639, 2002, doi: [10.1111/1467-9868.00353](https://doi.org/10.1111/1467-9868.00353).
+
+\[6\]
 
 Wikipedia contributors, “Deviance information criterion — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Deviance_information_criterion>
