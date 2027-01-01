@@ -8,7 +8,7 @@ Let $\lrstat$ be their [likelihood ratio test statistic](#def-lrt-statistic).
 Then $M_1$ has the smaller [BIC](@sds:def-bic)
 exactly when $\lrstat$ is greater than $k$ times the [natural logarithm](@mds:def-natural-log) of $\nobs$:
 
-$$\paren{\text{BIC}_1 < \text{BIC}_0} \iff \paren{\lrstat > k \logf{\nobs}}$$ {#eq-bic-lrt}
+$$\paren{\bic_1 < \bic_0} \iff \paren{\lrstat > k \logf{\nobs}}$$ {#eq-bic-lrt}
 
 :::
 
@@ -20,7 +20,7 @@ and let $\est{\llik}_0$ and $\est{\llik}_1$ be the two maximized [log-likelihood
 
 $$
 \ba
-&\text{BIC}_0 - \text{BIC}_1
+&\bic_0 - \bic_1
 \\ &\eqdef \paren{-2 \est{\llik}_0 + p \logf{\nobs}} - \paren{-2 \est{\llik}_1 + (p + k) \logf{\nobs}}
 \\ &\quad \text{(definition of BIC)}
 \\ &= \paren{-2 \est{\llik}_0 + p \logf{\nobs}} - \paren{-2 \est{\llik}_1 + p \logf{\nobs} + k \logf{\nobs}}

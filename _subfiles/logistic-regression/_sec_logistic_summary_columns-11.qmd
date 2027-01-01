@@ -17,9 +17,13 @@ $$X^2 = \sumto{k}{q} \sqf{X_k} \dsim \chi^2(q - p)$$ {#eq-summary-pearson-chisq}
 for a model with $\nparams$ [estimated](@sds:def-estimate) [parameters](@sds:def-population-parameter)
 (in [logistic regression](#def-logistic-regression), $\nparams = p$)
 
-$$\text{AIC} = -2 \llikf{\evparam} + 2 \nparams$$ {#eq-summary-aic}
+$$
+\aic \eqdef -2 \llikf{\evparam} + 2 \nparams % <!-- check-informal-definitions: allow: this recalls the linked definition on sds -->
+$$ {#eq-summary-aic}
 
-$$\text{BIC} = -2 \llikf{\evparam} + \nparams \logf{\nobs}$$ {#eq-summary-bic}
+$$
+\bic \eqdef -2 \llikf{\evparam} + \nparams \logf{\nobs} % <!-- check-informal-definitions: allow: this recalls the linked definition on sds -->
+$$ {#eq-summary-bic}
 
 **Likelihood ratio test** ([def](#def-lrt);
 for a [nested model](@sds:def-nested-regression-models) with $p_0$ [parameters](@sds:def-population-parameter) and a larger one with $p_1$ ---
