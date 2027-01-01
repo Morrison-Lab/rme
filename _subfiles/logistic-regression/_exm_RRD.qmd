@@ -18,16 +18,16 @@ $$
 \ba
 \eRRD\paren{\probf{OC}, \probf{\neg OC}}
 &= \RRDf{\eprobf{OC}, \eprobf{\neg OC}}
-&& \text{(invariance of MLEs)}
+\\ &\quad \text{(invariance of MLEs)}
 \\
 &= \frac{\RDf{\eprobf{OC}, \eprobf{\neg OC}}}{\eprobf{\neg OC}}
-&& \text{(relative risk difference)}
+\\ &\quad \text{(relative risk difference)}
 \\
 &= \frac{`r rd_OC`}{`r risk_no_oc_text`}
-&& \text{(substitute the estimates)}
+\\ &\quad \text{(substitute the estimates)}
 \\
 &\approx `r round(rrd_OC, 3)`
-&& \text{(divide)}
+\\ &\quad \text{(divide)}
 \ea
 $$ {#eq-exm-RRD}
 
@@ -39,14 +39,14 @@ and the [denominator](@mds:def-denominator) `r risk_no_oc_text` is the estimate 
 $$
 \ba
 \eRRD\paren{\probf{OC}, \probf{\neg OC}}
-&= \eriskratiof{\probf{OC}, \probf{\neg OC}} - 1
-&& \text{(risk ratio minus 1)}
+&= \eratiof{\probf{OC}, \probf{\neg OC}} - 1
+\\ &\quad \text{(risk ratio minus 1)}
 \\
 &\approx `r round(rr, 3)` - 1
-&& \text{(substitute the estimate)}
+\\ &\quad \text{(substitute the estimate)}
 \\
 &= `r round(rr - 1, 3)`
-&& \text{(subtract)}
+\\ &\quad \text{(subtract)}
 \ea
 $$ {#eq-exm-RRD-check}
 

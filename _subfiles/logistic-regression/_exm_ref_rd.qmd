@@ -22,11 +22,11 @@ $$
 \ba
 \RDf{\eprobf{\neg OC}, \eprobf{OC}}
 &\eqdef \eprobf{\neg OC} - \eprobf{OC}
-&& \text{(definition of risk difference)}
+\\ &\quad \text{(definition of risk difference)}
 \\ &= `r ref_risk_nOC` - `r ref_risk_OC`
-&& \text{(substitute the estimated risks)}
+\\ &\quad \text{(substitute the estimated risks)}
 \\ &= `r ref_rd_switched`
-&& \text{(subtract)}
+\\ &\quad \text{(subtract)}
 \ea
 $$ {#eq-exm-ref-rd}
 

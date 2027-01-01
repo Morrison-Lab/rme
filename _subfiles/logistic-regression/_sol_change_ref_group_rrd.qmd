@@ -7,10 +7,10 @@ in terms of the relative risk difference:
 $$
 \ba
 \RRDf{\prob_1,\prob_2} + 1
-&= \paren{\riskratiof{\prob_1,\prob_2} - 1} + 1
-&& \text{(risk ratio minus 1)}
-\\ &= \riskratiof{\prob_1,\prob_2}
-&& \text{(} {-1} + 1 = 0 \text{)}
+&= \paren{\ratiof{\prob_1,\prob_2} - 1} + 1
+\\ &\quad \text{(risk ratio minus 1)}
+\\ &= \ratiof{\prob_1,\prob_2}
+\\ &\quad \text{(} {-1} + 1 = 0 \text{)}
 \ea
 $$ {#eq-rr-from-rrd}
 
@@ -19,9 +19,9 @@ Then apply @thm-rrd-vs-rr to the switched pair $(\prob_2, \prob_1)$:
 $$
 \ba
 \RRDf{\prob_2,\prob_1}
-&= \riskratiof{\prob_2,\prob_1} - 1
+&= \ratiof{\prob_2,\prob_1} - 1
 \\ &\quad \text{(risk ratio minus 1)}
-\\ &= \inv{\riskratiof{\prob_1,\prob_2}} - 1
+\\ &= \inv{\ratiof{\prob_1,\prob_2}} - 1
 \\ &\quad \text{(risk ratio with the reference switched)}
 \\ &= \invp{\RRDf{\prob_1,\prob_2} + 1} - 1
 \\ &\quad \text{(substitute for the risk ratio)}

@@ -9,7 +9,7 @@ is the [ratio](@mds:def-ratio) of their values [@wikipedia_risk_ratio],
 where $\prob_2$ is not 0:
 
 $$
-\riskratiof{\prob_1, \prob_2} \eqdef \frac{\prob_1}{\prob_2}
+\ratiof{\prob_1, \prob_2} \eqdef \frac{\prob_1}{\prob_2}
 $$ {#eq-def-RR}
 
 It is also called the **relative risk ratio** or the **probability ratio**.

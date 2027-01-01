@@ -11,13 +11,13 @@ $$
 \ba
 \paren{\prob_1 = \prob_2}
 &\iff \paren{\RDf{\prob_1, \prob_2} = 0}
-&& \text{(risk difference)}
+\\ &\quad \text{(risk difference)}
 \\
-&\iff \paren{\riskratiof{\prob_1, \prob_2} = 1}
-&& \text{(risk ratio)}
+&\iff \paren{\ratiof{\prob_1, \prob_2} = 1}
+\\ &\quad \text{(risk ratio)}
 \\
 &\iff \paren{\ratio(\odds_1, \odds_2) = 1}
-&& \text{(odds ratio)}
+\\ &\quad \text{(odds ratio)}
 \ea
 $$ {#eq-null-equivalence}
 
@@ -31,10 +31,10 @@ $$
 \ba
 \paren{\RDf{\prob_1, \prob_2} = 0}
 &\iff \paren{\prob_1 - \prob_2 = 0} % <!-- check-macro-expansions: allow: a difference of two probabilities, neither a fixed reference -->
-&& \text{(definition of risk difference)}
+\\ &\quad \text{(definition of risk difference)}
 \\
 &\iff \paren{\prob_1 = \prob_2}
-&& \text{(add } \prob_2 \text{ to both sides)}
+\\ &\quad \text{(add } \prob_2 \text{ to both sides)}
 \ea
 $$ {#eq-null-equivalence-rd}
 
@@ -42,12 +42,12 @@ For the [risk ratio](#def-RR):
 
 $$
 \ba
-\paren{\riskratiof{\prob_1, \prob_2} = 1}
+\paren{\ratiof{\prob_1, \prob_2} = 1}
 &\iff \paren{\frac{\prob_1}{\prob_2} = 1}
-&& \text{(definition of risk ratio)}
+\\ &\quad \text{(definition of risk ratio)}
 \\
 &\iff \paren{\prob_1 = \prob_2}
-&& \text{(multiply both sides by } \prob_2 \text{)}
+\\ &\quad \text{(multiply both sides by } \prob_2 \text{)}
 \ea
 $$ {#eq-null-equivalence-rr}
 
@@ -57,13 +57,13 @@ $$
 \ba
 \paren{\ratio(\odds_1, \odds_2) = 1}
 &\iff \paren{\frac{\odds_1}{\odds_2} = 1}
-&& \text{(definition of odds ratio)}
+\\ &\quad \text{(definition of odds ratio)}
 \\
 &\iff \paren{\odds_1 = \odds_2}
-&& \text{(multiply both sides by } \odds_2 \text{)}
+\\ &\quad \text{(multiply both sides by } \odds_2 \text{)}
 \\
 &\iff \paren{\prob_1 = \prob_2}
-&& \text{(equal odds mean equal probabilities)}
+\\ &\quad \text{(equal odds mean equal probabilities)}
 \ea
 $$ {#eq-null-equivalence-or}
 

@@ -19,11 +19,11 @@ $$
 \ba
 \RRDf{\eprobf{\neg OC}, \eprobf{OC}}
 &\eqdef \frac{\RDf{\eprobf{\neg OC}, \eprobf{OC}}}{\eprobf{OC}}
-&& \text{(definition)}
+\\ &\quad \text{(definition)}
 \\ &= \frac{`r ref_rd_switched`}{`r ref_risk_OC`}
-&& \text{(substitute the estimates)}
+\\ &\quad \text{(substitute the estimates)}
 \\ &\approx `r round(ref_rrd_switched, 3)`
-&& \text{(divide)}
+\\ &\quad \text{(divide)}
 \ea
 $$ {#eq-exm-ref-rrd}
 

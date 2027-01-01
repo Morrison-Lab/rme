@@ -2,6 +2,6 @@
 
 #### The ratio of two probabilities is a risk ratio
 
-The [function](@mcs:def-function) $\riskratiof{\prob_1, \prob_2}$ is the [risk ratio](@sds:def-risk-ratio) of $\prob_1$ compared to $\prob_2$.
+The [function](@mcs:def-function) $\ratiof{\prob_1, \prob_2}$ is the [risk ratio](@sds:def-risk-ratio) of $\prob_1$ compared to $\prob_2$.
 
 :::

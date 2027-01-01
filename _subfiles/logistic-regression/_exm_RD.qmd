@@ -20,16 +20,16 @@ $$
 \ba
 \eRD\paren{\probf{OC}, \probf{\neg OC}}
 &= \RDf{\eprobf{OC}, \eprobf{\neg OC}}
-&& \text{(invariance of MLEs)}
+\\ &\quad \text{(invariance of MLEs)}
 \\
 &= \eprobf{OC} - \eprobf{\neg OC}
-&& \text{(definition of risk difference)}
+\\ &\quad \text{(definition of risk difference)}
 \\
 &= `r p_MI_OC` - `r format(p_MI_nOC, scientific = FALSE)`
-&& \text{(substitute the estimates)}
+\\ &\quad \text{(substitute the estimates)}
 \\
 &= `r rd_OC`
-&& \text{(subtract)}
+\\ &\quad \text{(subtract)}
 \ea
 $$ {#eq-exm-RD}
 
