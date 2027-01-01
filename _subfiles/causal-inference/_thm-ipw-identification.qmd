@@ -1,22 +1,22 @@
-<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates and e for the propensity score, and neither has a macro -->
+<!-- check-literal-math-letters: ignore-file: e is this chapter's letter for the propensity score, which has no macro -->
 
 :::{#thm-ipw-identification}
 #### Weighting by the inverse probability of treatment gives the mean potential outcome
 
 Suppose that [consistency](#def-consistency),
-[exchangeability](#def-exchangeability) given $\vec{L}$,
+[exchangeability](#def-exchangeability) given $\vAdjcov$,
 and [positivity](#def-positivity) hold.
-Then for each [treatment](@pds:def-exposure) level $a \in \cb{0, 1}$,
-the [mean potential outcome](#def-potential-mean) $\E{\Outvar(a)}$ is the [mean](@pds:def-expectation) of the [observed outcomes](#def-observed-outcome) of the people who received $a$,
-with each [outcome](#def-outcome) weighted by the [reciprocal](@mcs:def-reciprocal) of the [conditional probability](@pds:def-conditional-prob) of receiving $a$
+Then for each [treatment](@pds:def-exposure) [level](@sds:def-categorical-var) $\trtvar \in \cb{0, 1}$,
+the [mean potential outcome](#def-potential-mean) $\E{\Outvar(\trtvar)}$ is the [mean](@pds:def-expectation) of the [observed outcomes](#def-observed-outcome) of the people who received $\trtvar$,
+with each [outcome](#def-outcome) weighted by the [reciprocal](@mcs:def-reciprocal) of the [conditional probability](@pds:def-conditional-prob) of receiving $\trtvar$
 [@hernan2020causal, p. 23]:
 
 $$
-\E{\Outvar(a)} = \E{\frac{\indicp{\Trtvar = a} \, \Outvar}{\condPr{\Trtvar = a}{\vec{L}}}}
+\E{\Outvar(\trtvar)} = \E{\frac{\indicp{\Trtvar = \trtvar} \, \Outvar}{\condPr{\Trtvar = \trtvar}{\vAdjcov}}}
 $$ {#eq-ipw-identification}
 
-The [denominator](@mds:def-denominator) is the [propensity score](#def-propensity-score) $e(\vec{L})$ for $a = 1$,
-and $1 - e(\vec{L})$ for $a = 0$.
+The [denominator](@mds:def-denominator) is the [propensity score](#def-propensity-score) $e(\vAdjcov)$ for $\trtvar = 1$,
+and $1 - e(\vAdjcov)$ for $\trtvar = 0$.
 
 :::
 
@@ -25,32 +25,32 @@ Start from the right side of @eq-ipw-identification:
 
 $$
 \ba
-&\E{\frac{\indicp{\Trtvar = a} \, \Outvar}{\condPr{\Trtvar = a}{\vec{L}}}}
+&\E{\frac{\indicp{\Trtvar = \trtvar} \, \Outvar}{\condPr{\Trtvar = \trtvar}{\vAdjcov}}}
 \\
-&= \E{\condE{\frac{\indicp{\Trtvar = a} \, \Outvar}{\condPr{\Trtvar = a}{\vec{L}}}}{\vec{L}}}
+&= \E{\condE{\frac{\indicp{\Trtvar = \trtvar} \, \Outvar}{\condPr{\Trtvar = \trtvar}{\vAdjcov}}}{\vAdjcov}}
 \\ &\quad \text{(law of total expectation)}
 \\
-&= \E{\frac{\condE{\indicp{\Trtvar = a} \, \Outvar}{\vec{L}}}{\condPr{\Trtvar = a}{\vec{L}}}}
-\\ &\quad \text{(the denominator is fixed, given $\vec{L}$)}
+&= \E{\frac{\condE{\indicp{\Trtvar = \trtvar} \, \Outvar}{\vAdjcov}}{\condPr{\Trtvar = \trtvar}{\vAdjcov}}}
+\\ &\quad \text{(the denominator is fixed, given $\vAdjcov$)}
 \\
-&= \E{\frac{\condE{\indicp{\Trtvar = a} \, \Outvar(a)}{\vec{L}}}{\condPr{\Trtvar = a}{\vec{L}}}}
+&= \E{\frac{\condE{\indicp{\Trtvar = \trtvar} \, \Outvar(\trtvar)}{\vAdjcov}}{\condPr{\Trtvar = \trtvar}{\vAdjcov}}}
 \\ &\quad \text{(consistency)}
 \\
-&= \E{\frac{\condE{\indicp{\Trtvar = a}}{\vec{L}} \, \condE{\Outvar(a)}{\vec{L}}}{\condPr{\Trtvar = a}{\vec{L}}}}
-\\ &\quad \text{(exchangeability given $\vec{L}$)}
+&= \E{\frac{\condE{\indicp{\Trtvar = \trtvar}}{\vAdjcov} \, \condE{\Outvar(\trtvar)}{\vAdjcov}}{\condPr{\Trtvar = \trtvar}{\vAdjcov}}}
+\\ &\quad \text{(exchangeability given $\vAdjcov$)}
 \\
-&= \E{\frac{\condPr{\Trtvar = a}{\vec{L}} \, \condE{\Outvar(a)}{\vec{L}}}{\condPr{\Trtvar = a}{\vec{L}}}}
+&= \E{\frac{\condPr{\Trtvar = \trtvar}{\vAdjcov} \, \condE{\Outvar(\trtvar)}{\vAdjcov}}{\condPr{\Trtvar = \trtvar}{\vAdjcov}}}
 \\ &\quad \text{(mean of an indicator)}
 \\
-&= \E{\condE{\Outvar(a)}{\vec{L}}}
+&= \E{\condE{\Outvar(\trtvar)}{\vAdjcov}}
 \\ &\quad \text{(a probability divided by itself is 1)}
 \\
-&= \E{\Outvar(a)}
+&= \E{\Outvar(\trtvar)}
 \\ &\quad \text{(law of total expectation)}
 \ea
 $$ {#eq-ipw-identification-steps}
 
-[Consistency](#def-consistency) replaces the [outcomes](#def-outcome) of the people who received $a$,
+[Consistency](#def-consistency) replaces the [outcomes](#def-outcome) of the people who received $\trtvar$,
 and the [indicator](@sds:def-indicator-variable) is 0 for everyone else.
 [Positivity](#def-positivity) keeps every [denominator](@mds:def-denominator) greater than 0.
 :::

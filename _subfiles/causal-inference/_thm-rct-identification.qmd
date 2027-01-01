@@ -43,7 +43,7 @@ $$
 &= \E{\Outvar(1)} - \E{\Outvar(0)}
 \\ &\quad \text{(definition of ATE)} \\
 &= \condE{\Outvar}{\Trtvar = 1} - \condE{\Outvar}{\Trtvar = 0}
-\\ &\quad \text{(apply the first result with } a = 1 \text{ and } a = 0 \text{)}
+\\ &\quad \text{(apply the first result with } \trtvar = 1 \text{ and } \trtvar = 0 \text{)}
 \ea
 $$ {#eq-rct-ate-proof}
 

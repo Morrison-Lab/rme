@@ -12,7 +12,7 @@ of the models that include it
 [@dobson4e, {Section 14.8.2, p. 341}]:
 
 $$
-\text{PIP}_j \eqdef \sum_{k:\, \predvar_j \in M_k} \condp{M_k}{\vy}.
+\text{PIP}_j \eqdef \sumover{k:\, \predvar_j \in M_k} \condp{M_k}{\vy}.
 $$ {#eq-pip}
 
 :::

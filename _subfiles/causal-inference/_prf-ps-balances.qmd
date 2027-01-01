@@ -1,18 +1,17 @@
-<!-- check-literal-math-letters: ignore-file -->
-<!-- The chapter writes the confounders as L and the propensity score as e, and neither has a macro yet. -->
+<!-- check-literal-math-letters: ignore-file: e is this chapter's letter for the propensity score, which has no macro -->
 
 ::: proof
 Treatment is binary,
-so it is enough to show that the [probability](@pds:def-probability) of treatment given both $\vec{L}$ and $e(\vec{L})$
-is the same as the probability of treatment given $e(\vec{L})$ alone.
+so it is enough to show that the [probability](@pds:def-probability) of treatment given both $\vAdjcov$ and $e(\vAdjcov)$
+is the same as the probability of treatment given $e(\vAdjcov)$ alone.
 The first of these probabilities is:
 
 $$
 \ba
-\condPr{\Trtvar = 1}{\vec{L}, e(\vec{L})}
-&= \condPr{\Trtvar = 1}{\vec{L}}
-&& \text{($e(\vec{L})$ is a function of $\vec{L}$)} \\
-&= e(\vec{L})
+\condPr{\Trtvar = 1}{\vAdjcov, e(\vAdjcov)}
+&= \condPr{\Trtvar = 1}{\vAdjcov}
+&& \text{($e(\vAdjcov)$ is a function of $\vAdjcov$)} \\
+&= e(\vAdjcov)
 && \text{(definition of the propensity score)}
 \ea
 $$ {#eq-ps-given-both}
@@ -21,13 +20,13 @@ The second is:
 
 $$
 \ba
-\condPr{\Trtvar = 1}{e(\vec{L})}
-&= \condE{\condPr{\Trtvar = 1}{\vec{L}, e(\vec{L})}}{e(\vec{L})}
+\condPr{\Trtvar = 1}{e(\vAdjcov)}
+&= \condE{\condPr{\Trtvar = 1}{\vAdjcov, e(\vAdjcov)}}{e(\vAdjcov)}
 \\ &\quad \text{(law of iterated expectations)} \\
-&= \condE{e(\vec{L})}{e(\vec{L})}
+&= \condE{e(\vAdjcov)}{e(\vAdjcov)}
 \\ &\quad \text{(substitute the first result)} \\
-&= e(\vec{L})
-\\ &\quad \text{($e(\vec{L})$ is known, given itself)}
+&= e(\vAdjcov)
+\\ &\quad \text{($e(\vAdjcov)$ is known, given itself)}
 \ea
 $$ {#eq-ps-given-score}
 

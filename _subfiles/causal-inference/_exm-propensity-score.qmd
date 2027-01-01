@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates and e for the propensity score, and neither has a macro -->
+<!-- check-literal-math-letters: ignore-file: e is this chapter's letter for the propensity score, which has no macro -->
 
 :::{#exm-propensity-score}
 #### Propensity scores in the severity example
@@ -11,7 +11,7 @@ For non-severe patients it is:
 
 $$
 \ba
-e(0) &= \condPr{\Trtvar = 1}{L = 0}
+e(0) &= \condPr{\Trtvar = 1}{\Adjcov = 0}
 && \text{(definition of the propensity score)}
 \\ &= \frac{120}{600}
 && \text{(120 of the 600 patients are treated)}
@@ -24,7 +24,7 @@ For severe patients it is:
 
 $$
 \ba
-e(1) &= \condPr{\Trtvar = 1}{L = 1}
+e(1) &= \condPr{\Trtvar = 1}{\Adjcov = 1}
 && \text{(definition of the propensity score)}
 \\ &= \frac{280}{400}
 && \text{(280 of the 400 patients are treated)}
