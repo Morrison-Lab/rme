@@ -13,8 +13,11 @@ Derive the [score function](@sds:def-score) $\score(\prob; \outvar) \eqdef \dif{
 $$
 \ba
 \score(\prob; \outvar)
-&= \dif{}{\prob}\sb{\outvar\logf{\prob} + (\nobs-\outvar)\logf{1-\prob}}
+&= \dif{}{\prob}\sb{\logf{\binom{\nobs}{\outvar}} + \outvar\logf{\prob} + (\nobs-\outvar)\logf{1-\prob}}
 && \text{(substitute the log-likelihood)}
+\\
+&= \dif{}{\prob}\sb{\outvar\logf{\prob} + (\nobs-\outvar)\logf{1-\prob}}
+&& \text{(the first term is constant in } \prob \text{)}
 \\
 &= \frac{\outvar}{\prob} - \frac{\nobs-\outvar}{1-\prob}
 && \text{(differentiate each log)}

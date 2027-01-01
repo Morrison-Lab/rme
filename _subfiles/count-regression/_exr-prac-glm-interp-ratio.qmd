@@ -26,7 +26,7 @@ $$
 \ea
 $$ {#eq-prac-glm-interp-ratio}
 
-So $\exp{\regcoef_1}$ is the **[rate ratio](@sds:def-rate-ratio)** (or count ratio): <!-- check-term-links: allow: ordinary English in an exercise statement -->
+So $\exp{\regcoef_1}$ is the **[rate ratio](#def-rate-ratio)** (or count ratio): <!-- check-term-links: allow: ordinary English in an exercise statement -->
 the multiplicative factor by which the expected count changes
 when $\predvar_i$ increases from 0 to 1.
 

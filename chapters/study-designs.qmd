@@ -108,6 +108,14 @@ which draws the plots on this page.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/study-designs/_def-rate-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_exm-rate-ratio-wcgs.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/study-designs/_exr-incidence-density-sampling.qmd >}}
 
 {{< slidebreak >}}

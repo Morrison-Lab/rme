@@ -24,7 +24,7 @@ $$ {#eq-prevalence-odds-ratio-survey}
 
 Suppose that the conditions of @cor-prevalence-odds-ratio hold.
 The survey doesn't record how long the disease lasts,
-so the [rate ratio](@sds:def-rate-ratio) depends on what we assume about the mean durations:
+so the [rate ratio](#def-rate-ratio) depends on what we assume about the mean durations:
 
 - **If the disease lasts equally long in both groups:**
   the rate ratio is also `r sprintf("%.2f", survey_or)`.
