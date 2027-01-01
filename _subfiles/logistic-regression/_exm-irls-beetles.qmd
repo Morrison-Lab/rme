@@ -63,8 +63,9 @@ third_weights <- irls_working(
 third_total <- beetles$n * third_weights$weight
 smallest_dots <- order(third_total)[1:2]
 highest_doses <- order(beetles$dose, decreasing = TRUE)[1:2]
-stopifnot(length(third_total) == 8)
-stopifnot(setequal(smallest_dots, highest_doses))
+n_doses <- length(third_total)
+same_doses <- setequal(smallest_dots, highest_doses)
+stopifnot(n_doses == 8, same_doses)
 ```
 
 ::: {#fig-irls-beetles}
