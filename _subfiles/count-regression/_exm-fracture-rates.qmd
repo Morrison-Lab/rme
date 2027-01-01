@@ -8,7 +8,7 @@ The high-risk women were those who did poorly on a timed walking task
 [@vittinghoff2e, {Section 8.3.3}].
 
 ```{r}
-#| code-fold: true
+#| code-fold: show
 fracture_data <-
   here::here("inst/extdata/FITglm.dta") |>
   haven::read_dta() |>
@@ -16,16 +16,13 @@ fracture_data <-
   dplyr::mutate(
     high_risk = as.numeric(riskcat4),
     fall_risk = factor(high_risk, labels = c("Low", "High")),
-    treatment = factor(trt01, labels = c("Placebo", "Alendronate"))
+    treatment = factor(trt01, labels = c("Placebo", "Alendronate")),
+    log_years = log(trialyrs)
   )
-```
-
-```{r}
-#| code-fold: show
 fracture_rates <- fracture_data |>
   dplyr::summarize(
     .by = c(fall_risk, treatment),
-    women = dplyr::n(),
+    n = dplyr::n(),
     fractures = sum(numnosp),
     person_years = sum(trialyrs)
   ) |>
@@ -81,7 +78,7 @@ by [risk](#def-risk-epi) of falling and [treatment](@pds:def-exposure)
 
 :::
 
-Within each fall-risk group, we compare the two treatments with the [standard error](@sds:def-SE) from @thm-pois-two-group-se:
+Within each fall-risk group, we compare the two [treatments](@pds:def-exposure) with the [standard error](@sds:def-SE) from @thm-pois-two-group-se:
 
 ```{r}
 #| code-fold: show
