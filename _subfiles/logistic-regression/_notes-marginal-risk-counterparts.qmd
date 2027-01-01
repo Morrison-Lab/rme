@@ -34,7 +34,7 @@ Counterparts in the lab's other notes:
   and [causal risk ratio in win](https://morrison-lab.github.io/win/chapters/01-introduction.html#def-causal-risk-ratio).
 
 - [G-computation](#def-g-computation):
-  [standardization in cie](https://morrison-lab.github.io/cie/competing-events.html#def-standardization)
+  [standardization in cie](https://morrison-lab.github.io/cie/standardization.html#def-standardization)
   and [parametric g-formula in win](https://morrison-lab.github.io/win/chapters/13-standardization-parametric-g-formula.html#def-parametric-g-formula).
   Here, "[g-formula](#def-g-computation)" is another name for the method.
   In win, it is the quantity that the method [estimates](@sds:def-estimate),
