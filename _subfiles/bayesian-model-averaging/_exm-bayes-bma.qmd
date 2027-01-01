@@ -75,7 +75,7 @@ stopifnot(
 ```
 
 The eight [estimates](@sds:def-estimate) run from `r sprintf("%.1f", estimate_range[1])` to `r sprintf("%.1f", estimate_range[2])`.
-The averaged posterior mean is `r sprintf("%.1f", averaged$posterior_mean)`,
+The averaged [posterior mean](@sds:def-posterior-mean) is `r sprintf("%.1f", averaged$posterior_mean)`,
 the same to one decimal place as in the model with weight and protein.
 The averaged standard deviation is `r sprintf("%.2f", averaged$posterior_sd)`, against `r sprintf("%.2f", top_model$posterior_sd)` in that model.
 It is larger
