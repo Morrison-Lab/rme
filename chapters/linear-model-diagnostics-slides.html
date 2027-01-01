@@ -491,15 +491,33 @@ Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vp
 <span id="cb4-9"><a aria-label="9"></a>  plot1 <span class="sc">%+%</span> bw <span class="sc">+</span></span>
 <span id="cb4-10"><a aria-label="10"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> predlm2))</span>
 <span id="cb4-11"><a aria-label="11"></a></span>
-<span id="cb4-12"><a aria-label="12"></a><span class="fu">print</span>(plot1_interact)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-12"><a aria-label="12"></a>bw_bands <span class="ot">&lt;-</span> bw_lm2 <span class="sc">|&gt;</span></span>
+<span id="cb4-13"><a aria-label="13"></a>  <span class="fu">predict</span>(</span>
+<span id="cb4-14"><a aria-label="14"></a>    <span class="at">newdata =</span> bw,</span>
+<span id="cb4-15"><a aria-label="15"></a>    <span class="at">interval =</span> <span class="st">"confidence"</span></span>
+<span id="cb4-16"><a aria-label="16"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb4-17"><a aria-label="17"></a>  tibble<span class="sc">::</span><span class="fu">as_tibble</span>() <span class="sc">|&gt;</span></span>
+<span id="cb4-18"><a aria-label="18"></a>  dplyr<span class="sc">::</span><span class="fu">bind_cols</span>(bw)</span>
+<span id="cb4-19"><a aria-label="19"></a>bw_band_aes <span class="ot">&lt;-</span> <span class="fu">aes</span>(</span>
+<span id="cb4-20"><a aria-label="20"></a>  <span class="at">ymin =</span> lwr,</span>
+<span id="cb4-21"><a aria-label="21"></a>  <span class="at">ymax =</span> upr,</span>
+<span id="cb4-22"><a aria-label="22"></a>  <span class="at">fill =</span> sex</span>
+<span id="cb4-23"><a aria-label="23"></a>)</span>
+<span id="cb4-24"><a aria-label="24"></a>plot1_interact <span class="sc">+</span></span>
+<span id="cb4-25"><a aria-label="25"></a>  <span class="fu">geom_ribbon</span>(</span>
+<span id="cb4-26"><a aria-label="26"></a>    <span class="at">mapping =</span> bw_band_aes,</span>
+<span id="cb4-27"><a aria-label="27"></a>    <span class="at">data =</span> bw_bands,</span>
+<span id="cb4-28"><a aria-label="28"></a>    <span class="at">alpha =</span> <span class="fl">0.2</span>,</span>
+<span id="cb4-29"><a aria-label="29"></a>    <span class="at">colour =</span> <span class="cn">NA</span></span>
+<span id="cb4-30"><a aria-label="30"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-bw-interaction2" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-bw-interaction2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Birthweights and <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted lines</a> by sex, from the <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a> model
+Figure&nbsp;1: Birthweights and <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted lines</a> by sex, from the <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a> model, with pointwise 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence bands</a>. At each age, a band is the <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> for the mean birthweight at that age alone.
 </figcaption><div aria-describedby="fig-bw-interaction2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="linear-model-diagnostics_files/figure-revealjs/bw-interaction2-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Birthweights and fitted lines by sex, from the interaction model"><img data-src="linear-model-diagnostics_files/figure-revealjs/bw-interaction2-plot-1.png" alt="Scatter plot of birthweight against gestational age, with one rising line for each sex. The line for boys lies above the line for girls, and the gap between them narrows as age increases." width="672"></a></p>
+<figure><p><a href="linear-model-diagnostics_files/figure-revealjs/bw-interaction2-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Birthweights and fitted lines by sex, from the interaction model, with pointwise 95% confidence bands. At each age, a band is the confidence interval for the mean birthweight at that age alone."><img data-src="linear-model-diagnostics_files/figure-revealjs/bw-interaction2-plot-1.png" alt="Scatter plot of birthweight against gestational age, with one rising line and a shaded band for each sex. The line for boys lies above the line for girls, and the gap between them narrows as age increases. Each band is narrowest near the middle of the ages and widest at the youngest and oldest ages, and the two bands overlap." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -599,23 +617,23 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
 </figcaption><div aria-describedby="tbl-hers-with-int-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
-<div id="vsjbynryax" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#vsjbynryax table {
+<div id="nepzztmgbz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#nepzztmgbz table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#vsjbynryax thead, #vsjbynryax tbody, #vsjbynryax tfoot, #vsjbynryax tr, #vsjbynryax td, #vsjbynryax th {
+#nepzztmgbz thead, #nepzztmgbz tbody, #nepzztmgbz tfoot, #nepzztmgbz tr, #nepzztmgbz td, #nepzztmgbz th {
   border-style: none;
 }
 
-#vsjbynryax p {
+#nepzztmgbz p {
   margin: 0;
   padding: 0;
 }
 
-#vsjbynryax .gt_table {
+#nepzztmgbz .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -641,12 +659,12 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-left-color: #D3D3D3;
 }
 
-#vsjbynryax .gt_caption {
+#nepzztmgbz .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#vsjbynryax .gt_title {
+#nepzztmgbz .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -658,7 +676,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-bottom-width: 0;
 }
 
-#vsjbynryax .gt_subtitle {
+#nepzztmgbz .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -670,7 +688,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-top-width: 0;
 }
 
-#vsjbynryax .gt_heading {
+#nepzztmgbz .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -682,13 +700,13 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-right-color: #D3D3D3;
 }
 
-#vsjbynryax .gt_bottom_border {
+#nepzztmgbz .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#vsjbynryax .gt_col_headings {
+#nepzztmgbz .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -703,7 +721,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-right-color: #D3D3D3;
 }
 
-#vsjbynryax .gt_col_heading {
+#nepzztmgbz .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -723,7 +741,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   overflow-x: hidden;
 }
 
-#vsjbynryax .gt_column_spanner_outer {
+#nepzztmgbz .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -735,15 +753,15 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 4px;
 }
 
-#vsjbynryax .gt_column_spanner_outer:first-child {
+#nepzztmgbz .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#vsjbynryax .gt_column_spanner_outer:last-child {
+#nepzztmgbz .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#vsjbynryax .gt_column_spanner {
+#nepzztmgbz .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -755,11 +773,11 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   width: 100%;
 }
 
-#vsjbynryax .gt_spanner_row {
+#nepzztmgbz .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#vsjbynryax .gt_group_heading {
+#nepzztmgbz .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -785,7 +803,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   text-align: left;
 }
 
-#vsjbynryax .gt_empty_group_heading {
+#nepzztmgbz .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -800,15 +818,15 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   vertical-align: middle;
 }
 
-#vsjbynryax .gt_from_md > :first-child {
+#nepzztmgbz .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#vsjbynryax .gt_from_md > :last-child {
+#nepzztmgbz .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#vsjbynryax .gt_row {
+#nepzztmgbz .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -827,7 +845,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   overflow-x: hidden;
 }
 
-#vsjbynryax .gt_stub {
+#nepzztmgbz .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -840,7 +858,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 5px;
 }
 
-#vsjbynryax .gt_stub_row_group {
+#nepzztmgbz .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -854,15 +872,15 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   vertical-align: top;
 }
 
-#vsjbynryax .gt_row_group_first td {
+#nepzztmgbz .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#vsjbynryax .gt_row_group_first th {
+#nepzztmgbz .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#vsjbynryax .gt_summary_row {
+#nepzztmgbz .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -872,16 +890,16 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 5px;
 }
 
-#vsjbynryax .gt_first_summary_row {
+#nepzztmgbz .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#vsjbynryax .gt_first_summary_row.thick {
+#nepzztmgbz .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#vsjbynryax .gt_last_summary_row {
+#nepzztmgbz .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -891,7 +909,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-bottom-color: #D3D3D3;
 }
 
-#vsjbynryax .gt_grand_summary_row {
+#nepzztmgbz .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -901,7 +919,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 5px;
 }
 
-#vsjbynryax .gt_first_grand_summary_row {
+#nepzztmgbz .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -911,7 +929,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-top-color: #D3D3D3;
 }
 
-#vsjbynryax .gt_last_grand_summary_row_top {
+#nepzztmgbz .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -921,11 +939,11 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-bottom-color: #D3D3D3;
 }
 
-#vsjbynryax .gt_striped {
+#nepzztmgbz .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#vsjbynryax .gt_table_body {
+#nepzztmgbz .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -934,7 +952,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-bottom-color: #D3D3D3;
 }
 
-#vsjbynryax .gt_footnotes {
+#nepzztmgbz .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -948,7 +966,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-right-color: #D3D3D3;
 }
 
-#vsjbynryax .gt_footnote {
+#nepzztmgbz .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -957,7 +975,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 5px;
 }
 
-#vsjbynryax .gt_sourcenotes {
+#nepzztmgbz .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -971,7 +989,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-right-color: #D3D3D3;
 }
 
-#vsjbynryax .gt_sourcenote {
+#nepzztmgbz .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -979,72 +997,72 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 5px;
 }
 
-#vsjbynryax .gt_left {
+#nepzztmgbz .gt_left {
   text-align: left;
 }
 
-#vsjbynryax .gt_center {
+#nepzztmgbz .gt_center {
   text-align: center;
 }
 
-#vsjbynryax .gt_right {
+#nepzztmgbz .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#vsjbynryax .gt_font_normal {
+#nepzztmgbz .gt_font_normal {
   font-weight: normal;
 }
 
-#vsjbynryax .gt_font_bold {
+#nepzztmgbz .gt_font_bold {
   font-weight: bold;
 }
 
-#vsjbynryax .gt_font_italic {
+#nepzztmgbz .gt_font_italic {
   font-style: italic;
 }
 
-#vsjbynryax .gt_super {
+#nepzztmgbz .gt_super {
   font-size: 65%;
 }
 
-#vsjbynryax .gt_footnote_marks {
+#nepzztmgbz .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#vsjbynryax .gt_asterisk {
+#nepzztmgbz .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#vsjbynryax .gt_indent_1 {
+#nepzztmgbz .gt_indent_1 {
   text-indent: 5px;
 }
 
-#vsjbynryax .gt_indent_2 {
+#nepzztmgbz .gt_indent_2 {
   text-indent: 10px;
 }
 
-#vsjbynryax .gt_indent_3 {
+#nepzztmgbz .gt_indent_3 {
   text-indent: 15px;
 }
 
-#vsjbynryax .gt_indent_4 {
+#nepzztmgbz .gt_indent_4 {
   text-indent: 20px;
 }
 
-#vsjbynryax .gt_indent_5 {
+#nepzztmgbz .gt_indent_5 {
   text-indent: 25px;
 }
 
-#vsjbynryax .katex-display {
+#nepzztmgbz .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#vsjbynryax div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#nepzztmgbz div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1101,23 +1119,23 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
 </figcaption><div aria-describedby="tbl-hers-no-int-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
-<div id="uyqpaawkuh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#uyqpaawkuh table {
+<div id="ciwiavciyx" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ciwiavciyx table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#uyqpaawkuh thead, #uyqpaawkuh tbody, #uyqpaawkuh tfoot, #uyqpaawkuh tr, #uyqpaawkuh td, #uyqpaawkuh th {
+#ciwiavciyx thead, #ciwiavciyx tbody, #ciwiavciyx tfoot, #ciwiavciyx tr, #ciwiavciyx td, #ciwiavciyx th {
   border-style: none;
 }
 
-#uyqpaawkuh p {
+#ciwiavciyx p {
   margin: 0;
   padding: 0;
 }
 
-#uyqpaawkuh .gt_table {
+#ciwiavciyx .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1143,12 +1161,12 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-left-color: #D3D3D3;
 }
 
-#uyqpaawkuh .gt_caption {
+#ciwiavciyx .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#uyqpaawkuh .gt_title {
+#ciwiavciyx .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1160,7 +1178,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-bottom-width: 0;
 }
 
-#uyqpaawkuh .gt_subtitle {
+#ciwiavciyx .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1172,7 +1190,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-top-width: 0;
 }
 
-#uyqpaawkuh .gt_heading {
+#ciwiavciyx .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1184,13 +1202,13 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-right-color: #D3D3D3;
 }
 
-#uyqpaawkuh .gt_bottom_border {
+#ciwiavciyx .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#uyqpaawkuh .gt_col_headings {
+#ciwiavciyx .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1205,7 +1223,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-right-color: #D3D3D3;
 }
 
-#uyqpaawkuh .gt_col_heading {
+#ciwiavciyx .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1225,7 +1243,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   overflow-x: hidden;
 }
 
-#uyqpaawkuh .gt_column_spanner_outer {
+#ciwiavciyx .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1237,15 +1255,15 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 4px;
 }
 
-#uyqpaawkuh .gt_column_spanner_outer:first-child {
+#ciwiavciyx .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#uyqpaawkuh .gt_column_spanner_outer:last-child {
+#ciwiavciyx .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#uyqpaawkuh .gt_column_spanner {
+#ciwiavciyx .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1257,11 +1275,11 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   width: 100%;
 }
 
-#uyqpaawkuh .gt_spanner_row {
+#ciwiavciyx .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#uyqpaawkuh .gt_group_heading {
+#ciwiavciyx .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1287,7 +1305,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   text-align: left;
 }
 
-#uyqpaawkuh .gt_empty_group_heading {
+#ciwiavciyx .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1302,15 +1320,15 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   vertical-align: middle;
 }
 
-#uyqpaawkuh .gt_from_md > :first-child {
+#ciwiavciyx .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#uyqpaawkuh .gt_from_md > :last-child {
+#ciwiavciyx .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#uyqpaawkuh .gt_row {
+#ciwiavciyx .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1329,7 +1347,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   overflow-x: hidden;
 }
 
-#uyqpaawkuh .gt_stub {
+#ciwiavciyx .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1342,7 +1360,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 5px;
 }
 
-#uyqpaawkuh .gt_stub_row_group {
+#ciwiavciyx .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1356,15 +1374,15 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   vertical-align: top;
 }
 
-#uyqpaawkuh .gt_row_group_first td {
+#ciwiavciyx .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#uyqpaawkuh .gt_row_group_first th {
+#ciwiavciyx .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#uyqpaawkuh .gt_summary_row {
+#ciwiavciyx .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1374,16 +1392,16 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 5px;
 }
 
-#uyqpaawkuh .gt_first_summary_row {
+#ciwiavciyx .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#uyqpaawkuh .gt_first_summary_row.thick {
+#ciwiavciyx .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#uyqpaawkuh .gt_last_summary_row {
+#ciwiavciyx .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1393,7 +1411,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-bottom-color: #D3D3D3;
 }
 
-#uyqpaawkuh .gt_grand_summary_row {
+#ciwiavciyx .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1403,7 +1421,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 5px;
 }
 
-#uyqpaawkuh .gt_first_grand_summary_row {
+#ciwiavciyx .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1413,7 +1431,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-top-color: #D3D3D3;
 }
 
-#uyqpaawkuh .gt_last_grand_summary_row_top {
+#ciwiavciyx .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1423,11 +1441,11 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-bottom-color: #D3D3D3;
 }
 
-#uyqpaawkuh .gt_striped {
+#ciwiavciyx .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#uyqpaawkuh .gt_table_body {
+#ciwiavciyx .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1436,7 +1454,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-bottom-color: #D3D3D3;
 }
 
-#uyqpaawkuh .gt_footnotes {
+#ciwiavciyx .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1450,7 +1468,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-right-color: #D3D3D3;
 }
 
-#uyqpaawkuh .gt_footnote {
+#ciwiavciyx .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1459,7 +1477,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 5px;
 }
 
-#uyqpaawkuh .gt_sourcenotes {
+#ciwiavciyx .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1473,7 +1491,7 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   border-right-color: #D3D3D3;
 }
 
-#uyqpaawkuh .gt_sourcenote {
+#ciwiavciyx .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1481,72 +1499,72 @@ Table&nbsp;2: <code>hers</code> data models with and without intercepts
   padding-right: 5px;
 }
 
-#uyqpaawkuh .gt_left {
+#ciwiavciyx .gt_left {
   text-align: left;
 }
 
-#uyqpaawkuh .gt_center {
+#ciwiavciyx .gt_center {
   text-align: center;
 }
 
-#uyqpaawkuh .gt_right {
+#ciwiavciyx .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#uyqpaawkuh .gt_font_normal {
+#ciwiavciyx .gt_font_normal {
   font-weight: normal;
 }
 
-#uyqpaawkuh .gt_font_bold {
+#ciwiavciyx .gt_font_bold {
   font-weight: bold;
 }
 
-#uyqpaawkuh .gt_font_italic {
+#ciwiavciyx .gt_font_italic {
   font-style: italic;
 }
 
-#uyqpaawkuh .gt_super {
+#ciwiavciyx .gt_super {
   font-size: 65%;
 }
 
-#uyqpaawkuh .gt_footnote_marks {
+#ciwiavciyx .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#uyqpaawkuh .gt_asterisk {
+#ciwiavciyx .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#uyqpaawkuh .gt_indent_1 {
+#ciwiavciyx .gt_indent_1 {
   text-indent: 5px;
 }
 
-#uyqpaawkuh .gt_indent_2 {
+#ciwiavciyx .gt_indent_2 {
   text-indent: 10px;
 }
 
-#uyqpaawkuh .gt_indent_3 {
+#ciwiavciyx .gt_indent_3 {
   text-indent: 15px;
 }
 
-#uyqpaawkuh .gt_indent_4 {
+#ciwiavciyx .gt_indent_4 {
   text-indent: 20px;
 }
 
-#uyqpaawkuh .gt_indent_5 {
+#ciwiavciyx .gt_indent_5 {
   text-indent: 25px;
 }
 
-#uyqpaawkuh .katex-display {
+#ciwiavciyx .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#uyqpaawkuh div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ciwiavciyx div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1840,9 +1858,9 @@ Figure&nbsp;3: <a href="../chapters/Linear-models-overview.html#def-fitted-value
 <span id="cb14-3"><a aria-label="3"></a><span class="fu">crossprod</span>(bw_design, bw_resid)</span>
 <span id="cb14-4"><a aria-label="4"></a><span class="co">#&gt;                    [,1]</span></span>
 <span id="cb14-5"><a aria-label="5"></a><span class="co">#&gt; (Intercept) 3.41061e-13</span></span>
-<span id="cb14-6"><a aria-label="6"></a><span class="co">#&gt; sexmale     8.52651e-14</span></span>
-<span id="cb14-7"><a aria-label="7"></a><span class="co">#&gt; age         1.45519e-11</span></span>
-<span id="cb14-8"><a aria-label="8"></a><span class="co">#&gt; sexmale:age 3.63798e-12</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb14-6"><a aria-label="6"></a><span class="co">#&gt; sexmale     1.13687e-13</span></span>
+<span id="cb14-7"><a aria-label="7"></a><span class="co">#&gt; age         1.81899e-11</span></span>
+<span id="cb14-8"><a aria-label="8"></a><span class="co">#&gt; sexmale:age 6.36646e-12</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>All four entries are zero, apart from rounding, as <a href="#/thm-ols-resid-orthogonal" class="quarto-xref">Theorem&nbsp;2</a> says. One <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> is the <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a> for male babies, so its entry is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the <a href="#/def-resid-fitted">residuals</a> of the male babies.</p>
@@ -1882,7 +1900,7 @@ Figure&nbsp;3: <a href="../chapters/Linear-models-overview.html#def-fitted-value
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
-{"columns":[{"label":["with_intercept"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["without_intercept"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["age_weighted"],"name":[3],"type":["dbl"],"align":["right"]}],"data":[{"1":"2.61124e-13","2":"-75.7726","3":"-6.96332e-12"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+{"columns":[{"label":["with_intercept"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["without_intercept"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["age_weighted"],"name":[3],"type":["dbl"],"align":["right"]}],"data":[{"1":"2.45137e-13","2":"-75.7726","3":"-1.03171e-11"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
   </script>
 </div>
 </div>
@@ -1927,7 +1945,7 @@ Figure&nbsp;3: <a href="../chapters/Linear-models-overview.html#def-fitted-value
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a>bw_fitted2 <span class="ot">&lt;-</span> <span class="fu">fitted</span>(bw_lm2)</span>
 <span id="cb16-2"><a aria-label="2"></a><span class="fu">sum</span>(bw_fitted2 <span class="sc">*</span> bw_resid)</span>
-<span id="cb16-3"><a aria-label="3"></a><span class="co">#&gt; [1] -5.02041e-10</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb16-3"><a aria-label="3"></a><span class="co">#&gt; [1] -5.09317e-10</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> is zero, apart from rounding, as <a href="#/cor-ols-resid-fitted-orthogonal" class="quarto-xref">Corollary&nbsp;2</a> says.</p>

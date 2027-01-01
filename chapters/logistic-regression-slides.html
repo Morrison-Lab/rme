@@ -2350,34 +2350,69 @@ Table&nbsp;7: <a href="#/def-logistic-regression">Logistic regression models</a>
 <p>The two slopes are close, and the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference between</a> them is less than half of the <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> in the sample. The intercept terms are far apart. Subtracting 2.3 from the sample’s intercept term brings it close to the cohort’s.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a>ages <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">age =</span> <span class="dv">39</span><span class="sc">:</span><span class="dv">59</span>) <span class="sc">|&gt;</span></span>
 <span id="cb31-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">age_45 =</span> age <span class="sc">-</span> <span class="dv">45</span>)</span>
-<span id="cb31-3"><a aria-label="3"></a>lines_cohort <span class="ot">&lt;-</span> ages <span class="sc">|&gt;</span></span>
-<span id="cb31-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb31-5"><a aria-label="5"></a>    <span class="at">fit =</span> <span class="st">"Whole cohort"</span>,</span>
-<span id="cb31-6"><a aria-label="6"></a>    <span class="at">logodds =</span> <span class="fu">predict</span>(fit_cohort, <span class="at">newdata =</span> ages)</span>
-<span id="cb31-7"><a aria-label="7"></a>  )</span>
-<span id="cb31-8"><a aria-label="8"></a>lines_cc <span class="ot">&lt;-</span> ages <span class="sc">|&gt;</span></span>
-<span id="cb31-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb31-10"><a aria-label="10"></a>    <span class="at">fit =</span> <span class="st">"Case-control sample"</span>,</span>
-<span id="cb31-11"><a aria-label="11"></a>    <span class="at">logodds =</span> <span class="fu">predict</span>(fit_cc, <span class="at">newdata =</span> ages)</span>
-<span id="cb31-12"><a aria-label="12"></a>  )</span>
-<span id="cb31-13"><a aria-label="13"></a>dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(lines_cohort, lines_cc) <span class="sc">|&gt;</span></span>
-<span id="cb31-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb31-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> logodds, <span class="at">color =</span> fit, <span class="at">linetype =</span> fit) <span class="sc">+</span></span>
-<span id="cb31-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb31-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb31-18"><a aria-label="18"></a>    <span class="at">x =</span> <span class="st">"Age (years)"</span>,</span>
-<span id="cb31-19"><a aria-label="19"></a>    <span class="at">y =</span> <span class="st">"Fitted log-odds of CHD"</span>,</span>
-<span id="cb31-20"><a aria-label="20"></a>    <span class="at">color =</span> <span class="st">"Men in the fit"</span>,</span>
-<span id="cb31-21"><a aria-label="21"></a>    <span class="at">linetype =</span> <span class="st">"Men in the fit"</span></span>
-<span id="cb31-22"><a aria-label="22"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb31-3"><a aria-label="3"></a>predicted_cohort <span class="ot">&lt;-</span> <span class="fu">predict</span>(</span>
+<span id="cb31-4"><a aria-label="4"></a>  fit_cohort,</span>
+<span id="cb31-5"><a aria-label="5"></a>  <span class="at">newdata =</span> ages,</span>
+<span id="cb31-6"><a aria-label="6"></a>  <span class="at">se.fit =</span> <span class="cn">TRUE</span></span>
+<span id="cb31-7"><a aria-label="7"></a>)</span>
+<span id="cb31-8"><a aria-label="8"></a>predicted_cc <span class="ot">&lt;-</span> <span class="fu">predict</span>(</span>
+<span id="cb31-9"><a aria-label="9"></a>  fit_cc,</span>
+<span id="cb31-10"><a aria-label="10"></a>  <span class="at">newdata =</span> ages,</span>
+<span id="cb31-11"><a aria-label="11"></a>  <span class="at">se.fit =</span> <span class="cn">TRUE</span></span>
+<span id="cb31-12"><a aria-label="12"></a>)</span>
+<span id="cb31-13"><a aria-label="13"></a>lines_cohort <span class="ot">&lt;-</span> ages <span class="sc">|&gt;</span></span>
+<span id="cb31-14"><a aria-label="14"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb31-15"><a aria-label="15"></a>    <span class="at">fit =</span> <span class="st">"Whole cohort"</span>,</span>
+<span id="cb31-16"><a aria-label="16"></a>    <span class="at">logodds =</span> predicted_cohort<span class="sc">$</span>fit,</span>
+<span id="cb31-17"><a aria-label="17"></a>    <span class="at">se =</span> predicted_cohort<span class="sc">$</span>se.fit</span>
+<span id="cb31-18"><a aria-label="18"></a>  )</span>
+<span id="cb31-19"><a aria-label="19"></a>lines_cc <span class="ot">&lt;-</span> ages <span class="sc">|&gt;</span></span>
+<span id="cb31-20"><a aria-label="20"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb31-21"><a aria-label="21"></a>    <span class="at">fit =</span> <span class="st">"Case-control sample"</span>,</span>
+<span id="cb31-22"><a aria-label="22"></a>    <span class="at">logodds =</span> predicted_cc<span class="sc">$</span>fit,</span>
+<span id="cb31-23"><a aria-label="23"></a>    <span class="at">se =</span> predicted_cc<span class="sc">$</span>se.fit</span>
+<span id="cb31-24"><a aria-label="24"></a>  )</span>
+<span id="cb31-25"><a aria-label="25"></a>z_value <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>)</span>
+<span id="cb31-26"><a aria-label="26"></a>age_label <span class="ot">&lt;-</span> <span class="st">"Age (years)"</span></span>
+<span id="cb31-27"><a aria-label="27"></a>logodds_label <span class="ot">&lt;-</span> <span class="st">"Fitted log-odds of CHD"</span></span>
+<span id="cb31-28"><a aria-label="28"></a>fit_label <span class="ot">&lt;-</span> <span class="st">"Men in the fit"</span></span>
+<span id="cb31-29"><a aria-label="29"></a>dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(lines_cohort, lines_cc) <span class="sc">|&gt;</span></span>
+<span id="cb31-30"><a aria-label="30"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb31-31"><a aria-label="31"></a>    <span class="at">lower =</span> logodds <span class="sc">-</span> z_value <span class="sc">*</span> se,</span>
+<span id="cb31-32"><a aria-label="32"></a>    <span class="at">upper =</span> logodds <span class="sc">+</span> z_value <span class="sc">*</span> se</span>
+<span id="cb31-33"><a aria-label="33"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb31-34"><a aria-label="34"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb31-35"><a aria-label="35"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb31-36"><a aria-label="36"></a>    <span class="at">x =</span> age,</span>
+<span id="cb31-37"><a aria-label="37"></a>    <span class="at">y =</span> logodds,</span>
+<span id="cb31-38"><a aria-label="38"></a>    <span class="at">color =</span> fit,</span>
+<span id="cb31-39"><a aria-label="39"></a>    <span class="at">fill =</span> fit,</span>
+<span id="cb31-40"><a aria-label="40"></a>    <span class="at">linetype =</span> fit</span>
+<span id="cb31-41"><a aria-label="41"></a>  ) <span class="sc">+</span></span>
+<span id="cb31-42"><a aria-label="42"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_ribbon</span>(</span>
+<span id="cb31-43"><a aria-label="43"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb31-44"><a aria-label="44"></a>      <span class="at">ymin =</span> lower,</span>
+<span id="cb31-45"><a aria-label="45"></a>      <span class="at">ymax =</span> upper</span>
+<span id="cb31-46"><a aria-label="46"></a>    ),</span>
+<span id="cb31-47"><a aria-label="47"></a>    <span class="at">alpha =</span> <span class="fl">0.2</span>,</span>
+<span id="cb31-48"><a aria-label="48"></a>    <span class="at">color =</span> <span class="cn">NA</span></span>
+<span id="cb31-49"><a aria-label="49"></a>  ) <span class="sc">+</span></span>
+<span id="cb31-50"><a aria-label="50"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb31-51"><a aria-label="51"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb31-52"><a aria-label="52"></a>    <span class="at">x =</span> age_label,</span>
+<span id="cb31-53"><a aria-label="53"></a>    <span class="at">y =</span> logodds_label,</span>
+<span id="cb31-54"><a aria-label="54"></a>    <span class="at">color =</span> fit_label,</span>
+<span id="cb31-55"><a aria-label="55"></a>    <span class="at">fill =</span> fit_label,</span>
+<span id="cb31-56"><a aria-label="56"></a>    <span class="at">linetype =</span> fit_label</span>
+<span id="cb31-57"><a aria-label="57"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-logistic-case-control" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-logistic-case-control-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;10: <a href="../chapters/binary-outcome-associations.html#def-logodds">Fitted log-odds</a> of coronary heart disease (CHD) by age, in the whole WCGS cohort and in a case-control <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">sample</a> from it. The sampling moves the line up and leaves its <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> almost the same.
+Figure&nbsp;10: <a href="../chapters/binary-outcome-associations.html#def-logodds">Fitted log-odds</a> of coronary heart disease (CHD) by age, in the whole WCGS cohort and in a case-control <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">sample</a> from it, with pointwise 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence bands</a>. At each age, a band is the <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> for the <a href="../chapters/binary-outcome-associations.html#def-logodds">log-odds</a> at that age alone. The sampling moves the line up and leaves its <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> almost the same.
 </figcaption><div aria-describedby="fig-logistic-case-control-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="logistic-regression_files/figure-revealjs/logistic-case-control-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;10: Fitted log-odds of coronary heart disease (CHD) by age, in the whole WCGS cohort and in a case-control sample from it. The sampling moves the line up and leaves its slope almost the same."><img data-src="logistic-regression_files/figure-revealjs/logistic-case-control-plot-1.png" alt="Two almost parallel rising lines of the fitted log-odds of coronary heart disease against age, from 39 to 59 years. The line for the case-control sample lies about 2.3 above the line for the whole cohort." width="672"></a></p>
+<figure><p><a href="logistic-regression_files/figure-revealjs/logistic-case-control-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;10: Fitted log-odds of coronary heart disease (CHD) by age, in the whole WCGS cohort and in a case-control sample from it, with pointwise 95% confidence bands. At each age, a band is the confidence interval for the log-odds at that age alone. The sampling moves the line up and leaves its slope almost the same."><img data-src="logistic-regression_files/figure-revealjs/logistic-case-control-plot-1.png" alt="Two almost parallel rising lines of the fitted log-odds of coronary heart disease against age, from 39 to 59 years. The line for the case-control sample lies about 2.3 above the line for the whole cohort. A shaded band surrounds each line, and the two bands do not overlap." width="672"></a></p>
 </figure>
 </div>
 </div>

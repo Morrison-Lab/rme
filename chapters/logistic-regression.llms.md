@@ -16,7 +16,7 @@ Logistic regression and variations
 
 Published
 
-Last modified: 2027-01-01: 18:05:28 (UTC)
+Last modified: 2027-01-01: 19:41:07 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1920,31 +1920,66 @@ A [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html
 > > ``` downlit
 > > ages <- tibble::tibble(age = 39:59) |>
 > >   dplyr::mutate(age_45 = age - 45)
+> > predicted_cohort <- predict(
+> >   fit_cohort,
+> >   newdata = ages,
+> >   se.fit = TRUE
+> > )
+> > predicted_cc <- predict(
+> >   fit_cc,
+> >   newdata = ages,
+> >   se.fit = TRUE
+> > )
 > > lines_cohort <- ages |>
 > >   dplyr::mutate(
 > >     fit = "Whole cohort",
-> >     logodds = predict(fit_cohort, newdata = ages)
+> >     logodds = predicted_cohort$fit,
+> >     se = predicted_cohort$se.fit
 > >   )
 > > lines_cc <- ages |>
 > >   dplyr::mutate(
 > >     fit = "Case-control sample",
-> >     logodds = predict(fit_cc, newdata = ages)
+> >     logodds = predicted_cc$fit,
+> >     se = predicted_cc$se.fit
 > >   )
+> > z_value <- qnorm(0.975)
+> > age_label <- "Age (years)"
+> > logodds_label <- "Fitted log-odds of CHD"
+> > fit_label <- "Men in the fit"
 > > dplyr::bind_rows(lines_cohort, lines_cc) |>
+> >   dplyr::mutate(
+> >     lower = logodds - z_value * se,
+> >     upper = logodds + z_value * se
+> >   ) |>
 > >   ggplot2::ggplot() +
-> >   ggplot2::aes(x = age, y = logodds, color = fit, linetype = fit) +
+> >   ggplot2::aes(
+> >     x = age,
+> >     y = logodds,
+> >     color = fit,
+> >     fill = fit,
+> >     linetype = fit
+> >   ) +
+> >   ggplot2::geom_ribbon(
+> >     ggplot2::aes(
+> >       ymin = lower,
+> >       ymax = upper
+> >     ),
+> >     alpha = 0.2,
+> >     color = NA
+> >   ) +
 > >   ggplot2::geom_line(linewidth = 1) +
 > >   ggplot2::labs(
-> >     x = "Age (years)",
-> >     y = "Fitted log-odds of CHD",
-> >     color = "Men in the fit",
-> >     linetype = "Men in the fit"
+> >     x = age_label,
+> >     y = logodds_label,
+> >     color = fit_label,
+> >     fill = fit_label,
+> >     linetype = fit_label
 > >   )
 > > ```
 > >
-> > [![Two almost parallel rising lines of the fitted log-odds of coronary heart disease against age, from 39 to 59 years. The line for the case-control sample lies about 2.3 above the line for the whole cohort.](logistic-regression_files/figure-revealjs/logistic-case-control-plot-1.png)](logistic-regression_files/figure-revealjs/logistic-case-control-plot-1.png "Figure 4.4: Fitted log-odds of coronary heart disease (CHD) by age, in the whole WCGS cohort and in a case-control sample from it. The sampling moves the line up and leaves its slope almost the same.")
+> > [![Two almost parallel rising lines of the fitted log-odds of coronary heart disease against age, from 39 to 59 years. The line for the case-control sample lies about 2.3 above the line for the whole cohort. A shaded band surrounds each line, and the two bands do not overlap.](logistic-regression_files/figure-revealjs/logistic-case-control-plot-1.png)](logistic-regression_files/figure-revealjs/logistic-case-control-plot-1.png "Figure 4.4: Fitted log-odds of coronary heart disease (CHD) by age, in the whole WCGS cohort and in a case-control sample from it, with pointwise 95% confidence bands. At each age, a band is the confidence interval for the log-odds at that age alone. The sampling moves the line up and leaves its slope almost the same.")
 > >
-> > Figure 4.4: [Fitted log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) of coronary heart disease (CHD) by age, in the whole WCGS cohort and in a case-control [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) from it. The sampling moves the line up and leaves its [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) almost the same.
+> > Figure 4.4: [Fitted log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) of coronary heart disease (CHD) by age, in the whole WCGS cohort and in a case-control [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) from it, with pointwise 95% [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). At each age, a band is the [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) at that age alone. The sampling moves the line up and leaves its [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) almost the same.
 >
 > In practice, the investigators of a [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study) often do not know $s_1$ and $s_0$. Then they cannot correct the intercept term, so they cannot [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of CHD [\[2, p. 170\]](#ref-vittinghoff2e). They can still estimate the [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR), which depend only on the slopes.
 

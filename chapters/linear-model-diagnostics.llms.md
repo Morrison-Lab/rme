@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 18:05:28 (UTC)
+Last modified: 2027-01-01: 19:41:07 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -173,12 +173,30 @@ The most direct way to examine the fit of a model is to compare it to the raw ob
 >   plot1 %+% bw +
 >   geom_line(aes(y = predlm2))
 >
-> print(plot1_interact)
+> bw_bands <- bw_lm2 |>
+>   predict(
+>     newdata = bw,
+>     interval = "confidence"
+>   ) |>
+>   tibble::as_tibble() |>
+>   dplyr::bind_cols(bw)
+> bw_band_aes <- aes(
+>   ymin = lwr,
+>   ymax = upr,
+>   fill = sex
+> )
+> plot1_interact +
+>   geom_ribbon(
+>     mapping = bw_band_aes,
+>     data = bw_bands,
+>     alpha = 0.2,
+>     colour = NA
+>   )
 > ```
 >
-> [![Scatter plot of birthweight against gestational age, with one rising line for each sex. The line for boys lies above the line for girls, and the gap between them narrows as age increases.](linear-model-diagnostics_files/figure-revealjs/bw-interaction2-plot-1.png)](linear-model-diagnostics_files/figure-revealjs/bw-interaction2-plot-1.png "Figure 1.1: Birthweights and fitted lines by sex, from the interaction model")
+> [![Scatter plot of birthweight against gestational age, with one rising line and a shaded band for each sex. The line for boys lies above the line for girls, and the gap between them narrows as age increases. Each band is narrowest near the middle of the ages and widest at the youngest and oldest ages, and the two bands overlap.](linear-model-diagnostics_files/figure-revealjs/bw-interaction2-plot-1.png)](linear-model-diagnostics_files/figure-revealjs/bw-interaction2-plot-1.png "Figure 1.1: Birthweights and fitted lines by sex, from the interaction model, with pointwise 95% confidence bands. At each age, a band is the confidence interval for the mean birthweight at that age alone.")
 >
-> Figure 1.1: Birthweights and [fitted lines](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by sex, from the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model
+> Figure 1.1: Birthweights and [fitted lines](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by sex, from the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model, with pointwise 95% [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). At each age, a band is the [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the mean birthweight at that age alone.
 
 It’s not easy to assess these assumptions from this model. If there are multiple [continuous covariates](https://morrison-lab.github.io/sds/data.html#def-continuous-var), it becomes even harder to visualize the raw data.
 
@@ -509,9 +527,9 @@ Maybe we can transform the data and model in some way to make it easier to inspe
 > crossprod(bw_design, bw_resid)
 > #>                    [,1]
 > #> (Intercept) 3.41061e-13
-> #> sexmale     8.52651e-14
-> #> age         1.45519e-11
-> #> sexmale:age 3.63798e-12
+> #> sexmale     1.13687e-13
+> #> age         1.81899e-11
+> #> sexmale:age 6.36646e-12
 > ```
 >
 > All four entries are zero, apart from rounding, as [Theorem 2.2](#thm-ols-resid-orthogonal) says. One [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) is the [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for male babies, so its entry is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [residuals](#def-resid-fitted) of the male babies.
@@ -600,7 +618,7 @@ Maybe we can transform the data and model in some way to make it easier to inspe
 > ``` downlit
 > bw_fitted2 <- fitted(bw_lm2)
 > sum(bw_fitted2 * bw_resid)
-> #> [1] -5.02041e-10
+> #> [1] -5.09317e-10
 > ```
 >
 > The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is zero, apart from rounding, as [Corollary 2.2](#cor-ols-resid-fitted-orthogonal) says.
