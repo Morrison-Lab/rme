@@ -91,10 +91,13 @@ Kaplan-Meier and Nelson-Aalen calculations for the Part 1 data
 
 ## Common mistake
 
-Reducing the [number at risk](#def-number-at-risk) by **one** at every row, regardless of how many
-subjects actually left the study. With this mistake, the number at risk after
-the two [censored](#def-right-censor) subjects (at $t = 14^+$ and $t = 15^+$) was computed as $5$
-instead of $4$.
+Reducing the [number at risk](#def-number-at-risk) by **one** at every row, <!-- check-term-links: allow: a row of the table of survival times, not a matrix row -->
+regardless of how many subjects actually left the study.
+This mistake skips the subject who was [censored](#def-right-censor) at $t = 14^+$,
+so every later number at risk is too large by one:
+
+- $5$ instead of $4$ just before $t = 15$,
+- and $4$ instead of $3$ just before $t = 18$.
 :::
 
 ::: {.solution}
@@ -236,8 +239,10 @@ We can confirm this in R:
 quantile(KM_est, p = 0.5)$quantile
 ```
 
-No distributional assumption (exponential or otherwise) is used: the [Kaplan--Meier estimator](#def-KM-estimator) is a
-nonparametric read-off of the estimated curve.
+This method doesn't assume that the [survival times](#def-time-to-event) follow an [exponential distribution](@pds:def-exponential),
+or any other parametric [distribution](@pds:def-distribution).
+We read the median from the [Kaplan-Meier curve](#def-KM-estimator),
+which is a nonparametric [estimate](@sds:def-estimate).
 :::
 
 ## How censored times are used: denominator yes, numerator no {#sec-censoring-role}
