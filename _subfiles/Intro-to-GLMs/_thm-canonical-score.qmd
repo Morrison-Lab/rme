@@ -7,7 +7,8 @@ with [covariate vectors](@sds:def-slr-covariate-vector) $\vx_1, \ldots, \vx_{\no
 whose outcome distribution is an exponential dispersion family
 (@def-exponential-dispersion-family)
 satisfying the conditions of @thm-edf-mean-variance,
-with natural parameters $\theta_i$ and a common dispersion parameter $\phi$,
+with [natural parameters](#def-natural-parameter) $\param_i$
+and a common [dispersion parameter](#def-dispersion-parameter) $\phi$,
 and whose link is the canonical link (@def-canonical-link).
 Let $\mean_i \eqdef \E{\Outvar_i | \vX_i = \vx_i}$.
 Then the [score function](@sds:def-score)
@@ -15,7 +16,7 @@ for $\vb$ is
 
 $$
 \scorev(\vb)
-= \frac{1}{\phi} \sumin \ub{\vx_i}_{(p+1) \times 1} \ub{(\outvar_i - \mean_i)}_{1 \times 1}
+= \frac{1}{\phi} \sumin \ub{\vx_i}_{(p+1) \times 1} \ub{(\outvari - \mean_i)}_{1 \times 1}
 $$ {#eq-canonical-score}
 
 [@dobson4e, Chapter 4; @dunn2018generalized, Chapter 6].
