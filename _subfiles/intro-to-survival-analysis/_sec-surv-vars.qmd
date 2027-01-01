@@ -1,10 +1,12 @@
 ## Distributions of Time-to-Event Data  {.smaller}
 
--   The distribution of event times is asymmetric and can be long-tailed,
-and starts at 0 (that is, $\Prf{T < 0} = 0$).
--   The base distribution is not [normal](@pds:def-normal), but [exponential](@pds:def-exponential).
--   There are usually **censored** observations, which are ones in which
-the failure time is not observed.
+-   [Event times](#def-time-to-event) are never negative,
+and typically have skewed [distributions](@pds:def-distribution) with long tails [@dobson4e, p. 223].
+-   We start from the [exponential distribution](@pds:def-exponential),
+not from the [Gaussian distribution](@pds:def-normal),
+which gives a positive [probability](@pds:def-probability) to negative times.
+-   Some [observations](@sds:def-observation) can be **[censored](#def-right-censor)**:
+we do not know when the [event](#def-outcome-event) happened.
 -   Often, these event times are **[right-censored](#def-right-censor)**,
 meaning that we know that the event occurred after some known time $t$,
 but we don't know the actual event time,
@@ -13,7 +15,14 @@ as when a patient is still alive at the end of the study.
 meaning we know the event has already happened at time $t$,
 or **[interval-censored](#def-interval-censoring)**, <!-- check-forward-crossrefs: allow: the Nonparametric Survival Analysis chapter defines this term -->
 meaning that we only know that the event happened between times $t_1$ and $t_2$.
--   Analysis is difficult if censoring is associated with treatment.
+-   Censoring can be more common in one [treatment group](@pds:def-exposure) than in another.
+[Estimates](@sds:def-estimate) for each group are still valid
+if the participants who are censored at each time
+are representative of those in their group who are still [at risk](#def-risk-set) <!-- check-forward-crossrefs: allow: this list previews ideas that come later in the chapter -->
+at that time
+[@kleinbaum2012survival, pp. 38--41].
+-   If the censored participants are not representative,
+then the estimates can be [biased](@sds:def-bias), as in @exm-informative-censoring. <!-- check-forward-crossrefs: allow: this list previews an example that comes later in the chapter -->
 
 {{< slidebreak >}}
 

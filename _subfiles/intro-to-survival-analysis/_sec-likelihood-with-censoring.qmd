@@ -27,7 +27,12 @@ We also [observe](@pds:def-realization) whether each time was censored.
 
 {{< slidebreak >}}
 
-Analyses of [event times](#def-time-to-event) typically assume that [censoring is non-informative](#def-noninformative-censoring).
+The [Kaplan-Meier estimator](#def-KM-estimator), the [log-rank test](#def-logrank-test), <!-- check-forward-crossrefs: allow: this sentence names the methods that later sections cover -->
+and the [Cox model](#def-ph-model) <!-- check-forward-crossrefs: allow: this sentence names the methods that later sections cover -->
+all need $T$ and $C$ to be [independent](@pds:def-indpt) for valid inference from [right-censored](#def-right-censor) [data](@sds:def-data-set)
+[@kleinbaum2012survival, p. 43].
+The two times have to be independent within each group or [covariate pattern](@sds:def-covariate-pattern) that the analysis compares,
+but not in all the groups combined [@kleinbaum2012survival, pp. 38--41].
 
 {{< slidebreak >}}
 
