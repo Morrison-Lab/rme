@@ -10,7 +10,7 @@ By [the central limit theorem for MLEs](@sds:thm-dist-mle),
 in large [samples](@sds:def-sample) $\evb$ is approximately [Gaussian](@pds:def-normal),
 with covariance matrix approximated by the inverse of the [observed information](@sds:def-oinf)
 $-\hessf{\evb}$.
-A 95% [Wald confidence interval](@sds:def-wald-ci) for $\coef{j}$ is then:
+This approximation gives a 95% [Wald confidence interval](@sds:def-wald-ci) for $\coef{j}$:
 
 $$
 \ecoef{j} \pm \quantilef{0.975} \cd \eSEf{\ecoef{j}}
@@ -21,7 +21,7 @@ of the [standard Gaussian distribution](@pds:def-std-normal).
 The [Wald statistic](@sds:def-wald-test) for the [null hypothesis](@sds:def-null-hypothesis) $\coef{j} = 0$ is:
 
 $$
-z_j = \frac{\ecoef{j}}{\eSEf{\ecoef{j}}}
+z_j \eqdef \frac{\ecoef{j}}{\eSEf{\ecoef{j}}}
 $$ {#eq-glm-wald-statistic}
 
 {{< slidebreak >}}
