@@ -85,9 +85,10 @@ the time when [follow-up](@mds:def-follow-up) ended, and what ended it.
 
 **Key properties:**
 
-- The numerator counts only events of type $k$
-- The denominator includes all participants
-  who could have developed the event by time $t$
+- The [numerator](@mds:def-numerator) counts only events of type $k$
+- The [denominator](@mds:def-denominator) counts only the participants who are still [at risk](#def-number-at-risk) at time $t$:
+  they have had no event of any type before $t$,
+  and their [follow-up](@mds:def-follow-up) has not ended
 - Reduces to the ordinary [hazard function](#def-hazard) when there is only one failure type,
   as @thm-cause-hazard-sum shows with $K = 1$
 
