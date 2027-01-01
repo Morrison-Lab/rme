@@ -109,7 +109,7 @@ ggplot2::ggplot(slope_data) +
 ```
 
 [Slopes](@mds:def-slope) [estimated](@sds:def-estimate) from 2000 simulated [data sets](@sds:def-data-set) (bars),
-and the [Gaussian](@pds:def-normal) curve from @thm-logistic-mle-distribution (line).
+and the [Gaussian curve](@pds:def-normal) from @thm-logistic-mle-distribution (line).
 
 :::
 
