@@ -42,6 +42,14 @@
 
 {{< slidebreak >}}
 
+{{< include _subfiles/intro-to-survival-analysis/_thm-na-km-gap.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-na-km-gap.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/intro-to-survival-analysis/_def-km-cuhaz-est.qmd >}}
 
 {{< slidebreak >}}
@@ -53,8 +61,9 @@
 {{< include _subfiles/intro-to-survival-analysis/_exm-km-cuhaz-sum.qmd >}}
 
 ::: notes
-The [product-limit estimate](#def-KM-estimator) and the [Nelson-Aalen estimate](#def-na-surv-est) often do not
-[differ by](@mds:def-signed-difference) much.
+@thm-na-km-gap gives an [upper bound](@mds:def-upper-bound) on how far the [Nelson-Aalen estimate](#def-na-surv-est) of [survival](#def-surv-fn)
+can be from the [product-limit estimate](#def-KM-estimator).
+The two are close while the [estimated hazards](@sds:def-estimate) are small.
 For the [cumulative hazard](#def-cuhaz),
 the [Nelson-Aalen estimator](#def-na-cuhaz-est) performs better in small [samples](@sds:def-sample)
 than the [estimator](#def-km-cuhaz-est) based on the product-limit estimate [@klein2003survival, pp. 93--94].

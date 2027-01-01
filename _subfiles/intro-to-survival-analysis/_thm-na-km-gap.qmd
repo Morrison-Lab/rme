@@ -1,0 +1,128 @@
+:::{#thm-na-km-gap}
+#### The Nelson-Aalen survival estimate minus the Kaplan-Meier estimate is at most half the sum of the squared hazard estimates
+
+Let $d_i$ be the [number of events](@sds:def-count) at the [event time](#def-time-to-event) $t_i$,
+let $r_i$ be the [number at risk](#def-number-at-risk) at $t_i$,
+and let $\ehaz_i \eqdef d_i/r_i$ be the [estimated hazard](@sds:def-estimate) at $t_i$.
+At every time $t$,
+the [Nelson-Aalen estimate](#def-na-surv-est) $\esnaaf{t}$ minus the [Kaplan-Meier estimate](#def-KM-estimator) $\eskmf{t}$
+is at most half the [sum](@mds:def-summation) of the [squares](@mds:def-square) of the estimated hazards up to $t$:
+
+$$
+\esnaaf{t} - \eskmf{t} \le \frac{1}{2} \sumoverf{t_i \le t}{\ehaz_i^2}
+$$ {#eq-na-km-gap}
+
+:::
+
+::: proof
+
+First, we compare the two factors at one [event time](#def-time-to-event) $t_i$.
+According to @vcods:thm-exp-above-tangent, $1 - u \le \expf{-u}$ for every $u$.
+We [integrate](@mds:def-riemann-integral) both sides from 0 to $\ehaz_i$:
+
+$$
+\int_{u=0}^{\ehaz_i} \paren{1 - u} \, du \le \int_{u=0}^{\ehaz_i} \expf{-u} \, du
+$$ {#eq-na-km-gap-integrals}
+
+Evaluating both sides gives:
+
+$$
+\ehaz_i - \frac{1}{2} \ehaz_i^2 \le 1 - \expf{-\ehaz_i}
+$$ {#eq-na-km-gap-evaluated}
+
+We add $\expf{-\ehaz_i}$ to both sides:
+
+$$
+\expf{-\ehaz_i} + \ehaz_i - \frac{1}{2} \ehaz_i^2 \le 1
+$$ {#eq-na-km-gap-add-factor}
+
+We add $\frac{1}{2} \ehaz_i^2$ to both sides:
+
+$$
+\expf{-\ehaz_i} + \ehaz_i \le 1 + \frac{1}{2} \ehaz_i^2
+$$ {#eq-na-km-gap-add-square}
+
+We subtract $1$ from both sides:
+
+$$
+\expf{-\ehaz_i} - \paren{1 - \ehaz_i} \le \frac{1}{2} \ehaz_i^2 % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+$$ {#eq-na-km-gap-factor}
+
+Next, we follow the gap from one event time to the next.
+Let $t_1, t_2, \ldots$ be the event times in increasing order,
+and let $\delta_i \eqdef \esnaaf{t_i} - \eskmf{t_i}$ be the gap at $t_i$.
+Before $t_1$, both [estimates](@sds:def-estimate) are 1,
+so let $t_0 \eqdef 0$ and $\delta_0 \eqdef 0$.
+Let $a_i \eqdef \expf{-\ehaz_i}$ be the [Nelson-Aalen](#def-na-surv-est) factor at $t_i$,
+and let $b_i \eqdef 1 - \ehaz_i$ be the [Kaplan-Meier](#def-KM-estimator) factor.
+Each estimate at $t_i$ is its value at $t_{i-1}$ times its factor at $t_i$,
+so $\delta_i$ has two parts:
+
+$$
+\ba
+&a_i \delta_{i-1} + \paren{a_i - b_i} \eskmf{t_{i-1}}
+\\
+&= a_i \paren{\esnaaf{t_{i-1}} - \eskmf{t_{i-1}}} + \paren{a_i - b_i} \eskmf{t_{i-1}}
+\\
+&\quad \text{(definition of } \delta_{i-1} \text{)}
+\\
+&= a_i \esnaaf{t_{i-1}} - a_i \eskmf{t_{i-1}} + \paren{a_i - b_i} \eskmf{t_{i-1}}
+\\
+&\quad \text{(distribute the first factor)}
+\\
+&= a_i \esnaaf{t_{i-1}} - a_i \eskmf{t_{i-1}} + a_i \eskmf{t_{i-1}} - b_i \eskmf{t_{i-1}}
+\\
+&\quad \text{(distribute the last factor)}
+\\
+&= a_i \esnaaf{t_{i-1}} - b_i \eskmf{t_{i-1}}
+\\
+&\quad \text{(the two middle terms add to 0)}
+\\
+&= \esnaaf{t_i} - b_i \eskmf{t_{i-1}}
+\\
+&\quad \text{(one more Nelson-Aalen factor)}
+\\
+&= \esnaaf{t_i} - \eskmf{t_i}
+\\
+&\quad \text{(one more Kaplan-Meier factor)}
+\\
+&= \delta_i
+\\
+&\quad \text{(definition of } \delta_i \text{)}
+\ea
+$$ {#eq-na-km-gap-recursion}
+
+Each part has an [upper bound](@mds:def-upper-bound):
+
+- **First part:**
+  $\delta_{i-1} \ge 0$, according to @thm-na-above-km.
+  The factor $a_i$ is at most 1,
+  because $\ehaz_i$ is at least 0.
+  So the first part is at most $\delta_{i-1}$.
+- **Second part:**
+  $a_i - b_i$ is at least 0, according to @eq-na-km-factor-order.
+  It is at most $\frac{1}{2} \ehaz_i^2$, according to @eq-na-km-gap-factor.
+  The factor $\eskmf{t_{i-1}}$ is at most 1.
+  So the second part is at most $\frac{1}{2} \ehaz_i^2$.
+
+Together, these [bounds](@mds:def-upper-bound) show how much the gap can grow at $t_i$:
+
+$$
+\delta_i \le \delta_{i-1} + \frac{1}{2} \ehaz_i^2
+$$ {#eq-na-km-gap-growth}
+
+Finally, consider any time $t$.
+Before $t_1$, both sides of @eq-na-km-gap are 0.
+From $t_1$ on, let $t_k$ be the last event time up to $t$.
+We apply @eq-na-km-gap-growth at $t_k$, then at $t_{k-1}$, and so on back to $t_1$:
+
+$$
+\delta_k \le \delta_0 + \frac{1}{2} \sumto{i}{k} \ehaz_i^2
+$$ {#eq-na-km-gap-total}
+
+Here $\delta_0 = 0$.
+Neither estimate changes between event times,
+so $\delta_k$ is the gap at $t$,
+and @eq-na-km-gap-total is @eq-na-km-gap.
+
+:::
