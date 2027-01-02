@@ -3,13 +3,13 @@
 
 Fit a [GLM](#def-glm) that satisfies the conditions of @thm-canonical-score,
 and suppose that the [maximum likelihood estimate](@sds:def-mle) $\evb$ solves the [score equation](@sds:def-score-equation).
-Let $\emu_i$ be the [fitted mean](#def-fitted-value) of $\Outvar_i$, <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition -->
+Let $\emean_i$ be the [fitted mean](#def-fitted-value) of $\Outvar_i$, <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition -->
 and let $\predvar_{ij}$ be entry $j$ of $\vx_i$.
 Then every [covariate](#def-predictors) is
-[orthogonal](@lads:def-orthogonal-vectors) to the [residuals](#def-resid-fitted) $\outvar_i - \emu_i$: <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition -->
+[orthogonal](@lads:def-orthogonal-vectors) to the [residuals](#def-resid-fitted) $\outvar_i - \emean_i$: <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition -->
 
 $$
-\sumin \predvar_{ij} (\outvar_i - \emu_i) = 0
+\sumin \predvar_{ij} (\outvar_i - \emean_i) = 0
 $$ {#eq-canonical-resid-orthogonal}
 
 If the model also has an [intercept term](#def-linear-predictor),
@@ -18,6 +18,6 @@ the [sum](@mds:def-summation)
 of the [outcomes](#def-outcome) equals the sum of the fitted means.
 
 $$
-\sumin \outvar_i = \sumin \emu_i
+\sumin \outvar_i = \sumin \emean_i
 $$ {#eq-canonical-fitted-total}
 :::
