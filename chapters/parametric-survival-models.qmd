@@ -132,14 +132,17 @@ Recall from calculus:
 
 -   $\gammafn(t) \eqdef \int_{u=0}^{\infty} u^{t-1} \ef{-u} \, du$ for $t > 0$. <!-- check-informal-definitions: allow: this recalls the linked definition on mds -->
 
--   [The gamma function at $t + 1$ is $t$ times its value at $t$](@mds:thm-gamma-recurrence), for $t > 0$:
+-   <!-- check-literal-math-letters: allow: t is any argument of the gamma function -->
+    [The gamma function at $t + 1$ is $t$ times its value at $t$](@mds:thm-gamma-recurrence), for $t > 0$:
 
+    <!-- check-literal-math-letters: allow: t is any argument of the gamma function -->
     $$
     \gammafn(t + 1) = t \, \gammafn(t)
     $$ {#eq-gamma-recursion}
 
--   $\gammafn(t) = (t-1)!$ for [positive integers](@mcs:def-positive-integer) $t$:
-    [the gamma function extends the factorial](@mds:exm-gamma-factorial).
+-   <!-- check-literal-math-letters: allow: t is any argument of the gamma function -->
+    $\gammafn(t) = (t-1)!$ for [positive integers](@mcs:def-positive-integer) $t$,
+    as [the example on the factorial](@mds:exm-gamma-factorial) shows.
 
 -   The R function `gamma()` computes it.
 
