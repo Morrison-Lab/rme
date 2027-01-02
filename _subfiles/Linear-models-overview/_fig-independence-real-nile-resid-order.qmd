@@ -10,7 +10,6 @@ nile_df |>
   aes(x = year, y = resid) +
   geom_hline(yintercept = 0, linetype = "dashed", color = "gray50") +
   geom_line(color = "steelblue") +
-  theme_classic() +
   labs(
     x = "Year",
     y = "Residual (100 million cubic meters)"

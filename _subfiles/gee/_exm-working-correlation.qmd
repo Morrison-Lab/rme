@@ -25,7 +25,6 @@ correlation_layers <- list(
   ggplot2::scale_colour_manual(values = c("FALSE" = "black", "TRUE" = "white")),
   ggplot2::scale_y_reverse(),
   ggplot2::coord_equal(),
-  ggplot2::theme_minimal(),
   ggplot2::theme(legend.position = "none")
 )
 tidyr::expand_grid(

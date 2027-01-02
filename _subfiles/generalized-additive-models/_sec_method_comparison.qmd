@@ -34,8 +34,6 @@ predict_band <- function(model, method) {
     fit = pred$fit, lower = pred$fit - half_width, upper = pred$fit + half_width
   )
 }
-
-theme_set(theme_minimal())
 ```
 
 We generate $n = `r n`$ noisy [observations](@sds:def-observation) from a smooth nonlinear

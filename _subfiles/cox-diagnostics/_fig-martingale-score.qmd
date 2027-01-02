@@ -10,7 +10,6 @@ plot_martingale <- function(data, covariate, x_label) {
     geom_point() +
     geom_smooth(method = "loess", formula = y ~ x, aes(col = "loess")) +
     geom_smooth(method = "lm", formula = y ~ x, aes(col = "lm")) +
-    theme_classic() +
     labs(x = x_label, y = "Martingale residual", col = NULL)
 }
 

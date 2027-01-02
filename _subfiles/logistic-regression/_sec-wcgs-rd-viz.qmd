@@ -46,8 +46,7 @@ tibble(boot_rd = boot_estimates) |>
     x = "Bootstrap Marginal Risk Difference",
     y = "Frequency",
     title = "Bootstrap Distribution of Causal Marginal Risk Difference"
-  ) +
-  theme_minimal()
+  )
 ```
 
 Bootstrap distribution of the marginal risk difference
