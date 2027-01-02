@@ -110,8 +110,7 @@ ties_plot <- ggplot2::ggplot(order_totals) +
   ) +
   ggplot2::scale_x_continuous(breaks = 1:3) +
   ggplot2::scale_colour_manual(values = ties_colours) +
-  ggplot2::labs(x = "Failure", y = "Denominator", colour = "Method") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Failure", y = "Denominator", colour = "Method")
 ties_plot
 ```
 

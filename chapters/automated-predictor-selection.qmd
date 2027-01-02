@@ -370,8 +370,7 @@ x_ldl <-
   as.matrix()
 
 lasso_fit <- glmnet(x_ldl, y_ldl)
-autoplot(lasso_fit, xvar = "lambda") +
-  theme_bw()
+autoplot(lasso_fit, xvar = "lambda")
 ```
 
 LASSO coefficient paths for LDL predictors in HERS.

@@ -98,6 +98,7 @@ group_rows <- data.frame(group = group_levels, row.names = group_levels)
 cox_fit <- survfit(bmt_cox, newdata = group_rows)
 
 library(survminer)
+shared_theme <- theme_get()
 
 list(KM = km_fit, Cox = cox_fit) |>
   survminer::ggsurvplot(
@@ -106,7 +107,7 @@ list(KM = km_fit, Cox = cox_fit) |>
     combine = TRUE,
     fun = "pct",
     size = .5,
-    ggtheme = theme_bw(),
+    ggtheme = shared_theme,
     conf.int = FALSE,
     censor = FALSE
   ) |>

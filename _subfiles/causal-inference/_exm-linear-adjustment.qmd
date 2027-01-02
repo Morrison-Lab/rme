@@ -38,8 +38,7 @@ plot_severity_lines <- function(outcome) {
       x = "Severity (0 = mild, 1 = severe)",
       y = "Mean outcome",
       linetype = NULL
-    ) +
-    ggplot2::theme_bw()
+    )
 }
 
 plot_severity_lines(c(8, 18, 10, 20))
