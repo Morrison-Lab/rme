@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02: 6:44:37 (UTC)
+Last modified: 2027-01-02: 8:09:53 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -289,7 +289,7 @@ For [Gaussian linear regression](../chapters/Linear-models-overview.llms.md#def-
 > bw_x <- model.matrix(bw_lm2)
 > bw_vcov_by_hand <- sigma(bw_lm2)^2 * solve(crossprod(bw_x))
 > max(abs(bw_vcov_by_hand - vcov(bw_lm2)))
-> #> [1] 2.65427e-08
+> #> [1] 3.31085e-07
 > ```
 >
 > The largest difference between the two matrices is zero, up to floating-point rounding error.
@@ -1004,8 +1004,6 @@ Some reports say that a [p-value](https://morrison-lab.github.io/sds/inference.h
 > \end{aligned}
 > \tag{1.30}$$
 >
-> ------------------------------------------------------------------------
->
 > Expanding [Equation 1.30](#eq-var-mean) out of matrix-vector notation, we have:
 >
 > $$\begin{aligned}
@@ -1017,8 +1015,6 @@ Some reports say that a [p-value](https://morrison-lab.github.io/sds/inference.h
 > && \text{(entries of } \Sigma\text{)}
 > \end{aligned}
 > \tag{1.31}$$
->
-> ------------------------------------------------------------------------
 >
 > We do not know $\Sigma$, so we replace it in [Equation 1.30](#eq-var-mean) with its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\Sigma}$:
 >
@@ -1073,8 +1069,6 @@ Some reports say that a [p-value](https://morrison-lab.github.io/sds/inference.h
 > ```
 >
 > The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\Sigma} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is 5062 g$^2$, so the [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) is $\sqrt{5062} = 71.1$ g. [`predict()`](https://rdrr.io/r/stats/predict.html) reports the same value, 71.1 g.
-
-------------------------------------------------------------------------
 
 ### 1.3.1 Estimated means in R
 
@@ -1147,8 +1141,6 @@ Alternatively, [`predict()`](https://rdrr.io/r/stats/predict.html) with `interva
 > | 3210.64 | 3062.23 | 3359.05 |  40 | male |
 >
 > Table 1.6: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean birthweights of males born at 36, 38, and 40 weeks, with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval), from [`predict()`](https://rdrr.io/r/stats/predict.html) with `interval = "confidence"`
-
-------------------------------------------------------------------------
 
 > **NOTE:**
 >
@@ -1671,8 +1663,6 @@ The [number of observations](https://morrison-lab.github.io/sds/exploratory-desc
 > \end{aligned}
 > \tag{1.55}$$
 >
-> ------------------------------------------------------------------------
->
 > Expanding [Equation 1.55](#eq-var-diff-means) out of matrix-vector notation, we have:
 >
 > $$\begin{aligned}
@@ -1684,8 +1674,6 @@ The [number of observations](https://morrison-lab.github.io/sds/exploratory-desc
 > \\ &\quad \text{(entries of } \Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\text{ and } \Sigma\text{)}
 > \end{aligned}
 > \tag{1.56}$$
->
-> ------------------------------------------------------------------------
 >
 > We do not know $\Sigma$, so we replace it in [Equation 1.55](#eq-var-diff-means) with its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\Sigma}$:
 >
@@ -1742,8 +1730,6 @@ Compare [Equation 1.59](#eq-est-se-diff-means) with the formula for [inference 
 > ```
 >
 > The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is 9186 g$^2$, so the [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) is $\sqrt{9186} = 95.8$ g. It is larger than the standard error of either mean (71.1 g for boys and 64.2 g for girls), because this model computes the boys’ mean and the girls’ mean from different babies, so their variances add up.
-
-------------------------------------------------------------------------
 
 In R, we can compute the CI for the difference in means by computing the predicted means for both covariate patterns and applying [Theorem 1.8](#thm-est-se-diff-means) directly. [Table 1.7](#tbl-bw-diff-means) shows the result.
 
@@ -2262,8 +2248,6 @@ $${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \hat{Y}^*
 > >
 > > Figure 1.9: Birthweights of the boys in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with both 95% [intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) for boys born at 40 weeks
 
-------------------------------------------------------------------------
-
 If you don’t specify `newdata`, you get a warning:
 
 Show R code
@@ -2286,8 +2270,6 @@ The warning from the last command is: “predictions on current data refer to *f
 
 See [`?predict.lm`](https://rdrr.io/r/stats/predict.lm.html) for more.
 
-------------------------------------------------------------------------
-
 [Figure 1.10](#fig-pred-int-bw) shows [confidence](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) and [prediction intervals](https://morrison-lab.github.io/sds/prediction-intervals.html#def-prediction-interval) for the `birthweight` model.
 
 > **NOTE:**
@@ -2301,8 +2283,6 @@ See [`?predict.lm`](https://rdrr.io/r/stats/predict.lm.html) for more.
 > [![Two panels, one for each sex, of birthweight against gestational age with a rising fitted line. A dark confidence band surrounds each line, and a lighter prediction band, at least twice as wide at most ages, contains every point.](linear-models-inference_files/figure-revealjs/unnamed-chunk-14-1.png)](linear-models-inference_files/figure-revealjs/unnamed-chunk-14-1.png "Figure 1.10: Confidence and prediction intervals for birthweight model")
 >
 > Figure 1.10: [Confidence](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) and [prediction intervals](https://morrison-lab.github.io/sds/prediction-intervals.html#def-prediction-interval) for `birthweight` [model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact)
-
-------------------------------------------------------------------------
 
 ## 1.6 Contributions of covariates to a predicted value
 

@@ -538,7 +538,9 @@ Table&nbsp;1: Penalties of <a href="https://morrison-lab.github.io/sds/model-val
 <span id="cb6-2"><a aria-label="2"></a>  bw <span class="sc">|&gt;</span></span>
 <span id="cb6-3"><a aria-label="3"></a>  <span class="fu">count</span>(sex, age, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb6-4"><a aria-label="4"></a></span>
-<span id="cb6-5"><a aria-label="5"></a>n_unique_bw <span class="ot">&lt;-</span> <span class="fu">nrow</span>(bw_X_unique)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-5"><a aria-label="5"></a>n_unique_bw <span class="ot">&lt;-</span> <span class="fu">nrow</span>(bw_X_unique)</span>
+<span id="cb6-6"><a aria-label="6"></a>n_unique_bw</span>
+<span id="cb6-7"><a aria-label="7"></a><span class="co">#&gt; [1] 12</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>For example, in the <code>birthweight</code> data, there are <span class="math inline">\(q = 12\)</span> unique patterns (<a href="#/tbl-bw-x-combos" class="quarto-xref">Table&nbsp;2</a>).</p>
@@ -2120,7 +2122,7 @@ Table&nbsp;7: <a href="#/def-deviance">Deviance</a> in <a href="../chapters/Line
 <strong>Collider:</strong> adjusting for it can open a <a href="../chapters/causal-inference.html#def-backdoor-criterion">backdoor path</a> <!-- check-forward-crossrefs: allow: points ahead to the page on causal inference --> between the <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">exposure</a> and the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>, which <a href="https://morrison-lab.github.io/sds/estimation.html#def-bias" class="cross-site-xref">biases</a> the estimate <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">pp.&nbsp;413–414</span>]</a></span>.</li>
 </ul>
 <div id="exm-dag-heat-deaths" class="theorem example">
-<p><span class="theorem-title"><strong>Example 15 (high temperatures and mortality)</strong></span> Suppose the research question is: “What is the effect of high temperatures on deaths?”</p>
+<p><span class="theorem-title"><strong>Example 15 (High temperatures and mortality)</strong></span> Suppose the research question is: “What is the effect of high temperatures on deaths?”</p>
 <p><a href="#/fig-dag-heat-deaths" class="quarto-xref">Figure&nbsp;10</a> shows a plausible DAG <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[8, <span class="nocase">pp.&nbsp;116–117</span>]</a></span>. High temperatures affect deaths in three ways:</p>
 <ul>
 <li>
@@ -2249,7 +2251,7 @@ Table&nbsp;8: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 <p>The model with blackouts has the higher <a href="https://morrison-lab.github.io/sds/model-validation.html#def-adjusted-r-squared" class="cross-site-xref">adjusted <span class="math inline">\(R^2\)</span></a> and the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality" class="cross-site-xref">lower</a> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a>, so both criteria prefer it. But its temperature <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> is 1.03, about half of the total effect, <!-- check-term-links: allow: a total effect includes every causal path; it is not a sum --> because it leaves out the part of the effect that passes through blackouts. The model without blackouts <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> the effect through both routes as 2.06.</p>
 </div>
 </section><section class="slide level2"><div id="exm-dag-salmonellosis-weather" class="theorem example">
-<p><span class="theorem-title"><strong>Example 17 (salmonellosis and weather)</strong></span> <a href="#/fig-dag-salmonellosis-weather" class="quarto-xref">Figure&nbsp;11</a> shows plausible causes of the daily number of salmonellosis <a href="https://morrison-lab.github.io/sds/categorical-tests.html#def-case" class="cross-site-xref">cases</a> in a city <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[8, <span class="nocase">pp.&nbsp;116–118</span>]</a></span>. High temperatures and heavy rainfall each make food poisoning more common, and both increase humidity. There is no reason why humidity itself would cause food poisoning, so no arrow joins humidity to salmonellosis.</p>
+<p><span class="theorem-title"><strong>Example 17 (Salmonellosis and weather)</strong></span> <a href="#/fig-dag-salmonellosis-weather" class="quarto-xref">Figure&nbsp;11</a> shows plausible causes of the daily number of salmonellosis <a href="https://morrison-lab.github.io/sds/categorical-tests.html#def-case" class="cross-site-xref">cases</a> in a city <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[8, <span class="nocase">pp.&nbsp;116–118</span>]</a></span>. High temperatures and heavy rainfall each make food poisoning more common, and both increase humidity. There is no reason why humidity itself would cause food poisoning, so no arrow joins humidity to salmonellosis.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a aria-label="1"></a>node_x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Se =</span> <span class="fl">1.5</span>, <span class="at">C =</span> <span class="dv">0</span>, <span class="at">T =</span> <span class="dv">1</span>, <span class="at">R =</span> <span class="dv">2</span>, <span class="at">S =</span> <span class="fl">0.8</span>, <span class="at">H =</span> <span class="fl">2.2</span>)</span>
 <span id="cb41-2"><a aria-label="2"></a>node_y <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Se =</span> <span class="dv">3</span>, <span class="at">C =</span> <span class="fl">1.5</span>, <span class="at">T =</span> <span class="fl">1.5</span>, <span class="at">R =</span> <span class="fl">1.5</span>, <span class="at">S =</span> <span class="dv">0</span>, <span class="at">H =</span> <span class="dv">0</span>)</span>
 <span id="cb41-3"><a aria-label="3"></a>node_positions <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">x =</span> node_x, <span class="at">y =</span> node_y)</span>
@@ -2703,20 +2705,21 @@ Figure&nbsp;13: <a href="https://morrison-lab.github.io/sds/model-validation.htm
           overflow: hidden!important;
           display:block!important;
       }</style></aside><div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a aria-label="1"></a>hers_subset <span class="ot">&lt;-</span> rmb<span class="sc">::</span>hers <span class="sc">|&gt;</span> haven<span class="sc">::</span><span class="fu">zap_labels</span>() <span class="sc">|&gt;</span></span>
-<span id="cb49-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(LDL, age, weight, BMI, HDL, TG, SBP) <span class="sc">|&gt;</span></span>
-<span id="cb49-3"><a aria-label="3"></a>  tidyr<span class="sc">::</span><span class="fu">drop_na</span>()</span>
-<span id="cb49-4"><a aria-label="4"></a></span>
-<span id="cb49-5"><a aria-label="5"></a>hers_lm_subset <span class="ot">&lt;-</span> <span class="fu">lm</span>(</span>
-<span id="cb49-6"><a aria-label="6"></a>  LDL <span class="sc">~</span> age <span class="sc">+</span> weight <span class="sc">+</span> BMI <span class="sc">+</span> HDL <span class="sc">+</span> TG <span class="sc">+</span> SBP,</span>
-<span id="cb49-7"><a aria-label="7"></a>  <span class="at">data =</span> hers_subset</span>
-<span id="cb49-8"><a aria-label="8"></a>)</span>
-<span id="cb49-9"><a aria-label="9"></a></span>
-<span id="cb49-10"><a aria-label="10"></a>hers_best_subset <span class="ot">&lt;-</span> olsrr<span class="sc">::</span><span class="fu">ols_step_best_subset</span>(hers_lm_subset)</span>
-<span id="cb49-11"><a aria-label="11"></a></span>
-<span id="cb49-12"><a aria-label="12"></a>hers_best_subset<span class="sc">$</span>metrics <span class="sc">|&gt;</span></span>
-<span id="cb49-13"><a aria-label="13"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(dplyr<span class="sc">::</span><span class="fu">desc</span>(adjr)) <span class="sc">|&gt;</span></span>
-<span id="cb49-14"><a aria-label="14"></a>  dplyr<span class="sc">::</span><span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a aria-label="1"></a>hers_subset <span class="ot">&lt;-</span> rmb<span class="sc">::</span>hers <span class="sc">|&gt;</span></span>
+<span id="cb49-2"><a aria-label="2"></a>  haven<span class="sc">::</span><span class="fu">zap_labels</span>() <span class="sc">|&gt;</span></span>
+<span id="cb49-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(LDL, age, weight, BMI, HDL, TG, SBP) <span class="sc">|&gt;</span></span>
+<span id="cb49-4"><a aria-label="4"></a>  tidyr<span class="sc">::</span><span class="fu">drop_na</span>()</span>
+<span id="cb49-5"><a aria-label="5"></a></span>
+<span id="cb49-6"><a aria-label="6"></a>hers_lm_subset <span class="ot">&lt;-</span> <span class="fu">lm</span>(</span>
+<span id="cb49-7"><a aria-label="7"></a>  LDL <span class="sc">~</span> age <span class="sc">+</span> weight <span class="sc">+</span> BMI <span class="sc">+</span> HDL <span class="sc">+</span> TG <span class="sc">+</span> SBP,</span>
+<span id="cb49-8"><a aria-label="8"></a>  <span class="at">data =</span> hers_subset</span>
+<span id="cb49-9"><a aria-label="9"></a>)</span>
+<span id="cb49-10"><a aria-label="10"></a></span>
+<span id="cb49-11"><a aria-label="11"></a>hers_best_subset <span class="ot">&lt;-</span> olsrr<span class="sc">::</span><span class="fu">ols_step_best_subset</span>(hers_lm_subset)</span>
+<span id="cb49-12"><a aria-label="12"></a></span>
+<span id="cb49-13"><a aria-label="13"></a>hers_best_subset<span class="sc">$</span>metrics <span class="sc">|&gt;</span></span>
+<span id="cb49-14"><a aria-label="14"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(dplyr<span class="sc">::</span><span class="fu">desc</span>(adjr)) <span class="sc">|&gt;</span></span>
+<span id="cb49-15"><a aria-label="15"></a>  dplyr<span class="sc">::</span><span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -3008,7 +3011,7 @@ Figure&nbsp;16: <a href="https://morrison-lab.github.io/sds/inference.html#def-c
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a aria-label="1"></a><span class="fu">pchisq</span>(</span>
 <span id="cb58-2"><a aria-label="2"></a>  <span class="at">q =</span> <span class="dv">2</span> <span class="sc">*</span> log_LR,</span>
 <span id="cb58-3"><a aria-label="3"></a>  <span class="at">df =</span> delta_df,</span>
-<span id="cb58-4"><a aria-label="4"></a>  <span class="at">lower =</span> <span class="cn">FALSE</span></span>
+<span id="cb58-4"><a aria-label="4"></a>  <span class="at">lower.tail =</span> <span class="cn">FALSE</span></span>
 <span id="cb58-5"><a aria-label="5"></a>) <span class="sc">|&gt;</span></span>
 <span id="cb58-6"><a aria-label="6"></a>  <span class="fu">print</span>()</span>
 <span id="cb58-7"><a aria-label="7"></a><span class="co">#&gt; [1] 0.629806</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>

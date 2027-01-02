@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02: 6:44:37 (UTC)
+Last modified: 2027-01-02: 8:09:53 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -225,6 +225,8 @@ bw_X_unique <-
   count(sex, age, sort = TRUE)
 
 n_unique_bw <- nrow(bw_X_unique)
+n_unique_bw
+#> [1] 12
 ```
 
 For example, in the `birthweight` data, there are $q = 12$ unique patterns ([Table 1.2](#tbl-bw-x-combos)).
@@ -262,8 +264,6 @@ For example, in the `birthweight` data, there are $q = 12$ unique patterns ([Tab
 > ``` downlit
 > bw_X_unique |> dplyr::filter(n == max(n))
 > ```
-
-------------------------------------------------------------------------
 
 ### 1.2.1 Saturated models
 
@@ -485,8 +485,6 @@ The term “full model” has a second use: in model selection, it often means t
 >
 > So in all three families, the [saturated model](#def-saturated-model) reproduces every [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) pattern mean exactly.
 
-------------------------------------------------------------------------
-
 [Figure 1.3](#fig-max-vs-intxn-fits) compares the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model ([Figure 1.3 (a)](#fig-max-vs-intxn-fits-intxn)) with the [saturated model](#def-saturated-model) ([Figure 1.3 (b)](#fig-max-vs-intxn-fits-max)) for the `birthweight` data.
 
 > **NOTE:**
@@ -512,8 +510,6 @@ The term “full model” has a second use: in model selection, it often means t
 > \(b\) Saturated model
 >
 > Figure 1.3: [Model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) and [saturated model](#def-saturated-model) for `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with confidence and [prediction intervals](https://morrison-lab.github.io/sds/prediction-intervals.html#def-prediction-interval)
-
-------------------------------------------------------------------------
 
 > **NOTE:**
 >
@@ -788,8 +784,6 @@ lm0 |>
 |:------------|:-----------:|:-----:|:------------------:|:-----:|:-------:|
 | (Intercept) |   2967.67   | 57.58 | (2848.56, 3086.77) | 51.54 | \< .001 |
 
-------------------------------------------------------------------------
-
 [Figure 1.5](#fig-null-model) compares the [null model](#def-null-model) ([Figure 1.5 (a)](#fig-fit-null-only)) with the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model ([Figure 1.5 (b)](#fig-fit-intxn-null-compare)).
 
 > **NOTE:**
@@ -815,8 +809,6 @@ lm0 |>
 > \(b\) [Model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) (linear with age:sex [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction))
 >
 > Figure 1.5: [Null model](#def-null-model) and [model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) for `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with 95% confidence and prediction intervals.
-
-------------------------------------------------------------------------
 
 The null model has this [maximized](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik):
 
@@ -863,8 +855,6 @@ lrtest(bw_lm2, lm0)
 > \tag{1.20}$$
 >
 > The [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) tells us whether we have enough [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) to tell the two models apart. As [Remark 1.2](#rem-lrtest-not-deviance) explains, this [statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) is not equal to the [null deviance](#def-null-deviance), although both compare the same two models.
-
-------------------------------------------------------------------------
 
 [Figure 1.6](#fig-four-panel-bw-fits) shows four models for the `birthweight` data: the [null model](#def-null-model) ([Figure 1.6 (a)](#fig-fit-null)), the no-[interactions](../chapters/Intro-to-GLMs.llms.md#def-interaction) model ([Figure 1.6 (b)](#fig-fit-nointxn)), the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model ([Figure 1.6 (c)](#fig-fit-intxn)), and the [saturated model](#def-saturated-model) ([Figure 1.6 (d)](#fig-fit-max)).
 
@@ -1525,7 +1515,7 @@ A variable can improve the fit of a model and still distort the effect that we w
 
 > **NOTE:**
 >
-> **Example 2.1 (high temperatures and mortality)** Suppose the research question is: “What is the effect of high temperatures on deaths?”
+> **Example 2.1 (High temperatures and mortality)** Suppose the research question is: “What is the effect of high temperatures on deaths?”
 >
 > [Figure 2.1](#fig-dag-heat-deaths) shows a plausible DAG [\[8, pp. 116–117\]](#ref-dobson4e). High temperatures affect deaths in three ways:
 >
@@ -1633,7 +1623,7 @@ A variable can improve the fit of a model and still distort the effect that we w
 
 > **NOTE:**
 >
-> **Example 2.3 (salmonellosis and weather)** [Figure 2.2](#fig-dag-salmonellosis-weather) shows plausible causes of the daily number of salmonellosis [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) in a city [\[8, pp. 116–118\]](#ref-dobson4e). High temperatures and heavy rainfall each make food poisoning more common, and both increase humidity. There is no reason why humidity itself would cause food poisoning, so no arrow joins humidity to salmonellosis.
+> **Example 2.3 (Salmonellosis and weather)** [Figure 2.2](#fig-dag-salmonellosis-weather) shows plausible causes of the daily number of salmonellosis [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) in a city [\[8, pp. 116–118\]](#ref-dobson4e). High temperatures and heavy rainfall each make food poisoning more common, and both increase humidity. There is no reason why humidity itself would cause food poisoning, so no arrow joins humidity to salmonellosis.
 >
 > > **NOTE:**
 > >
@@ -2057,7 +2047,8 @@ For the whole [algorithm](https://morrison-lab.github.io/mcs/chapters/expression
 Show R code
 
 ``` downlit
-hers_subset <- rmb::hers |> haven::zap_labels() |>
+hers_subset <- rmb::hers |>
+  haven::zap_labels() |>
   dplyr::select(LDL, age, weight, BMI, HDL, TG, SBP) |>
   tidyr::drop_na()
 
@@ -2338,7 +2329,7 @@ Show R code
 pchisq(
   q = 2 * log_LR,
   df = delta_df,
-  lower = FALSE
+  lower.tail = FALSE
 ) |>
   print()
 #> [1] 0.629806
@@ -2420,8 +2411,6 @@ H_A &: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}
 > $${{\mathbb{E}\mathopen{}\left[\text{weight} \mid\text{sex}, \text{age}\right]\mathclose{}}} = \beta_0 + \beta_{\text{sex}} \cdot \text{sex} + \beta_A \cdot \text{age} + \beta_{AM} \cdot \text{sex} \cdot \text{age} \tag{2.20}$$
 >
 > The [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) is $H_0: \beta_{AM} = 0$, and the [alternative hypothesis](https://morrison-lab.github.io/sds/inference.html#def-alternative-hypothesis) is $H_A: \beta_{AM} \neq 0$.
-
-------------------------------------------------------------------------
 
 #### F-statistic
 
@@ -2906,8 +2895,6 @@ The proof uses the [Gaussian](https://morrison-lab.github.io/pds/random-variable
 >
 > At the 5% [significance level](https://morrison-lab.github.io/sds/inference.html#def-significance-level), the [partial F-test](#sec-partial-F-test) rejects $H_0$ in 5% of the simulated [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).
 
-------------------------------------------------------------------------
-
 #### Connection to deviance
 
 > **NOTE:**
@@ -3012,8 +2999,6 @@ The proof uses the [Gaussian](https://morrison-lab.github.io/pds/random-variable
 > Another value of $\hat{\sigma}^2$ would divide $D_0$ and $D_1$ by the same number, so $F$ would not change.
 
 In [Equation 2.21](#eq-partial-F), the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) $\operatorname{RSS}_1/(n- p_2)$ is an [unbiased estimator](https://morrison-lab.github.io/sds/linear-regression-inference.html#thm-residual-variance-unbiased) of $\sigma^2$ under both $H_0$ and $H_A$.
-
-------------------------------------------------------------------------
 
 #### Connection to the likelihood ratio test
 
@@ -3236,8 +3221,6 @@ So $\Lambda$ and $q F$ have the same approximate [distribution](https://morrison
 >
 > For non-Gaussian GLMs (Poisson, Binomial), the F-test is not applicable; the LRT (or [Wald test](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test)) is the standard approach.
 
-------------------------------------------------------------------------
-
 #### In R
 
 In R, the [partial F-test](#sec-partial-F-test) for two nested `lm` models is performed with [`anova()`](https://rdrr.io/r/stats/anova.html), as in [Table 2.3](#tbl-partial-F-bw).
@@ -3260,8 +3243,6 @@ In R, the [partial F-test](#sec-partial-F-test) for two nested `lm` models is pe
 
 `anova(bw_lm1, bw_lm2)` performs the partial F-test comparing the reduced model `bw_lm1` (parallel slopes, no interaction) against the full model `bw_lm2` (with sex-age interaction). The output shows the RSS for each model, the difference, the F-statistic, and the p-value.
 
-------------------------------------------------------------------------
-
 For comparison, [Table 2.4](#tbl-LRT-bw-compare) shows the approximate [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles) from the `lmtest` package.
 
 > **NOTE:**
@@ -3281,8 +3262,6 @@ For comparison, [Table 2.4](#tbl-LRT-bw-compare) shows the approximate [likelih
 > Table 2.4: Approximate [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles) of the parallel-slopes model (row 1) against the model with a sex-by-age [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction), for the birth weights of 24 babies. The first model has no [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests), so its last three cells are `NA`.
 
 Compare the p-values from [`anova()`](https://rdrr.io/r/stats/anova.html) (exact F-test) and [`lmtest::lrtest()`](https://rdrr.io/pkg/lmtest/man/lrtest.html) (approximate LRT). They are similar but not identical: the F-test uses the [F-distribution with](https://morrison-lab.github.io/sds/inference.html#def-f-dist) $1$ and $n- 4$ degrees of freedom, while the LRT uses the asymptotic $\chi^{2}_1$ [distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist). The two p-values get closer together as $n$ grows.
-
-------------------------------------------------------------------------
 
 ##### Extracting F-test components by hand
 

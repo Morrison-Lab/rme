@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02: 6:44:37 (UTC)
+Last modified: 2027-01-02: 8:09:53 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -112,8 +112,6 @@ Show R code
 ``` downlit
 include_reference_lines <- FALSE
 ```
-
-------------------------------------------------------------------------
 
 > **NOTE:**
 >
@@ -263,8 +261,6 @@ Terminology varies across texts:
 > >
 > > Figure 2.1: Birthweight [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of girls at three gestational ages, according to the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model)
 
-------------------------------------------------------------------------
-
 ## 2.2 Motivating example: birthweights and gestational age
 
 Suppose we want to learn about the distributions of birthweights (*outcome* $Y$) for (human) babies born at different gestational ages (*covariate* $A$) and with different chromosomal sexes (*covariate* $S$) (Dobson and Barnett [\[1\]](#ref-dobson4e) Example 2.2.2).
@@ -352,8 +348,6 @@ In [Figure 2.2](#fig-plot-birthweight1), birthweight tends to increase with ges
 >
 > Figure 2.2: Birthweight against gestational age, by sex, in the `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) (Dobson and Barnett [\[1\]](#ref-dobson4e) Example 2.2.2)
 
-------------------------------------------------------------------------
-
 ### 2.3.4 Data notation
 
 Let’s define some notation to represent this data:
@@ -435,8 +429,6 @@ Y_i \mid M_i, A_i &\ \sim_{\perp\!\!\!\perp}\ \operatorname{N}(\mu(M_i, A_i), \s
 >
 > Figure 2.3: Graph of [Model 2.3](#eq-lm-parallel) for `birthweight` data
 
-------------------------------------------------------------------------
-
 ### 2.4.1 Model assumptions and predictions
 
 To learn what this model is assuming, let’s plug in a few values.
@@ -444,8 +436,6 @@ To learn what this model is assuming, let’s plug in a few values.
 > **NOTE:**
 >
 > **Exercise 2.1 (Mean birthweight of females at 36 weeks)** [Estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the mean birthweight of females born at 36 weeks from the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) in [Table 2.3](#tbl-lm-parallel).
-
-------------------------------------------------------------------------
 
 > **NOTE:**
 >
@@ -482,8 +472,6 @@ To learn what this model is assuming, let’s plug in a few values.
 > **NOTE:**
 >
 > **Exercise 2.2 (Mean birthweight of males at 36 weeks)** [Estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the mean birthweight of males born at 36 weeks from the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) in [Table 2.3](#tbl-lm-parallel).
-
-------------------------------------------------------------------------
 
 > **NOTE:**
 >
@@ -526,8 +514,6 @@ coef(bw_lm1)
 #>   -1773.322     163.039     120.894
 ```
 
-------------------------------------------------------------------------
-
 > **NOTE:**
 >
 > *Solution* (Comparing the mean birthweights of males and females at 36 weeks). Subtract the two [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation):
@@ -565,8 +551,6 @@ coef(bw_lm1)
 Age cancels out in this difference. In other words, according to this model, the difference between females and males with the same gestational age is the same for every age.
 
 This characteristic is an assumption of the model specified by [Equation 2.3](#eq-lm-parallel). It’s hardwired into the parametric model structure, even before we estimated values for those parameters.
-
-------------------------------------------------------------------------
 
 ### 2.4.2 Coefficient Interpretation
 
@@ -791,8 +775,6 @@ Now, the [slope of](#def-coef-interp-procedure) mean birthweight ${{\mathbb{E}\m
 
 [Table 2.4](#tbl-bw-model-coefs-interact) shows the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate). The lines in [Figure 2.4](#fig-bw-interaction) aren’t parallel.
 
-------------------------------------------------------------------------
-
 Here’s another way we could rewrite this model (by collecting the terms that involve $A$):
 
 $${{\mathbb{E}\mathopen{}\left[Y \mid M, A\right]\mathclose{}}} = \beta_0 + \beta_M M+ (\beta_A + \beta_{AM} M) A
@@ -815,8 +797,6 @@ To learn what this model is assuming, let’s plug in a few values.
 > **NOTE:**
 >
 > **Exercise 2.7 (Mean birthweight of females in the interaction model)** [Estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the mean birthweight of females born at 36 weeks from the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) in [Table 2.4](#tbl-bw-model-coefs-interact).
-
-------------------------------------------------------------------------
 
 > **NOTE:**
 >
@@ -848,8 +828,6 @@ To learn what this model is assuming, let’s plug in a few values.
 > **NOTE:**
 >
 > **Exercise 2.8 (Mean birthweight of males in the interaction model)** [Estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the mean birthweight of males born at 36 weeks from the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) in [Table 2.4](#tbl-bw-model-coefs-interact).
-
-------------------------------------------------------------------------
 
 > **NOTE:**
 >
@@ -886,8 +864,6 @@ To learn what this model is assuming, let’s plug in a few values.
 >
 > **Exercise 2.9** What’s the difference in mean birthweights between males born at 36 weeks and females born at 36 weeks?
 
-------------------------------------------------------------------------
-
 > **NOTE:**
 >
 > *Solution* (Comparing males and females at 36 weeks with the interaction model). Subtract the two [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation):
@@ -912,8 +888,6 @@ To learn what this model is assuming, let’s plug in a few values.
 Note that age now does show up in the difference: in other words, according to this model, the difference in mean birthweights between females and males with the same gestational age can vary by gestational age.
 
 That’s how the lines in the graph ended up non-parallel.
-
-------------------------------------------------------------------------
 
 ### 2.5.1 Coefficient Interpretation
 
@@ -1099,8 +1073,6 @@ That’s how the lines in the graph ended up non-parallel.
 > \\ &\quad \text{(difference in one-week differences)}
 > \end{aligned}
 > \tag{2.34}$$
-
-------------------------------------------------------------------------
 
 ### 2.5.2 Compare coefficient interpretations
 
@@ -2770,8 +2742,6 @@ sigma(bw_lm2)
 #> [1] 180.613
 ```
 
-------------------------------------------------------------------------
-
 ### 4.4.1 $\sigma$ is NOT “Residual standard error”
 
 In the [`summary.lm()`](https://rdrr.io/r/stats/summary.lm.html) output, this estimate is labeled as `"Residual standard error"`:
@@ -3036,8 +3006,6 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 >
 > This equivalence shows that for Gaussian errors, the **[maximum likelihood estimator](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle)** equals the **[ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) estimator**.
 
-------------------------------------------------------------------------
-
 > **NOTE:**
 >
 > **Exercise 4.4 (Score equations for simple linear regression)** (adapted from Dobson and Barnett [\[1\]](#ref-dobson4e), Chapter 6)
@@ -3132,8 +3100,6 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > \tag{4.48}$$
 >
 > Each step can be reversed, so the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) and the normal equations have the same solution. That solution gives the [OLS](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) and [maximum likelihood estimators](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\beta}_0$ and $\hat{\beta}_1$.
-
-------------------------------------------------------------------------
 
 > **NOTE:**
 >
@@ -3245,8 +3211,6 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > \\ &\quad \text{(divide by the sum of squared deviations)}
 > \end{aligned}
 > \tag{4.55}$$
-
-------------------------------------------------------------------------
 
 > **NOTE:**
 >
