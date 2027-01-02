@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02: 12:59:45 (UTC)
+Last modified: 2027-01-02: 14:40:00 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2984,8 +2984,7 @@ How much pattern in a [residual](#def-resid-fitted) plot is too much? Even when 
 > >     geom_hline(yintercept = 0, col = "red") +
 > >     geom_point(size = 0.7) +
 > >     facet_wrap(~panel, ncol = 5) +
-> >     labs(x = x_label, y = "Standardized residual") +
-> >     theme_bw()
+> >     labs(x = x_label, y = "Standardized residual")
 > > }
 > >
 > > bw_lineup <- residual_lineup(bw_lm2, covariate = bw$age, seed = 1)

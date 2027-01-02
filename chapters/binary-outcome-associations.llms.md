@@ -16,7 +16,7 @@ Risks, odds, odds ratios, and the logit and expit functions
 
 Published
 
-Last modified: 2027-01-02: 12:59:45 (UTC)
+Last modified: 2027-01-02: 14:40:00 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2599,8 +2599,7 @@ The chapter on study designs shows why [sampling](../chapters/study-designs.llms
 >   ) +
 >   xlim(.001, .999) +
 >   ylab("logit(p)") +
->   xlab("Probability, p") +
->   theme_bw()
+>   xlab("Probability, p")
 > print(logit_plot)
 > ```
 >
@@ -2776,8 +2775,7 @@ The chapter on study designs shows why [sampling](../chapters/study-designs.llms
 >   geom_function(fun = expit, arrow = both_ends) +
 >   xlim(-8, 8) +
 >   ylim(0, 1) +
->   labs(x = x_title, y = y_title) +
->   theme_bw()
+>   labs(x = x_title, y = y_title)
 > print(expit_plot)
 > ```
 >

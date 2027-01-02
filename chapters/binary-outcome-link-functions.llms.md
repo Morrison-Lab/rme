@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02: 12:59:45 (UTC)
+Last modified: 2027-01-02: 14:40:00 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -255,13 +255,15 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 > > Show R code
 > >
 > > ``` downlit
+> > figure_text <- element_text(size = 14)
+> >
 > > ggplot(anthers_links) +
 > >   aes(x = estimate, y = ratio, xmin = low, xmax = high) +
 > >   geom_vline(xintercept = 1, linetype = "dashed") +
 > >   geom_pointrange() +
 > >   scale_x_log10(breaks = seq(1, 2, by = 0.25)) +
 > >   labs(x = "Ratio, treatment against control (log scale)", y = NULL) +
-> >   theme_bw(base_size = 14)
+> >   theme(text = figure_text)
 > > ```
 > >
 > > [![Two points with horizontal 95% confidence intervals, to the right of a dashed line at 1. The risk ratio from the log-binomial model is about 1.2, and the odds ratio from the logistic model is about 1.5 with a wider interval.](binary-outcome-link-functions_files/figure-revealjs/unnamed-chunk-8-1.png)](binary-outcome-link-functions_files/figure-revealjs/unnamed-chunk-8-1.png "Figure 1.1: Risk ratio and odds ratio for treatment against control storage, with 95% confidence intervals.")
@@ -352,6 +354,8 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 > > Show R code
 > >
 > > ``` downlit
+> > figure_text <- element_text(size = 14)
+> >
 > > rr_models |>
 > >   mutate(model = factor(model, levels = rev(model))) |>
 > >   ggplot() +
@@ -360,7 +364,7 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 > >   geom_pointrange() +
 > >   scale_x_log10(breaks = seq(1, 3, by = 0.5)) +
 > >   labs(x = "Risk ratio, Type A against Type B (log scale)", y = NULL) +
-> >   theme_bw(base_size = 14)
+> >   theme(text = figure_text)
 > > ```
 > >
 > > [![Three points with horizontal 95% confidence intervals, one for each model. All three points sit at a risk ratio of about 2.1. The Poisson interval is slightly wider than the log-binomial and modified Poisson intervals, which look the same.](binary-outcome-link-functions_files/figure-revealjs/unnamed-chunk-10-1.png)](binary-outcome-link-functions_files/figure-revealjs/unnamed-chunk-10-1.png "Figure 2.1: Age-adjusted risk ratios of coronary heart disease for Type A against Type B behavior, with 95% confidence intervals. The horizontal axis is logarithmic, so that each estimate sits in the middle of its interval,  and its tick marks are half a unit apart, which keeps the numbers from crowding.")
@@ -727,6 +731,8 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 > > Show R code
 > >
 > > ``` downlit
+> > figure_text <- element_text(size = 14)
+> >
 > > chd_grouped_data |>
 > >   mutate(
 > >     Logistic = fitted(wcgs_glm_logit_link),
@@ -744,8 +750,7 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 > >   facet_wrap(~dibpat) +
 > >   scale_y_continuous(labels = scales::percent) +
 > >   labs(x = "Age (years)", y = "Risk of coronary heart disease") +
-> >   theme_bw(base_size = 14) +
-> >   theme(legend.position = "bottom")
+> >   theme(text = figure_text)
 > > ```
 > >
 > > [![Risk of coronary heart disease by age, 39 to 59, in two panels. Type B risk rises from about 3 to 9 percent and Type A risk from about 5 to 20 percent. In each panel the straight line of the additive risk model and the slight curve of the logistic model nearly overlap, and the observed proportions scatter around both.](binary-outcome-link-functions_files/figure-revealjs/unnamed-chunk-14-1.png)](binary-outcome-link-functions_files/figure-revealjs/unnamed-chunk-14-1.png "Figure 3.1: Fitted risk of coronary heart disease by age and behavior pattern from the two models, with the observed proportions as points.")
@@ -805,6 +810,8 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 > > Show R code
 > >
 > > ``` downlit
+> > figure_text <- element_text(size = 14)
+> >
 > > beetles |>
 > >   mutate(
 > >     `Logistic model` = pct - fitted(beetles_glm_grouped),
@@ -826,7 +833,7 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 > >     x = "Log10 dose of carbon disulphide (mg/L)",
 > >     y = "Observed minus fitted mortality"
 > >   ) +
-> >   theme_bw(base_size = 14)
+> >   theme(text = figure_text)
 > > ```
 > >
 > > [![Observed minus fitted mortality at eight doses, for the logistic model and the straight line. The straight line's residuals are negative at the second to fourth doses, positive at the next three, up to 13 percentage points, and about -9 percentage points at the highest dose.](binary-outcome-link-functions_files/figure-revealjs/unnamed-chunk-19-1.png)](binary-outcome-link-functions_files/figure-revealjs/unnamed-chunk-19-1.png "Figure 3.3: Residuals of the two models for the flour beetle mortality proportions.")
@@ -899,6 +906,8 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 > > Show R code
 > >
 > > ``` downlit
+> > figure_text <- element_text(size = 14)
+> >
 > > dose_range <- range(beetles$dose)
 > > dose_values <- seq(dose_range[1], dose_range[2], length.out = 200)
 > > quasi_grid <- tibble::tibble(dose = dose_values)
@@ -934,8 +943,7 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 > >     y = "Beetles killed",
 > >     fill = "95% confidence band"
 > >   ) +
-> >   theme_bw(base_size = 14) +
-> >   theme(legend.position = "bottom")
+> >   theme(text = figure_text)
 > > ```
 > >
 > > [![Proportion of beetles killed against dose, with an S-shaped fitted curve. The curve rises from about 6 percent to about 98 percent. The quasibinomial confidence band surrounds the narrower binomial band.](binary-outcome-link-functions_files/figure-revealjs/unnamed-chunk-22-1.png)](binary-outcome-link-functions_files/figure-revealjs/unnamed-chunk-22-1.png "Figure 4.1: Fitted risk of death for the flour beetles (curve) and proportions of the beetles that died (dots), with 95% confidence bands from binomial and quasibinomial regression.")
@@ -969,6 +977,8 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 > > Show R code
 > >
 > > ``` downlit
+> > figure_text <- element_text(size = 14)
+> >
 > > beetles |>
 > >   dplyr::mutate(
 > >     Logit = residuals(beetles_quasi, type = "pearson"),
@@ -990,7 +1000,7 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 > >     x = "Log10 dose of carbon disulphide (mg/L)",
 > >     y = "Pearson residual"
 > >   ) +
-> >   theme_bw(base_size = 14)
+> >   theme(text = figure_text)
 > > ```
 > >
 > > [![Pearson residuals against dose for two links, in two panels. With the logit link they start above zero, dip below it, and end above it. With the complementary log-log link they stay closer to zero.](binary-outcome-link-functions_files/figure-revealjs/unnamed-chunk-24-1.png)](binary-outcome-link-functions_files/figure-revealjs/unnamed-chunk-24-1.png "Figure 4.2: Pearson residuals of the flour beetle counts under two link functions.")

@@ -636,25 +636,27 @@ Table&nbsp;4: Model of fasting glucose (mg/dL) with numeric coding of diabetes t
 </figure>
 </div>
 </section><section class="slide level2"><p>Let’s see how that model looks:</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>hers_dm_means <span class="ot">&lt;-</span></span>
-<span id="cb9-2"><a aria-label="2"></a>  hers_dm <span class="sc">|&gt;</span></span>
-<span id="cb9-3"><a aria-label="3"></a>  <span class="fu">summarize</span>(<span class="at">.by =</span> <span class="fu">c</span>(treatment, X), <span class="at">glucose =</span> <span class="fu">mean</span>(glucose))</span>
-<span id="cb9-4"><a aria-label="4"></a></span>
-<span id="cb9-5"><a aria-label="5"></a>hers_dm_plot1 <span class="ot">&lt;-</span> hers_dm <span class="sc">|&gt;</span></span>
-<span id="cb9-6"><a aria-label="6"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> X, <span class="at">y =</span> glucose)) <span class="sc">+</span></span>
-<span id="cb9-7"><a aria-label="7"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> .<span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb9-8"><a aria-label="8"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> hers_dm_means, <span class="at">colour =</span> <span class="st">"red"</span>, <span class="at">shape =</span> <span class="dv">17</span>, <span class="at">size =</span> <span class="dv">4</span>) <span class="sc">+</span></span>
-<span id="cb9-9"><a aria-label="9"></a>  <span class="fu">geom_abline</span>(</span>
-<span id="cb9-10"><a aria-label="10"></a>    <span class="at">intercept =</span> <span class="fu">coef</span>(hers_dm_lm1)[<span class="dv">1</span>],</span>
-<span id="cb9-11"><a aria-label="11"></a>    <span class="at">slope =</span> <span class="fu">coef</span>(hers_dm_lm1)[<span class="dv">2</span>]</span>
-<span id="cb9-12"><a aria-label="12"></a>  ) <span class="sc">+</span></span>
-<span id="cb9-13"><a aria-label="13"></a>  <span class="fu">scale_x_continuous</span>(</span>
-<span id="cb9-14"><a aria-label="14"></a>    <span class="at">breaks =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>,</span>
-<span id="cb9-15"><a aria-label="15"></a>    <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"1 (none)"</span>, <span class="st">"2 (insulin)"</span>, <span class="st">"3 (pills)"</span>)</span>
-<span id="cb9-16"><a aria-label="16"></a>  ) <span class="sc">+</span></span>
-<span id="cb9-17"><a aria-label="17"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"X (diabetes treatment)"</span>, <span class="at">y =</span> <span class="st">"Fasting glucose (mg/dL)"</span>) <span class="sc">+</span></span>
-<span id="cb9-18"><a aria-label="18"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">18</span>)</span>
-<span id="cb9-19"><a aria-label="19"></a><span class="fu">print</span>(hers_dm_plot1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>figure_text <span class="ot">&lt;-</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">18</span>)</span>
+<span id="cb9-2"><a aria-label="2"></a></span>
+<span id="cb9-3"><a aria-label="3"></a>hers_dm_means <span class="ot">&lt;-</span></span>
+<span id="cb9-4"><a aria-label="4"></a>  hers_dm <span class="sc">|&gt;</span></span>
+<span id="cb9-5"><a aria-label="5"></a>  <span class="fu">summarize</span>(<span class="at">.by =</span> <span class="fu">c</span>(treatment, X), <span class="at">glucose =</span> <span class="fu">mean</span>(glucose))</span>
+<span id="cb9-6"><a aria-label="6"></a></span>
+<span id="cb9-7"><a aria-label="7"></a>hers_dm_plot1 <span class="ot">&lt;-</span> hers_dm <span class="sc">|&gt;</span></span>
+<span id="cb9-8"><a aria-label="8"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> X, <span class="at">y =</span> glucose)) <span class="sc">+</span></span>
+<span id="cb9-9"><a aria-label="9"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> .<span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb9-10"><a aria-label="10"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> hers_dm_means, <span class="at">colour =</span> <span class="st">"red"</span>, <span class="at">shape =</span> <span class="dv">17</span>, <span class="at">size =</span> <span class="dv">4</span>) <span class="sc">+</span></span>
+<span id="cb9-11"><a aria-label="11"></a>  <span class="fu">geom_abline</span>(</span>
+<span id="cb9-12"><a aria-label="12"></a>    <span class="at">intercept =</span> <span class="fu">coef</span>(hers_dm_lm1)[<span class="dv">1</span>],</span>
+<span id="cb9-13"><a aria-label="13"></a>    <span class="at">slope =</span> <span class="fu">coef</span>(hers_dm_lm1)[<span class="dv">2</span>]</span>
+<span id="cb9-14"><a aria-label="14"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-15"><a aria-label="15"></a>  <span class="fu">scale_x_continuous</span>(</span>
+<span id="cb9-16"><a aria-label="16"></a>    <span class="at">breaks =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>,</span>
+<span id="cb9-17"><a aria-label="17"></a>    <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"1 (none)"</span>, <span class="st">"2 (insulin)"</span>, <span class="st">"3 (pills)"</span>)</span>
+<span id="cb9-18"><a aria-label="18"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-19"><a aria-label="19"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"X (diabetes treatment)"</span>, <span class="at">y =</span> <span class="st">"Fasting glucose (mg/dL)"</span>) <span class="sc">+</span></span>
+<span id="cb9-20"><a aria-label="20"></a>  <span class="fu">theme</span>(<span class="at">text =</span> figure_text)</span>
+<span id="cb9-21"><a aria-label="21"></a><span class="fu">print</span>(hers_dm_plot1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-hers-dm-numeric" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-hers-dm-numeric-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Fasting glucose by numeric coding of diabetes treatment: women (gray dots), group <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">means</a> (red triangles), and the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> straight line (black). The horizontal axis marks only 1, 2, and 3, because <span class="math inline">\(X\)</span> takes no other values.
@@ -933,25 +935,27 @@ Table&nbsp;7: Model of fasting glucose (mg/dL) with one mean for each diabetes t
 </section><section id="lets-see-what-these-new-models-look-like" class="slide level2" data-number="1.5"><h2>
 <span class="header-section-number">1.5</span> Let’s see what these new models look like:</h2>
 <p>In <a href="#/fig-hers-dm-no-intcpt" class="quarto-xref">Figure&nbsp;2</a>, the red line connects the three <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a> from the model with treatment as a <a href="https://morrison-lab.github.io/sds/data.html#def-categorical-var" class="cross-site-xref">categorical variable</a>. It rises from “none” (<span class="math inline">\(X=1\)</span>) to “insulin” (<span class="math inline">\(X=2\)</span>) and then falls to “pills” (<span class="math inline">\(X=3\)</span>), which the black line from the numeric coding cannot do: according to <a href="#/prp-numeric-coding-steps" class="quarto-xref">Proposition&nbsp;1</a>, the black line’s two steps are equal. Removing the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept" class="cross-site-xref">intercept term</a> changes the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> but not these estimated means, so one red line represents both versions of the model.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>hers_dm_plot2 <span class="ot">&lt;-</span></span>
-<span id="cb13-2"><a aria-label="2"></a>  hers_dm <span class="sc">|&gt;</span></span>
-<span id="cb13-3"><a aria-label="3"></a>  <span class="fu">mutate</span>(<span class="at">predlm2 =</span> <span class="fu">predict</span>(hers_dm_lm2)) <span class="sc">|&gt;</span></span>
-<span id="cb13-4"><a aria-label="4"></a>  <span class="fu">arrange</span>(X) <span class="sc">|&gt;</span></span>
-<span id="cb13-5"><a aria-label="5"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> X, <span class="at">y =</span> glucose)) <span class="sc">+</span></span>
-<span id="cb13-6"><a aria-label="6"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> .<span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb13-7"><a aria-label="7"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> predlm2), <span class="at">colour =</span> <span class="st">"red"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb13-8"><a aria-label="8"></a>  <span class="fu">geom_abline</span>(</span>
-<span id="cb13-9"><a aria-label="9"></a>    <span class="at">intercept =</span> <span class="fu">coef</span>(hers_dm_lm1)[<span class="dv">1</span>],</span>
-<span id="cb13-10"><a aria-label="10"></a>    <span class="at">slope =</span> <span class="fu">coef</span>(hers_dm_lm1)[<span class="dv">2</span>]</span>
-<span id="cb13-11"><a aria-label="11"></a>  ) <span class="sc">+</span></span>
-<span id="cb13-12"><a aria-label="12"></a>  <span class="fu">scale_x_continuous</span>(</span>
-<span id="cb13-13"><a aria-label="13"></a>    <span class="at">breaks =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>,</span>
-<span id="cb13-14"><a aria-label="14"></a>    <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"1 (none)"</span>, <span class="st">"2 (insulin)"</span>, <span class="st">"3 (pills)"</span>)</span>
-<span id="cb13-15"><a aria-label="15"></a>  ) <span class="sc">+</span></span>
-<span id="cb13-16"><a aria-label="16"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"X (diabetes treatment)"</span>, <span class="at">y =</span> <span class="st">"Fasting glucose (mg/dL)"</span>) <span class="sc">+</span></span>
-<span id="cb13-17"><a aria-label="17"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">18</span>)</span>
-<span id="cb13-18"><a aria-label="18"></a></span>
-<span id="cb13-19"><a aria-label="19"></a><span class="fu">print</span>(hers_dm_plot2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>figure_text <span class="ot">&lt;-</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">18</span>)</span>
+<span id="cb13-2"><a aria-label="2"></a></span>
+<span id="cb13-3"><a aria-label="3"></a>hers_dm_plot2 <span class="ot">&lt;-</span></span>
+<span id="cb13-4"><a aria-label="4"></a>  hers_dm <span class="sc">|&gt;</span></span>
+<span id="cb13-5"><a aria-label="5"></a>  <span class="fu">mutate</span>(<span class="at">predlm2 =</span> <span class="fu">predict</span>(hers_dm_lm2)) <span class="sc">|&gt;</span></span>
+<span id="cb13-6"><a aria-label="6"></a>  <span class="fu">arrange</span>(X) <span class="sc">|&gt;</span></span>
+<span id="cb13-7"><a aria-label="7"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> X, <span class="at">y =</span> glucose)) <span class="sc">+</span></span>
+<span id="cb13-8"><a aria-label="8"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> .<span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb13-9"><a aria-label="9"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> predlm2), <span class="at">colour =</span> <span class="st">"red"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb13-10"><a aria-label="10"></a>  <span class="fu">geom_abline</span>(</span>
+<span id="cb13-11"><a aria-label="11"></a>    <span class="at">intercept =</span> <span class="fu">coef</span>(hers_dm_lm1)[<span class="dv">1</span>],</span>
+<span id="cb13-12"><a aria-label="12"></a>    <span class="at">slope =</span> <span class="fu">coef</span>(hers_dm_lm1)[<span class="dv">2</span>]</span>
+<span id="cb13-13"><a aria-label="13"></a>  ) <span class="sc">+</span></span>
+<span id="cb13-14"><a aria-label="14"></a>  <span class="fu">scale_x_continuous</span>(</span>
+<span id="cb13-15"><a aria-label="15"></a>    <span class="at">breaks =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>,</span>
+<span id="cb13-16"><a aria-label="16"></a>    <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"1 (none)"</span>, <span class="st">"2 (insulin)"</span>, <span class="st">"3 (pills)"</span>)</span>
+<span id="cb13-17"><a aria-label="17"></a>  ) <span class="sc">+</span></span>
+<span id="cb13-18"><a aria-label="18"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"X (diabetes treatment)"</span>, <span class="at">y =</span> <span class="st">"Fasting glucose (mg/dL)"</span>) <span class="sc">+</span></span>
+<span id="cb13-19"><a aria-label="19"></a>  <span class="fu">theme</span>(<span class="at">text =</span> figure_text)</span>
+<span id="cb13-20"><a aria-label="20"></a></span>
+<span id="cb13-21"><a aria-label="21"></a><span class="fu">print</span>(hers_dm_plot2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-hers-dm-no-intcpt" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-hers-dm-no-intcpt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> mean fasting glucose from the model with treatment as a <a href="https://morrison-lab.github.io/sds/data.html#def-categorical-var" class="cross-site-xref">categorical variable</a> (red) and from the numeric coding of diabetes treatment (black). The horizontal axis marks only 1, 2, and 3, because <span class="math inline">\(X\)</span> takes no other values.

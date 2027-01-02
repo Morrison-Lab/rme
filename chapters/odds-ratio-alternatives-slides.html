@@ -512,9 +512,8 @@ text-align: center;
 <span id="cb5-8"><a aria-label="8"></a>    <span class="at">shape =</span> <span class="st">"Behavior"</span>,</span>
 <span id="cb5-9"><a aria-label="9"></a>    <span class="at">linetype =</span> <span class="st">"Behavior"</span>,</span>
 <span id="cb5-10"><a aria-label="10"></a>    <span class="at">size =</span> <span class="st">"Number of men"</span></span>
-<span id="cb5-11"><a aria-label="11"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span>
-<span id="cb5-13"><a aria-label="13"></a>risk_by_age_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-11"><a aria-label="11"></a>  )</span>
+<span id="cb5-12"><a aria-label="12"></a>risk_by_age_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-cond-risk-by-age" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-cond-risk-by-age-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion" class="cross-site-xref">Proportion</a> of men in the WCGS who developed CHD by 1969, by age and behavior pattern.
@@ -3103,27 +3102,29 @@ r_{\text{M}} &lt; r
 </div>
 </section><section class="slide level2"><div id="exm-logistic-rr-reference-risk" class="theorem example">
 <p><span class="theorem-title"><strong>Example 30 (One odds ratio, many risk ratios)</strong></span> Suppose that an exposure has an <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> of 3 at every age. In <a href="#/fig-logistic-rr-reference-risk" class="quarto-xref">Figure&nbsp;20</a>, its <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratio</a> is 2.94 where the reference <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> is 1%, 2.5 where it is 10%, and 1.5 where it is 50%.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb51-2"><a aria-label="2"></a>rr_grid <span class="ot">&lt;-</span></span>
-<span id="cb51-3"><a aria-label="3"></a>  <span class="fu">expand.grid</span>(</span>
-<span id="cb51-4"><a aria-label="4"></a>    <span class="at">risk_ref =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">by =</span> <span class="fl">0.01</span>),</span>
-<span id="cb51-5"><a aria-label="5"></a>    <span class="at">or =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">1.5</span>, <span class="dv">3</span>, <span class="dv">5</span>)</span>
-<span id="cb51-6"><a aria-label="6"></a>  )</span>
-<span id="cb51-7"><a aria-label="7"></a>rr_grid<span class="sc">$</span>rr <span class="ot">&lt;-</span> <span class="fu">rr_from_or</span>(rr_grid<span class="sc">$</span>or, rr_grid<span class="sc">$</span>risk_ref)</span>
-<span id="cb51-8"><a aria-label="8"></a>rr_grid<span class="sc">$</span>or <span class="ot">&lt;-</span> <span class="fu">factor</span>(rr_grid<span class="sc">$</span>or, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">3</span>, <span class="fl">1.5</span>, <span class="fl">0.5</span>))</span>
-<span id="cb51-9"><a aria-label="9"></a></span>
-<span id="cb51-10"><a aria-label="10"></a><span class="fu">ggplot</span>(rr_grid) <span class="sc">+</span></span>
-<span id="cb51-11"><a aria-label="11"></a>  <span class="fu">aes</span>(<span class="at">x =</span> risk_ref, <span class="at">y =</span> rr, <span class="at">color =</span> or, <span class="at">linetype =</span> or) <span class="sc">+</span></span>
-<span id="cb51-12"><a aria-label="12"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">1</span>, <span class="at">color =</span> <span class="st">"gray60"</span>) <span class="sc">+</span></span>
-<span id="cb51-13"><a aria-label="13"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb51-14"><a aria-label="14"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
-<span id="cb51-15"><a aria-label="15"></a>  <span class="fu">labs</span>(</span>
-<span id="cb51-16"><a aria-label="16"></a>    <span class="at">x =</span> <span class="st">"Risk at the reference pattern"</span>,</span>
-<span id="cb51-17"><a aria-label="17"></a>    <span class="at">y =</span> <span class="st">"Risk ratio"</span>,</span>
-<span id="cb51-18"><a aria-label="18"></a>    <span class="at">color =</span> <span class="st">"Odds ratio"</span>,</span>
-<span id="cb51-19"><a aria-label="19"></a>    <span class="at">linetype =</span> <span class="st">"Odds ratio"</span></span>
-<span id="cb51-20"><a aria-label="20"></a>  ) <span class="sc">+</span></span>
-<span id="cb51-21"><a aria-label="21"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">14</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a aria-label="1"></a>figure_text <span class="ot">&lt;-</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">14</span>)</span>
+<span id="cb51-2"><a aria-label="2"></a></span>
+<span id="cb51-3"><a aria-label="3"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb51-4"><a aria-label="4"></a>rr_grid <span class="ot">&lt;-</span></span>
+<span id="cb51-5"><a aria-label="5"></a>  <span class="fu">expand.grid</span>(</span>
+<span id="cb51-6"><a aria-label="6"></a>    <span class="at">risk_ref =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">by =</span> <span class="fl">0.01</span>),</span>
+<span id="cb51-7"><a aria-label="7"></a>    <span class="at">or =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">1.5</span>, <span class="dv">3</span>, <span class="dv">5</span>)</span>
+<span id="cb51-8"><a aria-label="8"></a>  )</span>
+<span id="cb51-9"><a aria-label="9"></a>rr_grid<span class="sc">$</span>rr <span class="ot">&lt;-</span> <span class="fu">rr_from_or</span>(rr_grid<span class="sc">$</span>or, rr_grid<span class="sc">$</span>risk_ref)</span>
+<span id="cb51-10"><a aria-label="10"></a>rr_grid<span class="sc">$</span>or <span class="ot">&lt;-</span> <span class="fu">factor</span>(rr_grid<span class="sc">$</span>or, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">3</span>, <span class="fl">1.5</span>, <span class="fl">0.5</span>))</span>
+<span id="cb51-11"><a aria-label="11"></a></span>
+<span id="cb51-12"><a aria-label="12"></a><span class="fu">ggplot</span>(rr_grid) <span class="sc">+</span></span>
+<span id="cb51-13"><a aria-label="13"></a>  <span class="fu">aes</span>(<span class="at">x =</span> risk_ref, <span class="at">y =</span> rr, <span class="at">color =</span> or, <span class="at">linetype =</span> or) <span class="sc">+</span></span>
+<span id="cb51-14"><a aria-label="14"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">1</span>, <span class="at">color =</span> <span class="st">"gray60"</span>) <span class="sc">+</span></span>
+<span id="cb51-15"><a aria-label="15"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb51-16"><a aria-label="16"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
+<span id="cb51-17"><a aria-label="17"></a>  <span class="fu">labs</span>(</span>
+<span id="cb51-18"><a aria-label="18"></a>    <span class="at">x =</span> <span class="st">"Risk at the reference pattern"</span>,</span>
+<span id="cb51-19"><a aria-label="19"></a>    <span class="at">y =</span> <span class="st">"Risk ratio"</span>,</span>
+<span id="cb51-20"><a aria-label="20"></a>    <span class="at">color =</span> <span class="st">"Odds ratio"</span>,</span>
+<span id="cb51-21"><a aria-label="21"></a>    <span class="at">linetype =</span> <span class="st">"Odds ratio"</span></span>
+<span id="cb51-22"><a aria-label="22"></a>  ) <span class="sc">+</span></span>
+<span id="cb51-23"><a aria-label="23"></a>  <span class="fu">theme</span>(<span class="at">text =</span> figure_text)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-logistic-rr-reference-risk" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-logistic-rr-reference-risk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;20: <a href="../chapters/binary-outcome-associations.html#def-RR">Risk ratio</a> by the <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> at the reference pattern, one curve for each <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a>. Each curve starts at the odds ratio and ends at 1.

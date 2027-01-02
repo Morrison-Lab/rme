@@ -16,7 +16,7 @@ Logistic regression and variations
 
 Published
 
-Last modified: 2027-01-02: 12:59:45 (UTC)
+Last modified: 2027-01-02: 14:40:00 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -440,6 +440,8 @@ In [Figure 2.1](#fig-beetles_1a), the share of beetles that died rises slowly a
 > Show R code
 >
 > ``` downlit
+> figure_text <- element_text(size = 18)
+>
 > library(ggplot2)
 > plot1 <-
 >   beetles |>
@@ -450,7 +452,7 @@ In [Figure 2.1](#fig-beetles_1a), the share of beetles that died rises slowly a
 >   ylab("Mortality rate (%)") +
 >   scale_y_continuous(labels = scales::percent) +
 >   scale_size(range = c(1, 2)) +
->   theme_bw(base_size = 18)
+>   theme(text = figure_text)
 >
 > print(plot1)
 > ```

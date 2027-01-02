@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02: 12:59:45 (UTC)
+Last modified: 2027-01-02: 14:40:00 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1304,6 +1304,8 @@ This last expression is essentially the same as we found in [linear regression](
 > > Show R code
 > >
 > > ``` downlit
+> > slope_title <- expression("Slope," ~ beta[1])
+> >
 > > library(ggplot2)
 > > beta_mle <- coef(beetles_glm_grouped_centered)
 > >
@@ -1326,8 +1328,7 @@ This last expression is essentially the same as we found in [linear regression](
 > >   geom_line(data = chord_beetles, linetype = "dashed", color = "blue") +
 > >   geom_point(data = chord_beetles, color = "blue") +
 > >   geom_point(data = peak_beetles, size = 3) +
-> >   labs(x = expression("slope," ~ beta[1]), y = "log-likelihood") +
-> >   theme_bw()
+> >   labs(x = slope_title, y = "Log-likelihood")
 > > ```
 > >
 > > [![Line graph of the beetles log-likelihood against the slope, from 10 to 70. The curve rises steeply from the left, peaks at the marked maximum likelihood estimate near 34, and falls more slowly on the right. A dashed straight line joins the points of the curve at slopes 20 and 60 and lies below the curve everywhere between them.](fitting-logistic-regression-models_files/figure-revealjs/beetles-llik-chord-1.png)](fitting-logistic-regression-models_files/figure-revealjs/beetles-llik-chord-1.png "Figure 1.7: Log-likelihood of the centered beetles model as a function of the slope (solid), with a chord (dashed) and the maximum likelihood estimate (large black dot)")

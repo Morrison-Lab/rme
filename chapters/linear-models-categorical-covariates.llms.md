@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02: 12:59:45 (UTC)
+Last modified: 2027-01-02: 14:40:00 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -231,6 +231,8 @@ Let’s see how that model looks:
 > Show R code
 >
 > ``` downlit
+> figure_text <- element_text(size = 18)
+>
 > hers_dm_means <-
 >   hers_dm |>
 >   summarize(.by = c(treatment, X), glucose = mean(glucose))
@@ -248,7 +250,7 @@ Let’s see how that model looks:
 >     labels = c("1 (none)", "2 (insulin)", "3 (pills)")
 >   ) +
 >   labs(x = "X (diabetes treatment)", y = "Fasting glucose (mg/dL)") +
->   theme_bw(base_size = 18)
+>   theme(text = figure_text)
 > print(hers_dm_plot1)
 > ```
 >
@@ -406,6 +408,8 @@ In [Figure 1.2](#fig-hers-dm-no-intcpt), the red line connects the three [estim
 > Show R code
 >
 > ``` downlit
+> figure_text <- element_text(size = 18)
+>
 > hers_dm_plot2 <-
 >   hers_dm |>
 >   mutate(predlm2 = predict(hers_dm_lm2)) |>
@@ -422,7 +426,7 @@ In [Figure 1.2](#fig-hers-dm-no-intcpt), the red line connects the three [estim
 >     labels = c("1 (none)", "2 (insulin)", "3 (pills)")
 >   ) +
 >   labs(x = "X (diabetes treatment)", y = "Fasting glucose (mg/dL)") +
->   theme_bw(base_size = 18)
+>   theme(text = figure_text)
 >
 > print(hers_dm_plot2)
 > ```

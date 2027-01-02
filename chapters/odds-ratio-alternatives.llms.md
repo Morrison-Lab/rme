@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02: 12:59:45 (UTC)
+Last modified: 2027-01-02: 14:40:00 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -213,8 +213,7 @@ To compute [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR)
 > >     shape = "Behavior",
 > >     linetype = "Behavior",
 > >     size = "Number of men"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > risk_by_age_plot
 > > ```
 > >
@@ -2727,6 +2726,8 @@ Counterparts in the lab’s other notes:
 > > Show R code
 > >
 > > ``` downlit
+> > figure_text <- element_text(size = 14)
+> >
 > > library(ggplot2)
 > > rr_grid <-
 > >   expand.grid(
@@ -2747,7 +2748,7 @@ Counterparts in the lab’s other notes:
 > >     color = "Odds ratio",
 > >     linetype = "Odds ratio"
 > >   ) +
-> >   theme_bw(base_size = 14)
+> >   theme(text = figure_text)
 > > ```
 > >
 > > [![Four curves of the risk ratio against the reference risk, from 0 to 1, for odds ratios 0.5, 1.5, 3, and 5. Each curve starts at its odds ratio when the reference risk is 0 and moves steadily to a risk ratio of 1 when the reference risk is 1.](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-7-1.png)](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-7-1.png "Figure 1.20: Risk ratio by the risk at the reference pattern, one curve for each odds ratio. Each curve starts at the odds ratio and ends at 1.")

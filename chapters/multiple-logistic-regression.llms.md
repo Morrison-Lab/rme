@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02: 12:59:45 (UTC)
+Last modified: 2027-01-02: 14:40:00 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -3389,8 +3389,7 @@ stopifnot(chd_individual$converged)
 > >       linetype = "dashed"
 > >     ) +
 > >     ggplot2::geom_point(colour = "#1F82C0") +
-> >     ggplot2::labs(x = x_label, y = "Mean residual in the bin") +
-> >     ggplot2::theme_bw()
+> >     ggplot2::labs(x = x_label, y = "Mean residual in the bin")
 > > }
 > > plot_binned(chd_binned, "Mean fitted probability in the bin")
 > > ```
