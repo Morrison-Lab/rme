@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02: 14:40:00 (UTC)
+Last modified: 2027-01-02: 15:59:26 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2841,7 +2841,6 @@ To check whether a [Weibull](https://morrison-lab.github.io/pds/distributions.ht
 >   ggplot() +
 >   aes(x = time, y = cumhaz, col = strata) +
 >   geom_step() +
->   theme_bw() +
 >   scale_x_continuous(
 >     trans = "log10",
 >     labels = scales::label_number(drop0trailing = TRUE, big.mark = ","),

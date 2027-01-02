@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02: 14:40:00 (UTC)
+Last modified: 2027-01-02: 15:59:26 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -370,13 +370,13 @@ $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ is a right-continuous step function that
 > >   select(t, `S-hat(t)`) |>
 > >   add_row(t = 0, `S-hat(t)` = 1, .before = 1)
 > >
+> > survival_title <- expression("Survival probability, " * hat(S)(t))
 > > ggplot(placebo_surv_plot) +
 > >   aes(x = t, y = `S-hat(t)`) +
 > >   geom_step(direction = "hv") +
 > >   expand_limits(y = c(0, 1)) +
 > >   xlab("Time in remission (weeks)") +
-> >   ylab(expression("Survival probability, " * hat(S)(t))) +
-> >   theme_bw()
+> >   ylab(survival_title)
 > > ```
 > >
 > > [![A decreasing step function of time in remission in weeks, from 0 to 23. It starts at 1, drops below 0.5 at week 8, and reaches 0 at week 23.](nonparametric-survival-analysis_files/figure-revealjs/unnamed-chunk-2-1.png)](nonparametric-survival-analysis_files/figure-revealjs/unnamed-chunk-2-1.png "Figure 1.1: Empirical survival curve \mathop{\hat{\mathbb{S}}}\nolimits(t) for the placebo arm of drug6mp")

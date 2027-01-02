@@ -1357,9 +1357,8 @@ Figure&nbsp;6: <a href="#/def-cond-loghaz">Log-hazard functions</a> of death for
 <span id="cb13-3"><a aria-label="3"></a>cox_step_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(cox_step) <span class="sc">+</span></span>
 <span id="cb13-4"><a aria-label="4"></a>  <span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> hazard) <span class="sc">+</span></span>
 <span id="cb13-5"><a aria-label="5"></a>  <span class="fu">geom_step</span>() <span class="sc">+</span></span>
-<span id="cb13-6"><a aria-label="6"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time (weeks)"</span>, <span class="at">y =</span> <span class="st">"Baseline cumulative hazard"</span>) <span class="sc">+</span></span>
-<span id="cb13-7"><a aria-label="7"></a>  <span class="fu">theme_bw</span>()</span>
-<span id="cb13-8"><a aria-label="8"></a>cox_step_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb13-6"><a aria-label="6"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time (weeks)"</span>, <span class="at">y =</span> <span class="st">"Baseline cumulative hazard"</span>)</span>
+<span id="cb13-7"><a aria-label="7"></a>cox_step_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-semi-parametric-cox" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-semi-parametric-cox-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;7: The <a href="#/def-base-cuhaz">baseline cumulative hazard</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> with the <a href="#/def-ph-model">Cox model</a> rises only at the observed relapse times.

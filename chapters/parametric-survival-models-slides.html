@@ -3201,18 +3201,17 @@ Figure&nbsp;27: The <a href="https://morrison-lab.github.io/pds/distributions.ht
 <span id="cb39-13"><a aria-label="13"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
 <span id="cb39-14"><a aria-label="14"></a>  <span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> cumhaz, <span class="at">col =</span> strata) <span class="sc">+</span></span>
 <span id="cb39-15"><a aria-label="15"></a>  <span class="fu">geom_step</span>() <span class="sc">+</span></span>
-<span id="cb39-16"><a aria-label="16"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb39-17"><a aria-label="17"></a>  <span class="fu">scale_x_continuous</span>(</span>
-<span id="cb39-18"><a aria-label="18"></a>    <span class="at">trans =</span> <span class="st">"log10"</span>,</span>
-<span id="cb39-19"><a aria-label="19"></a>    <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">drop0trailing =</span> <span class="cn">TRUE</span>, <span class="at">big.mark =</span> <span class="st">","</span>),</span>
-<span id="cb39-20"><a aria-label="20"></a>    <span class="at">name =</span> <span class="st">"Time (weeks, log scale)"</span></span>
-<span id="cb39-21"><a aria-label="21"></a>  ) <span class="sc">+</span></span>
-<span id="cb39-22"><a aria-label="22"></a>  <span class="fu">scale_y_continuous</span>(</span>
-<span id="cb39-23"><a aria-label="23"></a>    <span class="at">trans =</span> <span class="st">"log10"</span>,</span>
-<span id="cb39-24"><a aria-label="24"></a>    <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">drop0trailing =</span> <span class="cn">TRUE</span>, <span class="at">big.mark =</span> <span class="st">","</span>),</span>
-<span id="cb39-25"><a aria-label="25"></a>    <span class="at">name =</span> <span class="st">"Cumulative hazard H(t) (log scale)"</span></span>
-<span id="cb39-26"><a aria-label="26"></a>  ) <span class="sc">+</span></span>
-<span id="cb39-27"><a aria-label="27"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>, <span class="at">legend.title =</span> <span class="fu">element_blank</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb39-16"><a aria-label="16"></a>  <span class="fu">scale_x_continuous</span>(</span>
+<span id="cb39-17"><a aria-label="17"></a>    <span class="at">trans =</span> <span class="st">"log10"</span>,</span>
+<span id="cb39-18"><a aria-label="18"></a>    <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">drop0trailing =</span> <span class="cn">TRUE</span>, <span class="at">big.mark =</span> <span class="st">","</span>),</span>
+<span id="cb39-19"><a aria-label="19"></a>    <span class="at">name =</span> <span class="st">"Time (weeks, log scale)"</span></span>
+<span id="cb39-20"><a aria-label="20"></a>  ) <span class="sc">+</span></span>
+<span id="cb39-21"><a aria-label="21"></a>  <span class="fu">scale_y_continuous</span>(</span>
+<span id="cb39-22"><a aria-label="22"></a>    <span class="at">trans =</span> <span class="st">"log10"</span>,</span>
+<span id="cb39-23"><a aria-label="23"></a>    <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">drop0trailing =</span> <span class="cn">TRUE</span>, <span class="at">big.mark =</span> <span class="st">","</span>),</span>
+<span id="cb39-24"><a aria-label="24"></a>    <span class="at">name =</span> <span class="st">"Cumulative hazard H(t) (log scale)"</span></span>
+<span id="cb39-25"><a aria-label="25"></a>  ) <span class="sc">+</span></span>
+<span id="cb39-26"><a aria-label="26"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>, <span class="at">legend.title =</span> <span class="fu">element_blank</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-weibull-cloglog-check" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-weibull-cloglog-check-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;28: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a> curves in the two arms of the leukemia trial, on log-spaced axes (complementary log-log <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival curves</a>).

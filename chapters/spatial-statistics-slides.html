@@ -433,6 +433,7 @@ text-align: center;
 </div>
 </div>
 </div>
+<!-- check-silent-chunks: allow: this chunk only defines the data and the map function that the examples use -->
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="fu">load</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"inst/extdata/radon.rda"</span>))</span>
 <span id="cb3-2"><a aria-label="2"></a>minnesota <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"inst/extdata/minnesota_counties.rds"</span>))</span>
@@ -464,22 +465,27 @@ text-align: center;
 <span id="cb3-28"><a aria-label="28"></a>plot_counties <span class="ot">&lt;-</span> <span class="cf">function</span>(values, legend) {</span>
 <span id="cb3-29"><a aria-label="29"></a>  outlines <span class="ot">&lt;-</span> minnesota<span class="sc">$</span>outlines</span>
 <span id="cb3-30"><a aria-label="30"></a>  outlines<span class="sc">$</span>value <span class="ot">&lt;-</span> values[<span class="fu">match</span>(outlines<span class="sc">$</span>county, counties<span class="sc">$</span>county)]</span>
-<span id="cb3-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(outlines) <span class="sc">+</span></span>
-<span id="cb3-32"><a aria-label="32"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb3-33"><a aria-label="33"></a>      <span class="at">x =</span> east, <span class="co"># nolint: object_usage_linter.</span></span>
-<span id="cb3-34"><a aria-label="34"></a>      <span class="at">y =</span> north, <span class="co"># nolint: object_usage_linter.</span></span>
-<span id="cb3-35"><a aria-label="35"></a>      <span class="at">group =</span> county, <span class="co"># nolint: object_usage_linter.</span></span>
-<span id="cb3-36"><a aria-label="36"></a>      <span class="at">fill =</span> value <span class="co"># nolint: object_usage_linter.</span></span>
-<span id="cb3-37"><a aria-label="37"></a>    ) <span class="sc">+</span></span>
-<span id="cb3-38"><a aria-label="38"></a>    ggplot2<span class="sc">::</span><span class="fu">geom_polygon</span>(<span class="at">colour =</span> <span class="st">"white"</span>, <span class="at">linewidth =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb3-39"><a aria-label="39"></a>    ggplot2<span class="sc">::</span><span class="fu">scale_fill_gradient2</span>(</span>
-<span id="cb3-40"><a aria-label="40"></a>      <span class="at">low =</span> <span class="st">"#1F82C0"</span>, <span class="at">mid =</span> <span class="st">"grey95"</span>, <span class="at">high =</span> <span class="st">"#D55E00"</span>,</span>
-<span id="cb3-41"><a aria-label="41"></a>      <span class="at">na.value =</span> <span class="st">"grey60"</span>, <span class="at">name =</span> legend, <span class="at">limits =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="fl">1.6</span>)</span>
-<span id="cb3-42"><a aria-label="42"></a>    ) <span class="sc">+</span></span>
-<span id="cb3-43"><a aria-label="43"></a>    ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>() <span class="sc">+</span></span>
-<span id="cb3-44"><a aria-label="44"></a>    ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Kilometers east"</span>, <span class="at">y =</span> <span class="st">"Kilometers north"</span>) <span class="sc">+</span></span>
-<span id="cb3-45"><a aria-label="45"></a>    ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span>
-<span id="cb3-46"><a aria-label="46"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-31"><a aria-label="31"></a>  <span class="co"># a wide color bar keeps the numbers below it apart</span></span>
+<span id="cb3-32"><a aria-label="32"></a>  key_width <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">unit</span>(<span class="fl">1.2</span>, <span class="st">"cm"</span>)</span>
+<span id="cb3-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(outlines) <span class="sc">+</span></span>
+<span id="cb3-34"><a aria-label="34"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb3-35"><a aria-label="35"></a>      <span class="at">x =</span> east, <span class="co"># nolint: object_usage_linter.</span></span>
+<span id="cb3-36"><a aria-label="36"></a>      <span class="at">y =</span> north, <span class="co"># nolint: object_usage_linter.</span></span>
+<span id="cb3-37"><a aria-label="37"></a>      <span class="at">group =</span> county, <span class="co"># nolint: object_usage_linter.</span></span>
+<span id="cb3-38"><a aria-label="38"></a>      <span class="at">fill =</span> value <span class="co"># nolint: object_usage_linter.</span></span>
+<span id="cb3-39"><a aria-label="39"></a>    ) <span class="sc">+</span></span>
+<span id="cb3-40"><a aria-label="40"></a>    ggplot2<span class="sc">::</span><span class="fu">geom_polygon</span>(<span class="at">colour =</span> <span class="st">"white"</span>, <span class="at">linewidth =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb3-41"><a aria-label="41"></a>    ggplot2<span class="sc">::</span><span class="fu">scale_fill_gradient2</span>(</span>
+<span id="cb3-42"><a aria-label="42"></a>      <span class="at">low =</span> <span class="st">"#1F82C0"</span>, <span class="at">mid =</span> <span class="st">"grey95"</span>, <span class="at">high =</span> <span class="st">"#D55E00"</span>,</span>
+<span id="cb3-43"><a aria-label="43"></a>      <span class="at">na.value =</span> <span class="st">"grey60"</span>, <span class="at">name =</span> legend, <span class="at">limits =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="fl">1.6</span>)</span>
+<span id="cb3-44"><a aria-label="44"></a>    ) <span class="sc">+</span></span>
+<span id="cb3-45"><a aria-label="45"></a>    ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>() <span class="sc">+</span></span>
+<span id="cb3-46"><a aria-label="46"></a>    ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Kilometers east"</span>, <span class="at">y =</span> <span class="st">"Kilometers north"</span>) <span class="sc">+</span></span>
+<span id="cb3-47"><a aria-label="47"></a>    ggplot2<span class="sc">::</span><span class="fu">theme</span>(</span>
+<span id="cb3-48"><a aria-label="48"></a>      <span class="at">legend.key.width =</span> key_width,</span>
+<span id="cb3-49"><a aria-label="49"></a>      <span class="at">legend.title.position =</span> <span class="st">"top"</span></span>
+<span id="cb3-50"><a aria-label="50"></a>    )</span>
+<span id="cb3-51"><a aria-label="51"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section></section><section><section id="sec-spatial-patterns" class="title-slide slide level1 center" data-number="1"><h1>

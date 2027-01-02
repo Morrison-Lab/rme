@@ -2815,20 +2815,21 @@ Table&nbsp;4: Observed and expected events at the <a href="https://morrison-lab.
 <span id="cb21-5"><a aria-label="5"></a>cox_fit <span class="ot">&lt;-</span> <span class="fu">survfit</span>(bmt_cox, <span class="at">newdata =</span> group_rows)</span>
 <span id="cb21-6"><a aria-label="6"></a></span>
 <span id="cb21-7"><a aria-label="7"></a><span class="fu">library</span>(survminer)</span>
-<span id="cb21-8"><a aria-label="8"></a></span>
-<span id="cb21-9"><a aria-label="9"></a><span class="fu">list</span>(<span class="at">KM =</span> km_fit, <span class="at">Cox =</span> cox_fit) <span class="sc">|&gt;</span></span>
-<span id="cb21-10"><a aria-label="10"></a>  survminer<span class="sc">::</span><span class="fu">ggsurvplot</span>(</span>
-<span id="cb21-11"><a aria-label="11"></a>    <span class="at">legend =</span> <span class="st">"bottom"</span>,</span>
-<span id="cb21-12"><a aria-label="12"></a>    <span class="at">legend.title =</span> <span class="st">""</span>,</span>
-<span id="cb21-13"><a aria-label="13"></a>    <span class="at">combine =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb21-14"><a aria-label="14"></a>    <span class="at">fun =</span> <span class="st">"pct"</span>,</span>
-<span id="cb21-15"><a aria-label="15"></a>    <span class="at">size =</span> .<span class="dv">5</span>,</span>
-<span id="cb21-16"><a aria-label="16"></a>    <span class="at">ggtheme =</span> <span class="fu">theme_bw</span>(),</span>
-<span id="cb21-17"><a aria-label="17"></a>    <span class="at">conf.int =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb21-18"><a aria-label="18"></a>    <span class="at">censor =</span> <span class="cn">FALSE</span></span>
-<span id="cb21-19"><a aria-label="19"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb21-20"><a aria-label="20"></a>  <span class="co"># ggsurvplot() throws some warnings that aren't too worrying</span></span>
-<span id="cb21-21"><a aria-label="21"></a>  <span class="fu">suppressWarnings</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb21-8"><a aria-label="8"></a>shared_theme <span class="ot">&lt;-</span> <span class="fu">theme_get</span>()</span>
+<span id="cb21-9"><a aria-label="9"></a></span>
+<span id="cb21-10"><a aria-label="10"></a><span class="fu">list</span>(<span class="at">KM =</span> km_fit, <span class="at">Cox =</span> cox_fit) <span class="sc">|&gt;</span></span>
+<span id="cb21-11"><a aria-label="11"></a>  survminer<span class="sc">::</span><span class="fu">ggsurvplot</span>(</span>
+<span id="cb21-12"><a aria-label="12"></a>    <span class="at">legend =</span> <span class="st">"bottom"</span>,</span>
+<span id="cb21-13"><a aria-label="13"></a>    <span class="at">legend.title =</span> <span class="st">""</span>,</span>
+<span id="cb21-14"><a aria-label="14"></a>    <span class="at">combine =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb21-15"><a aria-label="15"></a>    <span class="at">fun =</span> <span class="st">"pct"</span>,</span>
+<span id="cb21-16"><a aria-label="16"></a>    <span class="at">size =</span> .<span class="dv">5</span>,</span>
+<span id="cb21-17"><a aria-label="17"></a>    <span class="at">ggtheme =</span> shared_theme,</span>
+<span id="cb21-18"><a aria-label="18"></a>    <span class="at">conf.int =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb21-19"><a aria-label="19"></a>    <span class="at">censor =</span> <span class="cn">FALSE</span></span>
+<span id="cb21-20"><a aria-label="20"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb21-21"><a aria-label="21"></a>  <span class="co"># ggsurvplot() throws some warnings that aren't too worrying</span></span>
+<span id="cb21-22"><a aria-label="22"></a>  <span class="fu">suppressWarnings</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-surv-bmt-km-cph" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-surv-bmt-km-cph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;10: <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">Survival curves</a> for the three groups, from the <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier estimates</a> (<code>KM</code>) and from the <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> (<code>Cox</code>). Time is in days.
@@ -3180,9 +3181,8 @@ Figure&nbsp;10: <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn
 <span id="cb27-27"><a aria-label="27"></a>  ) <span class="sc">+</span></span>
 <span id="cb27-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) <span class="sc">+</span></span>
 <span id="cb27-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_manual</span>(<span class="at">values =</span> ties_colours) <span class="sc">+</span></span>
-<span id="cb27-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Failure"</span>, <span class="at">y =</span> <span class="st">"Denominator"</span>, <span class="at">colour =</span> <span class="st">"Method"</span>) <span class="sc">+</span></span>
-<span id="cb27-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span>
-<span id="cb27-32"><a aria-label="32"></a>ties_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb27-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Failure"</span>, <span class="at">y =</span> <span class="st">"Denominator"</span>, <span class="at">colour =</span> <span class="st">"Method"</span>)</span>
+<span id="cb27-31"><a aria-label="31"></a>ties_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-breslow-ties" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-breslow-ties-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;11: <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator" class="cross-site-xref">Denominators</a> of the three factors for three tied failures in <a href="#/def-breslow-ties">Breslow’s partial likelihood</a>, and in each of the six possible orders of the failures (gray).

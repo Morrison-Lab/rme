@@ -1759,8 +1759,7 @@ z + \lambda&amp; \text{if } z &lt; -\lambda
 <span id="cb19-19"><a aria-label="19"></a>  <span class="fu">as.matrix</span>()</span>
 <span id="cb19-20"><a aria-label="20"></a></span>
 <span id="cb19-21"><a aria-label="21"></a>lasso_fit <span class="ot">&lt;-</span> <span class="fu">glmnet</span>(x_ldl, y_ldl)</span>
-<span id="cb19-22"><a aria-label="22"></a><span class="fu">autoplot</span>(lasso_fit, <span class="at">xvar =</span> <span class="st">"lambda"</span>) <span class="sc">+</span></span>
-<span id="cb19-23"><a aria-label="23"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb19-22"><a aria-label="22"></a><span class="fu">autoplot</span>(lasso_fit, <span class="at">xvar =</span> <span class="st">"lambda"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-lasso-ldl" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-lasso-ldl-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: LASSO coefficient paths for LDL predictors in HERS. Each line traces one predictor’s coefficient as <span class="math inline">\(\lambda\)</span> increases. Coefficients shrink toward zero as the penalty grows. Some reach exactly zero (variables excluded from the model). The numbers along the top say how many predictors are still in the model.

@@ -16,7 +16,7 @@ Poisson regression and variations
 
 Published
 
-Last modified: 2027-01-02: 14:40:00 (UTC)
+Last modified: 2027-01-02: 15:59:26 (UTC)
 
 # Acknowledgements
 
@@ -937,9 +937,7 @@ pred_grid$upper <- exp(pred_link$fit + 1.96 * pred_link$se.fit)
 >     y = "Number of shared syringes (30 days)",
 >     colour = "Housing status",
 >     fill = "Housing status"
->   ) +
->   theme_bw() +
->   theme(legend.position = "bottom")
+>   )
 > ```
 >
 > [![Two falling curves of expected shared syringes against age, from 19 to 54 years, each inside a shaded band, over a scatter plot of the observed counts. The homeless curve falls from about 8 to about 2, and the curve for those not homeless falls from about 1.4 to about 0.3. The two bands do not overlap at any age. Most observed counts are 0, and the largest is 60.](count-regression_files/figure-revealjs/unnamed-chunk-11-1.png)](count-regression_files/figure-revealjs/unnamed-chunk-11-1.png "Figure 3.4: Fitted Poisson model: expected sharing by age and housing status. The other categorical covariates are at their reference levels, and the hopelessness score is at its median. The shaded bands are pointwise 95% confidence intervals for the expected count, from the model-based standard errors. The dots are the observed counts.")

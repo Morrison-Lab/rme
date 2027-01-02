@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02: 14:40:00 (UTC)
+Last modified: 2027-01-02: 15:59:26 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2417,6 +2417,7 @@ We can take a look at the resulting group-specific curves. In [Figure 3.1](#fig
 > cox_fit <- survfit(bmt_cox, newdata = group_rows)
 >
 > library(survminer)
+> shared_theme <- theme_get()
 >
 > list(KM = km_fit, Cox = cox_fit) |>
 >   survminer::ggsurvplot(
@@ -2425,7 +2426,7 @@ We can take a look at the resulting group-specific curves. In [Figure 3.1](#fig
 >     combine = TRUE,
 >     fun = "pct",
 >     size = .5,
->     ggtheme = theme_bw(),
+>     ggtheme = shared_theme,
 >     conf.int = FALSE,
 >     censor = FALSE
 >   ) |>
@@ -2788,8 +2789,7 @@ The [Cox partial likelihood](#def-ph-partial-lik) assumes that no two subjects f
 > >   ) +
 > >   ggplot2::scale_x_continuous(breaks = 1:3) +
 > >   ggplot2::scale_colour_manual(values = ties_colours) +
-> >   ggplot2::labs(x = "Failure", y = "Denominator", colour = "Method") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Failure", y = "Denominator", colour = "Method")
 > > ties_plot
 > > ```
 > >

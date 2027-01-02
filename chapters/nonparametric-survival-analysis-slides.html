@@ -785,13 +785,13 @@ Table&nbsp;4: Empirical survival function <span class="math inline">\(\mathop{\h
 <span id="cb6-5"><a aria-label="5"></a>  <span class="fu">select</span>(t, <span class="st">`</span><span class="at">S-hat(t)</span><span class="st">`</span>) <span class="sc">|&gt;</span></span>
 <span id="cb6-6"><a aria-label="6"></a>  <span class="fu">add_row</span>(<span class="at">t =</span> <span class="dv">0</span>, <span class="st">`</span><span class="at">S-hat(t)</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">1</span>, <span class="at">.before =</span> <span class="dv">1</span>)</span>
 <span id="cb6-7"><a aria-label="7"></a></span>
-<span id="cb6-8"><a aria-label="8"></a><span class="fu">ggplot</span>(placebo_surv_plot) <span class="sc">+</span></span>
-<span id="cb6-9"><a aria-label="9"></a>  <span class="fu">aes</span>(<span class="at">x =</span> t, <span class="at">y =</span> <span class="st">`</span><span class="at">S-hat(t)</span><span class="st">`</span>) <span class="sc">+</span></span>
-<span id="cb6-10"><a aria-label="10"></a>  <span class="fu">geom_step</span>(<span class="at">direction =</span> <span class="st">"hv"</span>) <span class="sc">+</span></span>
-<span id="cb6-11"><a aria-label="11"></a>  <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)) <span class="sc">+</span></span>
-<span id="cb6-12"><a aria-label="12"></a>  <span class="fu">xlab</span>(<span class="st">"Time in remission (weeks)"</span>) <span class="sc">+</span></span>
-<span id="cb6-13"><a aria-label="13"></a>  <span class="fu">ylab</span>(<span class="fu">expression</span>(<span class="st">"Survival probability, "</span> <span class="sc">*</span> <span class="fu">hat</span>(S)(t))) <span class="sc">+</span></span>
-<span id="cb6-14"><a aria-label="14"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-8"><a aria-label="8"></a>survival_title <span class="ot">&lt;-</span> <span class="fu">expression</span>(<span class="st">"Survival probability, "</span> <span class="sc">*</span> <span class="fu">hat</span>(S)(t))</span>
+<span id="cb6-9"><a aria-label="9"></a><span class="fu">ggplot</span>(placebo_surv_plot) <span class="sc">+</span></span>
+<span id="cb6-10"><a aria-label="10"></a>  <span class="fu">aes</span>(<span class="at">x =</span> t, <span class="at">y =</span> <span class="st">`</span><span class="at">S-hat(t)</span><span class="st">`</span>) <span class="sc">+</span></span>
+<span id="cb6-11"><a aria-label="11"></a>  <span class="fu">geom_step</span>(<span class="at">direction =</span> <span class="st">"hv"</span>) <span class="sc">+</span></span>
+<span id="cb6-12"><a aria-label="12"></a>  <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb6-13"><a aria-label="13"></a>  <span class="fu">xlab</span>(<span class="st">"Time in remission (weeks)"</span>) <span class="sc">+</span></span>
+<span id="cb6-14"><a aria-label="14"></a>  <span class="fu">ylab</span>(survival_title)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-surv-placebo-no-cens" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-surv-placebo-no-cens-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Empirical survival curve <span class="math inline">\(\mathop{\hat{\mathbb{S}}}\nolimits(t)\)</span> for the placebo arm of <code>drug6mp</code>

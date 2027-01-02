@@ -16,7 +16,7 @@ Estimating causal effects from regression models
 
 Published
 
-Last modified: 2027-01-02: 14:40:00 (UTC)
+Last modified: 2027-01-02: 15:59:26 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2660,8 +2660,7 @@ When the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is [continuous
 > >       x = "Severity (0 = mild, 1 = severe)",
 > >       y = "Mean outcome",
 > >       linetype = NULL
-> >     ) +
-> >     ggplot2::theme_bw()
+> >     )
 > > }
 > >
 > > plot_severity_lines(c(8, 18, 10, 20))

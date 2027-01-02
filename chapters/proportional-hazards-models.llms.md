@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02: 14:40:00 (UTC)
+Last modified: 2027-01-02: 15:59:26 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1052,8 +1052,7 @@ The [Cox proportional hazards model](#def-ph-model) is [semi-parametric](#def-se
 > > cox_step_plot <- ggplot(cox_step) +
 > >   aes(x = time, y = hazard) +
 > >   geom_step() +
-> >   labs(x = "Time (weeks)", y = "Baseline cumulative hazard") +
-> >   theme_bw()
+> >   labs(x = "Time (weeks)", y = "Baseline cumulative hazard")
 > > cox_step_plot
 > > ```
 > >

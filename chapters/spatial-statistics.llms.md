@@ -16,7 +16,7 @@ When nearby observations are alike
 
 Published
 
-Last modified: 2027-01-02: 14:40:00 (UTC)
+Last modified: 2027-01-02: 15:59:26 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -165,6 +165,8 @@ neighbors <- minnesota$neighbors[counties$county, counties$county]
 plot_counties <- function(values, legend) {
   outlines <- minnesota$outlines
   outlines$value <- values[match(outlines$county, counties$county)]
+  # a wide color bar keeps the numbers below it apart
+  key_width <- ggplot2::unit(1.2, "cm")
   ggplot2::ggplot(outlines) +
     ggplot2::aes(
       x = east, # nolint: object_usage_linter.
@@ -179,7 +181,10 @@ plot_counties <- function(values, legend) {
     ) +
     ggplot2::coord_equal() +
     ggplot2::labs(x = "Kilometers east", y = "Kilometers north") +
-    ggplot2::theme_bw()
+    ggplot2::theme(
+      legend.key.width = key_width,
+      legend.title.position = "top"
+    )
 }
 ```
 
