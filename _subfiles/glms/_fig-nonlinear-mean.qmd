@@ -15,6 +15,7 @@ log_link_model <- glm(
   data = first_subject,
   family = gamma_family
 )
+stopifnot(log_link_model$converged)
 hours <- seq(0.25, 8, by = 0.05)
 curve_data <- tibble::tibble(time = hours)
 curve_data$`two exponentials` <- predict(

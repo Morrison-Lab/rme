@@ -53,6 +53,7 @@ coef(drug_model)
 
 ```{r}
 #| include: false
+stopifnot(drug_model$convInfo$isConv)
 drug_coefs <- coef(drug_model)
 half_lives <- log(2) / drug_coefs[c("fast_rate", "slow_rate")]
 ```
