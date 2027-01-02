@@ -41,7 +41,7 @@ ggplot(rr_grid) +
     color = "Odds ratio",
     linetype = "Odds ratio"
   ) +
-  theme_bw(base_size = 14)
+  theme(text = element_text(size = 14))
 ```
 
 [Risk ratio](#def-RR) by the [risk](#def-risk-epi) at the reference pattern,

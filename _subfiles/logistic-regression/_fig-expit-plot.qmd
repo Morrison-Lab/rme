@@ -19,8 +19,7 @@ expit_plot <-
   geom_function(fun = expit, arrow = both_ends) +
   xlim(-8, 8) +
   ylim(0, 1) +
-  labs(x = x_title, y = y_title) +
-  theme_bw()
+  labs(x = x_title, y = y_title)
 print(expit_plot)
 ```
 

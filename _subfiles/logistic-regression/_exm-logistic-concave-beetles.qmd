@@ -39,8 +39,7 @@ ggplot(slice_beetles) +
   geom_line(data = chord_beetles, linetype = "dashed", color = "blue") +
   geom_point(data = chord_beetles, color = "blue") +
   geom_point(data = peak_beetles, size = 3) +
-  labs(x = expression("slope," ~ beta[1]), y = "log-likelihood") +
-  theme_bw()
+  labs(x = expression("slope," ~ beta[1]), y = "log-likelihood")
 ```
 
 [Log-likelihood](@sds:def-loglik) of the centered `beetles` model as a function of the [slope](@mds:def-slope) (solid),

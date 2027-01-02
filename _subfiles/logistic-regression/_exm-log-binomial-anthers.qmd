@@ -106,7 +106,7 @@ ggplot(anthers_links) +
   geom_pointrange() +
   scale_x_log10(breaks = seq(1, 2, by = 0.25)) +
   labs(x = "Ratio, treatment against control (log scale)", y = NULL) +
-  theme_bw(base_size = 14)
+  theme(text = element_text(size = 14))
 ```
 
 [Risk ratio](#def-RR) and [odds ratio](#def-OR) for treatment against [control](@sds:def-control) storage,

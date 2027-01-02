@@ -18,7 +18,7 @@ plot1 <-
   ylab("Mortality rate (%)") +
   scale_y_continuous(labels = scales::percent) +
   scale_size(range = c(1, 2)) +
-  theme_bw(base_size = 18)
+  theme(text = element_text(size = 18))
 
 print(plot1)
 ```

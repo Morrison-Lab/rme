@@ -75,8 +75,7 @@ chd_grouped_data |>
   facet_wrap(~dibpat) +
   scale_y_continuous(labels = scales::percent) +
   labs(x = "Age (years)", y = "Risk of coronary heart disease") +
-  theme_bw(base_size = 14) +
-  theme(legend.position = "bottom")
+  theme(text = element_text(size = 14))
 ```
 
 [Fitted](@sds:def-fitted-model) [risk](#def-risk-epi) of coronary heart disease by age and behavior pattern from the two models,

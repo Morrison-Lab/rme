@@ -20,7 +20,7 @@ hers_dm_plot1 <- hers_dm |>
     labels = c("1 (none)", "2 (insulin)", "3 (pills)")
   ) +
   labs(x = "X (diabetes treatment)", y = "Fasting glucose (mg/dL)") +
-  theme_bw(base_size = 18)
+  theme(text = element_text(size = 18))
 print(hers_dm_plot1)
 ```
 

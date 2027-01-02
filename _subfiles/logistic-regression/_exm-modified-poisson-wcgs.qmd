@@ -75,7 +75,7 @@ rr_models |>
   geom_pointrange() +
   scale_x_log10(breaks = seq(1, 3, by = 0.5)) +
   labs(x = "Risk ratio, Type A against Type B (log scale)", y = NULL) +
-  theme_bw(base_size = 14)
+  theme(text = element_text(size = 14))
 ```
 
 Age-adjusted [risk ratios](#def-RR) of coronary heart disease for Type A against Type B behavior,

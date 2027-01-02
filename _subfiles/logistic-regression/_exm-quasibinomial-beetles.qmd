@@ -106,8 +106,7 @@ ggplot(quasi_bands) +
     y = "Beetles killed",
     fill = "95% confidence band"
   ) +
-  theme_bw(base_size = 14) +
-  theme(legend.position = "bottom")
+  theme(text = element_text(size = 14))
 ```
 
 [Fitted](@sds:def-fitted-model) [risk](#def-risk-epi) of death for the flour beetles (curve)

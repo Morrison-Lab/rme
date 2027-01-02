@@ -54,7 +54,7 @@ beetles |>
     x = "Log10 dose of carbon disulphide (mg/L)",
     y = "Pearson residual"
   ) +
-  theme_bw(base_size = 14)
+  theme(text = element_text(size = 14))
 ```
 
 [Pearson residuals](#def-pearson-residual-glm) of the flour beetle [counts](@sds:def-count)

@@ -12,8 +12,7 @@ qqplot_lm2_auto <-
   autoplot(
     which = 2, # options are 1:6; can do multiple at once
     ncol = 1
-  ) +
-  theme_classic()
+  )
 
 print(qqplot_lm2_auto)
 ```

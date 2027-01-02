@@ -30,8 +30,7 @@ plot_lineup <- function(lineup, x_label) {
     geom_hline(yintercept = 0, col = "red") +
     geom_point(size = 0.7) +
     facet_wrap(~panel, ncol = 5) +
-    labs(x = x_label, y = "Standardized residual") +
-    theme_bw()
+    labs(x = x_label, y = "Standardized residual")
 }
 
 bw_lineup <- residual_lineup(bw_lm2, covariate = bw$age, seed = 1)
