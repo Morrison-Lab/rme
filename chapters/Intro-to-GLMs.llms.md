@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 23:53:50 (UTC)
+Last modified: 2027-01-02: 1:09:56 (UTC)
 
 # 1 Introduction
 
@@ -2620,6 +2620,105 @@ For a positive mean, the `inverse`, `1/mu^2`, and `sqrt` links produce only posi
 >
 > Figure 10.1: The [inverse links](#def-inverse-link) available in R’s [`glm()`](https://rdrr.io/r/stats/glm.html), grouped by the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) that they allow.
 
+> **NOTE:**
+>
+> **Example 10.2 (A mean that no link function makes linear)** Six people received an injection of the drug indomethacin, and its concentration in their blood plasma was measured eleven times over the next eight hours [\[29\]](#ref-kwan1976indomethacin). R’s `Indometh` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) hold the measurements, and we use those of Subject 1.
+>
+> The concentration fell fast at first and slowly later. A common model for the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) concentration $x$ hours after the injection is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of two [exponential functions](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) [\[3, Sec. 8.3.5\]](#ref-vittinghoff2e):
+>
+> $$\mu(x) = \beta_1 {\operatorname{exp}\mathopen{}\left\{-{\lambda}_1 x\right\}\mathclose{}} + \beta_2 {\operatorname{exp}\mathopen{}\left\{-{\lambda}_2 x\right\}\mathclose{}}
+> \tag{10.1}$$
+>
+> With only the first term, the [log link](#def-link-function) would give a [linear predictor](#def-linear-predictor):
+>
+> $${\operatorname{log}\mathopen{}\left\{\beta_1 {\operatorname{exp}\mathopen{}\left\{-{\lambda}_1 x\right\}\mathclose{}}\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\beta_1\right\}\mathclose{}} - {\lambda}_1 x
+> \tag{10.2}$$
+>
+> The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of a sum of two terms does not split into two logarithms. A function that makes the mean in [Equation 10.1](#eq-two-exponentials) linear in $x$ depends on the four unknown [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter), and a [link function](#def-link-function) may not depend on them. So the model is not a [generalized linear model](#def-glm).
+>
+> R’s [`nls()`](https://rdrr.io/r/stats/nls.html) function [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the parameters by [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols). It needs a starting guess for each one:
+>
+> Show R code
+>
+> ``` downlit
+> first_subject <- datasets::Indometh |>
+>   tibble::as_tibble() |>
+>   dplyr::filter(Subject == 1)
+> two_exponentials <- conc ~
+>   fast_start * exp(-fast_rate * time) + slow_start * exp(-slow_rate * time)
+> starting_guesses <- list(
+>   fast_start = 2,
+>   fast_rate = 2,
+>   slow_start = 0.2,
+>   slow_rate = 0.2
+> )
+> drug_model <- nls(
+>   two_exponentials,
+>   data = first_subject,
+>   start = starting_guesses
+> )
+> coef(drug_model)
+> #> fast_start  fast_rate slow_start  slow_rate 
+> #>   2.029278   1.784949   0.191548   0.167331
+> ```
+>
+> At these [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate), the first term halves every 0.4 hours and the second every 4.1 hours. [Figure 10.2](#fig-nonlinear-mean) compares this model with a generalized linear model for the same data. With its [log link](#def-link-function), the generalized linear model is a straight [line](https://morrison-lab.github.io/lads/linear-algebra-affine-maps.html#def-hyperplane) on a [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) axis, so it cannot follow the bend in the measurements.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > gamma_family <- Gamma(link = "log")
+> > log_link_model <- glm(
+> >   conc ~ time,
+> >   data = first_subject,
+> >   family = gamma_family
+> > )
+> > stopifnot(log_link_model$converged)
+> > hours <- seq(0.25, 8, by = 0.05)
+> > curve_data <- tibble::tibble(time = hours)
+> > curve_data$`two exponentials` <- predict(
+> >   drug_model,
+> >   newdata = curve_data
+> > )
+> > curve_data$`log link` <- predict(
+> >   log_link_model,
+> >   newdata = curve_data,
+> >   type = "response"
+> > )
+> > fitted_curves <- curve_data |>
+> >   tidyr::pivot_longer(
+> >     cols = -time,
+> >     names_to = "model",
+> >     values_to = "conc"
+> >   ) |>
+> >   labelled::set_variable_labels(
+> >     time = "Hours after the injection",
+> >     conc = "Concentration (mcg/ml)",
+> >     model = "Model"
+> >   )
+> > fitted_curves |>
+> >   ggplot() +
+> >   aes(
+> >     x = time,
+> >     y = conc
+> >   ) +
+> >   geom_line(
+> >     aes(
+> >       color = model,
+> >       linetype = model
+> >     )
+> >   ) +
+> >   geom_point(data = first_subject) +
+> >   scale_y_log10() +
+> >   theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Drug concentration against time on a log axis, with eleven points. The points fall steeply for two hours and then level off. The curve for two exponentials bends with them. The straight line for the log link lies below the first points, above the points from one to five hours, and below the last point.](Intro-to-GLMs_files/figure-revealjs/indomethacin-curves-1.png)](Intro-to-GLMs_files/figure-revealjs/indomethacin-curves-1.png "Figure 10.2: The points are the concentrations of indomethacin in the blood plasma of one person, on a log axis. The curves are the fitted means of two models:  a sum of two exponential functions, and a generalized linear model with a gamma outcome distribution and a log link.")
+> >
+> > Figure 10.2: The [points](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-scatterplot) are the concentrations of indomethacin in the blood plasma of one person, on a [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) axis. The curves are the [fitted means](../chapters/Linear-models-overview.llms.md#def-fitted-value) of two models: a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of two [exponential functions](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function), and a [generalized linear model](#def-glm) with a [gamma](https://morrison-lab.github.io/pds/distributions.html#def-gamma) [outcome distribution](#def-outcome-distribution) and a [log link](#def-link-function).
+
 # Exercises
 
 > **NOTE:**
@@ -2787,6 +2886,10 @@ Wikipedia contributors, “Interaction (statistics) — Wikipedia, the free ency
 \[28\]
 
 Wiktionary contributors, “Coefficient — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/coefficient>
+
+\[29\]
+
+K. C. Kwan, G. O. Breault, E. R. Umbenhauer, F. G. McMahon, and D. E. Duggan, “Kinetics of indomethacin absorption, elimination, and enterohepatic circulation in man,” *Journal of Pharmacokinetics and Biopharmaceutics*, vol. 4, no. 3, pp. 255–280, 1976, doi: [10.1007/BF01063617](https://doi.org/10.1007/BF01063617).
 
 Back to top
 

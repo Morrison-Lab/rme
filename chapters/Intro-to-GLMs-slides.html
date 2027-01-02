@@ -3404,6 +3404,101 @@ Figure&nbsp;24: The <a href="#/def-inverse-link">inverse links</a> available in 
 </div>
 </figure>
 </div>
+</section><section class="slide level2"><div id="exm-nonlinear-mean" class="theorem example">
+<p><span class="theorem-title"><strong>Example 34 (A mean that no link function makes linear)</strong></span> Six people received an injection of the drug indomethacin, and its concentration in their blood plasma was measured eleven times over the next eight hours <span class="citation" data-cites="kwan1976indomethacin"><a href="#/references" role="doc-biblioref" onclick="">[29]</a></span>. R’s <code>Indometh</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> hold the measurements, and we use those of Subject 1.</p>
+<p>The concentration fell fast at first and slowly later. A common model for the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> concentration <span class="math inline">\(x\)</span> hours after the injection is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of two <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function" class="cross-site-xref">exponential functions</a> <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[3, <span class="nocase">Sec. 8.3.5</span>]</a></span>:</p>
+<p><span id="eq-two-exponentials"><span class="math display">\[
+\mu(x) = \beta_1 {\operatorname{exp}\mathopen{}\left\{-{\lambda}_1 x\right\}\mathclose{}} + \beta_2 {\operatorname{exp}\mathopen{}\left\{-{\lambda}_2 x\right\}\mathclose{}}
+\tag{60}\]</span></span></p>
+<p>With only the first term, the <a href="#/def-link-function">log link</a> would give a <a href="#/def-linear-predictor">linear predictor</a>:</p>
+<p><span id="eq-one-exponential"><span class="math display">\[
+{\operatorname{log}\mathopen{}\left\{\beta_1 {\operatorname{exp}\mathopen{}\left\{-{\lambda}_1 x\right\}\mathclose{}}\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\beta_1\right\}\mathclose{}} - {\lambda}_1 x
+\tag{61}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of a sum of two terms does not split into two logarithms. A function that makes the mean in <a href="#/eq-two-exponentials" class="quarto-xref">Equation&nbsp;60</a> linear in <span class="math inline">\(x\)</span> depends on the four unknown <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameters</a>, and a <a href="#/def-link-function">link function</a> may not depend on them. So the model is not a <a href="#/def-glm">generalized linear model</a>.</p>
+<p>R’s <code><a href="https://rdrr.io/r/stats/nls.html">nls()</a></code> function <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> the parameters by <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">least squares</a>. It needs a starting guess for each one:</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a aria-label="1"></a>first_subject <span class="ot">&lt;-</span> datasets<span class="sc">::</span>Indometh <span class="sc">|&gt;</span></span>
+<span id="cb38-2"><a aria-label="2"></a>  tibble<span class="sc">::</span><span class="fu">as_tibble</span>() <span class="sc">|&gt;</span></span>
+<span id="cb38-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(Subject <span class="sc">==</span> <span class="dv">1</span>)</span>
+<span id="cb38-4"><a aria-label="4"></a>two_exponentials <span class="ot">&lt;-</span> conc <span class="sc">~</span></span>
+<span id="cb38-5"><a aria-label="5"></a>  fast_start <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>fast_rate <span class="sc">*</span> time) <span class="sc">+</span> slow_start <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>slow_rate <span class="sc">*</span> time)</span>
+<span id="cb38-6"><a aria-label="6"></a>starting_guesses <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb38-7"><a aria-label="7"></a>  <span class="at">fast_start =</span> <span class="dv">2</span>,</span>
+<span id="cb38-8"><a aria-label="8"></a>  <span class="at">fast_rate =</span> <span class="dv">2</span>,</span>
+<span id="cb38-9"><a aria-label="9"></a>  <span class="at">slow_start =</span> <span class="fl">0.2</span>,</span>
+<span id="cb38-10"><a aria-label="10"></a>  <span class="at">slow_rate =</span> <span class="fl">0.2</span></span>
+<span id="cb38-11"><a aria-label="11"></a>)</span>
+<span id="cb38-12"><a aria-label="12"></a>drug_model <span class="ot">&lt;-</span> <span class="fu">nls</span>(</span>
+<span id="cb38-13"><a aria-label="13"></a>  two_exponentials,</span>
+<span id="cb38-14"><a aria-label="14"></a>  <span class="at">data =</span> first_subject,</span>
+<span id="cb38-15"><a aria-label="15"></a>  <span class="at">start =</span> starting_guesses</span>
+<span id="cb38-16"><a aria-label="16"></a>)</span>
+<span id="cb38-17"><a aria-label="17"></a><span class="fu">coef</span>(drug_model)</span>
+<span id="cb38-18"><a aria-label="18"></a><span class="co">#&gt; fast_start  fast_rate slow_start  slow_rate </span></span>
+<span id="cb38-19"><a aria-label="19"></a><span class="co">#&gt;   2.029278   1.784949   0.191548   0.167331</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>At these <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rates</a>, the first term halves every 0.4 hours and the second every 4.1 hours. <a href="#/fig-nonlinear-mean" class="quarto-xref">Figure&nbsp;25</a> compares this model with a generalized linear model for the same data. With its <a href="#/def-link-function">log link</a>, the generalized linear model is a straight <a href="https://morrison-lab.github.io/lads/linear-algebra-affine-maps.html#def-hyperplane" class="cross-site-xref">line</a> on a <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> axis, so it cannot follow the bend in the measurements.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a aria-label="1"></a>gamma_family <span class="ot">&lt;-</span> <span class="fu">Gamma</span>(<span class="at">link =</span> <span class="st">"log"</span>)</span>
+<span id="cb39-2"><a aria-label="2"></a>log_link_model <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
+<span id="cb39-3"><a aria-label="3"></a>  conc <span class="sc">~</span> time,</span>
+<span id="cb39-4"><a aria-label="4"></a>  <span class="at">data =</span> first_subject,</span>
+<span id="cb39-5"><a aria-label="5"></a>  <span class="at">family =</span> gamma_family</span>
+<span id="cb39-6"><a aria-label="6"></a>)</span>
+<span id="cb39-7"><a aria-label="7"></a><span class="fu">stopifnot</span>(log_link_model<span class="sc">$</span>converged)</span>
+<span id="cb39-8"><a aria-label="8"></a>hours <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.25</span>, <span class="dv">8</span>, <span class="at">by =</span> <span class="fl">0.05</span>)</span>
+<span id="cb39-9"><a aria-label="9"></a>curve_data <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">time =</span> hours)</span>
+<span id="cb39-10"><a aria-label="10"></a>curve_data<span class="sc">$</span><span class="st">`</span><span class="at">two exponentials</span><span class="st">`</span> <span class="ot">&lt;-</span> <span class="fu">predict</span>(</span>
+<span id="cb39-11"><a aria-label="11"></a>  drug_model,</span>
+<span id="cb39-12"><a aria-label="12"></a>  <span class="at">newdata =</span> curve_data</span>
+<span id="cb39-13"><a aria-label="13"></a>)</span>
+<span id="cb39-14"><a aria-label="14"></a>curve_data<span class="sc">$</span><span class="st">`</span><span class="at">log link</span><span class="st">`</span> <span class="ot">&lt;-</span> <span class="fu">predict</span>(</span>
+<span id="cb39-15"><a aria-label="15"></a>  log_link_model,</span>
+<span id="cb39-16"><a aria-label="16"></a>  <span class="at">newdata =</span> curve_data,</span>
+<span id="cb39-17"><a aria-label="17"></a>  <span class="at">type =</span> <span class="st">"response"</span></span>
+<span id="cb39-18"><a aria-label="18"></a>)</span>
+<span id="cb39-19"><a aria-label="19"></a>fitted_curves <span class="ot">&lt;-</span> curve_data <span class="sc">|&gt;</span></span>
+<span id="cb39-20"><a aria-label="20"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
+<span id="cb39-21"><a aria-label="21"></a>    <span class="at">cols =</span> <span class="sc">-</span>time,</span>
+<span id="cb39-22"><a aria-label="22"></a>    <span class="at">names_to =</span> <span class="st">"model"</span>,</span>
+<span id="cb39-23"><a aria-label="23"></a>    <span class="at">values_to =</span> <span class="st">"conc"</span></span>
+<span id="cb39-24"><a aria-label="24"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb39-25"><a aria-label="25"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb39-26"><a aria-label="26"></a>    <span class="at">time =</span> <span class="st">"Hours after the injection"</span>,</span>
+<span id="cb39-27"><a aria-label="27"></a>    <span class="at">conc =</span> <span class="st">"Concentration (mcg/ml)"</span>,</span>
+<span id="cb39-28"><a aria-label="28"></a>    <span class="at">model =</span> <span class="st">"Model"</span></span>
+<span id="cb39-29"><a aria-label="29"></a>  )</span>
+<span id="cb39-30"><a aria-label="30"></a>fitted_curves <span class="sc">|&gt;</span></span>
+<span id="cb39-31"><a aria-label="31"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb39-32"><a aria-label="32"></a>  <span class="fu">aes</span>(</span>
+<span id="cb39-33"><a aria-label="33"></a>    <span class="at">x =</span> time,</span>
+<span id="cb39-34"><a aria-label="34"></a>    <span class="at">y =</span> conc</span>
+<span id="cb39-35"><a aria-label="35"></a>  ) <span class="sc">+</span></span>
+<span id="cb39-36"><a aria-label="36"></a>  <span class="fu">geom_line</span>(</span>
+<span id="cb39-37"><a aria-label="37"></a>    <span class="fu">aes</span>(</span>
+<span id="cb39-38"><a aria-label="38"></a>      <span class="at">color =</span> model,</span>
+<span id="cb39-39"><a aria-label="39"></a>      <span class="at">linetype =</span> model</span>
+<span id="cb39-40"><a aria-label="40"></a>    )</span>
+<span id="cb39-41"><a aria-label="41"></a>  ) <span class="sc">+</span></span>
+<span id="cb39-42"><a aria-label="42"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> first_subject) <span class="sc">+</span></span>
+<span id="cb39-43"><a aria-label="43"></a>  <span class="fu">scale_y_log10</span>() <span class="sc">+</span></span>
+<span id="cb39-44"><a aria-label="44"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-nonlinear-mean" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-nonlinear-mean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;25: The <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-scatterplot" class="cross-site-xref">points</a> are the concentrations of indomethacin in the blood plasma of one person, on a <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> axis. The curves are the <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted means</a> of two models: <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition --> a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of two <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function" class="cross-site-xref">exponential functions</a>, and a <a href="#/def-glm">generalized linear model</a> with a <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">gamma</a> <a href="#/def-outcome-distribution">outcome distribution</a> and a <a href="#/def-link-function">log link</a>.
+</figcaption><div aria-describedby="fig-nonlinear-mean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="Intro-to-GLMs_files/figure-revealjs/indomethacin-curves-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-25" title="Figure&nbsp;25: The points are the concentrations of indomethacin in the blood plasma of one person, on a log axis. The curves are the fitted means of two models:  a sum of two exponential functions, and a generalized linear model with a gamma outcome distribution and a log link."><img data-src="Intro-to-GLMs_files/figure-revealjs/indomethacin-curves-1.png" alt="Drug concentration against time on a log axis, with eleven points. The points fall steeply for two hours and then level off. The curve for two exponentials bends with them. The straight line for the log link lies below the first points, above the points from one to five hours, and below the last point." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
 </section></section><section><section id="exercises" class="title-slide slide level1 unnumbered center"><h1>Exercises</h1>
 
 </section><section class="slide level2"><div id="exr-prac-glm-components" class="theorem exercise">
@@ -3601,6 +3696,10 @@ Figure&nbsp;24: The <a href="#/def-inverse-link">inverse links</a> available in 
 <div class="csl-left-margin">[28] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Coefficient — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/coefficient">https://en.wiktionary.org/wiki/coefficient</a>
 </div>
+</div>
+<div id="ref-kwan1976indomethacin" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[29] </div>
+<div class="csl-right-inline">K. C. Kwan, G. O. Breault, E. R. Umbenhauer, F. G. McMahon, and D. E. Duggan, <span>“Kinetics of indomethacin absorption, elimination, and enterohepatic circulation in man,”</span> <em>Journal of Pharmacokinetics and Biopharmaceutics</em>, vol. 4, no. 3, pp. 255–280, 1976, doi: <a href="https://doi.org/10.1007/BF01063617">10.1007/BF01063617</a>.</div>
 </div>
 </div>
 

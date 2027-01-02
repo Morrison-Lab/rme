@@ -16,7 +16,7 @@ Count models beyond Poisson regression
 
 Published
 
-Last modified: 2027-01-01: 23:53:50 (UTC)
+Last modified: 2027-01-02: 1:09:56 (UTC)
 
 ------------------------------------------------------------------------
 
