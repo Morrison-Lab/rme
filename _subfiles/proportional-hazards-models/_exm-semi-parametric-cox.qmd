@@ -49,8 +49,7 @@ cox_step <- rbind(data.frame(hazard = 0, time = 0), relapse_base)
 cox_step_plot <- ggplot(cox_step) +
   aes(x = time, y = hazard) +
   geom_step() +
-  labs(x = "Time (weeks)", y = "Baseline cumulative hazard") +
-  theme_bw()
+  labs(x = "Time (weeks)", y = "Baseline cumulative hazard")
 cox_step_plot
 ```
 

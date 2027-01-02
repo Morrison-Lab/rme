@@ -539,9 +539,7 @@ ggplot(glm1$model) +
     y = "Number of shared syringes (30 days)",
     colour = "Housing status",
     fill = "Housing status"
-  ) +
-  theme_bw() +
-  theme(legend.position = "bottom")
+  )
 ```
 
 [Fitted](Linear-models-overview.qmd#def-fitted-value) [Poisson model](#def-poisson-reg): [expected](@pds:def-expectation) sharing by age and housing status.
