@@ -38,7 +38,6 @@ ggplot(nile_pairs, aes(x = previous, y = current)) +
   geom_vline(xintercept = 0, linetype = "dashed", color = "gray50") +
   geom_point() +
   geom_abline(slope = nile_r1, color = "steelblue") +
-  theme_classic() +
   labs(
     x = "Residual, previous year",
     y = "Residual, current year"

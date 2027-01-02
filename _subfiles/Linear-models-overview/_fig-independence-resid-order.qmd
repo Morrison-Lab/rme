@@ -10,7 +10,6 @@ serial_dep_exm |>
   aes(x = time_index, y = resid) +
   geom_hline(yintercept = 0, linetype = "dashed", color = "gray50") +
   geom_line(color = "steelblue") +
-  theme_classic() +
   labs(
     x = "Observation order",
     y = "Residual"

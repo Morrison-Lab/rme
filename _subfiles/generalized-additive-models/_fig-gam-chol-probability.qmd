@@ -21,8 +21,7 @@ ggplot(grid) +
   labs(
     x = "Serum cholesterol (mg/dL)",
     y = "Predicted probability of CHD"
-  ) +
-  theme_minimal()
+  )
 ```
 
 [Predicted probability](@sds:def-predicted-probability) of coronary heart disease against cholesterol,
