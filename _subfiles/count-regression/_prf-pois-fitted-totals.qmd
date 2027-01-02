@@ -1,7 +1,7 @@
 ::: proof
 Let $\mean_\iobs \eqdef t_\iobs \expf{\lincomp(\vx_\iobs)}$
 be the [mean](@pds:def-expectation) of [observation](@sds:def-observation) $\iobs$.
-Each $\outvar_\iobs$ has a [Poisson distribution](@pds:def-poisson) with mean $\mean_\iobs$,
+Each $\Outvar_\iobs$ has a [Poisson distribution](@pds:def-poisson) with mean $\mean_\iobs$,
 so the [log-likelihood](@sds:def-loglik) is
 
 $$

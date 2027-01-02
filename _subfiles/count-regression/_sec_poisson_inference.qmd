@@ -61,3 +61,7 @@ $G^2 \dsim \chi^2_{p_1 - p_0}$.
 
 @dobson4e [p. 201] use this [test statistic](@sds:def-test-statistic) to [test](@sds:sec-hypothesis-tests) all the [covariates](@sds:def-covariate) of a [Poisson model](#def-poisson-reg) at once.
 There, $M_0$ has only the [intercept term](#def-linear-predictor).
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-pois-lrt.qmd >}}

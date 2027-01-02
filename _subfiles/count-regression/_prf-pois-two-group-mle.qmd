@@ -2,7 +2,7 @@
 First, we find the [score equations](@sds:def-score-equation).
 Let $\mean_\iobs$ [denote](@mcs:def-denotes) the [mean](@pds:def-expectation) of [observation](@sds:def-observation) $\iobs$,
 which is $t_\iobs \expf{\b_0 + \b_1 \predvar_\iobs}$.
-Each $\outvar_\iobs$ has a [Poisson distribution](@pds:def-poisson) with mean $\mean_\iobs$,
+Each $\Outvar_\iobs$ has a [Poisson distribution](@pds:def-poisson) with mean $\mean_\iobs$,
 so the [log-likelihood](@sds:def-loglik) $\llik$ is:
 
 $$

@@ -1,0 +1,30 @@
+:::{#rem-needles-zip-ratio}
+#### Homelessness enters both parts of the zero-inflated model
+
+```{r}
+#| include: false
+zip_ci <- confint(zinf_pois) |> exp()
+zip_count <- zip_ci["cond.homelesshomeless", ]
+zip_or <- zip_ci["zi.homelesshomeless", ]
+# log odds of a structural zero: not homeless, then homeless
+zip_log_odds <- cumsum(glmmTMB::fixef(zinf_pois)$zi)
+zip_not_structural <- 1 - plogis(zip_log_odds)
+zip_mean_ratio <- zip_count[["Estimate"]] *
+  zip_not_structural[[2]] / zip_not_structural[[1]]
+stopifnot(zip_or[[1]] < 1, zip_or[[2]] > 1)
+```
+
+In @tbl-zeroinf-poisson,
+the [ratio](@mds:def-ratio) `r sprintf("%.2f", zip_count[["Estimate"]])` for homelessness compares mean [counts](@sds:def-count)
+among people who are not [structural zeros](#def-structural-zero),
+at the same values of the other [covariates](@sds:def-covariate).
+The [odds ratio](#def-OR) `r sprintf("%.2f", zip_or[["Estimate"]])` compares the [odds](@pds:def-odds) of being a structural zero,
+and its [confidence interval](@sds:def-confidence-interval) includes 1.
+[The overall mean count is the mean of the count part times the probability of not being a structural zero](#thm-zip-moments).
+That [probability](@pds:def-probability) is [estimated](@sds:def-estimate) as `r sprintf("%.3f", zip_not_structural[2])` for homeless participants
+and `r sprintf("%.3f", zip_not_structural[1])` for the others.
+So at the same values of the other covariates, the ratio of the estimated overall [means](@pds:def-expectation) is
+`r sprintf("%.2f", zip_count[["Estimate"]])` times `r sprintf("%.3f", zip_not_structural[2])`/`r sprintf("%.3f", zip_not_structural[1])`,
+which is `r sprintf("%.1f", zip_mean_ratio)`.
+This combined ratio is the one to compare with the ratio of `r sprintf("%.1f", exp(coef(glm1)[["homelesshomeless"]]))` from the [Poisson model](#def-poisson-reg).
+:::

@@ -50,10 +50,15 @@ weather_best <- bikers_by_weather$weathersit[1]
 weather_best_mean <- round(bikers_by_weather$mean_bikers[1], 1)
 weather_worst <- dplyr::last(bikers_by_weather$weathersit)
 weather_worst_mean <- bikers_by_weather$mean_bikers |> dplyr::last() |> round(1)
+stopifnot(sum(bikeshare$weathersit == weather_worst) == 1)
+weather_next <- bikers_by_weather[nrow(bikers_by_weather) - 1, ]
 ```
 
 The [sample mean](@sds:def-sample-mean) of `bikers` is largest for `r weather_best` hours, at `r weather_best_mean` bikes.
-It is smallest for `r weather_worst` hours, at `r weather_worst_mean` bikes,
+It is smallest for `r weather_worst`, at `r weather_worst_mean` bikes,
+but the [data](@sds:def-data-set) have only one hour of that weather.
+The next smallest, for `r weather_next$weathersit` hours, is `r round(weather_next$mean_bikers, 1)` bikes.
+Both of these sample means are far below the largest one,
 so `weathersit` is a promising [covariate](@sds:def-covariate).
 
 :::

@@ -3,6 +3,19 @@
 Decisions about this book that a later editor would otherwise have to ask about again,
 newest first.
 
+## 2027-01-02: Review the count regression chapter now
+
+- **Decision:** start the full review of the count regression chapter
+  ([#1474](https://github.com/Morrison-Lab/rme/issues/1474)),
+  this one chapter only.
+  Reviews of the other chapters under
+  [#1464](https://github.com/Morrison-Lab/rme/issues/1464) are not part of this decision.
+- **Options:** start the review, or leave it for later.
+- **Reason:** starting was the recommended option when the question was asked,
+  and Ezra left the choice to the agent.
+- **Decided by:** Ezra, with "daytb" (do as you think best),
+  in [the project thread](https://claude.ai/code/project/chan_011TkGEwhuKuTuXjneZG6PBm?thread=cmsg_011TkGEwhuKuTuXjneZG6PBm8DsY1QYE2ocEn5f8uMPPAB).
+
 ## 2027-01-01: Review the linear models chapter now
 
 - **Decision:** start the full review of the linear models chapter

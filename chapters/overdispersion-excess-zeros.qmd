@@ -61,6 +61,12 @@ The [negative binomial](@pds:def-nb) [variance](@pds:def-variance) in @eq-nb-reg
 when each [count](@sds:def-count) is [Poisson](@pds:def-poisson)
 but its [mean](@pds:def-expectation) varies randomly between [observations](@sds:def-observation),
 for example because of unmeasured heterogeneity.
+If the varying mean has a [gamma distribution](@pds:def-gamma),
+the count has [exactly a negative binomial distribution](@pds:thm-nb-gamma-mixture).
+If the varying mean has any other [distribution](@pds:def-distribution) with the same mean and variance,
+the count keeps the same mean and variance,
+but not the same distribution.
+So the mean and variance of the count depend only on the mean and variance of the varying mean:
 
 {{< slidebreak >}}
 
@@ -251,6 +257,10 @@ The [Poisson regression model](#def-poisson-reg) and its predicted [counts](@sds
 
 {{< include _subfiles/count-regression/_notes-needles-zip.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-needles-zip-ratio.qmd >}}
+
 ## Zero-inflated negative binomial model
 
 {{< include _subfiles/count-regression/_sec-needles-zinb.qmd >}}
@@ -258,6 +268,10 @@ The [Poisson regression model](#def-poisson-reg) and its predicted [counts](@sds
 {{< include _subfiles/count-regression/_tbl-zeroinf-nb.qmd >}}
 
 {{< include _subfiles/count-regression/_notes-needles-zinb.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-needles-zinb-ratio.qmd >}}
 
 # Hurdle models
 

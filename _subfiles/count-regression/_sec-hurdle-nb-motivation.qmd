@@ -5,7 +5,8 @@ positive_counts <- needles_used$shared_syr[needles_used$shared_syr > 0]
 
 The `r length(positive_counts)` positive [counts](@sds:def-count) of shared syringes in @exm-hurdle-loglik
 have [mean](@sds:def-sample-mean) `r round(mean(positive_counts), 1)` and [variance](@sds:def-sample-variance) `r round(var(positive_counts), 1)`.
-A [zero-truncated Poisson distribution](#def-zero-truncated-poisson) has a variance smaller than its mean, as in @exm-hurdle-dispersion,
-because it has no zeros at all.
+A [zero-truncated Poisson distribution](#def-zero-truncated-poisson) has a variance smaller than its mean.
+Its variance is [the hurdle variance](#thm-hurdle-variance) for a model in which every count is positive,
+which is less than the mean because [truncation raises the mean](#thm-ztp-mean).
 The participants' [covariates](@sds:def-covariate) can explain some of the extra variance.
 A second part that allows [overdispersion](#def-overdispersion) can take up the rest.

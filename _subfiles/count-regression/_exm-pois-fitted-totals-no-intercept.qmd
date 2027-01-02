@@ -24,8 +24,8 @@ c(
 )
 ```
 
-The fitted counts add up to about 3655,
-not the 3151 observed claims.
+The [fitted](#def-fitted-value) [counts](@sds:def-count) add up to about `r round(sum(fitted(ins_glm0)))`,
+not the `r sum(ins$Claims)` [observed](@pds:def-realization) claims.
 The only score equation this model has is the one for the age score,
-so only the weighted total $\sumin \predvar_\iobs \outvar_\iobs = 10656$ is reproduced.
+so only the weighted [total](@mds:def-summation) $\sumin \predvar_\iobs \outvar_\iobs = `r sum(ins$age_num * ins$Claims)`$ is reproduced.
 :::

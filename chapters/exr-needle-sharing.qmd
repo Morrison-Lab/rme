@@ -40,7 +40,7 @@ Data dictionary for `needles` data
 
 :::
 
----
+{{< slidebreak >}}
 
 @tbl-needles-demographics summarizes the demographic and behavioural
 variables for the participants.
@@ -264,7 +264,7 @@ The needle-sharing [data](@sds:def-data-set) [@vittinghoff2e, Section 8.3.1], fo
 
 :::
 
----
+{{< slidebreak >}}
 
 @fig-needles plots the shared-syringe counts against age,
 split by the covariate subgroups (point size shows injection frequency).
@@ -388,7 +388,7 @@ as in @fig-needles.
 
 :::
 
----
+{{< slidebreak >}}
 
 ## Covariate counts
 
@@ -413,7 +413,7 @@ Numbers of participants in the needle-sharing study by sex, housing status, and 
 
 :::
 
----
+{{< slidebreak >}}
 
 There's only one individual with `sex = Trans`, 
 which unfortunately isn't enough data to analyze.
@@ -421,7 +421,7 @@ We will remove that individual:
 
 {{< include _subfiles/count-regression/_setup-needles-drop-trans.qmd >}}
 
----
+{{< slidebreak >}}
 
 ## Model {.smaller}
 
@@ -484,7 +484,7 @@ so cannot be interpreted.
 
 {{< include _subfiles/count-regression/_sec-needles-complete-cases.qmd >}}
 
----
+{{< slidebreak >}}
 
 @tbl-needles-pois gives the [estimates](@sds:def-estimate).
 
@@ -504,7 +504,7 @@ in the needle-sharing study [@vittinghoff2e, Section 8.3.1], with exponentiated 
 
 :::
 
----
+{{< slidebreak >}}
 
 {{< include _subfiles/count-regression/_setup-needles-pois-predictions.qmd >}}
 

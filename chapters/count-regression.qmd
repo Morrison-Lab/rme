@@ -23,7 +23,7 @@ This content is adapted from:
 -   @dobson4e, Chapter 9
 -   @vittinghoff2e, Chapter 8
 
----
+{{< slidebreak >}}
 
 {{< include shared-config.qmd >}}
 
@@ -64,7 +64,7 @@ rather than the [maximum likelihood estimation](@sds:def-mle) used in this chapt
 
 (adapted from @vittinghoff2e, §8)
 
----
+{{< slidebreak >}}
 
 {{< include exr-needle-sharing.qmd >}}
 
@@ -314,7 +314,7 @@ $$ {#eq-pois-observation-residual}
 
 {{< include _subfiles/count-regression/_exr-prac-glm-interp.qmd >}}
 
----
+{{< slidebreak >}}
 
 {{< include _subfiles/count-regression/_exr-prac-glm-score.qmd >}}
 

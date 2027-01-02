@@ -1,4 +1,5 @@
 ::: {#sol-zinf-moments .solution}
+#### Mean and variance of a zero-inflated Poisson count
 
 **Expected value.**
 By the [Law of Total Expectation](@pds:thm-conditional-lie)

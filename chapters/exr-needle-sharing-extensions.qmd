@@ -53,7 +53,7 @@ in the needle-sharing study [@vittinghoff2e, Section 8.3.1], with untransformed 
 
 :::
 
----
+{{< slidebreak >}}
 
 Evaluating the estimated parameters across models reveals
 how accounting for overdispersion affects inference.
