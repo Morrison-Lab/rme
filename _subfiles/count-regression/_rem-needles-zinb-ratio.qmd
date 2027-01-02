@@ -14,5 +14,6 @@ with 95% [confidence interval](@sds:def-confidence-interval) `r sprintf("%.2f", 
 That confidence interval includes 1.
 The [zero-inflated Poisson model](#def-zip-reg) gives a much narrower one that does not include 1,
 `r sprintf("%.2f", zip_count[[1]])` to `r sprintf("%.2f", zip_count[[2]])`.
-It is narrower because the model assumes that the counts that are not [structural zeros](#def-structural-zero) have [Poisson](@pds:def-poisson) [variance](@pds:def-variance).
+It is narrower
+because the model assumes that the counts that are not [structural zeros](#def-structural-zero) have [Poisson](@pds:def-poisson) [variance](@pds:def-variance).
 :::

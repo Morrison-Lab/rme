@@ -27,12 +27,16 @@ stopifnot(
 )
 ```
 
-Here $M_0$ is the model without car group, and $M_1$ is the model with it.
+Here $M_0$ is the model without car group,
+and $M_1$ is the model with it.
 $M_0$ is [nested](#def-nested-regression) in $M_1$:
 it is $M_1$ with the `r ins_lrt$Df[2]` coefficients for car group set to zero.
-The `Deviance` [column](@lads:def-matrix-column) holds the [test statistic](@sds:def-test-statistic), $G^2 \approx `r round(ins_g2, 1)`$.
+The `Deviance` [column](@lads:def-matrix-column) holds the [test statistic](@sds:def-test-statistic),
+$G^2 \approx `r round(ins_g2, 1)`$.
 If all `r ins_lrt$Df[2]` coefficients were zero,
-then in large [samples](@sds:def-sample) $G^2$ would have approximately a [chi-square distribution](@sds:def-chi-square-dist) with `r ins_lrt$Df[2]` [degrees of freedom](@sds:def-chi-square-dist).
+then in large [samples](@sds:def-sample) $G^2$ would have approximately a [chi-square distribution](@sds:def-chi-square-dist)
+with `r ins_lrt$Df[2]` [degrees of freedom](@sds:def-chi-square-dist).
 The [p-value](@sds:def-p-value) is below 0.001,
-so the [data](@sds:def-data-set) give strong [evidence](@sds:sec-hypothesis-tests) that the claim rate is not the same in all the car groups at the same district and driver age.
+so the [data](@sds:def-data-set) give strong [evidence](@sds:sec-hypothesis-tests)
+that the claim rate is not the same in all the car groups at the same district and driver age.
 :::

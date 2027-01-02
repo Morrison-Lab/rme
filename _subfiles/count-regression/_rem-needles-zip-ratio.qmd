@@ -15,7 +15,8 @@ stopifnot(zip_or[[1]] < 1, zip_or[[2]] > 1)
 ```
 
 In @tbl-zeroinf-poisson,
-the [ratio](@mds:def-ratio) `r sprintf("%.2f", zip_count[["Estimate"]])` for homelessness compares mean [counts](@sds:def-count) among people who are not [structural zeros](#def-structural-zero),
+the [ratio](@mds:def-ratio) `r sprintf("%.2f", zip_count[["Estimate"]])` for homelessness compares mean [counts](@sds:def-count)
+among people who are not [structural zeros](#def-structural-zero),
 at the same values of the other [covariates](@sds:def-covariate).
 The [odds ratio](#def-OR) `r sprintf("%.2f", zip_or[["Estimate"]])` compares the [odds](@pds:def-odds) of being a structural zero,
 and its [confidence interval](@sds:def-confidence-interval) includes 1.
