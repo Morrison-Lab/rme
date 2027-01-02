@@ -24,4 +24,5 @@ $$
 $$ {#eq-sol-exp-surv}
 
 The first step uses @thm-survival-expressions-1.
+The third writes the [improper integral](@mds:def-improper-integral) as a [limit at infinity](@mds:def-limit-at-infinity).
 :::

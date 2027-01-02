@@ -27,5 +27,6 @@ $$
 $$ {#eq-prf-exp-mean}
 
 The first step uses the [mean as an integral of the survival function](#thm-surv-and-mean).
+The third writes the [improper integral](@mds:def-improper-integral) as a [limit at infinity](@mds:def-limit-at-infinity).
 
 :::

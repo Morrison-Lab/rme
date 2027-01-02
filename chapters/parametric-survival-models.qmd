@@ -132,38 +132,15 @@ Recall from calculus:
 
 -   $\gammafn(t) \eqdef \int_{u=0}^{\infty} u^{t-1} \ef{-u} \, du$ for $t > 0$. <!-- check-informal-definitions: allow: this recalls the linked definition on mds -->
 
--   $\gammafn(t + 1) = t \, \gammafn(t)$ for $t > 0$, by [integration by parts](https://en.wikipedia.org/wiki/Integration_by_parts):
+    <!-- check-literal-math-letters: allow: t is any argument of the gamma function -->
+-   [The gamma function at $t + 1$ is $t$ times its value at $t$](@mds:thm-gamma-recurrence), for $t > 0$:
 
-    $$
-    \ba
-    \gammafn(t + 1)
-    &= \int_{u=0}^{\infty} u^{t} \ef{-u} \, du
-    \\
-    &\quad \text{(definition of } \gammafn \text{)}
-    \\
-    &= \sb{-u^{t} \ef{-u}}_{u=0}^{\infty} + \int_{u=0}^{\infty} t u^{t-1} \ef{-u} \, du
-    \\
-    &\quad \text{(by parts)}
-    \\
-    &= \int_{u=0}^{\infty} t u^{t-1} \ef{-u} \, du
-    \\
-    &\quad \text{(first term is 0)}
-    \\
-    &= t \int_{u=0}^{\infty} u^{t-1} \ef{-u} \, du
-    \\
-    &\quad \text{(factor out } t \text{)}
-    \\
-    &= t \, \gammafn(t)
-    \\
-    &\quad \text{(definition of } \gammafn \text{)}
-    \ea
-    $$ {#eq-gamma-recursion}
+    <!-- check-literal-math-letters: allow: t is any argument of the gamma function -->
+    $$\gammafn(t + 1) = t \, \gammafn(t)$$ {#eq-gamma-recursion}
 
-    The first term is 0 because $u^{t} \ef{-u}$ [tends to](@mds:def-limit) 0
-    as $u \to 0$ and as $u \to \infty$.
-
--   $\gammafn(t) = (t-1)!$ for [positive integers](@mcs:def-positive-integer) $t$.
-    @eq-gamma-recursion gives this one, starting from [$\gammafn(1) = 1$](@mds:exm-gamma-function-one).
+    <!-- check-literal-math-letters: allow: t is any argument of the gamma function -->
+-   $\gammafn(t) = (t-1)!$ for [positive integers](@mcs:def-positive-integer) $t$,
+    as [the example on the factorial](@mds:exm-gamma-factorial) shows.
 
 -   The R function `gamma()` computes it.
 
