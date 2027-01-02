@@ -4,8 +4,8 @@
 
 In a [Gaussian linear regression model](#def-lm-general-form) for $\nobs$ [observations](@sds:def-observation),
 let $\ubf{\mX}{\nobs \times \nparams}$ be the [design matrix](@sds:def-design-matrix),
-with one [column](@lads:def-matrix-column) for each of the $\nparams$ [coefficients](#def-linear-predictor),
 whose $i^{th}$ [row](@lads:def-matrix-row) is $\tp{\vx_i}$,
+with one [column](@lads:def-matrix-column) for each of the $\nparams$ [coefficients](#def-linear-predictor),
 and let $\ubf{\vy}{\nobs \times 1}$ be the [vector](@lads:def-column-vector) of the [observed outcomes](@pds:def-realization).
 Suppose that $\mX$ has [full column rank](@lads:def-full-column-rank).
 Then, whatever the [residual variance](@sds:def-irreducible-error) $\ss > 0$ is,

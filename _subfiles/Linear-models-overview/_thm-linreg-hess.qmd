@@ -5,8 +5,8 @@
 In a [Gaussian linear regression model](#def-lm-general-form) for $\nobs$ [observations](@sds:def-observation),
 with [coefficient vector](#def-linear-predictor) $\vb$ and [residual variance](@sds:def-irreducible-error) $\ss$,
 let $\ubf{\mX}{\nobs \times \nparams}$ be the [design matrix](@sds:def-design-matrix),
-with one [column](@lads:def-matrix-column) for each of the $\nparams$ [coefficients](#def-linear-predictor),
-whose $i^{th}$ [row](@lads:def-matrix-row) is $\tp{\vx_i}$.
+whose $i^{th}$ [row](@lads:def-matrix-row) is $\tp{\vx_i}$,
+with one [column](@lads:def-matrix-column) for each of the $\nparams$ [coefficients](#def-linear-predictor).
 Then the [Hessian](@sds:def-hessian) of the [log-likelihood](@sds:def-loglik) in $\vb$ is minus the [sum](@mds:def-summation)
 of the [outer products](@lads:def-outer-product) of the [covariate vectors](#def-predictors) with themselves,
 divided by the residual variance $\ss$.

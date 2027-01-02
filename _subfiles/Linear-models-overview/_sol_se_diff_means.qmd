@@ -30,14 +30,16 @@ $$ {#eq-var-diff-means}
 
 ::: notes
 
-Expanding @eq-var-diff-means out of matrix-vector notation, we have:
+Next, we write @eq-var-diff-means without matrix-vector notation.
+The [sums](@mds:def-summation) start at 0, where $\predvar_0 = 1$ belongs to the [intercept term](@mds:def-intercept-term).
+[Row](@lads:def-matrix-row) and [column](@lads:def-matrix-column) 1 of $\covmat$ belong to the intercept term too, so the entry for $\eb_j$ and $\eb_k$ is $\covmat_{j+1,k+1}$.
 
 :::
 
 $$
 \ba
 \red{\qform{\covmat}{\paren{\diffvx}}}
-&= \sumfrom{j}{0}{p}\sumfrom{k}{0}{p} \diff\predvar_j\, \covmat_{jk}\, \diff\predvar_k
+&= \sumfrom{j}{0}{p}\sumfrom{k}{0}{p} \diff\predvar_j\, \covmat_{j+1,k+1}\, \diff\predvar_k
 \\ &\quad \text{(matrix multiplication)}
 \\
 &= \red{\sumfrom{j}{0}{p}\sumfrom{k}{0}{p} \devof{\predvar_j}{\predvar^*_j} \Cov{\eb_j,\eb_k} \devof{\predvar_k}{\predvar^*_k}}

@@ -3,6 +3,7 @@
 
 Under the [Gaussian linear regression model](#def-lm-general-form),
 let $\mX$ be the $\nobs \times \nparams$ [design matrix](@sds:def-design-matrix) whose [rows](@lads:def-matrix-row) are $\tp{\vx_i}$,
+where $\nparams$ is the number of [coefficients](#def-linear-predictor) in $\vb$,
 and suppose $\mX$ has [full column rank](@lads:def-full-column-rank).
 Then, [conditional on](@pds:def-cond-expectation) $\mX$,
 the [maximum likelihood estimator](@sds:def-mle)

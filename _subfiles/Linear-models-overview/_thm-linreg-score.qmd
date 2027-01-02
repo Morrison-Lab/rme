@@ -5,8 +5,8 @@
 In a [Gaussian linear regression model](#def-lm-general-form) for $\nobs$ [observations](@sds:def-observation),
 with [coefficient vector](#def-linear-predictor) $\vb$ and [residual variance](@sds:def-irreducible-error) $\ss$,
 let $\ubf{\mX}{\nobs \times \nparams}$ be the [design matrix](@sds:def-design-matrix),
-with one [column](@lads:def-matrix-column) for each of the $\nparams$ [coefficients](#def-linear-predictor),
 whose $i^{th}$ [row](@lads:def-matrix-row) is $\tp{\vx_i}$,
+with one [column](@lads:def-matrix-column) for each of the $\nparams$ [coefficients](#def-linear-predictor),
 and let $\ubf{\vnoise}{\nobs \times 1}$ be the [vector](@lads:def-column-vector) of the [errors](@pds:def-deviation-pop-mean) $\noise_i$.
 Then the [score function](@sds:def-score) for $\vb$ is the [sum](@mds:def-summation) of the [covariate vectors](#def-predictors),
 each times its observation's error,
