@@ -3,8 +3,9 @@
 #### The maximum likelihood estimate of the linear regression coefficients solves the normal equations
 
 In a [Gaussian linear regression model](#def-lm-general-form) for $\nobs$ [observations](@sds:def-observation),
-let $\ubf{\mX}{\nobs \times (p+1)}$ be the [design matrix](@sds:def-design-matrix),
+let $\ubf{\mX}{\nobs \times \nparams}$ be the [design matrix](@sds:def-design-matrix),
 whose $i^{th}$ [row](@lads:def-matrix-row) is $\tp{\vx_i}$,
+with one [column](@lads:def-matrix-column) for each of the $\nparams$ [coefficients](#def-linear-predictor),
 and let $\ubf{\vy}{\nobs \times 1}$ be the [vector](@lads:def-column-vector) of the [observed outcomes](@pds:def-realization).
 Suppose that $\mX$ has [full column rank](@lads:def-full-column-rank).
 Then, whatever the [residual variance](@sds:def-irreducible-error) $\ss > 0$ is,
@@ -13,8 +14,8 @@ This [maximum likelihood estimate](@sds:def-mle) is the only [solution of](@mds:
 
 $$
 \evb
-= \inv{\ubf{\tp{\mX}}{(p+1) \times \nobs} \ubf{\mX}{\nobs \times (p+1)}}
-\ubf{\tp{\mX}}{(p+1) \times \nobs} \ubf{\vy}{\nobs \times 1}
+= \inv{\ubf{\tp{\mX}}{\nparams \times \nobs} \ubf{\mX}{\nobs \times \nparams}} % <!-- check-macro-expansions: allow: the underbraces give the dimensions of each factor, which one macro for the product would hide -->
+\ubf{\tp{\mX}}{\nparams \times \nobs} \ubf{\vy}{\nobs \times 1} % <!-- check-macro-expansions: allow: the underbraces give the dimensions of each factor, which one macro for the product would hide -->
 $$ {#eq-linreg-normal-solution}
 
 :::
@@ -24,7 +25,7 @@ Let $\ss$ be any positive number.
 The [score equation](@sds:def-score-equation) sets the [score function](@sds:def-score) equal to the [zero vector](@lads:def-zero-vector):
 
 $$
-\scorev(\vb) = \ubf{\vzero}{(p+1) \times 1}
+\scorev(\vb) = \ubf{\vzero}{\nparams \times 1}
 $$ {#eq-linreg-score-equation}
 
 The [vector of errors](@pds:def-deviation-pop-mean) is $\vnoise = \vy - \mX\vb$,
@@ -58,7 +59,7 @@ the score equation has exactly one [solution](@mds:def-equation-solution),
 which is $\evb = \inv{\stprod{\mX}} \tprod{\mX}{\vy}$.
 
 To show that $\evb$ is a [maximum](@mds:def-maximum),
-let $\vv$ be any [vector](@lads:def-column-vector) of length $p+1$.
+let $\vv$ be any [vector](@lads:def-column-vector) of length $\nparams$.
 @thm-linreg-hess gives the [Hessian](@sds:def-hessian) $\hess$ of the [log-likelihood](@sds:def-loglik),
 which is the same at every $\vb$.
 The [quadratic form](@lads:def-quadratic-form) of $-\hess$ at $\vv$ is:

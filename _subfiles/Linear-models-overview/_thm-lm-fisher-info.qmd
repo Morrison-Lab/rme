@@ -2,15 +2,15 @@
 #### The Fisher information for $\vb$ is proportional to $\tprod{\mX}{\mX}$
 
 Under the [Gaussian linear regression model](#def-lm-general-form),
-let $\mX$ be the $\nobs \times p$ [design matrix](@sds:def-design-matrix),
-where $p$ is the number of [coefficients](#def-linear-predictor) in $\vb$,
+let $\mX$ be the $\nobs \times \nparams$ [design matrix](@sds:def-design-matrix),
+where $\nparams$ is the number of [coefficients](#def-linear-predictor) in $\vb$,
 including the [intercept term](@mds:def-intercept).
 The [Fisher information matrix](@sds:def-einf) for $\vb$,
 [conditional on](@pds:def-cond-expectation) $\mX$,
 is $\tprod{\mX}{\mX}$ divided by the [residual variance](@lds:def-residual-variance) $\ss$:
 
 $$
-\einff{\vb} = \frac{1}{\ss} \underbrace{\tprod{\mX}{\mX}}_{p \times p}
+\einff{\vb} = \frac{1}{\ss} \underbrace{\tprod{\mX}{\mX}}_{\nparams \times \nparams}
 $$ {#eq-lm-fisher-info}
 
 [@dobson4e, p. 85]

@@ -4,8 +4,9 @@
 
 In a [Gaussian linear regression model](#def-lm-general-form) for $\nobs$ [observations](@sds:def-observation),
 with [coefficient vector](#def-linear-predictor) $\vb$ and [residual variance](@sds:def-irreducible-error) $\ss$,
-let $\ubf{\mX}{\nobs \times (p+1)}$ be the [design matrix](@sds:def-design-matrix),
+let $\ubf{\mX}{\nobs \times \nparams}$ be the [design matrix](@sds:def-design-matrix),
 whose $i^{th}$ [row](@lads:def-matrix-row) is $\tp{\vx_i}$,
+with one [column](@lads:def-matrix-column) for each of the $\nparams$ [coefficients](#def-linear-predictor),
 and let $\ubf{\vnoise}{\nobs \times 1}$ be the [vector](@lads:def-column-vector) of the [errors](@pds:def-deviation-pop-mean) $\noise_i$.
 Then the [score function](@sds:def-score) for $\vb$ is the [sum](@mds:def-summation) of the [covariate vectors](#def-predictors),
 each times its observation's error,
@@ -15,9 +16,9 @@ This sum is the [transposed](@lads:def-transpose) design matrix times the vector
 $$
 \ba
 \scorev(\vb)
-&= \frac{1}{\ss} \sumin \ubf{\vx_i}{(p+1) \times 1} \ubf{\noise_i}{1 \times 1}
+&= \frac{1}{\ss} \sumin \ubf{\vx_i}{\nparams \times 1} \ubf{\noise_i}{1 \times 1}
 \\
-&= \frac{1}{\ss} \ubf{\tp{\mX}}{(p+1) \times \nobs} \ubf{\vnoise}{\nobs \times 1}
+&= \frac{1}{\ss} \ubf{\tp{\mX}}{\nparams \times \nobs} \ubf{\vnoise}{\nobs \times 1} % <!-- check-macro-expansions: allow: the underbraces give the dimensions of each factor, which one macro for the product would hide -->
 \ea
 $$ {#eq-linreg-score-matrix}
 
@@ -35,10 +36,10 @@ $$
 &= \derivf{\vb}{\vb} \vx_i
 && \text{(} \vx_i \text{ does not depend on } \vb \text{)}
 \\
-&= \ubf{\idmat}{(p+1) \times (p+1)} \ubf{\vx_i}{(p+1) \times 1}
+&= \ubf{\idmat}{\nparams \times \nparams} \ubf{\vx_i}{\nparams \times 1}
 && \text{(derivative of a vector by itself)}
 \\
-&= \ubf{\vx_i}{(p+1) \times 1}
+&= \ubf{\vx_i}{\nparams \times 1}
 && \text{(multiply by the identity matrix)}
 \ea
 $$ {#eq-linreg-mean-gradient}
@@ -54,7 +55,7 @@ $$
 &= \derivf{\outvar_i}{\vb} - \derivf{\mean_i}{\vb}
 && \text{(linearity of differentiation)}
 \\
-&= \mathbf{0}_{(p+1) \times 1} - \derivf{\mean_i}{\vb}
+&= \mathbf{0}_{\nparams \times 1} - \derivf{\mean_i}{\vb}
 && \text{(} \outvar_i \text{ does not depend on } \vb \text{)}
 \\
 &= -\derivf{\mean_i}{\vb}
@@ -80,7 +81,7 @@ $$
 &= -\deriv{\vb}\frac{1}{2}\logf{2\pi\ss} - \deriv{\vb}\frac{1}{2\ss}\noise_i^2
 \\ &\quad \text{(linearity of differentiation)}
 \\
-&= \mathbf{0}_{(p+1) \times 1} - \deriv{\vb}\frac{1}{2\ss}\noise_i^2
+&= \mathbf{0}_{\nparams \times 1} - \deriv{\vb}\frac{1}{2\ss}\noise_i^2
 \\ &\quad \text{(the first term does not depend on } \vb \text{)}
 \\
 &= -\deriv{\vb}\frac{1}{2\ss}\noise_i^2
@@ -126,7 +127,7 @@ $$
 &= \frac{1}{\ss} \sumin \vx_i \noise_i
 \\ &\quad \text{(factor out } \frac{1}{\ss} \text{)}
 \\
-&= \frac{1}{\ss} \ubf{\tp{\mX}}{(p+1) \times \nobs} \ubf{\vnoise}{\nobs \times 1}
+&= \frac{1}{\ss} \ubf{\tp{\mX}}{\nparams \times \nobs} \ubf{\vnoise}{\nobs \times 1} % <!-- check-macro-expansions: allow: the underbraces give the dimensions of each factor, which one macro for the product would hide -->
 \\ &\quad \text{(the columns of } \tp{\mX} \text{ are the } \vx_i \text{)}
 \ea
 $$ {#eq-linreg-score-proof}

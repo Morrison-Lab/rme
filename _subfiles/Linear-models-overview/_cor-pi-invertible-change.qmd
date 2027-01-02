@@ -17,7 +17,7 @@ $$ {#eq-pi-invertible-change}
 ::: proof
 Each side is the [interval for a new observation](#thm-prediction-interval) in one of the models.
 The two centers are equal because of @eq-mean-invertible-change,
-and the [quantile](@pds:def-quantile-function) $\quantilef{0.975}$ is the same because both models have $\nobs - p$ [degrees of freedom](@sds:def-t-dist). <!-- check-hardcoded-values: allow: the level that leaves 2.5% in each tail, a choice and not a result -->
+and the [quantile](@pds:def-quantile-function) $\quantilef{0.975}$ is the same because both models have $\nobs - \nparams$ [degrees of freedom](@sds:def-t-dist). <!-- check-hardcoded-values: allow: the level that leaves 2.5% in each tail, a choice and not a result -->
 
 The [square](@mds:def-square) of the [estimated standard error](@sds:def-estimated-standard-error) of the [prediction error](@pds:def-prediction-error)
 is a [sum](@mds:def-summation) of two terms:

@@ -12,11 +12,11 @@ and a common [dispersion parameter](#def-dispersion-parameter) $\phi$,
 and whose link is the canonical link (@def-canonical-link).
 Let $\mean_i \eqdef \E{\Outvar_i | \vX_i = \vx_i}$.
 Then the [score function](@sds:def-score)
-for $\vb$ is
+for the [vector](@lads:def-column-vector) $\vb$ of the $\nparams$ [coefficients](#def-linear-predictor) is
 
 $$
 \scorev(\vb)
-= \frac{1}{\phi} \sumin \ub{\vx_i}_{(p+1) \times 1} \ub{(\outvari - \mean_i)}_{1 \times 1}
+= \frac{1}{\phi} \sumin \ubf{\vx_i}{\nparams \times 1} \ubf{(\outvari - \mean_i)}{1 \times 1}
 $$ {#eq-canonical-score}
 
 [@dobson4e, Chapter 4; @dunn2018generalized, Chapter 6].

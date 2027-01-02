@@ -7,7 +7,7 @@ plus the variance of the [predicted value](#def-predicted-value) $\eOutvar^*$:
 
 $$
 \condVar{\Outvar^* - \eOutvar^*}{\mX}
-= \ss + \ss\,\dims{\tp{(\vxs)}}{1 \times p}\dims{\inv{\stprod{\mX}}}{p \times p}\dims{\vxs}{p \times 1}
+= \ss + \ss\,\dims{\tp{(\vxs)}}{1 \times \nparams}\dims{\inv{\stprod{\mX}}}{\nparams \times \nparams}\dims{\vxs}{\nparams \times 1}
 $$ {#eq-prediction-var}
 :::
 

@@ -2,7 +2,7 @@
 #### The estimated standard error of each estimated mean is the same after an invertible change of the covariates
 
 Suppose that the conditions of @prp-mean-invertible-change hold,
-and that the number $\nobs$ of [observations](@sds:def-observation) is larger than the number $p$ of [coefficients](#def-linear-predictor).
+and that the [number $\nobs$ of observations](@sds:def-observation) is larger than the number $\nparams$ of [coefficients](#def-linear-predictor).
 
 The [estimated standard error](@sds:def-estimated-standard-error) $\eSEf{\dprodf{\vz}{\est{\vec{\g}}}}$ in the new model
 is equal to the estimated standard error $\eSEf{\dprodf{\vx}{\evb}}$ in the original model:
@@ -18,8 +18,8 @@ $$ {#eq-se-invertible-change}
 According to @prp-mean-invertible-change,
 the two models have the same [fitted values](#def-fitted-value).
 They then have the same [residual sum of squares](@sds:def-rss) $\RSS$.
-They also have the same numbers $\nobs$ and $p$,
-so the [estimate](@sds:def-estimate) $\es^2 = \RSS / (\nobs - p)$ of the [residual variance](@sds:def-irreducible-error) $\ss$ is the same.
+They also have the same numbers $\nobs$ and $\nparams$,
+so the [estimate](@sds:def-estimate) $\es^2 = \RSS / (\nobs - \nparams)$ of the [residual variance](@sds:def-irreducible-error) $\ss$ is the same.
 
 The [estimated](@sds:def-estimate) [covariance matrix](@pds:def-cov-vec-x) of the [estimated coefficients](@sds:def-ols)
 is $\es^2 \inv{\stprod{\mX}}$ in the original model.

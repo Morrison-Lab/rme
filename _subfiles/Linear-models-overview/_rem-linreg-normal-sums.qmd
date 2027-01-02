@@ -9,7 +9,7 @@ each times its observation's [error](@pds:def-deviation-pop-mean),
 add up to the [zero vector](@lads:def-zero-vector):
 
 $$
-\sumin \ubf{\vx_i}{(p+1) \times 1} \ubf{\noise_i}{1 \times 1} = \ubf{\vzero}{(p+1) \times 1}
+\sumin \ubf{\vx_i}{\nparams \times 1} \ubf{\noise_i}{1 \times 1} = \ubf{\vzero}{\nparams \times 1}
 $$ {#eq-linreg-score-equation-noise}
 
 The [normal equations](@lads:def-normal-equations) come from substituting $\noise_i = \devof{\outvar_i}{\dprod{\vx_i}{\vb}}$:

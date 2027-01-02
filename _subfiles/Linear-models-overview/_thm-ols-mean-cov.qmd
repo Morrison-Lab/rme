@@ -2,7 +2,8 @@
 #### The estimator $\evb$ is unbiased, with covariance matrix $\ss \inv{\tprod{\mX}{\mX}}$
 
 Under the [Gaussian linear regression model](#def-lm-general-form),
-let $\mX$ be the $\nobs \times p$ [design matrix](@sds:def-design-matrix) whose [rows](@lads:def-matrix-row) are $\tp{\vx_i}$,
+let $\mX$ be the $\nobs \times \nparams$ [design matrix](@sds:def-design-matrix) whose [rows](@lads:def-matrix-row) are $\tp{\vx_i}$,
+where $\nparams$ is the number of [coefficients](#def-linear-predictor) in $\vb$,
 and suppose $\mX$ has [full column rank](@lads:def-full-column-rank).
 Then, [conditional on](@pds:def-cond-expectation) $\mX$,
 the [maximum likelihood estimator](@sds:def-mle)
@@ -13,7 +14,7 @@ and has [covariance matrix](@pds:def-cov-vec-x) $\ss \inv{\tprod{\mX}{\mX}}$:
 $$
 \condE{\evb}{\mX} = \vb,
 \qquad
-\Cov{\evb \given \mX} = \ss \underbrace{\inv{\tprod{\mX}{\mX}}}_{p \times p}
+\Cov{\evb \given \mX} = \ss \underbrace{\inv{\tprod{\mX}{\mX}}}_{\nparams \times \nparams}
 $$ {#eq-ols-mean-cov}
 
 These results are exact for every [sample size](@sds:def-sample), <!-- check-term-links: allow: "exact" here means "not approximate", not an exact test or an exact sequence -->

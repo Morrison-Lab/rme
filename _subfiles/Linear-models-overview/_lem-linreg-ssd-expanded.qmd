@@ -5,9 +5,10 @@
 <!-- check-example-placement: allow: the example after the next result expands this sum for three points -->
 
 For $\nobs$ [observations](@sds:def-observation),
-let $\ubf{\mX}{\nobs \times (p+1)}$ be the [design matrix](@sds:def-design-matrix),
+let $\ubf{\mX}{\nobs \times \nparams}$ be the [design matrix](@sds:def-design-matrix),
+with one [column](@lads:def-matrix-column) for each of the $\nparams$ [coefficients](#def-linear-predictor),
 let $\ubf{\vy}{\nobs \times 1}$ be the [vector](@lads:def-column-vector) of the [observed outcomes](@pds:def-realization),
-and let $\ubf{\vb}{(p+1) \times 1}$ be any [coefficient vector](#def-linear-predictor).
+and let $\ubf{\vb}{\nparams \times 1}$ be any [coefficient vector](#def-linear-predictor).
 Let $\vnoise \eqdef \vy - \mX\vb$ [denote](@mcs:def-denotes) the [vector of errors](@pds:def-deviation-pop-mean) $\noise_i$. <!-- check-informal-definitions: allow: writes out the errors that the sum uses -->
 Then the [sum](@mds:def-summation) of the $\noise_i^2$ is a constant, minus a [linear function](@mds:def-linear-function) of $\vb$, plus a [quadratic form](@lads:def-quadratic-form) in $\vb$:
 

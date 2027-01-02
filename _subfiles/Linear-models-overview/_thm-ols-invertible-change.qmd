@@ -1,18 +1,18 @@
 :::{#thm-ols-invertible-change}
 #### The estimated coefficients after an invertible change of the covariates are the inverse matrix times the original estimates
 
-In a [linear regression model](@sds:def-linear-regression) with $p$ [coefficients](#def-linear-predictor),
+In a [linear regression model](@sds:def-linear-regression) with $\nparams$ [coefficients](#def-linear-predictor),
 let $\vy$ be the [vector](@lads:def-column-vector) of $\nobs$ [observed outcomes](@pds:def-realization),
-and let $\mX$ be the $\nobs \times p$ [design matrix](@sds:def-design-matrix).
+and let $\mX$ be the $\nobs \times \nparams$ [design matrix](@sds:def-design-matrix).
 Suppose that $\mX$ has [full column rank](@lads:def-full-column-rank).
 Let $\evb$ be the [ordinary least squares estimate](@sds:def-ols) from the design matrix $\mX$.
-Let $\matr{M}$ be an [invertible matrix](@lads:def-invertible-matrix) with $p$ rows and $p$ columns, <!-- check-term-links: allow: rows and columns give the size of the matrix that this line links -->
+Let $\matr{M}$ be an [invertible matrix](@lads:def-invertible-matrix) with $\nparams$ rows and $\nparams$ columns, <!-- check-term-links: allow: rows and columns give the size of the matrix that this line links -->
 and let $\est{\vec{\g}}$ be the ordinary least squares estimate from the design matrix $\mX\matr{M}$.
 
 The [estimate](@sds:def-estimate) $\est{\vec{\g}}$ is the [inverse](@lads:def-matrix-inverse) of $\matr{M}$ times $\evb$:
 
 $$
-\dims{\est{\vec{\g}}}{p \times 1} = \dims{\inv{\matr{M}}}{p \times p} \, \dims{\evb}{p \times 1}
+\dims{\est{\vec{\g}}}{\nparams \times 1} = \dims{\inv{\matr{M}}}{\nparams \times \nparams} \, \dims{\evb}{\nparams \times 1}
 $$ {#eq-ols-invertible-change}
 :::
 

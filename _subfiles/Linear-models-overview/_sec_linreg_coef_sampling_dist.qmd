@@ -18,7 +18,7 @@ For most [parametric models](@lds:def-parametric-model),
 and its approximate [covariance matrix](@pds:def-cov-vec-x) is the [inverse](@lads:def-matrix-inverse) of the Fisher information matrix:
 
 $$
-\evb \dot \sim \Normal_p\paren{\vb, \inv{\einff{\vb}}}
+\evb \dot \sim \Normal_{\nparams}\paren{\vb, \inv{\einff{\vb}}}
 $$ {#eq-ols-approx-dist}
 
 For [Gaussian linear regression](#def-lm-general-form),
@@ -60,8 +60,8 @@ The [residual variance](@lds:def-residual-variance) $\ss$ is unknown in practice
 so a [test](@sds:sec-hypothesis-tests) of $H_0: \coef{j} = \coef{j,0}$ (typically $\coef{j,0} = 0$) uses the [estimated standard error](@sds:def-estimated-standard-error) of $\ecoef{j}$.
 Under $H_0$,
 [this statistic has a $t$ distribution](@sds:thm-coef-t-distribution)
-with $\nobs - p$ [degrees of freedom](@sds:def-t-dist):
+with $\nobs - \nparams$ [degrees of freedom](@sds:def-t-dist):
 
 $$
-\frac{\ecoef{j} - \coef{j,0}}{\ese{\ecoef{j}}} \sim t_{\nobs-p}
+\frac{\ecoef{j} - \coef{j,0}}{\ese{\ecoef{j}}} \sim t_{\nobs-\nparams}
 $$ {#eq-ols-t-dist}

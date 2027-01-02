@@ -4,8 +4,9 @@
 
 In a [Gaussian linear regression model](#def-lm-general-form) for $\nobs$ [observations](@sds:def-observation),
 with [coefficient vector](#def-linear-predictor) $\vb$ and [residual variance](@sds:def-irreducible-error) $\ss$,
-let $\ubf{\mX}{\nobs \times (p+1)}$ be the [design matrix](@sds:def-design-matrix),
-whose $i^{th}$ [row](@lads:def-matrix-row) is $\tp{\vx_i}$.
+let $\ubf{\mX}{\nobs \times \nparams}$ be the [design matrix](@sds:def-design-matrix),
+whose $i^{th}$ [row](@lads:def-matrix-row) is $\tp{\vx_i}$,
+with one [column](@lads:def-matrix-column) for each of the $\nparams$ [coefficients](#def-linear-predictor).
 Then the [Hessian](@sds:def-hessian) of the [log-likelihood](@sds:def-loglik) in $\vb$ is minus the [sum](@mds:def-summation)
 of the [outer products](@lads:def-outer-product) of the [covariate vectors](#def-predictors) with themselves,
 divided by the residual variance $\ss$.
@@ -14,9 +15,9 @@ This sum is the [transposed](@lads:def-transpose) design matrix times the design
 $$
 \ba
 \hess
-&= -\frac{1}{\ss} \sumin \ubf{\soprod{\vx_i}}{(p+1) \times (p+1)}
+&= -\frac{1}{\ss} \sumin \ubf{\soprod{\vx_i}}{\nparams \times \nparams}
 \\
-&= -\frac{1}{\ss} \ubf{\tp{\mX}}{(p+1) \times \nobs} \ubf{\mX}{\nobs \times (p+1)}
+&= -\frac{1}{\ss} \ubf{\tp{\mX}}{\nparams \times \nobs} \ubf{\mX}{\nobs \times \nparams} % <!-- check-macro-expansions: allow: the underbraces give the dimensions of each factor, which one macro for the product would hide -->
 \ea
 $$ {#eq-lm-hess}
 
@@ -70,7 +71,7 @@ $$
 &= -\frac{1}{\ss} \sumin \soprod{\vx_i}
 && \text{(factor out } -\frac{1}{\ss} \text{)}
 \\
-&= -\frac{1}{\ss} \ubf{\tp{\mX}}{(p+1) \times \nobs} \ubf{\mX}{\nobs \times (p+1)}
+&= -\frac{1}{\ss} \ubf{\tp{\mX}}{\nparams \times \nobs} \ubf{\mX}{\nobs \times \nparams} % <!-- check-macro-expansions: allow: the underbraces give the dimensions of each factor, which one macro for the product would hide -->
 && \text{(the rows of } \mX \text{ are the } \tp{\vx_i} \text{)}
 \ea
 $$ {#eq-linreg-hess-proof}

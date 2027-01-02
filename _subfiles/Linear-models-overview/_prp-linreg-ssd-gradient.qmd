@@ -8,7 +8,7 @@ is $-2$ times the [transposed](@lads:def-transpose) [design matrix](@sds:def-des
 
 $$
 \deriv{\vb} \sumin \noise_i^2
-= -2 \ubf{\tp{\mX}}{(p+1) \times \nobs} \ubf{\vnoise}{\nobs \times 1}
+= -2 \ubf{\tp{\mX}}{\nparams \times \nobs} \ubf{\vnoise}{\nobs \times 1} % <!-- check-macro-expansions: allow: the underbraces give the dimensions of each factor, which one macro for the product would hide -->
 $$ {#eq-scorefun-linreg}
 
 :::
@@ -29,7 +29,7 @@ $$
 &= \deriv{\vb}\stprod{\vy} - 2\deriv{\vb}\bform{\mX}{\vy}{\vb} + \deriv{\vb}\qform{\stprod{\mX}}{\vb}
 \\ &\quad \text{(linearity of differentiation)}
 \\
-&= \vzero_{(p+1) \times 1} - 2\deriv{\vb}\bform{\mX}{\vy}{\vb} + \deriv{\vb}\qform{\stprod{\mX}}{\vb}
+&= \vzero_{\nparams \times 1} - 2\deriv{\vb}\bform{\mX}{\vy}{\vb} + \deriv{\vb}\qform{\stprod{\mX}}{\vb}
 \\ &\quad \text{(} \vy \text{ does not depend on } \vb \text{)}
 \\
 &= -2\deriv{\vb}\bform{\mX}{\vy}{\vb} + \deriv{\vb}\qform{\stprod{\mX}}{\vb}

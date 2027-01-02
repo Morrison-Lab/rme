@@ -5,7 +5,7 @@ Under the assumptions of @thm-ols-mean-cov,
 $\evb$ is [Gaussian](@pds:def-mvn) for every [sample size](@sds:def-sample):
 
 $$
-\evb \given \mX \sim \Normal_p\paren{\vb, \ss\inv{\tprod{\mX}{\mX}}}
+\evb \given \mX \sim \Normal_{\nparams}\paren{\vb, \ss\inv{\tprod{\mX}{\mX}}}
 $$ {#eq-ols-gaussian}
 
 [@dobson4e, p. 86]

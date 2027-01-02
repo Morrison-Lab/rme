@@ -28,17 +28,21 @@ $$ {#eq-var-mean}
 
 ::: notes
 
-Expanding @eq-var-mean out of matrix-vector notation, we have:
+Next, we write @eq-var-mean without matrix-vector notation.
+The [sums](@mds:def-summation) start at 0,
+where $\predvar_0 = 1$ belongs to the [intercept term](@mds:def-intercept-term).
+[Row](@lads:def-matrix-row) and [column](@lads:def-matrix-column) 1 of $\covmat$ belong to the intercept term too,
+so the entry for $\eb_j$ and $\eb_k$ is $\covmat_{j+1,k+1}$.
 
 :::
 
 $$
 \ba
 \red{\qform{\covmat}{\vx}}
-&= \sumto{j}{p}\sumto{k}{p} \predvar_j \covmat_{jk} \predvar_k
+&= \sumfrom{j}{0}{p}\sumfrom{k}{0}{p} \predvar_j \covmat_{j+1,k+1} \predvar_k
 && \text{(matrix multiplication)}
 \\
-&= \red{\sumto{j}{p}\sumto{k}{p} \predvar_j \Cov{\eb_j,\eb_k} \predvar_k}
+&= \red{\sumfrom{j}{0}{p}\sumfrom{k}{0}{p} \predvar_j \Cov{\eb_j,\eb_k} \predvar_k}
 && \text{(entries of } \covmat\text{)}
 \ea
 $$ {#eq-var-mean-sum}
