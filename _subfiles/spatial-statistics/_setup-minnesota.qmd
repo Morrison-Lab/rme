@@ -32,7 +32,7 @@ neighbors <- minnesota$neighbors[counties$county, counties$county]
 plot_counties <- function(values, legend) {
   outlines <- minnesota$outlines
   outlines$value <- values[match(outlines$county, counties$county)]
-  # a wide color bar, so that the numbers below it do not run together
+  # a wide color bar keeps the numbers below it apart
   key_width <- ggplot2::unit(1.2, "cm")
   ggplot2::ggplot(outlines) +
     ggplot2::aes(
