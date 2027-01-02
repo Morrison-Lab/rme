@@ -10,6 +10,7 @@ Here is the same model in `bamlss`:
 ```{r}
 #| label: bayes-distributional-fit
 #| eval: false
+#| code-fold: show
 library(bamlss)
 sbp_bayes <- bamlss(
   list(sbp ~ s(age), sigma ~ s(age)),
@@ -32,6 +33,7 @@ Each draw gives one value of the [ratio](@mds:def-ratio) of the standard deviati
 ```{r}
 #| label: bayes-distributional-ratio
 #| eval: false
+#| code-fold: show
 two_ages <- data.frame(age = c(39, 59))
 sd_draws <- sbp_bayes |>
   predict(
