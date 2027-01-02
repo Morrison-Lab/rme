@@ -35,14 +35,15 @@ Before committing any `.qmd`, `.R`, or config file change:
      so it never sees the chapters.
      `check-typos.yml` covers those: it flags known misspellings on the lines a pull request adds.
      A word that it misreads goes in `_typos.toml`.
-4. Run every `Morrison-Lab/gha` check this repository's workflows call, with their own settings, in one command (about 10 seconds):
+4. Run every `Morrison-Lab/gha` check this repository's workflows call, with their own settings, in one command (under a minute):
 
    ```bash
-   python3 ../gha/content-checks/run-caller-checks.py --input "terms-dirs=../mds ../pds ../sds"
+   python3 ../gha/content-checks/run-caller-checks.py
    ```
 
-   It needs clones of `Morrison-Lab/gha` (pull it first), and of `mds`, `pds`, and `sds` for `check-term-links`, beside this one,
+   It needs a clone of `Morrison-Lab/gha` beside this one (pull it first),
    and the submodule checked out (`git submodule update --init latex-macros`).
+   It clones the other lab sites that CI reads, such as mds, pds, and sds for `check-term-links`.
    It checks the merge of `origin/main` and your branch, uncommitted changes included.
    Stage new files first, because it skips untracked files.
    At the end it lists the checks that run only in CI, such as `check-links`.
