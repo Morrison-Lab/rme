@@ -11,7 +11,7 @@ For each sex, the [observations](@sds:def-observation) scatter on both sides of 
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_direct_viz_notes-2.qmd >}}
 
----
+{{< slidebreak >}}
 
 ### Fitted model for `hers` data {.smaller}
 
@@ -21,7 +21,7 @@ Consider the `hers` data from @vittinghoff2e.
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_direct_viz_tbl-hers-data.qmd >}}
 
----
+{{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_direct_viz_notes-3.qmd >}}
 
@@ -49,7 +49,7 @@ equatiomatic::extract_eq(hers_lm_no_int)
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_direct_viz_tbl-hers-maybe-int.qmd >}}
 
----
+{{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_direct_viz_notes-fig-hers-maybe-int.qmd >}}
 

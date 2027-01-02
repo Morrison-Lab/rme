@@ -13,7 +13,7 @@ five common tests are:
   (the [Breusch--Pagan test](#def-breusch-pagan))
 - the [Shapiro--Wilk test](#def-shapiro-wilk-test), `shapiro.test()`, for normality
 
----
+{{< slidebreak >}}
 
 ### Tests for equal variances across groups
 
@@ -59,7 +59,7 @@ five common tests are:
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_breusch_pagan.qmd >}}
 
----
+{{< slidebreak >}}
 
 ### Test for normality of standardized residuals
 
@@ -75,7 +75,7 @@ five common tests are:
 
 {{< include _subfiles/Linear-models-overview/_exm-shapiro-wilk-bw.qmd >}}
 
----
+{{< slidebreak >}}
 
 ### Tests and plots together
 

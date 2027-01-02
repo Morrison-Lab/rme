@@ -1,0 +1,3 @@
+::: notes
+In the `summary.lm()` output, this estimate is labeled as `"Residual standard error"`:
+:::

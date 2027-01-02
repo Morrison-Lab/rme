@@ -6,7 +6,7 @@ look like they have the distributions
 that they are supposed to have,
 according to the model.
 
----
+{{< slidebreak >}}
 
 ### Standardized residuals in R
 
@@ -19,14 +19,14 @@ rstandard(bw_lm2)
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_marginal_resid_notes-1.qmd >}}
 
----
+{{< slidebreak >}}
 
 In @fig-rstandard-compare,
 the two calculations agree for every baby:
 
 {{< include _subfiles/Linear-models-overview/_fig-rstandard-compare.qmd >}}
 
----
+{{< slidebreak >}}
 
 Let's add these residuals to the `tibble` of our dataset:
 
@@ -52,7 +52,7 @@ bw |>
   )
 ```
 
----
+{{< slidebreak >}}
 
 ::: notes
 
@@ -67,7 +67,7 @@ with very few in between:
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_marginal_resid_notes-3.qmd >}}
 
----
+{{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_fig-marg-stresd.qmd >}}
 

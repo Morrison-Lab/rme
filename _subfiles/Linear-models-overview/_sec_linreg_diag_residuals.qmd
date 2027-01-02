@@ -85,7 +85,7 @@
 
 {{< include _subfiles/Linear-models-overview/_rem-deviation-error-residual-terms.qmd >}}
 
----
+{{< slidebreak >}}
 
 ## General characteristics of residuals
 
@@ -147,7 +147,7 @@
 
 {{< include _subfiles/Linear-models-overview/_rem-resid-dist-approx.qmd >}}
 
----
+{{< slidebreak >}}
 
 ## Computing residuals in R
 
@@ -162,7 +162,7 @@ resid(bw_lm2)
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_exr-calc-resids.qmd >}}
 
----
+{{< slidebreak >}}
 
 ## Graphing the residuals
 
@@ -176,7 +176,7 @@ and the vertical axis shows the residuals themselves.
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_fig-resid-bw.qmd >}}
 
----
+{{< slidebreak >}}
 
 ## Residuals versus predictors
 
@@ -204,7 +204,7 @@ hers <- hers |>
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_fig-resids-hers-1.qmd >}}
 
----
+{{< slidebreak >}}
 
 ## Residuals versus fitted values
 
@@ -221,7 +221,7 @@ hers <- hers |>
 
 {{< include _subfiles/Linear-models-overview/_fig-resids-intxn-hers.qmd >}}
 
----
+{{< slidebreak >}}
 
 We can add a LOESS smooth to visualize where the [residual](#def-resid-fitted) mean is nonzero.
 In @fig-resids-intxn-hers-smooth-no-int,
@@ -230,7 +230,7 @@ near the middle of the [fitted values](#def-fitted-value):
 
 {{< include _subfiles/Linear-models-overview/_fig-resids-intxn-hers-smooth-no-int.qmd >}}
 
----
+{{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_notes-fig-resid-hers-compare.qmd >}}
 

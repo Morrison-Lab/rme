@@ -46,7 +46,7 @@
 
 {{< include _subfiles/Linear-models-overview/_exm-est-se-diff-means.qmd >}}
 
----
+{{< slidebreak >}}
 
 In R, we can compute the CI for the difference in means
 by computing the predicted means for both covariate patterns

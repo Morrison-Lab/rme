@@ -26,7 +26,7 @@ $$
 \ea
 $$ {#eq-var-diff-means}
 
----
+{{< slidebreak >}}
 
 ::: notes
 
@@ -45,7 +45,7 @@ $$
 \ea
 $$ {#eq-var-diff-means-sum}
 
----
+{{< slidebreak >}}
 
 We do not know $\covmat$,
 so we replace it in @eq-var-diff-means with its [estimate](@sds:def-estimate) $\eSigma$:

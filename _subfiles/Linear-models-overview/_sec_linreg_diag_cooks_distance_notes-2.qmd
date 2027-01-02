@@ -2,9 +2,11 @@
 A commonly cited guideline [@dobson4e, p. 103]
 flags observation $i$ as influential if
 
-$$D_i > 1$$
+$$
+D_i > 1
+$$ {#eq-cooks-threshold-one}
 
-A more conservative threshold is $D_i > 4/n$ [@bollen1990regression].
+A more conservative threshold is $D_i > 4/\nobs$ [@bollen1990regression]. <!-- check-term-links: allow: a threshold that flags more observations, not a conservative confidence interval -->
 
 Observations exceeding either threshold warrant closer inspection:
 check whether they represent genuine data or recording errors,

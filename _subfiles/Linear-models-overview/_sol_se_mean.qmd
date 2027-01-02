@@ -24,7 +24,7 @@ $$
 \ea
 $$ {#eq-var-mean}
 
----
+{{< slidebreak >}}
 
 ::: notes
 
@@ -43,7 +43,7 @@ $$
 \ea
 $$ {#eq-var-mean-sum}
 
----
+{{< slidebreak >}}
 
 We do not know $\covmat$,
 so we replace it in @eq-var-mean with its [estimate](@sds:def-estimate) $\eSigma$:

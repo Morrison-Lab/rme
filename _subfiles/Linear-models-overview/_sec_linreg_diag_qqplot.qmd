@@ -18,7 +18,7 @@ and the left tail is shorter.
 
 {{< include _subfiles/Linear-models-overview/_fig-hers-qqplot.qmd >}}
 
----
+{{< slidebreak >}}
 
 ### QQ plot: typical patterns
 
@@ -26,7 +26,7 @@ and the left tail is shorter.
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_qqplot_fig-qqplot-patterns.qmd >}}
 
----
+{{< slidebreak >}}
 
 ### QQ plot - how it's built
 

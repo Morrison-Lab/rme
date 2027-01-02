@@ -1,6 +1,6 @@
 :::{#exm-dag-heat-deaths}
 
-#### high temperatures and mortality
+#### High temperatures and mortality
 
 Suppose the research question is:
 "What is the effect of high temperatures on deaths?"

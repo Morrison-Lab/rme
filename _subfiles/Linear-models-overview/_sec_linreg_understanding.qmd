@@ -9,7 +9,7 @@
 
 {{< include _subfiles/Linear-models-overview/_exm-lm-general-form.qmd >}}
 
----
+{{< slidebreak >}}
 
 ## Motivating example: birthweights and gestational age {.smaller}
 
@@ -41,7 +41,7 @@ and with different chromosomal sexes (*covariate* $S$) (@dobson4e Example 2.2.2)
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_fig-plot-birthweight1.qmd >}}
 
----
+{{< slidebreak >}}
 
 ### Data notation {.smaller}
 
@@ -82,7 +82,7 @@ $$ {#eq-lm-parallel}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_column-3.qmd >}}
 
----
+{{< slidebreak >}}
 
 ### Model assumptions and predictions
 
@@ -92,7 +92,7 @@ $$ {#eq-lm-parallel}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_exr-pred-fem-parallel.qmd >}}
 
----
+{{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sol-pred-fem-parallel.qmd >}}
 
@@ -100,7 +100,7 @@ $$ {#eq-lm-parallel}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_exr-pred-male-parallel.qmd >}}
 
----
+{{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sol-pred-male-parallel.qmd >}}
 
@@ -112,13 +112,13 @@ $$ {#eq-lm-parallel}
 coef(bw_lm1)
 ```
 
----
+{{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sol-diff-sex-parallel.qmd >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-8.qmd >}}
 
----
+{{< slidebreak >}}
 
 ### Coefficient Interpretation
 
@@ -140,7 +140,7 @@ $$\condE{\Outvar}{M=m, A=a} = \regcoef_0 + \regcoef_A a+ \regcoef_M m + \regcoef
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-11.qmd >}}
 
----
+{{< slidebreak >}}
 
 Here's another way we could rewrite this model (by collecting the terms that involve $A$):
 
@@ -165,7 +165,7 @@ $$ {#eq-BW-lm-interact-by-sex}
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_exr-pred-fem-interact.qmd >}}
 
 
----
+{{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sol-pred-fem-interact.qmd >}}
 
@@ -173,7 +173,7 @@ $$ {#eq-BW-lm-interact-by-sex}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_exr-pred-interact-male_36.qmd >}}
 
----
+{{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sol-pred-interact-male-36.qmd >}}
 
@@ -181,19 +181,19 @@ $$ {#eq-BW-lm-interact-by-sex}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_exr-diff-gender-interact.qmd >}}
 
----
+{{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sol-diff-gender-interact.qmd >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-14.qmd >}}
 
----
+{{< slidebreak >}}
 
 ### Coefficient Interpretation
 
 {{< include _subfiles/Linear-models-overview/_sec_linear_coef_interp_intxn.qmd >}}
 
---- 
+{{< slidebreak >}}
 
 ### Compare coefficient interpretations
 

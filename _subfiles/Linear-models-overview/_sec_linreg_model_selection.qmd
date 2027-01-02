@@ -284,7 +284,8 @@ than one-path methods like forward or backward [stepwise selection](#sec-pred-se
 {{< include _subfiles/Linear-models-overview/_sec_linreg_model_selection_notes-2.qmd >}}
 
 ```{r}
-hers_subset <- rmb::hers |> haven::zap_labels() |>
+hers_subset <- rmb::hers |>
+  haven::zap_labels() |>
   dplyr::select(LDL, age, weight, BMI, HDL, TG, SBP) |>
   tidyr::drop_na()
 
@@ -483,7 +484,7 @@ Now we can get the [p-value](@sds:def-p-value):
 pchisq(
   q = 2 * log_LR,
   df = delta_df,
-  lower = FALSE
+  lower.tail = FALSE
 ) |>
   print()
 ```

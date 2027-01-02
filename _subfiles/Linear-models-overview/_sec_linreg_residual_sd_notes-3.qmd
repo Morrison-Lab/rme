@@ -1,0 +1,3 @@
+::: notes
+However, this label is a misnomer: see note in `?stats::sigma`
+:::

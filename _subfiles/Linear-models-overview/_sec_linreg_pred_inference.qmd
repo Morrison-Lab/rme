@@ -28,7 +28,7 @@
 
 {{< include _subfiles/Linear-models-overview/_exm-est-se-mean.qmd >}}
 
----
+{{< slidebreak >}}
 
 ### Estimated means in R {#sec-pred-means-r}
 
@@ -48,7 +48,7 @@ Alternatively, `predict()` with `interval = "confidence"` gives the same result,
 
 {{< include _subfiles/Linear-models-overview/_tbl-bw-pred-ci.qmd >}}
 
----
+{{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_fig_pred_int.qmd >}}
 
