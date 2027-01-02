@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02: 5:27:13 (UTC)
+Last modified: 2027-01-02: 6:44:37 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -497,7 +497,7 @@ The term “full model” has a second use: in model selection, it often means t
 > plot_PIs_and_CIs(bw, bw_lm2)
 > ```
 >
-> [![](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-10-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-10-1.png "Figure 1.3 (a): Model (linear with age:sex interaction)")
+> [![Two panels, one for each sex, of birthweight against gestational age. Each panel has a straight rising fitted line inside a dark confidence band and a lighter, wider prediction band.](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-10-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-10-1.png "Figure 1.3 (a): Model (linear with age:sex interaction)")
 >
 > \(a\) [Model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) (linear with age:sex [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction))
 >
@@ -507,7 +507,7 @@ The term “full model” has a second use: in model selection, it often means t
 > plot_PIs_and_CIs(bw |> mutate(age = factor(age)), lm_max)
 > ```
 >
-> [![](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-11-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-11-1.png "Figure 1.3 (b): Saturated model")
+> [![Two panels, one for each sex, of birthweight against gestational age. The fitted values are joined by a jagged line that bends at each observed age. The dark confidence band and the lighter prediction band are also jagged, and both are wider than those of the straight-line model.](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-11-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-11-1.png "Figure 1.3 (b): Saturated model")
 >
 > \(b\) Saturated model
 >
@@ -800,7 +800,7 @@ lm0 |>
 > plot_PIs_and_CIs(bw, lm0)
 > ```
 >
-> [![](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-18-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-18-1.png "Figure 1.5 (a): Null model")
+> [![Two panels, one for each sex, of birthweight against gestational age. The fitted line is flat at about 2,970 grams in both panels, with flat confidence and prediction bands, so most points at young ages lie below the line and most points at old ages lie above it.](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-18-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-18-1.png "Figure 1.5 (a): Null model")
 >
 > \(a\) Null model
 >
@@ -810,7 +810,7 @@ lm0 |>
 > plot_PIs_and_CIs(bw, bw_lm2)
 > ```
 >
-> [![](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-19-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-19-1.png "Figure 1.5 (b): Model (linear with age:sex interaction)")
+> [![Two panels, one for each sex, of birthweight against gestational age. Each panel has a straight rising fitted line inside a dark confidence band and a lighter, wider prediction band.](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-19-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-19-1.png "Figure 1.5 (b): Model (linear with age:sex interaction)")
 >
 > \(b\) [Model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) (linear with age:sex [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction))
 >
@@ -876,7 +876,7 @@ lrtest(bw_lm2, lm0)
 > plot_PIs_and_CIs(bw, lm0)
 > ```
 >
-> [![](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-24-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-24-1.png "Figure 1.6 (a): Null model")
+> [![Two panels, one for each sex, of birthweight against gestational age. The fitted line is flat at about 2,970 grams in both panels, with flat confidence and prediction bands, so most points at young ages lie below the line and most points at old ages lie above it.](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-24-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-24-1.png "Figure 1.6 (a): Null model")
 >
 > \(a\) Null model
 >
@@ -886,7 +886,7 @@ lrtest(bw_lm2, lm0)
 > plot_PIs_and_CIs(bw, bw_lm1)
 > ```
 >
-> [![](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-25-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-25-1.png "Figure 1.6 (b): No-interactions model (parallel slopes)")
+> [![Two panels, one for each sex, of birthweight against gestational age. The fitted lines rise with the same slope in both panels, and the line for males is higher. Each line has a dark confidence band and a lighter, wider prediction band.](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-25-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-25-1.png "Figure 1.6 (b): No-interactions model (parallel slopes)")
 >
 > \(b\) No-interactions model (parallel slopes)
 >
@@ -896,7 +896,7 @@ lrtest(bw_lm2, lm0)
 > plot_PIs_and_CIs(bw, bw_lm2)
 > ```
 >
-> [![](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-26-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-26-1.png "Figure 1.6 (c): Model (linear with age:sex interaction)")
+> [![Two panels, one for each sex, of birthweight against gestational age. Each panel has a straight rising fitted line inside a dark confidence band and a lighter, wider prediction band.](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-26-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-26-1.png "Figure 1.6 (c): Model (linear with age:sex interaction)")
 >
 > \(c\) [Model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) (linear with age:sex [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction))
 >
@@ -906,7 +906,7 @@ lrtest(bw_lm2, lm0)
 > plot_PIs_and_CIs(bw |> mutate(age = factor(age)), lm_max)
 > ```
 >
-> [![](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-27-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-27-1.png "Figure 1.6 (d): Saturated model")
+> [![Two panels, one for each sex, of birthweight against gestational age. The fitted values are joined by a jagged line that bends at each observed age. The dark confidence band and the lighter prediction band are also jagged, and both are wider than those of the straight-line model.](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-27-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-27-1.png "Figure 1.6 (d): Saturated model")
 >
 > \(d\) Saturated model
 >

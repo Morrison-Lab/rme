@@ -402,8 +402,9 @@ text-align: center;
 </section></section><section><section id="categorical-covariates-with-more-than-two-levels" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Categorical covariates with more than two levels</h1>
 
-</section><section class="slide level2"><h3 id="example-birthweight">Example: <code>birthweight</code>
-</h3>
+</section><section id="example-birthweight" class="slide level2" data-number="1.1"><h2>
+<span class="header-section-number">1.1</span> Example: <code>birthweight</code>
+</h2>
 <p>In the birthweight example, the variable <code>sex</code> had only two observed values:</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="fu">unique</span>(bw<span class="sc">$</span>sex)</span>
@@ -412,8 +413,9 @@ text-align: center;
 </details>
 </div>
 <p>If there are more than two observed values, we can’t just use a single variable with 0s and 1s.</p>
-<h3 id="example-diabetes-treatment-in-hers">Example: diabetes treatment in <code>hers</code>
-</h3>
+</section><section id="example-diabetes-treatment-in-hers" class="slide level2" data-number="1.2"><h2>
+<span class="header-section-number">1.2</span> Example: diabetes treatment in <code>hers</code>
+</h2>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>hers_dm <span class="ot">&lt;-</span></span>
 <span id="cb4-2"><a aria-label="2"></a>  rmb<span class="sc">::</span>hers <span class="sc">|&gt;</span></span>
@@ -794,7 +796,8 @@ Table&nbsp;5: Mean fasting glucose (mg/dL) by diabetes <a href="https://morrison
 </ul>
 <p>Each <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted model</a> has equal steps, as <a href="#/prp-numeric-coding-steps" class="quarto-xref">Proposition&nbsp;1</a> requires: 8.7 mg/dL for the first coding, and 14.2 mg/dL for the second coding. The two codings describe the same three groups, but they give different <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> for every group.</p>
 </div>
-<h3 id="lets-see-what-r-does-with-categorical-variables-by-default">Let’s see what R does with categorical variables by default:</h3>
+</section><section id="lets-see-what-r-does-with-categorical-variables-by-default" class="slide level2" data-number="1.3"><h2>
+<span class="header-section-number">1.3</span> Let’s see what R does with categorical variables by default:</h2>
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>hers_dm_lm2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(glucose <span class="sc">~</span> treatment, <span class="at">data =</span> hers_dm)</span>
 <span id="cb11-2"><a aria-label="2"></a>hers_dm_lm2 <span class="sc">|&gt;</span></span>
 <span id="cb11-3"><a aria-label="3"></a>  <span class="fu">parameters</span>() <span class="sc">|&gt;</span></span>
@@ -865,7 +868,8 @@ Table&nbsp;6: Model of fasting glucose (mg/dL) with diabetes treatment as a <a h
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><h3 id="re-parametrize-with-no-intercept">Re-parametrize with no intercept</h3>
+      }</style></aside></section><section id="re-parametrize-with-no-intercept" class="slide level2" data-number="1.4"><h2>
+<span class="header-section-number">1.4</span> Re-parametrize with no intercept term</h2>
 <p>If you don’t want to compare each group with a <a href="https://morrison-lab.github.io/sds/data.html#def-reference-level" class="cross-site-xref">reference level</a>, you can remove the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept" class="cross-site-xref">intercept term</a> with <code>- 1</code>, as in <a href="../chapters/Linear-models-overview.html#tbl-bw-model-coefs-strat">the birthweight model with a separate line for each sex</a>:</p>
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>hers_dm_lm2_no_int <span class="ot">&lt;-</span> <span class="fu">lm</span>(glucose <span class="sc">~</span> treatment <span class="sc">-</span> <span class="dv">1</span>, <span class="at">data =</span> hers_dm)</span>
 <span id="cb12-2"><a aria-label="2"></a>hers_dm_lm2_no_int <span class="sc">|&gt;</span></span>
@@ -926,7 +930,8 @@ Table&nbsp;7: Model of fasting glucose (mg/dL) with one mean for each diabetes t
 </div>
 </figure>
 </div>
-<h3 id="lets-see-what-these-new-models-look-like">Let’s see what these new models look like:</h3>
+</section><section id="lets-see-what-these-new-models-look-like" class="slide level2" data-number="1.5"><h2>
+<span class="header-section-number">1.5</span> Let’s see what these new models look like:</h2>
 <p>In <a href="#/fig-hers-dm-no-intcpt" class="quarto-xref">Figure&nbsp;2</a>, the red line connects the three <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a> from the model with treatment as a <a href="https://morrison-lab.github.io/sds/data.html#def-categorical-var" class="cross-site-xref">categorical variable</a>. It rises from “none” (<span class="math inline">\(X=1\)</span>) to “insulin” (<span class="math inline">\(X=2\)</span>) and then falls to “pills” (<span class="math inline">\(X=3\)</span>), which the black line from the numeric coding cannot do: according to <a href="#/prp-numeric-coding-steps" class="quarto-xref">Proposition&nbsp;1</a>, the black line’s two steps are equal. Removing the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept" class="cross-site-xref">intercept term</a> changes the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> but not these estimated means, so one red line represents both versions of the model.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>hers_dm_plot2 <span class="ot">&lt;-</span></span>
 <span id="cb13-2"><a aria-label="2"></a>  hers_dm <span class="sc">|&gt;</span></span>
@@ -962,7 +967,8 @@ Figure&nbsp;2: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 </div>
 </figure>
 </div>
-<h3 id="lets-see-how-r-did-that">Let’s see how R did that:</h3>
+</section><section id="lets-see-how-r-did-that" class="slide level2" data-number="1.6"><h2>
+<span class="header-section-number">1.6</span> Let’s see how R did that:</h2>
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a><span class="fu">formula</span>(hers_dm_lm2)</span>
 <span id="cb14-2"><a aria-label="2"></a><span class="co">#&gt; glucose ~ treatment</span></span>
 <span id="cb14-3"><a aria-label="3"></a><span class="fu">model.matrix</span>(hers_dm_lm2) <span class="sc">|&gt;</span></span>
@@ -1712,7 +1718,7 @@ Figure&nbsp;5: <a href="https://morrison-lab.github.io/sds/exploratory-descripti
 <ol type="1">
 <li>Use <code><a href="https://rdrr.io/r/base/factor.html">ordered()</a></code> or <code>factor(ordered = TRUE)</code> to create the variable</li>
 <li>Consider using polynomial contrasts (<code>contr.poly</code>) which respect ordering</li>
-<li>Alternatively, treat the ordinal variable as numeric if equal spacing is reasonable</li>
+<li>Alternatively, treat the <a href="https://morrison-lab.github.io/sds/data.html#def-ordinal-var" class="cross-site-xref">ordinal variable</a> as numeric, if it is reasonable to assume that the mean <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> changes by the same amount from each <a href="https://morrison-lab.github.io/sds/data.html#def-categorical-var" class="cross-site-xref">level</a> to the next</li>
 <li>Check <code>?codingMatrices::contr.diff</code> for additional contrast options</li>
 </ol>
 <p>See <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">Sec. 2.4.4, p.&nbsp;43</span>]</a></span> and <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[5, <span class="nocase">Sec. 4.3.5, pp.&nbsp;84–87</span>]</a></span> for more details on contrasts for ordinal variables.</p>

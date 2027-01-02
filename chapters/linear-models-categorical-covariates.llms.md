@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02: 5:27:13 (UTC)
+Last modified: 2027-01-02: 6:44:37 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -111,7 +111,7 @@ This chapter extends the [Gaussian linear regression model](../chapters/Linear-m
 
 # 1 Categorical covariates with more than two levels
 
-### 1.0.1 Example: `birthweight`
+## 1.1 Example: `birthweight`
 
 In the birthweight example, the variable `sex` had only two observed values:
 
@@ -125,7 +125,7 @@ unique(bw$sex)
 
 If there are more than two observed values, we can’t just use a single variable with 0s and 1s.
 
-### 1.0.2 Example: diabetes treatment in `hers`
+## 1.2 Example: diabetes treatment in `hers`
 
 Show R code
 
@@ -351,7 +351,7 @@ In [Figure 1.1](#fig-hers-dm-numeric), the line passes above the [sample means]
 >
 > Each [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) has equal steps, as [Proposition 1.1](#prp-numeric-coding-steps) requires: 8.7 mg/dL for the first coding, and 14.2 mg/dL for the second coding. The two codings describe the same three groups, but they give different [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) for every group.
 
-### 1.0.3 Let’s see what R does with categorical variables by default:
+## 1.3 Let’s see what R does with categorical variables by default:
 
 > **NOTE:**
 >
@@ -374,7 +374,7 @@ In [Figure 1.1](#fig-hers-dm-numeric), the line passes above the [sample means]
 
 In [Table 1.6](#tbl-hers-dm-factor), the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) is the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean glucose of the women with no treatment, 139 mg/dL. The other two [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) are [differences](../chapters/Linear-models-overview.llms.md#def-coef-interp-procedure) from that group: estimated mean glucose is 18 mg/dL higher in the women taking pills and 29 mg/dL higher in the women taking insulin. These differences do not show that the medicines raise glucose. Diabetes treatment was not randomized in HERS, and women with more severe diabetes may have been more likely to receive medicines.
 
-### 1.0.4 Re-parametrize with no intercept
+## 1.4 Re-parametrize with no intercept term
 
 If you don’t want to compare each group with a [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level), you can remove the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) with `- 1`, as in [the birthweight model with a separate line for each sex](../chapters/Linear-models-overview.llms.md#tbl-bw-model-coefs-strat):
 
@@ -397,7 +397,7 @@ If you don’t want to compare each group with a [reference level](https://morri
 >
 > Table 1.7: Model of fasting glucose (mg/dL) with one mean for each diabetes treatment
 
-### 1.0.5 Let’s see what these new models look like:
+## 1.5 Let’s see what these new models look like:
 
 In [Figure 1.2](#fig-hers-dm-no-intcpt), the red line connects the three [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) from the model with treatment as a [categorical variable](https://morrison-lab.github.io/sds/data.html#def-categorical-var). It rises from “none” ($X=1$) to “insulin” ($X=2$) and then falls to “pills” ($X=3$), which the black line from the numeric coding cannot do: according to [Proposition 1.1](#prp-numeric-coding-steps), the black line’s two steps are equal. Removing the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) changes the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) but not these estimated means, so one red line represents both versions of the model.
 
@@ -431,7 +431,7 @@ In [Figure 1.2](#fig-hers-dm-no-intcpt), the red line connects the three [estim
 >
 > Figure 1.2: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean fasting glucose from the model with treatment as a [categorical variable](https://morrison-lab.github.io/sds/data.html#def-categorical-var) (red) and from the numeric coding of diabetes treatment (black). The horizontal axis marks only 1, 2, and 3, because $X$ takes no other values.
 
-### 1.0.6 Let’s see how R did that:
+## 1.6 Let’s see how R did that:
 
 > **NOTE:**
 >
@@ -1093,7 +1093,7 @@ We can create [ordinal variables](https://morrison-lab.github.io/sds/data.html#d
 >
 > 1.  Use [`ordered()`](https://rdrr.io/r/base/factor.html) or `factor(ordered = TRUE)` to create the variable
 > 2.  Consider using polynomial contrasts (`contr.poly`) which respect ordering
-> 3.  Alternatively, treat the ordinal variable as numeric if equal spacing is reasonable
+> 3.  Alternatively, treat the [ordinal variable](https://morrison-lab.github.io/sds/data.html#def-ordinal-var) as numeric, if it is reasonable to assume that the mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) changes by the same amount from each [level](https://morrison-lab.github.io/sds/data.html#def-categorical-var) to the next
 > 4.  Check `?codingMatrices::contr.diff` for additional contrast options
 >
 > See Dobson and Barnett [\[1, Sec. 2.4.4, p. 43\]](#ref-dobson4e) and Vittinghoff et al. [\[5, Sec. 4.3.5, pp. 84–87\]](#ref-vittinghoff2e) for more details on contrasts for ordinal variables.

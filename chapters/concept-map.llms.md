@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02: 5:27:13 (UTC)
+Last modified: 2027-01-02: 6:44:37 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -968,8 +968,8 @@ There are 900 labeled definitions and results in the notes. They use 396 prerequ
 > | [causal path](https://morrison-lab.github.io/cie/causal-diagrams.html#def-causal-path) | Definition | cie | 1 | 1 |
 > | [Off-diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-off-diagonal-entry) | Definition | lads | 1 | 1 |
 > | [Coefficients of a linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-lincom-coefficient) | Definition | lads | 1 | 1 |
-> | [Area under the ROC curve (ROC AUC)](https://morrison-lab.github.io/lds/chapters/metrics.html#def-roc-auc) | Definition | lds | 1 | 1 |
-> | [Receiver operating characteristic (ROC) curve](https://morrison-lab.github.io/lds/chapters/metrics.html#def-roc-curve) | Definition | lds | 1 | 1 |
+> | [Area under the ROC curve (ROC AUC)](https://morrison-lab.github.io/lds/chapters/detection-thresholds.html#def-roc-auc) | Definition | lds | 1 | 1 |
+> | [Receiver operating characteristic (ROC) curve](https://morrison-lab.github.io/lds/chapters/detection-thresholds.html#def-roc-curve) | Definition | lds | 1 | 1 |
 > | [Derivation](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-derivation) | Definition | mcs | 1 | 1 |
 > | [Result](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-result) | Definition | mcs | 1 | 1 |
 > | [Graph of a function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) | Definition | mcs | 1 | 1 |

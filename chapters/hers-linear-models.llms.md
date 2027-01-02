@@ -16,7 +16,7 @@ A worked example with several continuous predictors
 
 Published
 
-Last modified: 2027-01-02: 5:27:13 (UTC)
+Last modified: 2027-01-02: 6:44:37 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -343,17 +343,17 @@ Y\mid A, B &\ \sim_{\operatorname{ciid}}\ {\operatorname{N}\mathopen{}\left(\mu\
 > hers_lm1 |>
 >   parameters::parameters() |>
 >   parameters::print_md(
->     select = "{estimate}"
+>     select = "{estimate} ({ci})"
 >   )
 > ```
 >
-> | Parameter   | Coefficient |
-> |:------------|:-----------:|
-> | (Intercept) |   151.44    |
-> | age         |    -0.25    |
-> | BMI         |    0.37     |
+> | Parameter   |    Coefficient (CI)     |
+> |:------------|:-----------------------:|
+> | (Intercept) | 151.44 (134.24, 168.65) |
+> | age         |  -0.25 ( -0.47, -0.04)  |
+> | BMI         |   0.37 ( 0.11, 0.63)    |
 >
-> Table 1.2: Regression parameter estimates for [Model 1.1](#eq-hers-parallel)
+> Table 1.2: [Regression](../chapters/Intro-to-GLMs.llms.md#def-regression-model) [parameter](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) for [Model 1.1](#eq-hers-parallel), with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval)
 
 Show R code
 
@@ -485,18 +485,18 @@ So the [slope of mean LDL](https://morrison-lab.github.io/mds/algebra-polynomial
 > hers_lm2 |>
 >   parameters::parameters() |>
 >   parameters::print_md(
->     select = "{estimate}"
+>     select = "{estimate} ({ci})"
 >   )
 > ```
 >
-> | Parameter   | Coefficient |
-> |:------------|:-----------:|
-> | (Intercept) |   194.29    |
-> | age         |    -0.90    |
-> | BMI         |    -1.13    |
-> | age × BMI   |    0.02     |
+> | Parameter   |    Coefficient (CI)     |
+> |:------------|:-----------------------:|
+> | (Intercept) | 194.29 (120.49, 268.09) |
+> | age         |  -0.90 ( -2.01, 0.21)   |
+> | BMI         |  -1.13 ( -3.65, 1.39)   |
+> | age × BMI   |   0.02 ( -0.02, 0.06)   |
 >
-> Table 1.3: Regression parameter estimates for [Model 1.2](#eq-hers-interact)
+> Table 1.3: [Regression](../chapters/Intro-to-GLMs.llms.md#def-regression-model) [parameter](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) for [Model 1.2](#eq-hers-interact), with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval)
 
 > **NOTE:**
 >
@@ -616,6 +616,9 @@ Unlike the flat parallel-planes surface, the interaction model produces a twiste
 > ))
 > ht_df <- df.residual(hers_ht)
 > ht_ci <- ht_est + c(-1, 1) * qt(0.975, ht_df) * ht_se
+> c(estimate = ht_est, lower = ht_ci[1], upper = ht_ci[2])
+> #>  estimate     lower     upper 
+> #> -11.48394 -16.27327  -6.69461
 > ```
 >
 > Hormone therapy reduces mean LDL cholesterol among statin users by an [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) 11.5 mg/dL (95% confidence interval 6.7 to 16.3).
@@ -727,18 +730,18 @@ $${{\mathbb{E}\mathopen{}\left[Y \mid B=b, V=v\right]\mathclose{}}} =
 > hers_lm_strat |>
 >   parameters::parameters() |>
 >   parameters::print_md(
->     select = "{estimate}"
+>     select = "{estimate} ({ci})"
 >   )
 > ```
 >
-> | Parameter           | Coefficient |
-> |:--------------------|:-----------:|
-> | statins (no)        |   132.81    |
-> | statins (yes)       |   136.69    |
-> | statins (no) × BMI  |    0.64     |
-> | statins (yes) × BMI |    -0.08    |
+> | Parameter           |    Coefficient (CI)     |
+> |:--------------------|:-----------------------:|
+> | statins (no)        | 132.81 (123.87, 141.76) |
+> | statins (yes)       | 136.69 (124.24, 149.13) |
+> | statins (no) × BMI  |   0.64 ( 0.33, 0.95)    |
+> | statins (yes) × BMI |  -0.08 ( -0.51, 0.35)   |
 >
-> Table 1.4: Stratified regression estimates for `hers` data ([Model 1.6](#eq-hers-strat))
+> Table 1.4: Stratified regression estimates for `hers` data ([Model 1.6](#eq-hers-strat)) with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval)
 
 > **NOTE:**
 >
@@ -754,18 +757,18 @@ $${{\mathbb{E}\mathopen{}\left[Y \mid B=b, V=v\right]\mathclose{}}} =
 > hers_lm_statins_interact |>
 >   parameters::parameters() |>
 >   parameters::print_md(
->     select = "{estimate}"
+>     select = "{estimate} ({ci})"
 >   )
 > ```
 >
-> | Parameter           | Coefficient |
-> |:--------------------|:-----------:|
-> | (Intercept)         |   132.81    |
-> | statins (yes)       |    3.87     |
-> | BMI                 |    0.64     |
-> | statins (yes) × BMI |    -0.72    |
+> | Parameter           |    Coefficient (CI)     |
+> |:--------------------|:-----------------------:|
+> | (Intercept)         | 132.81 (123.87, 141.76) |
+> | statins (yes)       |  3.87 (-11.46, 19.20)   |
+> | BMI                 |   0.64 ( 0.33, 0.95)    |
+> | statins (yes) × BMI |  -0.72 ( -1.25, -0.19)  |
 >
-> Table 1.5: Regression parameter estimates for [Model 1.7](#eq-hers-strat-interact)
+> Table 1.5: Regression parameter estimates for [Model 1.7](#eq-hers-strat-interact) with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval)
 
 ## 1.5 Predictions after rescaling covariates
 

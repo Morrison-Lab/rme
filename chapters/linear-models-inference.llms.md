@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02: 5:27:13 (UTC)
+Last modified: 2027-01-02: 6:44:37 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -763,9 +763,17 @@ A small $p$-value says that an estimated slope is distinguishable from zero. It 
 > tiny_coef <- summary(lm_tiny)$coefficients["x_sim", ]
 > tiny_ci <- confint(lm_tiny)["x_sim", ]
 > tiny_r2 <- summary(lm_tiny)$r.squared
+> tiny_coef
+> #>    Estimate  Std. Error     t value    Pr(>|t|) 
+> #> 1.10143e-02 9.98920e-04 1.10262e+01 2.86756e-28
+> tiny_ci
+> #>      2.5 %     97.5 % 
+> #> 0.00905644 0.01297214
+> tiny_r2
+> #> [1] 0.000121563
 > ```
 >
-> The estimated slope is 0.011 (standard error 0.001), with a 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) of (0.00906, 0.013) and $p =$ \<2e-16. We reject the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) $H_0: \beta_{1} = 0$, yet the model explains 0.012% of the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $Y$. The confidence interval tells the same story: it excludes zero, and every value in it is tiny.
+> The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) slope is 0.0110 ([standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) 0.0010), with a 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) of (0.0091, 0.0130) and $p < 0.001$. We reject the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) $H_0: \beta_{1} = 0$, yet the model explains 0.012% of the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $Y$. The confidence interval tells the same story: it excludes zero, and every value in it is tiny.
 
 > **NOTE:**
 >
@@ -965,7 +973,7 @@ Some reports say that a [p-value](https://morrison-lab.github.io/sds/inference.h
 > #> 1 3210.6 3062.2 3359
 > ```
 >
-> The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is 3210.6 g, with 95% confidence interval $\mathopen{}\left[3062.2, 3359\right]\mathclose{}$. [`predict()`](https://rdrr.io/r/stats/predict.html) gives the same [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval).
+> The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is 3210.6 g, with 95% confidence interval $\mathopen{}\left[3062.2, 3359.0\right]\mathclose{}$. [`predict()`](https://rdrr.io/r/stats/predict.html) gives the same [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval).
 
 > **NOTE:**
 >
@@ -1058,6 +1066,10 @@ Some reports say that a [p-value](https://morrison-lab.github.io/sds/inference.h
 >   newdata = data.frame(sex = "male", age = 40),
 >   se.fit = TRUE
 > )$se.fit
+> se_mean <- sqrt(se_mean_var)
+> c(by_hand = se_mean[[1]], predict = se_mean_predict[[1]])
+> #> by_hand predict 
+> #> 71.1471 71.1471
 > ```
 >
 > The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\Sigma} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is 5062 g$^2$, so the [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) is $\sqrt{5062} = 71.1$ g. [`predict()`](https://rdrr.io/r/stats/predict.html) reports the same value, 71.1 g.
@@ -1150,7 +1162,7 @@ Alternatively, [`predict()`](https://rdrr.io/r/stats/predict.html) with `interva
 >   theme(legend.position = "bottom")
 > ```
 >
-> [![](linear-models-inference_files/figure-revealjs/unnamed-chunk-10-1.png)](linear-models-inference_files/figure-revealjs/unnamed-chunk-10-1.png "Figure 1.4: Predicted values and confidence bands for the birthweight model with interaction term")
+> [![Scatter plot of birthweight against gestational age with one rising fitted line for each sex, each inside a shaded confidence band. The line for males is higher at every age, and the gap between the lines narrows with age. The two bands overlap, and they are widest at the youngest and oldest ages.](linear-models-inference_files/figure-revealjs/unnamed-chunk-10-1.png)](linear-models-inference_files/figure-revealjs/unnamed-chunk-10-1.png "Figure 1.4: Predicted values and confidence bands for the birthweight model with interaction term")
 >
 > Figure 1.4: [Predicted values](../chapters/Linear-models-overview.llms.md#def-predicted-value) and confidence bands for the `birthweight` model with [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term)
 
@@ -1608,7 +1620,9 @@ The [number of observations](https://morrison-lab.github.io/sds/exploratory-desc
 
 > **NOTE:**
 >
-> **Example 1.19 (Difference in mean birthweight as a linear combination)** For the `birthweight` model with an interaction (`bw_lm2`), let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ be the covariate pattern for males and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ the pattern for females, both at 40 weeks. The code below computes $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, and compares $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ with the difference in the two predicted means:
+> **Example 1.19 (Difference in mean birthweight as a linear combination)**
+>
+> For the `birthweight` model with an interaction (`bw_lm2`), let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ be the covariate pattern for males and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ the pattern for females, both at 40 weeks. The code below computes $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, and compares $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ with the difference in the two predicted means:
 >
 > Show R code
 >
@@ -1621,6 +1635,9 @@ The [number of observations](https://morrison-lab.github.io/sds/exploratory-desc
 > ex_delta_x <- ex_design[2, ] - ex_design[1, ]
 > ex_lincom <- sum(ex_delta_x * coef(bw_lm2))
 > ex_diff <- diff(predict(bw_lm2, newdata = ex_pair))
+> c(linear_combination = ex_lincom, difference = ex_diff[[1]])
+> #> linear_combination         difference 
+> #>            136.305            136.305
 > ```
 >
 > The linear combination is 136.3 grams, and the difference in predicted means is 136.3 grams, so [Theorem 1.7](#thm-diff-means-lincom) holds for the fitted coefficients.
@@ -1718,6 +1735,10 @@ Compare [Equation 1.59](#eq-est-se-diff-means) with the formula for [inference 
 >   newdata = data.frame(sex = c("male", "female"), age = 40),
 >   se.fit = TRUE
 > )$se.fit
+> se_diff <- sqrt(se_diff_var)
+> c(difference = se_diff, boys = se_each[[1]], girls = se_each[[2]])
+> #> difference       boys      girls 
+> #>    95.8459    71.1471    64.2224
 > ```
 >
 > The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is 9186 g$^2$, so the [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) is $\sqrt{9186} = 95.8$ g. It is larger than the standard error of either mean (71.1 g for boys and 64.2 g for girls), because this model computes the boys’ mean and the girls’ mean from different babies, so their variances add up.
@@ -2277,7 +2298,7 @@ See [`?predict.lm`](https://rdrr.io/r/stats/predict.lm.html) for more.
 > plot_PIs_and_CIs(bw, bw_lm2)
 > ```
 >
-> [![](linear-models-inference_files/figure-revealjs/unnamed-chunk-14-1.png)](linear-models-inference_files/figure-revealjs/unnamed-chunk-14-1.png "Figure 1.10: Confidence and prediction intervals for birthweight model")
+> [![Two panels, one for each sex, of birthweight against gestational age with a rising fitted line. A dark confidence band surrounds each line, and a lighter prediction band, at least twice as wide at most ages, contains every point.](linear-models-inference_files/figure-revealjs/unnamed-chunk-14-1.png)](linear-models-inference_files/figure-revealjs/unnamed-chunk-14-1.png "Figure 1.10: Confidence and prediction intervals for birthweight model")
 >
 > Figure 1.10: [Confidence](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) and [prediction intervals](https://morrison-lab.github.io/sds/prediction-intervals.html#def-prediction-interval) for `birthweight` [model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact)
 

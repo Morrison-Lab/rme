@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02: 5:27:13 (UTC)
+Last modified: 2027-01-02: 6:44:37 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -431,7 +431,7 @@ Y_i \mid M_i, A_i &\ \sim_{\perp\!\!\!\perp}\ \operatorname{N}(\mu(M_i, A_i), \s
 > print(plot2)
 > ```
 >
-> [![](Linear-models-overview_files/figure-revealjs/unnamed-chunk-6-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-6-1.png "Figure 2.3: Graph of Model 2.3 for birthweight data")
+> [![Scatter plot of birthweight against gestational age with two parallel rising lines, one for each sex. The line for males is about 160 grams higher than the line for females at every age.](Linear-models-overview_files/figure-revealjs/unnamed-chunk-6-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-6-1.png "Figure 2.3: Graph of Model 2.3 for birthweight data")
 >
 > Figure 2.3: Graph of [Model 2.3](#eq-lm-parallel) for `birthweight` data
 
@@ -793,7 +793,7 @@ Now, the [slope of](#def-coef-interp-procedure) mean birthweight ${{\mathbb{E}\m
 
 ------------------------------------------------------------------------
 
-Here’s another way we could rewrite this model (by collecting terms involving $M$):
+Here’s another way we could rewrite this model (by collecting the terms that involve $A$):
 
 $${{\mathbb{E}\mathopen{}\left[Y \mid M, A\right]\mathclose{}}} = \beta_0 + \beta_M M+ (\beta_A + \beta_{AM} M) A
 \tag{2.21}$$
@@ -2931,8 +2931,8 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 >
 > [Fitted values](#def-fitted-value) and [predicted values](#def-predicted-value) use the same formula, which is ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ in a [linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression), according to [Proposition 4.3](#prp-predicted-value-linear). However, they answer different questions:
 >
-> - A **fitted value** $\hat{y}_i$ describes an [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) that is already in the dataset. Its [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y_{i}$ helped determine $\hat{\beta}$, so the model has already “seen” $y_{i}$.
-> - A **predicted value** $\hat{y}$ describes a new or hypothetical observation with covariate vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, whose outcome was not used to estimate $\hat{\beta}$ (and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ need not match any $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$ in the data).
+> - A **fitted value** $\hat{y}_i$ describes an [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) that is already in the dataset. Its [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y_{i}$ helped determine $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, so the model has already “seen” $y_{i}$.
+> - A **predicted value** $\hat{y}$ describes a new or hypothetical observation with covariate vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, whose outcome was not used to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ (and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ need not match any $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$ in the data).
 >
 > Because each observation pulls the fitted line toward itself, fitted values tend to be closer to their observed outcomes than predicted values are to the outcomes of new observations. So the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) $y_{i}- \hat{y}_i$ tend to understate how far off the model’s predictions will be for new data.
 >
@@ -2963,7 +2963,7 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 >
 > **Exercise 4.1 (Likelihood for simple linear regression)** (adapted from Kleinbaum et al. [\[7\]](#ref-kleinbaum2014applied), Chapter 21, and Dobson and Barnett [\[1\]](#ref-dobson4e), Chapter 6)
 >
-> Suppose $y_i \mid x_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{N}(\mu_i, \sigma^2)$, where $\mu_i = \beta_0 + \beta_1 x_i$.
+> Suppose $Y_i \mid X_i = x_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{N}(\mu_i, \sigma^2)$, where $\mu_i = \beta_0 + \beta_1 x_i$.
 >
 > State the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) $\mathcal{L}(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ for observed data $(y_i, x_i)$, $i = 1, \ldots, n$.
 
@@ -2991,13 +2991,36 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 >
 > *Solution*. $$\begin{aligned}
 > \ell
+> &= {\operatorname{log}\mathopen{}\left\{\prod_{i=1}^{n} (2\pi\sigma^2)^{-1/2}{\operatorname{exp}\mathopen{}\left\{-\frac{(y_i-\mu_i)^2}{2\sigma^2}\right\}\mathclose{}}\right\}\mathclose{}}
+> \\ &\quad \text{(log of the likelihood)}
+> \\
 > &= \sum_{i=1}^{n} {\operatorname{log}\mathopen{}\left\{(2\pi\sigma^2)^{-1/2}{\operatorname{exp}\mathopen{}\left\{-\frac{(y_i-\mu_i)^2}{2\sigma^2}\right\}\mathclose{}}\right\}\mathclose{}}
+> \\ &\quad \text{(log of a product)}
+> \\
+> &= {\sum_{i=1}^{n} \mathopen{}\left({\operatorname{log}\mathopen{}\left\{(2\pi\sigma^2)^{-1/2}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{-\frac{(y_i-\mu_i)^2}{2\sigma^2}\right\}\mathclose{}}\right\}\mathclose{}}\right)\mathclose{}}
+> \\ &\quad \text{(log of a product)}
+> \\
+> &= {\sum_{i=1}^{n} \mathopen{}\left({\operatorname{log}\mathopen{}\left\{(2\pi\sigma^2)^{-1/2}\right\}\mathclose{}} - \frac{(y_i-\mu_i)^2}{2\sigma^2}\right)\mathclose{}}
+> \\ &\quad \text{(the log undoes the exponential)}
+> \\
+> &= {\sum_{i=1}^{n} \mathopen{}\left(-\frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{(y_i-\mu_i)^2}{2\sigma^2}\right)\mathclose{}}
+> \\ &\quad \text{(log of a power)}
+> \\
+> &= {\sum_{i=1}^{n} \mathopen{}\left(-\frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}\right)\mathclose{}}
+>    - \sum_{i=1}^{n} \frac{(y_i-\mu_i)^2}{2\sigma^2}
+> \\ &\quad \text{(split the sum)}
+> \\
+> &= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
+>    - \sum_{i=1}^{n} \frac{(y_i-\mu_i)^2}{2\sigma^2}
+> \\ &\quad \text{(add } n\text{ equal terms)}
 > \\
 > &= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
 >    - \frac{1}{2\sigma^2}\sum_{i=1}^{n} (y_i - \mu_i)^2
+> \\ &\quad \text{(factor out the constant)}
 > \\
 > &= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
->    - \frac{\operatorname{RSS}}{2\sigma^2}
+>    - \frac{1}{2\sigma^2}\operatorname{RSS}
+> \\ &\quad \text{(definition of } \operatorname{RSS}\text{)}
 > \end{aligned}
 > \tag{4.42}$$
 
@@ -3019,7 +3042,7 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 >
 > **Exercise 4.4 (Score equations for simple linear regression)** (adapted from Dobson and Barnett [\[1\]](#ref-dobson4e), Chapter 6)
 >
-> Consider the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) from [Exercise 4.1](#exr-prac-linreg-lik).
+> Consider the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) from [Exercise 4.2](#exr-prac-linreg-lik-log).
 >
 > Show that the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) $\frac{\partial \ell}{\partial \beta_0} = 0$ and $\frac{\partial \ell}{\partial \beta_1} = 0$ are equivalent to the [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations):
 >
@@ -3032,7 +3055,7 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 
 > **NOTE:**
 >
-> *Solution*. [Exercise 4.1](#exr-prac-linreg-lik) gives the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik)
+> *Solution*. [Exercise 4.2](#exr-prac-linreg-lik-log) gives the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik)
 >
 > $$\ell= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
 >        - \frac{1}{2\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)^2
@@ -3114,7 +3137,7 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 
 > **NOTE:**
 >
-> **Exercise 4.5 (Closed-form OLS estimators (adapted from Vittinghoff et al. [\[3\]](#ref-vittinghoff2e), Chapter 4))** The [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations) from [Exercise 4.4](#exr-prac-linreg-score) have these closed-form [solutions](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution):
+> **Exercise 4.5 (Closed-form OLS estimators (adapted from Vittinghoff et al. [\[3\]](#ref-vittinghoff2e), Chapter 4))** Suppose that the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) values $x_1, \ldots, x_{n}$ are not all equal. Then the [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations) from [Exercise 4.4](#exr-prac-linreg-score) have these [closed-form](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-closed-form-expression) [solutions](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution):
 >
 > $$\begin{aligned}
 > \hat{\beta}_{1} &= \frac{\sum_{i=1}^{n} {\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} {\mathopen{}\left(y_i - {\bar{y}}\right)\mathclose{}}}
@@ -3128,34 +3151,100 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 
 > **NOTE:**
 >
-> *Solution*. Start from the two [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations) in [Exercise 4.4](#exr-prac-linreg-score). Divide both sides of the first one by $n$:
+> *Solution*. Start from the two [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations) in [Exercise 4.4](#exr-prac-linreg-score). The first one gives $\hat{\beta}_{0}$:
 >
-> $${\bar{y}}= \hat{\beta}_{0} + \hat{\beta}_{1}{\bar{x}}
-> \quad \Rightarrow \quad
-> \hat{\beta}_{0} = {\bar{y}}- \hat{\beta}_{1}{\bar{x}}
+> $$\begin{aligned}
+> \sum_{i=1}^{n} y_i &= n\hat{\beta}_{0} + \hat{\beta}_{1}\sum_{i=1}^{n} x_i
+> \\ &\quad \text{(first normal equation)}
+> \\
+> {\bar{y}}&= \hat{\beta}_{0} + \hat{\beta}_{1}{\bar{x}}
+> \\ &\quad \text{(divide both sides by } n\text{)}
+> \\
+> \hat{\beta}_{0} &= {\bar{y}}- \hat{\beta}_{1}{\bar{x}}
+> \\ &\quad \text{(subtract } \hat{\beta}_{1}{\bar{x}}\text{)}
+> \end{aligned}
 > \tag{4.50}$$
 >
-> Substituting into the second normal equation:
+> Substitute this [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) for $\hat{\beta}_{0}$ into the second normal equation:
 >
 > $$\begin{aligned}
 > \sum_{i=1}^{n} x_i y_i
-> &= ({\bar{y}}- \hat{\beta}_{1}{\bar{x}})\sum_{i=1}^{n} x_i
+> &= \hat{\beta}_{0}\sum_{i=1}^{n} x_i
 >    + \hat{\beta}_{1}\sum_{i=1}^{n} x_i^2
+> \\ &\quad \text{(second normal equation)}
 > \\
-> \sum_{i=1}^{n} x_i y_i - {\bar{y}}\sum_{i=1}^{n} x_i
-> &= \hat{\beta}_{1}\mathopen{}\left(\sum_{i=1}^{n} x_i^2 - {\bar{x}}\sum_{i=1}^{n} x_i\right)\mathclose{}
+> &= \mathopen{}\left({\bar{y}}- \hat{\beta}_{1}{\bar{x}}\right)\mathclose{}\sum_{i=1}^{n} x_i
+>    + \hat{\beta}_{1}\sum_{i=1}^{n} x_i^2
+> \\ &\quad \text{(substitute for } \hat{\beta}_{0} \text{)}
 > \\
-> \sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}
-> &= \hat{\beta}_{1}\mathopen{}\left(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2\right)\mathclose{}
+> &= \mathopen{}\left({\bar{y}}- \hat{\beta}_{1}{\bar{x}}\right)\mathclose{}n{\bar{x}}
+>    + \hat{\beta}_{1}\sum_{i=1}^{n} x_i^2
+> \\ &\quad \text{(the sum is } n\text{ times the mean)}
+> \\
+> &= n{\bar{x}}{\bar{y}}- \hat{\beta}_{1}n{\bar{x}}^2
+>    + \hat{\beta}_{1}\sum_{i=1}^{n} x_i^2
+> \\ &\quad \text{(distribute)}
+> \\
+> &= n{\bar{x}}{\bar{y}}
+>    + \hat{\beta}_{1}\mathopen{}\left(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2\right)\mathclose{}
+> \\ &\quad \text{(factor out } \hat{\beta}_{1} \text{)}
 > \end{aligned}
 > \tag{4.51}$$
 >
-> Using the identities $\sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}= \sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})$ and $\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2 = \sum_{i=1}^{n} (x_i - {\bar{x}})^2$:
+> Subtract $n{\bar{x}}{\bar{y}}$ from both sides:
 >
-> $$\hat{\beta}_{1}
-> = \frac{\sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})}
->        {\sum_{i=1}^{n} (x_i - {\bar{x}})^2}
+> $$\sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}
+> = \hat{\beta}_{1}\mathopen{}\left(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2\right)\mathclose{}
 > \tag{4.52}$$
+>
+> The left side of [Equation 4.52](#eq-slr-second-normal-eq-reduced) is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of products of [deviations from the means](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation):
+>
+> $$\begin{aligned}
+> &\sum_{i=1}^{n} {\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} {\mathopen{}\left(y_i - {\bar{y}}\right)\mathclose{}}
+> \\
+> &= {\sum_{i=1}^{n} \mathopen{}\left(x_iy_i - x_i{\bar{y}}- {\bar{x}}y_i + {\bar{x}}{\bar{y}}\right)\mathclose{}}
+> \\ &\quad \text{(expand the product)}
+> \\
+> &= \sum_{i=1}^{n} x_iy_i - \sum_{i=1}^{n}x_i{\bar{y}}
+>    - \sum_{i=1}^{n}{\bar{x}}y_i + \sum_{i=1}^{n}{\bar{x}}{\bar{y}}
+> \\ &\quad \text{(split the sum)}
+> \\
+> &= \sum_{i=1}^{n} x_iy_i - {\bar{y}}\sum_{i=1}^{n}x_i
+>    - {\bar{x}}\sum_{i=1}^{n}y_i + \sum_{i=1}^{n}{\bar{x}}{\bar{y}}
+> \\ &\quad \text{(factor out the constants)}
+> \\
+> &= \sum_{i=1}^{n} x_iy_i - {\bar{y}}\sum_{i=1}^{n}x_i
+>    - {\bar{x}}\sum_{i=1}^{n}y_i + n{\bar{x}}{\bar{y}}
+> \\ &\quad \text{(add } n\text{ equal terms)}
+> \\
+> &= \sum_{i=1}^{n} x_iy_i - n{\bar{x}}{\bar{y}}
+>    - n{\bar{x}}{\bar{y}}+ n{\bar{x}}{\bar{y}}
+> \\ &\quad \text{(each sum is } n\text{ times its mean)}
+> \\
+> &= \sum_{i=1}^{n} x_iy_i - n{\bar{x}}{\bar{y}}
+> \\ &\quad \text{(cancel)}
+> \end{aligned}
+> \tag{4.53}$$
+>
+> The same steps with $x_i$ in place of $y_i$ give the factor in parentheses on the right side:
+>
+> $$\sum_{i=1}^{n} {\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}}^{2}
+> = \sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2
+> \tag{4.54}$$
+>
+> This sum is positive, because the $x_i$ are not all equal. So we can divide by it:
+>
+> $$\begin{aligned}
+> \sum_{i=1}^{n} {\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} {\mathopen{}\left(y_i - {\bar{y}}\right)\mathclose{}}
+> &= \hat{\beta}_{1}\sum_{i=1}^{n} {\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}}^{2}
+> \\ &\quad \text{(substitute both sums of deviations)}
+> \\
+> \hat{\beta}_{1}
+> &= \frac{\sum_{i=1}^{n} {\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} {\mathopen{}\left(y_i - {\bar{y}}\right)\mathclose{}}}
+>         {\sum_{i=1}^{n} {\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}}^{2}}
+> \\ &\quad \text{(divide by the sum of squared deviations)}
+> \end{aligned}
+> \tag{4.55}$$
 
 ------------------------------------------------------------------------
 
@@ -3166,7 +3255,7 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > Let $\mu(a, c) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid A=a, C=c\right]\mathclose{}}}$. Consider the [linear regression model](#def-lm-general-form)
 >
 > $$\mu(a, c) = \beta_0 + \beta_A a + \beta_C c,
-> \tag{4.53}$$
+> \tag{4.56}$$
 >
 > where:
 >
@@ -3221,7 +3310,7 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > \\ &= 55 + 20 + 6 && \text{(multiply)}
 > \\ &= 81 \text{ mmHg} && \text{(add)}
 > \end{aligned}
-> \tag{4.54}$$
+> \tag{4.57}$$
 
 > **NOTE:**
 >

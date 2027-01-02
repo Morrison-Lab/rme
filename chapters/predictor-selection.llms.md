@@ -16,7 +16,7 @@ Choosing which variables to include in a regression model
 
 Published
 
-Last modified: 2027-01-02: 5:27:13 (UTC)
+Last modified: 2027-01-02: 6:44:37 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1083,11 +1083,11 @@ Another measure compares [pairs](https://morrison-lab.github.io/mcs/chapters/car
 >
 > The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) C-statistic is 0.620.
 
-The [C-statistic](#def-c-statistic) is equal to the [area under the ROC curve](https://morrison-lab.github.io/lds/chapters/metrics.html#def-roc-auc) (AUC) [\[1, p. 397\]](#ref-vittinghoff2e). The C-statistic measures discrimination: the model’s ability to rank [events](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) above non-events.
+The [C-statistic](#def-c-statistic) is equal to the [area under the ROC curve](https://morrison-lab.github.io/lds/chapters/detection-thresholds.html#def-roc-auc) (AUC) [\[1, p. 397\]](#ref-vittinghoff2e). The C-statistic measures discrimination: the model’s ability to rank [events](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) above non-events.
 
 > **NOTE:**
 >
-> **Theorem 3.3 (The estimated C-statistic is the area under the ROC curve)** Suppose that $n_1$ people in a [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) had the [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) and $n_0$ people did not. Let $t_1$ to $t_K$ be the different values of their [predicted probabilities](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability), from the largest to the smallest. For each value $t_k$, consider the rule that [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) an event for everyone whose predicted probability is at least $t_k$. Plot the [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity) of the rule against one minus its [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity). Start at the [point](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-scatterplot) $(0, 0)$, and join the points in order with straight lines to draw the [ROC curve](https://morrison-lab.github.io/lds/chapters/metrics.html#def-roc-curve). Then the [area under the ROC curve](https://morrison-lab.github.io/lds/chapters/metrics.html#def-roc-auc), $\mathrm{AUC}$, is the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [C-statistic](#def-c-statistic) $\hat{C}$ from [Equation 3.14](#eq-c-statistic-estimate):
+> **Theorem 3.3 (The estimated C-statistic is the area under the ROC curve)** Suppose that $n_1$ people in a [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) had the [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) and $n_0$ people did not. Let $t_1$ to $t_K$ be the different values of their [predicted probabilities](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability), from the largest to the smallest. For each value $t_k$, consider the rule that [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) an event for everyone whose predicted probability is at least $t_k$. Plot the [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity) of the rule against one minus its [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity). Start at the [point](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-scatterplot) $(0, 0)$, and join the points in order with straight lines to draw the [ROC curve](https://morrison-lab.github.io/lds/chapters/detection-thresholds.html#def-roc-curve). Then the [area under the ROC curve](https://morrison-lab.github.io/lds/chapters/detection-thresholds.html#def-roc-auc), $\mathrm{AUC}$, is the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [C-statistic](#def-c-statistic) $\hat{C}$ from [Equation 3.14](#eq-c-statistic-estimate):
 >
 > $$\mathrm{AUC}= \hat{C}
 > \tag{3.15}$$
@@ -1124,7 +1124,7 @@ The [C-statistic](#def-c-statistic) is equal to the [area under the ROC curve](h
 
 > **NOTE:**
 >
-> **Example 3.6 (The area under the ROC curve of the model with age alone)** The model in [Example 3.5](#exm-c-statistic) gives men of the same age the same [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability). [Figure 3.1](#fig-c-statistic-auc) shows its [ROC curve](https://morrison-lab.github.io/lds/chapters/metrics.html#def-roc-curve), with one [point](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-scatterplot) for each age.
+> **Example 3.6 (The area under the ROC curve of the model with age alone)** The model in [Example 3.5](#exm-c-statistic) gives men of the same age the same [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability). [Figure 3.1](#fig-c-statistic-auc) shows its [ROC curve](https://morrison-lab.github.io/lds/chapters/detection-thresholds.html#def-roc-curve), with one [point](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-scatterplot) for each age.
 >
 > > **NOTE:**
 > >
@@ -1161,7 +1161,7 @@ The [C-statistic](#def-c-statistic) is equal to the [area under the ROC curve](h
 > >
 > > [![Sensitivity against one minus specificity for the model with age alone. The curve rises from the bottom left corner to the top right corner in about twenty straight pieces and lies above a dashed diagonal line. The region under the curve is shaded.](predictor-selection_files/figure-revealjs/c-statistic-auc-1.png)](predictor-selection_files/figure-revealjs/c-statistic-auc-1.png "Figure 3.1: ROC curve of a logistic regression model for coronary heart disease with age as its only predictor. The dashed line is the curve of a model that cannot tell the two groups apart.")
 > >
-> > Figure 3.1: [ROC curve](https://morrison-lab.github.io/lds/chapters/metrics.html#def-roc-curve) of a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for coronary heart disease with age as its only [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors). The dashed line is the curve of a model that cannot tell the two groups apart.
+> > Figure 3.1: [ROC curve](https://morrison-lab.github.io/lds/chapters/detection-thresholds.html#def-roc-curve) of a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for coronary heart disease with age as its only [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors). The dashed line is the curve of a model that cannot tell the two groups apart.
 >
 > The shaded area is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the areas of the trapezoids under the pieces of the curve, 0.620. It is the same number as the [C-statistic](#def-c-statistic) in [Example 3.5](#exm-c-statistic), as [Theorem 3.3](#thm-c-statistic-auc) says.
 

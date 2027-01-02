@@ -863,7 +863,7 @@ Figure&nbsp;3: Graph of <a href="#/eq-lm-parallel" class="quarto-xref">Model&nbs
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-6-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Graph of Model&nbsp;3 for birthweight data"><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-6-1.png" width="672"></a></p>
+<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-6-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Graph of Model&nbsp;3 for birthweight data"><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-6-1.png" alt="Scatter plot of birthweight against gestational age with two parallel rising lines, one for each sex. The line for males is about 160 grams higher than the line for females at every age." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1266,7 +1266,7 @@ Figure&nbsp;4: Birthweight model with an <a href="../chapters/Intro-to-GLMs.html
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside></section><section class="slide level2 scrollable"><p>Here’s another way we could rewrite this model (by collecting terms involving <span class="math inline">\(M\)</span>):</p>
+      }</style></aside></section><section class="slide level2 scrollable"><p>Here’s another way we could rewrite this model (by collecting the terms that involve <span class="math inline">\(A\)</span>):</p>
 <p><span id="eq-BW-lm-interact-by-sex"><span class="math display">\[
 {{\mathbb{E}\mathopen{}\left[Y \mid M, A\right]\mathclose{}}} = \beta_0 + \beta_M M+ (\beta_A + \beta_{AM} M) A
 \tag{21}\]</span></span></p>
@@ -3576,8 +3576,8 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <!-- one-point-remark-ok: the paragraphs all explain the single contrast between fitted and predicted values -->
 <p><a href="#/def-fitted-value">Fitted values</a> and <a href="#/def-predicted-value">predicted values</a> use the same formula, which is <span class="math inline">\({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> in a <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression" class="cross-site-xref">linear regression model</a>, according to <a href="#/prp-predicted-value-linear" class="quarto-xref">Proposition&nbsp;4</a>. However, they answer different questions:</p>
 <ul>
-<li>A <strong>fitted value</strong> <span class="math inline">\(\hat{y}_i\)</span> describes an <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> that is already in the dataset. Its <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(y_{i}\)</span> helped determine <span class="math inline">\(\hat{\beta}\)</span>, so the model has already “seen” <span class="math inline">\(y_{i}\)</span>.</li>
-<li>A <strong>predicted value</strong> <span class="math inline">\(\hat{y}\)</span> describes a new or hypothetical observation with covariate vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, whose outcome was not used to estimate <span class="math inline">\(\hat{\beta}\)</span> (and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> need not match any <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\)</span> in the data).</li>
+<li>A <strong>fitted value</strong> <span class="math inline">\(\hat{y}_i\)</span> describes an <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> that is already in the dataset. Its <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(y_{i}\)</span> helped determine <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>, so the model has already “seen” <span class="math inline">\(y_{i}\)</span>.</li>
+<li>A <strong>predicted value</strong> <span class="math inline">\(\hat{y}\)</span> describes a new or hypothetical observation with covariate vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, whose outcome was not used to <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> (and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> need not match any <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\)</span> in the data).</li>
 </ul>
 <p>Because each observation pulls the fitted line toward itself, fitted values tend to be closer to their observed outcomes than predicted values are to the outcomes of new observations. So the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a> <span class="math inline">\(y_{i}- \hat{y}_i\)</span> <!-- check-forward-crossrefs: allow: the Diagnostics for Linear Models chapter defines this term --> tend to understate how far off the model’s predictions will be for new data.</p>
 <p>Suppose that the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise" class="cross-site-xref">noise</a> terms are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> with the same <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\(\sigma^2\)</span>, and let <span class="math inline">\(h_{ii}\)</span> be the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-leverage" class="cross-site-xref">leverage</a> of observation <span class="math inline">\(i\)</span>. Two variances show the size of this <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a>:</p>
@@ -3614,7 +3614,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 
 </section><section class="slide level2"><div id="exr-prac-linreg-lik" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 17 (Likelihood for simple linear regression)</strong></span> (adapted from <span class="citation" data-cites="kleinbaum2014applied">Kleinbaum et al. <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>, Chapter 21, and <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, Chapter 6)</p>
-<p>Suppose <span class="math inline">\(y_i \mid x_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{N}(\mu_i, \sigma^2)\)</span>, where <span class="math inline">\(\mu_i = \beta_0 + \beta_1 x_i\)</span>.</p>
+<p>Suppose <span class="math inline">\(Y_i \mid X_i = x_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{N}(\mu_i, \sigma^2)\)</span>, where <span class="math inline">\(\mu_i = \beta_0 + \beta_1 x_i\)</span>.</p>
 <p>State the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> <span class="math inline">\(\mathcal{L}(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> for observed data <span class="math inline">\((y_i, x_i)\)</span>, <span class="math inline">\(i = 1, \ldots, n\)</span>. <!-- check-term-links: allow: "data" is ordinary English here --></p>
 </div>
 </section><section class="slide level2"><div class="proof solution">
@@ -3638,13 +3638,36 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <p><span class="proof-title"><em>Solution</em>. </span><span id="eq-prac-linreg-lik-log-solution"><span class="math display">\[
 \begin{aligned}
 \ell
+&amp;= {\operatorname{log}\mathopen{}\left\{\prod_{i=1}^{n} (2\pi\sigma^2)^{-1/2}{\operatorname{exp}\mathopen{}\left\{-\frac{(y_i-\mu_i)^2}{2\sigma^2}\right\}\mathclose{}}\right\}\mathclose{}}
+\\ &amp;\quad \text{(log of the likelihood)}
+\\
 &amp;= \sum_{i=1}^{n} {\operatorname{log}\mathopen{}\left\{(2\pi\sigma^2)^{-1/2}{\operatorname{exp}\mathopen{}\left\{-\frac{(y_i-\mu_i)^2}{2\sigma^2}\right\}\mathclose{}}\right\}\mathclose{}}
+\\ &amp;\quad \text{(log of a product)}
+\\
+&amp;= {\sum_{i=1}^{n} \mathopen{}\left({\operatorname{log}\mathopen{}\left\{(2\pi\sigma^2)^{-1/2}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{-\frac{(y_i-\mu_i)^2}{2\sigma^2}\right\}\mathclose{}}\right\}\mathclose{}}\right)\mathclose{}}
+\\ &amp;\quad \text{(log of a product)}
+\\
+&amp;= {\sum_{i=1}^{n} \mathopen{}\left({\operatorname{log}\mathopen{}\left\{(2\pi\sigma^2)^{-1/2}\right\}\mathclose{}} - \frac{(y_i-\mu_i)^2}{2\sigma^2}\right)\mathclose{}}
+\\ &amp;\quad \text{(the log undoes the exponential)}
+\\
+&amp;= {\sum_{i=1}^{n} \mathopen{}\left(-\frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{(y_i-\mu_i)^2}{2\sigma^2}\right)\mathclose{}}
+\\ &amp;\quad \text{(log of a power)}
+\\
+&amp;= {\sum_{i=1}^{n} \mathopen{}\left(-\frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}\right)\mathclose{}}
+   - \sum_{i=1}^{n} \frac{(y_i-\mu_i)^2}{2\sigma^2}
+\\ &amp;\quad \text{(split the sum)}
+\\
+&amp;= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
+   - \sum_{i=1}^{n} \frac{(y_i-\mu_i)^2}{2\sigma^2}
+\\ &amp;\quad \text{(add } n\text{ equal terms)}
 \\
 &amp;= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
    - \frac{1}{2\sigma^2}\sum_{i=1}^{n} (y_i - \mu_i)^2
+\\ &amp;\quad \text{(factor out the constant)}
 \\
 &amp;= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
-   - \frac{\operatorname{RSS}}{2\sigma^2}
+   - \frac{1}{2\sigma^2}\operatorname{RSS}
+\\ &amp;\quad \text{(definition of } \operatorname{RSS}\text{)}
 \end{aligned}
 \tag{101}\]</span></span></p>
 </div>
@@ -3658,7 +3681,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 </div>
 </section><section class="slide level2"><div id="exr-prac-linreg-score" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 20 (Score equations for simple linear regression)</strong></span> (adapted from <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, Chapter 6)</p>
-<p>Consider the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> from <a href="#/exr-prac-linreg-lik" class="quarto-xref">Exercise&nbsp;17</a>.</p>
+<p>Consider the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> from <a href="#/exr-prac-linreg-lik-log" class="quarto-xref">Exercise&nbsp;18</a>.</p>
 <p>Show that the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation" class="cross-site-xref">score equations</a> <span class="math inline">\(\frac{\partial \ell}{\partial \beta_0} = 0\)</span> and <span class="math inline">\(\frac{\partial \ell}{\partial \beta_1} = 0\)</span> are equivalent to the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations" class="cross-site-xref">normal equations</a>:</p>
 <p><span id="eq-prac-linreg-normal-equations"><span class="math display">\[
 \begin{aligned}
@@ -3669,7 +3692,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \tag{102}\]</span></span></p>
 </div>
 <div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span><a href="#/exr-prac-linreg-lik" class="quarto-xref">Exercise&nbsp;17</a> gives the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a></p>
+<p><span class="proof-title"><em>Solution</em>. </span><a href="#/exr-prac-linreg-lik-log" class="quarto-xref">Exercise&nbsp;18</a> gives the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a></p>
 <p><span id="eq-prac-linreg-score-loglik"><span class="math display">\[
 \ell= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
        - \frac{1}{2\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)^2
@@ -3743,7 +3766,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <p>Each step can be reversed, so the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation" class="cross-site-xref">score equations</a> and the normal equations have the same solution. That solution gives the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">OLS</a> and <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimators</a> <span class="math inline">\(\hat{\beta}_0\)</span> and <span class="math inline">\(\hat{\beta}_1\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-slr-closed-form" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 21 (Closed-form OLS estimators (adapted from <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, Chapter 4))</strong></span> The <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations" class="cross-site-xref">normal equations</a> from <a href="#/exr-prac-linreg-score" class="quarto-xref">Exercise&nbsp;20</a> have these closed-form <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution" class="cross-site-xref">solutions</a>:</p>
+<p><span class="theorem-title"><strong>Exercise 21 (Closed-form OLS estimators (adapted from <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, Chapter 4))</strong></span> Suppose that the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> values <span class="math inline">\(x_1, \ldots, x_{n}\)</span> are not all equal. Then the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations" class="cross-site-xref">normal equations</a> from <a href="#/exr-prac-linreg-score" class="quarto-xref">Exercise&nbsp;20</a> have these <a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-closed-form-expression" class="cross-site-xref">closed-form</a> <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution" class="cross-site-xref">solutions</a>:</p>
 <p><span id="eq-prac-slr-closed-form"><span class="math display">\[
 \begin{aligned}
 \hat{\beta}_{1} &amp;= \frac{\sum_{i=1}^{n} {\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} {\mathopen{}\left(y_i - {\bar{y}}\right)\mathclose{}}}
@@ -3755,39 +3778,102 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <p>Derive both solutions from the normal equations.</p>
 </div>
 <div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>Start from the two <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations" class="cross-site-xref">normal equations</a> in <a href="#/exr-prac-linreg-score" class="quarto-xref">Exercise&nbsp;20</a>. Divide both sides of the first one by <span class="math inline">\(n\)</span>:</p>
+<p><span class="proof-title"><em>Solution</em>. </span>Start from the two <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations" class="cross-site-xref">normal equations</a> in <a href="#/exr-prac-linreg-score" class="quarto-xref">Exercise&nbsp;20</a>. The first one gives <span class="math inline">\(\hat{\beta}_{0}\)</span>:</p>
 <p><span id="eq-slr-intercept-from-normal-eq"><span class="math display">\[
-{\bar{y}}= \hat{\beta}_{0} + \hat{\beta}_{1}{\bar{x}}
-\quad \Rightarrow \quad
-\hat{\beta}_{0} = {\bar{y}}- \hat{\beta}_{1}{\bar{x}}
+\begin{aligned}
+\sum_{i=1}^{n} y_i &amp;= n\hat{\beta}_{0} + \hat{\beta}_{1}\sum_{i=1}^{n} x_i
+\\ &amp;\quad \text{(first normal equation)}
+\\
+{\bar{y}}&amp;= \hat{\beta}_{0} + \hat{\beta}_{1}{\bar{x}}
+\\ &amp;\quad \text{(divide both sides by } n\text{)}
+\\
+\hat{\beta}_{0} &amp;= {\bar{y}}- \hat{\beta}_{1}{\bar{x}}
+\\ &amp;\quad \text{(subtract } \hat{\beta}_{1}{\bar{x}}\text{)}
+\end{aligned}
 \tag{109}\]</span></span></p>
-<p>Substituting into the second normal equation:</p>
-<p><span id="eq-slr-second-normal-eq-reduced"><span class="math display">\[
+<p>Substitute this <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> for <span class="math inline">\(\hat{\beta}_{0}\)</span> into the second normal equation:</p>
+<p><span id="eq-slr-second-normal-eq-substituted"><span class="math display">\[
 \begin{aligned}
 \sum_{i=1}^{n} x_i y_i
-&amp;= ({\bar{y}}- \hat{\beta}_{1}{\bar{x}})\sum_{i=1}^{n} x_i
+&amp;= \hat{\beta}_{0}\sum_{i=1}^{n} x_i
    + \hat{\beta}_{1}\sum_{i=1}^{n} x_i^2
+\\ &amp;\quad \text{(second normal equation)}
 \\
-\sum_{i=1}^{n} x_i y_i - {\bar{y}}\sum_{i=1}^{n} x_i
-&amp;= \hat{\beta}_{1}\mathopen{}\left(\sum_{i=1}^{n} x_i^2 - {\bar{x}}\sum_{i=1}^{n} x_i\right)\mathclose{}
+&amp;= \mathopen{}\left({\bar{y}}- \hat{\beta}_{1}{\bar{x}}\right)\mathclose{}\sum_{i=1}^{n} x_i
+   + \hat{\beta}_{1}\sum_{i=1}^{n} x_i^2
+\\ &amp;\quad \text{(substitute for } \hat{\beta}_{0} \text{)}
 \\
-\sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}
-&amp;= \hat{\beta}_{1}\mathopen{}\left(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2\right)\mathclose{}
+&amp;= \mathopen{}\left({\bar{y}}- \hat{\beta}_{1}{\bar{x}}\right)\mathclose{}n{\bar{x}}
+   + \hat{\beta}_{1}\sum_{i=1}^{n} x_i^2
+\\ &amp;\quad \text{(the sum is } n\text{ times the mean)}
+\\
+&amp;= n{\bar{x}}{\bar{y}}- \hat{\beta}_{1}n{\bar{x}}^2
+   + \hat{\beta}_{1}\sum_{i=1}^{n} x_i^2
+\\ &amp;\quad \text{(distribute)}
+\\
+&amp;= n{\bar{x}}{\bar{y}}
+   + \hat{\beta}_{1}\mathopen{}\left(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2\right)\mathclose{}
+\\ &amp;\quad \text{(factor out } \hat{\beta}_{1} \text{)}
 \end{aligned}
 \tag{110}\]</span></span></p>
-<p>Using the identities <span class="math inline">\(\sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}= \sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})\)</span> and <span class="math inline">\(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2 = \sum_{i=1}^{n} (x_i - {\bar{x}})^2\)</span>:</p>
-<p><span id="eq-slr-slope-closed-form"><span class="math display">\[
-\hat{\beta}_{1}
-= \frac{\sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})}
-       {\sum_{i=1}^{n} (x_i - {\bar{x}})^2}
+<p>Subtract <span class="math inline">\(n{\bar{x}}{\bar{y}}\)</span> from both sides:</p>
+<p><span id="eq-slr-second-normal-eq-reduced"><span class="math display">\[
+\sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}
+= \hat{\beta}_{1}\mathopen{}\left(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2\right)\mathclose{}
 \tag{111}\]</span></span></p>
+<p>The left side of <a href="#/eq-slr-second-normal-eq-reduced" class="quarto-xref">Equation&nbsp;111</a> is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of products of <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation" class="cross-site-xref">deviations from the means</a>:</p>
+<p><span id="eq-slr-cross-deviations"><span class="math display">\[
+\begin{aligned}
+&amp;\sum_{i=1}^{n} {\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} {\mathopen{}\left(y_i - {\bar{y}}\right)\mathclose{}}
+\\
+&amp;= {\sum_{i=1}^{n} \mathopen{}\left(x_iy_i - x_i{\bar{y}}- {\bar{x}}y_i + {\bar{x}}{\bar{y}}\right)\mathclose{}}
+\\ &amp;\quad \text{(expand the product)}
+\\
+&amp;= \sum_{i=1}^{n} x_iy_i - \sum_{i=1}^{n}x_i{\bar{y}}
+   - \sum_{i=1}^{n}{\bar{x}}y_i + \sum_{i=1}^{n}{\bar{x}}{\bar{y}}
+\\ &amp;\quad \text{(split the sum)}
+\\
+&amp;= \sum_{i=1}^{n} x_iy_i - {\bar{y}}\sum_{i=1}^{n}x_i
+   - {\bar{x}}\sum_{i=1}^{n}y_i + \sum_{i=1}^{n}{\bar{x}}{\bar{y}}
+\\ &amp;\quad \text{(factor out the constants)}
+\\
+&amp;= \sum_{i=1}^{n} x_iy_i - {\bar{y}}\sum_{i=1}^{n}x_i
+   - {\bar{x}}\sum_{i=1}^{n}y_i + n{\bar{x}}{\bar{y}}
+\\ &amp;\quad \text{(add } n\text{ equal terms)}
+\\
+&amp;= \sum_{i=1}^{n} x_iy_i - n{\bar{x}}{\bar{y}}
+   - n{\bar{x}}{\bar{y}}+ n{\bar{x}}{\bar{y}}
+\\ &amp;\quad \text{(each sum is } n\text{ times its mean)}
+\\
+&amp;= \sum_{i=1}^{n} x_iy_i - n{\bar{x}}{\bar{y}}
+\\ &amp;\quad \text{(cancel)}
+\end{aligned}
+\tag{112}\]</span></span></p>
+<p>The same steps with <span class="math inline">\(x_i\)</span> in place of <span class="math inline">\(y_i\)</span> give the factor in parentheses on the right side: <!-- check-term-links: allow: "steps" are the steps of the derivation --></p>
+<p><span id="eq-slr-squared-deviations"><span class="math display">\[
+\sum_{i=1}^{n} {\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}}^{2}
+= \sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2
+\tag{113}\]</span></span></p>
+<p>This sum is positive, because the <span class="math inline">\(x_i\)</span> are not all equal. So we can divide by it:</p>
+<p><span id="eq-slr-slope-closed-form"><span class="math display">\[
+\begin{aligned}
+\sum_{i=1}^{n} {\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} {\mathopen{}\left(y_i - {\bar{y}}\right)\mathclose{}}
+&amp;= \hat{\beta}_{1}\sum_{i=1}^{n} {\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}}^{2}
+\\ &amp;\quad \text{(substitute both sums of deviations)}
+\\
+\hat{\beta}_{1}
+&amp;= \frac{\sum_{i=1}^{n} {\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} {\mathopen{}\left(y_i - {\bar{y}}\right)\mathclose{}}}
+        {\sum_{i=1}^{n} {\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}}^{2}}
+\\ &amp;\quad \text{(divide by the sum of squared deviations)}
+\end{aligned}
+\tag{114}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-coef-interp" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 22 (Interpreting regression coefficients)</strong></span> (adapted from <span class="citation" data-cites="kleinbaum2014applied">Kleinbaum et al. <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>, Chapter 8, and <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, Chapter 4)</p>
 <p>Let <span class="math inline">\(\mu(a, c) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid A=a, C=c\right]\mathclose{}}}\)</span>. Consider the <a href="#/def-lm-general-form">linear regression model</a></p>
 <p><span id="eq-prac-coef-interp-model"><span class="math display">\[
 \mu(a, c) = \beta_0 + \beta_A a + \beta_C c,
-\tag{112}\]</span></span></p>
+\tag{115}\]</span></span></p>
 <p>where:</p>
 <ul>
 <li>
@@ -3835,7 +3921,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \\ &amp;= 55 + 20 + 6 &amp;&amp; \text{(multiply)}
 \\ &amp;= 81 \text{ mmHg} &amp;&amp; \text{(add)}
 \end{aligned}
-\tag{113}\]</span></span></p>
+\tag{116}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-coef-interp-assumption" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 26 (Assumption about age and smoking)</strong></span> Consider the model in <a href="#/exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;22</a>.</p>

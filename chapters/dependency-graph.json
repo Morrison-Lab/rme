@@ -872,6 +872,26 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-zero-vector"
   },
   {
+   "id": "lds/detection-thresholds#def-roc-auc",
+   "site": "lds",
+   "page": "detection-thresholds",
+   "div": "def-roc-auc",
+   "kind": "def",
+   "title": "Area under the ROC curve (ROC AUC)",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lds/chapters/detection-thresholds.html#def-roc-auc"
+  },
+  {
+   "id": "lds/detection-thresholds#def-roc-curve",
+   "site": "lds",
+   "page": "detection-thresholds",
+   "div": "def-roc-curve",
+   "kind": "def",
+   "title": "Receiver operating characteristic (ROC) curve",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lds/chapters/detection-thresholds.html#def-roc-curve"
+  },
+  {
    "id": "lds/feature-expansion#def-basis-function",
    "site": "lds",
    "page": "feature-expansion",
@@ -890,26 +910,6 @@
    "title": "Balanced accuracy",
    "external": true,
    "url": "https://morrison-lab.github.io/lds/chapters/metrics.html#def-balanced-accuracy"
-  },
-  {
-   "id": "lds/metrics#def-roc-auc",
-   "site": "lds",
-   "page": "metrics",
-   "div": "def-roc-auc",
-   "kind": "def",
-   "title": "Area under the ROC curve (ROC AUC)",
-   "external": true,
-   "url": "https://morrison-lab.github.io/lds/chapters/metrics.html#def-roc-auc"
-  },
-  {
-   "id": "lds/metrics#def-roc-curve",
-   "site": "lds",
-   "page": "metrics",
-   "div": "def-roc-curve",
-   "kind": "def",
-   "title": "Receiver operating characteristic (ROC) curve",
-   "external": true,
-   "url": "https://morrison-lab.github.io/lds/chapters/metrics.html#def-roc-curve"
   },
   {
    "id": "lds/natural-smoothing-splines#def-natural-spline",
@@ -35295,11 +35295,11 @@
   ],
   [
    "rme/predictor-selection#thm-c-statistic-auc",
-   "lds/metrics#def-roc-auc"
+   "lds/detection-thresholds#def-roc-auc"
   ],
   [
    "rme/predictor-selection#thm-c-statistic-auc",
-   "lds/metrics#def-roc-curve"
+   "lds/detection-thresholds#def-roc-curve"
   ],
   [
    "rme/predictor-selection#thm-c-statistic-auc",
