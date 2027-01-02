@@ -33,6 +33,8 @@ the [Pearson residuals](#def-pearson-residual-glm) of the [logit](#def-logit-fn)
 #|   Pearson residuals against dose for two links, in two panels.
 #|   With the logit link they start above zero, dip below it, and end above it.
 #|   With the complementary log-log link they stay closer to zero.
+figure_text <- element_text(size = 14)
+
 beetles |>
   dplyr::mutate(
     Logit = residuals(beetles_quasi, type = "pearson"),
@@ -54,7 +56,7 @@ beetles |>
     x = "Log10 dose of carbon disulphide (mg/L)",
     y = "Pearson residual"
   ) +
-  theme_bw(base_size = 14)
+  theme(text = figure_text)
 ```
 
 [Pearson residuals](#def-pearson-residual-glm) of the flour beetle [counts](@sds:def-count)

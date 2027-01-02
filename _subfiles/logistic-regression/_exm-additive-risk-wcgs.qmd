@@ -58,6 +58,8 @@ This [risk difference](#def-RD) is `r wcgs_rd_at(40)` [percentage points](https:
 ```{r}
 #| code-fold: true
 #| fig-alt: "Risk of coronary heart disease by age, 39 to 59, in two panels. Type B risk rises from about 3 to 9 percent and Type A risk from about 5 to 20 percent. In each panel the straight line of the additive risk model and the slight curve of the logistic model nearly overlap, and the observed proportions scatter around both."
+figure_text <- element_text(size = 14)
+
 chd_grouped_data |>
   mutate(
     Logistic = fitted(wcgs_glm_logit_link),
@@ -75,8 +77,7 @@ chd_grouped_data |>
   facet_wrap(~dibpat) +
   scale_y_continuous(labels = scales::percent) +
   labs(x = "Age (years)", y = "Risk of coronary heart disease") +
-  theme_bw(base_size = 14) +
-  theme(legend.position = "bottom")
+  theme(text = figure_text)
 ```
 
 [Fitted](@sds:def-fitted-model) [risk](#def-risk-epi) of coronary heart disease by age and behavior pattern from the two models,

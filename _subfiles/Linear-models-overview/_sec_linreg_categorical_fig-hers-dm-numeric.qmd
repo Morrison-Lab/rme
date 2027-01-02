@@ -3,6 +3,8 @@
 ```{r}
 #| code-fold: true
 #| fig-alt: "Fasting glucose against the numeric code for diabetes treatment. The group means are about 139 for none (code 1), 167 for insulin (code 2) and 157 for pills (code 3). The straight line rises from about 146 to about 164, so it passes above the first and third means and below the second."
+figure_text <- element_text(size = 18)
+
 hers_dm_means <-
   hers_dm |>
   summarize(.by = c(treatment, X), glucose = mean(glucose))
@@ -20,7 +22,7 @@ hers_dm_plot1 <- hers_dm |>
     labels = c("1 (none)", "2 (insulin)", "3 (pills)")
   ) +
   labs(x = "X (diabetes treatment)", y = "Fasting glucose (mg/dL)") +
-  theme_bw(base_size = 18)
+  theme(text = figure_text)
 print(hers_dm_plot1)
 ```
 

@@ -40,6 +40,8 @@ It is closer to the observed [proportion](@mds:def-proportion) at `r beetles_clo
 ```{r}
 #| code-fold: true
 #| fig-alt: "Observed minus fitted mortality at eight doses, for the logistic model and the straight line. The straight line's residuals are negative at the second to fourth doses, positive at the next three, up to 13 percentage points, and about -9 percentage points at the highest dose."
+figure_text <- element_text(size = 14)
+
 beetles |>
   mutate(
     `Logistic model` = pct - fitted(beetles_glm_grouped),
@@ -61,7 +63,7 @@ beetles |>
     x = "Log10 dose of carbon disulphide (mg/L)",
     y = "Observed minus fitted mortality"
   ) +
-  theme_bw(base_size = 14)
+  theme(text = figure_text)
 ```
 
 [Residuals](#def-resid-fitted) of the two models for the flour beetle mortality [proportions](@mds:def-proportion).

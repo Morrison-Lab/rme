@@ -8,6 +8,8 @@ quickly at middle doses, and levels off at 100%.
 #|   Eight points of beetle mortality rate against dose, on a log-spaced axis.
 #|   Mortality rises from 10% at 49 mg/L to 100% at 77 mg/L,
 #|   and rises fastest between 57 and 65 mg/L.
+figure_text <- element_text(size = 18)
+
 library(ggplot2)
 plot1 <-
   beetles |>
@@ -18,7 +20,7 @@ plot1 <-
   ylab("Mortality rate (%)") +
   scale_y_continuous(labels = scales::percent) +
   scale_size(range = c(1, 2)) +
-  theme_bw(base_size = 18)
+  theme(text = figure_text)
 
 print(plot1)
 ```

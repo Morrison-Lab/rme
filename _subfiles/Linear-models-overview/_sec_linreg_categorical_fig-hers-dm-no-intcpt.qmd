@@ -3,6 +3,8 @@
 ```{r}
 #| code-fold: true
 #| fig-alt: "The same glucose values and straight line, with a red line that joins the three estimated means of the categorical model. The red line rises from about 139 at none to about 167 at insulin, then falls to about 157 at pills."
+figure_text <- element_text(size = 18)
+
 hers_dm_plot2 <-
   hers_dm |>
   mutate(predlm2 = predict(hers_dm_lm2)) |>
@@ -19,7 +21,7 @@ hers_dm_plot2 <-
     labels = c("1 (none)", "2 (insulin)", "3 (pills)")
   ) +
   labs(x = "X (diabetes treatment)", y = "Fasting glucose (mg/dL)") +
-  theme_bw(base_size = 18)
+  theme(text = figure_text)
 
 print(hers_dm_plot2)
 ```

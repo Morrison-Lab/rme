@@ -21,8 +21,7 @@ logit_plot <-
   ) +
   xlim(.001, .999) +
   ylab("logit(p)") +
-  xlab("Probability, p") +
-  theme_bw()
+  xlab("Probability, p")
 print(logit_plot)
 ```
 

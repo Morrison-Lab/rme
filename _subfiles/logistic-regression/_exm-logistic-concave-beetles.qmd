@@ -17,6 +17,8 @@ as @thm-logistic-loglik-concave says that every chord does.
 #|   likelihood estimate near 34, and falls more slowly on the right.
 #|   A dashed straight line joins the points of the curve at slopes 20 and 60
 #|   and lies below the curve everywhere between them.
+slope_title <- expression("Slope," ~ beta[1])
+
 library(ggplot2)
 beta_mle <- coef(beetles_glm_grouped_centered)
 
@@ -39,8 +41,7 @@ ggplot(slice_beetles) +
   geom_line(data = chord_beetles, linetype = "dashed", color = "blue") +
   geom_point(data = chord_beetles, color = "blue") +
   geom_point(data = peak_beetles, size = 3) +
-  labs(x = expression("slope," ~ beta[1]), y = "log-likelihood") +
-  theme_bw()
+  labs(x = slope_title, y = "Log-likelihood")
 ```
 
 [Log-likelihood](@sds:def-loglik) of the centered `beetles` model as a function of the [slope](@mds:def-slope) (solid),

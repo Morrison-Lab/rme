@@ -74,8 +74,7 @@ risk_by_age_plot <- ggplot2::ggplot(risk_by_age) +
     shape = "Behavior",
     linetype = "Behavior",
     size = "Number of men"
-  ) +
-  ggplot2::theme_bw()
+  )
 risk_by_age_plot
 ```
 

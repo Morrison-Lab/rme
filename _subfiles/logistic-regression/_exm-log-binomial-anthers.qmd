@@ -100,13 +100,15 @@ because each has two [coefficients](#def-linear-predictor) for two groups.
 ```{r}
 #| code-fold: true
 #| fig-alt: "Two points with horizontal 95% confidence intervals, to the right of a dashed line at 1. The risk ratio from the log-binomial model is about 1.2, and the odds ratio from the logistic model is about 1.5 with a wider interval."
+figure_text <- element_text(size = 14)
+
 ggplot(anthers_links) +
   aes(x = estimate, y = ratio, xmin = low, xmax = high) +
   geom_vline(xintercept = 1, linetype = "dashed") +
   geom_pointrange() +
   scale_x_log10(breaks = seq(1, 2, by = 0.25)) +
   labs(x = "Ratio, treatment against control (log scale)", y = NULL) +
-  theme_bw(base_size = 14)
+  theme(text = figure_text)
 ```
 
 [Risk ratio](#def-RR) and [odds ratio](#def-OR) for treatment against [control](@sds:def-control) storage,
