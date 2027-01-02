@@ -23,7 +23,7 @@ sbp_bayes <- bamlss(
 ```
 
 The default is only 1200 iterations,
-which the authors chose so that first results come quickly [@umlauf2021bamlss, Section 2].
+which the authors chose for speed [@umlauf2021bamlss, Section 2].
 So we ask for 6000,
 drop the first 1000 as [burn-in](#def-burnin),
 and keep every fifth one of the rest.
