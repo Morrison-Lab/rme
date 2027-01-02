@@ -1,0 +1,6 @@
+The [`bamlss`](https://cran.r-project.org/package=bamlss) package fits [distributional regression models](#def-distributional-regression) by [Bayesian](@sds:def-bayesian-paradigm) methods [@umlauf2021bamlss].
+It finds the [mode](@pds:def-mode) of the [posterior distribution](@sds:def-posterior) first,
+and then draws [samples](@sds:def-sample) from the posterior distribution by [Markov chain Monte Carlo](#def-mcmc).
+A model is an R `formula` for each parameter,
+with the same smooth terms as in the `mgcv` package.
+No JAGS or Stan code is needed.
