@@ -1,1 +1,0 @@
-$$\surv(t) \eqdef \Pr(T > t)$$
