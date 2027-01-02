@@ -36,7 +36,7 @@ $$ {#eq-partial-F-hypotheses}
 
 {{< include _subfiles/Linear-models-overview/_exm-nested-lm-bw.qmd >}}
 
----
+{{< slidebreak >}}
 
 #### F-statistic {#sec-F-statistic}
 
@@ -78,7 +78,7 @@ we rotate the [vector](@lads:def-column-vector) of [errors](@sds:def-noise) so t
 
 {{< include _subfiles/Linear-models-overview/_exm-partial-F-null-bw.qmd >}}
 
----
+{{< slidebreak >}}
 
 #### Connection to deviance {#sec-F-test-deviance}
 
@@ -102,7 +102,7 @@ we rotate the [vector](@lads:def-column-vector) of [errors](@sds:def-noise) so t
 In @eq-partial-F, the [denominator](@mds:def-denominator) $\RSS_1/(\nobs - p_2)$ is an [unbiased estimator](@sds:thm-residual-variance-unbiased) of $\ss$
 under both $H_0$ and $H_A$.
 
----
+{{< slidebreak >}}
 
 #### Connection to the likelihood ratio test {#sec-F-test-LRT}
 
@@ -163,7 +163,7 @@ So $\lrstat$ and $q F$ have the same approximate [distribution](@pds:def-distrib
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_Ftest_callout-why-F.qmd >}}
 
----
+{{< slidebreak >}}
 
 #### In R {#sec-partial-F-test-R}
 
@@ -174,7 +174,7 @@ is performed with `anova()`, as in @tbl-partial-F-bw.
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_Ftest_notes-2.qmd >}}
 
----
+{{< slidebreak >}}
 
 For comparison, @tbl-LRT-bw-compare shows the approximate [likelihood ratio test](@sds:sec-lrt-mles) from the `lmtest` package.
 
@@ -182,7 +182,7 @@ For comparison, @tbl-LRT-bw-compare shows the approximate [likelihood ratio test
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_Ftest_notes-3.qmd >}}
 
----
+{{< slidebreak >}}
 
 ##### Extracting F-test components by hand
 

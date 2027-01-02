@@ -132,9 +132,10 @@ bw_X_unique <-
   count(sex, age, sort = TRUE)
 
 n_unique_bw <- nrow(bw_X_unique)
+n_unique_bw
 ```
 
-For example, in the `birthweight` data, 
+For example, in the `birthweight` data,
 there are $q = `r n_unique_bw`$ unique patterns (@tbl-bw-x-combos).
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_gof_fig-bw-x-combos.qmd >}}

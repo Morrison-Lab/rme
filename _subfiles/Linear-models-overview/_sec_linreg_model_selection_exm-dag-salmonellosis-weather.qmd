@@ -1,6 +1,6 @@
 :::{#exm-dag-salmonellosis-weather}
 
-#### salmonellosis and weather
+#### Salmonellosis and weather
 
 @fig-dag-salmonellosis-weather shows plausible causes of the daily number of salmonellosis [cases](@sds:def-case) in a city [@dobson4e, pp. 116--118].
 High temperatures and heavy rainfall each make food poisoning more common,

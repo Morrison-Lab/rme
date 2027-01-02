@@ -1,0 +1,4 @@
+::: notes
+$\es$ represents an *estimate* of the *Residual Standard Deviation* parameter, $\s$.
+We can extract $\es$ from the fitted model, using the `sigma()` function:
+:::

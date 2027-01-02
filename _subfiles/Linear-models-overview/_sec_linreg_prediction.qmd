@@ -96,7 +96,7 @@ $$ {#eq-prediction-se}
 
 {{< include _subfiles/Linear-models-overview/_exm-prediction-interval-bw.qmd >}}
 
----
+{{< slidebreak >}}
 
 If you don't specify `newdata`, you get a warning:
 
@@ -112,10 +112,8 @@ The warning from the last command is: "predictions on current data refer to *fut
 
 See `?predict.lm` for more.
 
----
+{{< slidebreak >}}
 
 @fig-pred-int-bw shows [confidence](@sds:def-confidence-interval) and [prediction intervals](@sds:def-prediction-interval) for the `birthweight` model.
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_prediction_fig-pred-int-bw.qmd >}}
-
----

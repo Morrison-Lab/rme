@@ -6,7 +6,7 @@
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_replicates-saturated_exr-replicate-bw.qmd >}}
 
----
+{{< slidebreak >}}
 
 ### Saturated models {.smaller}
 
@@ -57,7 +57,7 @@ We call this model the **full**, **maximal**, or **saturated** model for this da
 
 {{< include _subfiles/Linear-models-overview/_rem-saturated-mle-families.qmd >}}
 
----
+{{< slidebreak >}}
 
 ```{r}
 #| include: false
@@ -126,7 +126,7 @@ with the [saturated model](#def-saturated-model) (@fig-max-vs-intxn-fits-max) fo
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_replicates-saturated_fig-max-vs-intxn-fits.qmd >}}
 
----
+{{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_exm-lrt-saturated-bw.qmd >}}
 
@@ -165,14 +165,14 @@ lm0 |>
   print_md()
 ```
 
----
+{{< slidebreak >}}
 
 @fig-null-model compares the [null model](#def-null-model) (@fig-fit-null-only)
 with the [interaction](#def-interaction) model (@fig-fit-intxn-null-compare).
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_replicates-saturated_fig-null-model.qmd >}}
 
----
+{{< slidebreak >}}
 
 The null model has this [maximized](@mds:def-maximum) [log-likelihood](@sds:def-loglik):
 
@@ -188,7 +188,7 @@ lrtest(bw_lm2, lm0)
 
 {{< include _subfiles/Linear-models-overview/_exm-lrt-null-bw.qmd >}}
 
----
+{{< slidebreak >}}
 
 @fig-four-panel-bw-fits shows four models for the `birthweight` data:
 the [null model](#def-null-model) (@fig-fit-null),

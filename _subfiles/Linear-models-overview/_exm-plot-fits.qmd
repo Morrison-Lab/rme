@@ -6,7 +6,7 @@ Adapted from @dobson4e [p. 138].
 
 {{< include _subfiles/Linear-models-overview/_fig-plos.qmd >}}
 
----
+{{< slidebreak >}}
 
 #### Linear fit
 
@@ -19,7 +19,7 @@ coef(lm_PLOS_linear)
 
 {{< include _subfiles/Linear-models-overview/_fig-plos-lm.qmd >}}
 
----
+{{< slidebreak >}}
 
 #### Quadratic fit {.smaller}
 
@@ -32,7 +32,7 @@ coef(lm_PLOS_quad)
 
 {{< include _subfiles/Linear-models-overview/_fig-plos-lm-quad.qmd >}}
 
----
+{{< slidebreak >}}
 
 #### Linear versus quadratic fits
 
@@ -40,7 +40,7 @@ coef(lm_PLOS_quad)
 
 {{< include _subfiles/Linear-models-overview/_fig-plos-lm-resid2.qmd >}}
 
----
+{{< slidebreak >}}
 
 #### Cubic fit
 
@@ -62,7 +62,7 @@ The smooth curve through its [residuals](#def-resid-fitted) (@fig-plos-lm-cubic-
 
 {{< include _subfiles/Linear-models-overview/_fig-plos-lm-cubic.qmd >}}
 
----
+{{< slidebreak >}}
 
 #### Logarithmic fit
 
@@ -75,7 +75,7 @@ coef(lm_PLOS_log)
 
 {{< include _subfiles/Linear-models-overview/_fig-plos-log.qmd >}}
 
----
+{{< slidebreak >}}
 
 #### Model selection {.smaller}
 
@@ -87,7 +87,7 @@ coef(lm_PLOS_log)
 
 {{< include _subfiles/Linear-models-overview/_tbl-plos-quad-cub-anova.qmd >}}
 
----
+{{< slidebreak >}}
 
 <!-- These empty anchors keep old links to this section working. -->
 []{#aicbic}
@@ -103,7 +103,7 @@ and its [maximized](@mds:def-maximum) [log-likelihood](@sds:def-loglik) is also 
 
 {{< include _subfiles/Linear-models-overview/_tbl-plos-aic-bic.qmd >}}
 
----
+{{< slidebreak >}}
 
 #### Extrapolation is dangerous
 
