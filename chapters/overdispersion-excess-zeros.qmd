@@ -63,7 +63,8 @@ but its [mean](@pds:def-expectation) varies randomly between [observations](@sds
 for example because of unmeasured heterogeneity.
 If the varying mean has a [gamma distribution](@pds:def-gamma),
 the count has [exactly a negative binomial distribution](@pds:thm-nb-gamma-mixture).
-For any other [distribution](@pds:def-distribution) with the same mean and variance as that gamma distribution, the count still has the mean and the variance of that negative binomial distribution:
+The count keeps the same mean and variance, but not the same [distribution](@pds:def-distribution),
+if the varying mean has any other distribution with the same mean and variance:
 
 {{< slidebreak >}}
 

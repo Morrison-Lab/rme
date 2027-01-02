@@ -5,12 +5,14 @@
 #| include: false
 zinb_ci <- confint(zinf_nb) |> exp()
 zinb_count <- zinb_ci["cond.homelesshomeless", ]
+stopifnot(zinb_count[[1]] < 1, zinb_count[[2]] > 1, zip_count[[1]] > 1)
 ```
 
 In the [count](@sds:def-count) part of @tbl-zeroinf-nb,
 the [ratio](@mds:def-ratio) for homelessness is `r sprintf("%.2f", zinb_count[["Estimate"]])`,
 with 95% [confidence interval](@sds:def-confidence-interval) `r sprintf("%.2f", zinb_count[[1]])` to `r sprintf("%.1f", zinb_count[[2]])`.
-The [zero-inflated Poisson model](#def-zip-reg) gives a much narrower confidence interval,
-`r sprintf("%.2f", zip_count[[1]])` to `r sprintf("%.2f", zip_count[[2]])`,
-because it assumes that the counts that are not [structural zeros](#def-structural-zero) have [Poisson](@pds:def-poisson) [variance](@pds:def-variance).
+That confidence interval includes 1.
+The [zero-inflated Poisson model](#def-zip-reg) gives a much narrower one that does not include 1,
+`r sprintf("%.2f", zip_count[[1]])` to `r sprintf("%.2f", zip_count[[2]])`.
+It is narrower because the model assumes that the counts that are not [structural zeros](#def-structural-zero) have [Poisson](@pds:def-poisson) [variance](@pds:def-variance).
 :::

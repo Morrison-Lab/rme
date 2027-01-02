@@ -9,8 +9,9 @@ The other coefficients adjust for [confounding](#def-confounding-obs), <!-- chec
 and their ratios are not effects of separate interest.
 The model leaves out the [mediator](#def-mediator) `nivdu`, <!-- check-forward-crossrefs: allow: the diagram earlier on this page shows the role of this variable -->
 so the ratio for homelessness includes the part that acts through how often a person injects.
-That ratio equals the effect of homelessness only if the other covariates remove all of the confounding,
-which a cross-sectional study cannot confirm.
+That ratio estimates the effect of homelessness only if the other covariates remove all of the confounding
+and the way participants entered the study does not distort the comparison.
+A cross-sectional study cannot confirm these two assumptions.
 
 ```{r}
 #| label: needles-pois-ratios
