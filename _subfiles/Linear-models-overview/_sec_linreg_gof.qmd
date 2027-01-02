@@ -19,22 +19,23 @@ Likelihood ratio tests require **nested** models: one must be a special case of 
 
 The [Akaike information criterion](@sds:def-aic)
 and the [Bayesian information criterion](@sds:def-bic)
-are defined in the [statistics notes](https://morrison-lab.github.io/sds/):
+are defined in the [statistics notes](https://morrison-lab.github.io/sds/).
+For a [Gaussian linear model](#def-lm-general-form) with $\nparams$ [coefficients](#def-linear-predictor), they are:
 
 $$
 \ba
-\aic &\eqdef -2 \llikf{\evparam} + 2 \nparams % <!-- check-informal-definitions: allow: this recalls the linked definition on sds -->
+\aic &= -2 \llikf{\evparam} + 2 \paren{\nparams + 1}
 \\
-\bic &\eqdef -2 \llikf{\evparam} + \nparams \logf{\nobs} % <!-- check-informal-definitions: allow: this recalls the linked definition on sds -->
+\bic &= -2 \llikf{\evparam} + \paren{\nparams + 1} \logf{\nobs}
 \ea
 $$ {#eq-aic-bic}
 
 - $\llikf{\evparam}$ is the [log-likelihood](@sds:def-loglik) evaluated at the
   [maximum-likelihood estimates](@sds:def-mle) $\evparam$.
-- $\nparams$ is the number of [estimated](@sds:def-estimate) [parameters](@sds:def-population-parameter),
-  including $\evarpar$ for [Gaussian](@pds:def-normal) models.
-  This meaning follows the [definition of AIC](@sds:def-aic) in the statistics notes.
-  For Gaussian models, $\nparams$ is one more than the number of [coefficients](#def-linear-predictor).
+- $\nparams + 1$ is the number of [estimated](@sds:def-estimate) [parameters](@sds:def-population-parameter):
+  the $\nparams$ coefficients and $\evarpar$.
+  In the statistics notes, $\nparams$ already includes $\evarpar$,
+  so no $+ 1$ appears there.
 - $\nobs$ is the [number of observations](@sds:def-observation).
 
 {{< slidebreak >}}
@@ -48,7 +49,7 @@ Each criterion has two components:
     A model with more parameters will always achieve a higher (or equal)
     log-likelihood on the observed data.
 
--   The penalty term ($2 \nparams$ for [AIC](@sds:def-aic) and $\nparams \logf{\nobs}$ for [BIC](@sds:def-bic)):
+-   The [penalty](@sds:def-penalty) term ($2 \paren{\nparams + 1}$ for [AIC](@sds:def-aic) and $\paren{\nparams + 1} \logf{\nobs}$ for [BIC](@sds:def-bic)):
     penalizes model complexity to guard against [overfitting](#def-overfitting). <!-- check-forward-crossrefs: allow: the Predictor Selection chapter defines this term -->
 
 Together, they balance **goodness of fit** against **parsimony**.
