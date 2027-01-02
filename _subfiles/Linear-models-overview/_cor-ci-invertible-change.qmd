@@ -2,7 +2,7 @@
 #### The confidence interval for each mean is the same after an invertible change of the covariates
 
 Suppose that the conditions of @thm-se-invertible-change hold in a [Gaussian linear regression model](#def-lm-general-form).
-Let $\quantilef{0.975}$ be the 0.975 [quantile](@pds:def-quantile-function) of the [$t$ distribution](@sds:def-t-dist) with $\nobs - p$ [degrees of freedom](@sds:def-t-dist). <!-- check-hardcoded-values: allow: the level that leaves 2.5% in each tail, a choice and not a result -->
+Let $\quantilef{0.975}$ be the 0.975 [quantile](@pds:def-quantile-function) of the [$t$ distribution](@sds:def-t-dist) with $\nobs - \nparams$ [degrees of freedom](@sds:def-t-dist). <!-- check-hardcoded-values: allow: the level that leaves 2.5% in each tail, a choice and not a result -->
 
 According to @thm-se-invertible-change,
 the 95% [confidence interval](@sds:def-confidence-interval) for the [mean](@pds:def-expectation) $\mean(\vx)$ is the same in both models:
@@ -19,5 +19,5 @@ $$ {#eq-ci-invertible-change}
 Each side is the [interval for a mean](#thm-ci-mean) in one of the models.
 The two [estimated](@sds:def-estimate) [means](@pds:def-expectation) are equal because of @eq-mean-invertible-change.
 The two [estimated standard errors](@sds:def-estimated-standard-error) are equal because of @eq-se-invertible-change.
-The [quantile](@pds:def-quantile-function) is the same because both models have $\nobs - p$ [degrees of freedom](@sds:def-t-dist).
+The [quantile](@pds:def-quantile-function) is the same because both models have $\nobs - \nparams$ [degrees of freedom](@sds:def-t-dist).
 :::

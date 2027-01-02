@@ -4,10 +4,11 @@
 Let $\vx \eqdef \tp{(1, \predvar_1, \ldots, \predvar_p)}$ be a [covariate vector](@sds:def-slr-covariate-vector),
 and let $\vb \eqdef \tp{(\b_0, \b_1, \ldots, \b_p)}$
 be the [column vector](@lads:def-column-vector) of [coefficients](#def-linear-predictor).
+Let $\nparams \eqdef p + 1$ be the number of coefficients, counting the [intercept term](@mds:def-intercept-term) $\b_0$.
 Then the [linear predictor](#def-linear-predictor) is the product of the [row](@lads:def-matrix-row) $\tp{\vx}$ and the [column](@lads:def-matrix-column) $\vb$:
 
 $$
-\lincomp(\vx) = \underbrace{\tp{\vx}}_{1 \times (p+1)} \underbrace{\vb}_{(p+1) \times 1}
+\lincomp(\vx) = \ubf{\tp{\vx}}{1 \times \nparams} \ubf{\vb}{\nparams \times 1}
 $$ {#eq-linear-predictor-product}
 :::
 

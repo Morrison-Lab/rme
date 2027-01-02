@@ -3,10 +3,10 @@ Set the score in @eq-canonical-score to zero at $\vb = \evb$:
 
 $$
 \ba
-\frac{1}{\phi} \sumin \ub{\vx_i}_{(p+1) \times 1} \ub{(\outvar_i - \emu_i)}_{1 \times 1}
-&= \ub{\vzero}_{(p+1) \times 1}
+\frac{1}{\phi} \sumin \ubf{\vx_i}{\nparams \times 1} \ubf{(\outvar_i - \emean_i)}{1 \times 1}
+&= \ubf{\vzero}{\nparams \times 1}
 && \text{(score equation)}
-\\ \sumin \vx_i (\outvar_i - \emu_i)
+\\ \sumin \vx_i (\outvar_i - \emean_i)
 &= \vzero
 && \text{(multiply by } \phi\text{)}
 \ea
@@ -18,14 +18,14 @@ so entry $j = 0$ gives:
 
 $$
 \ba
-\sumin 1 \cdot (\outvar_i - \emu_i) &= 0
+\sumin 1 \cdot (\outvar_i - \emean_i) &= 0
 && \text{(substitute } \predvar_{i0} = 1\text{)}
-\\ \sumin (\outvar_i - \emu_i) &= 0
+\\ \sumin (\outvar_i - \emean_i) &= 0
 && \text{(multiply by 1)}
-\\ \sumin \outvar_i - \sumin \emu_i &= 0
+\\ \sumin \outvar_i - \sumin \emean_i &= 0
 && \text{(split the sum)}
-\\ \sumin \outvar_i &= \sumin \emu_i
-&& \text{(add } \textstyle\sumin \emu_i\text{)}
+\\ \sumin \outvar_i &= \sumin \emean_i
+&& \text{(add } \textstyle\sumin \emean_i\text{)}
 \ea
 $$ {#eq-canonical-fitted-total-steps}
 :::

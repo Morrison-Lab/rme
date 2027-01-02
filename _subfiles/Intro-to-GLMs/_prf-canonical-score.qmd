@@ -42,14 +42,14 @@ $$ {#eq-canonical-score-deriv-natural}
 {{< slidebreak >}}
 
 The [derivative of](@vcods:def-vector-derivative) the natural parameter $\param_i = \vx_i \cdot \vb$ with respect to $\vb$ is the [vector](@lads:def-column-vector)
-$\ub{\vx_i}_{(p+1) \times 1}$
+$\ubf{\vx_i}{\nparams \times 1}$
 ([derivative of a linear combination](@vcods:thm-deriv-lincom)).
 So, by the [chain rule](@vcods:thm-chain-vec):
 
 $$
 \ba
-\ub{\derivf{\llik_i}{\vb}}_{(p+1) \times 1}
-&= \ub{\derivf{\param_i}{\vb}}_{(p+1) \times 1} \ub{\derivf{\llik_i}{\param_i}}_{1 \times 1}
+\ubf{\derivf{\llik_i}{\vb}}{\nparams \times 1}
+&= \ubf{\derivf{\param_i}{\vb}}{\nparams \times 1} \ubf{\derivf{\llik_i}{\param_i}}{1 \times 1}
 && \text{(chain rule)}
 \\ &= \vx_i \frac{\outvari - \mean_i}{\phi}
 && \text{(substitute both derivatives)}

@@ -35,10 +35,10 @@ Expanding @eq-var-mean out of matrix-vector notation, we have:
 $$
 \ba
 \red{\qform{\covmat}{\vx}}
-&= \sumto{j}{p}\sumto{k}{p} \predvar_j \covmat_{jk} \predvar_k
+&= \sumfrom{j}{0}{p}\sumfrom{k}{0}{p} \predvar_j \covmat_{jk} \predvar_k
 && \text{(matrix multiplication)}
 \\
-&= \red{\sumto{j}{p}\sumto{k}{p} \predvar_j \Cov{\eb_j,\eb_k} \predvar_k}
+&= \red{\sumfrom{j}{0}{p}\sumfrom{k}{0}{p} \predvar_j \Cov{\eb_j,\eb_k} \predvar_k}
 && \text{(entries of } \covmat\text{)}
 \ea
 $$ {#eq-var-mean-sum}

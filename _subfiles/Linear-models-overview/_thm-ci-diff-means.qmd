@@ -2,14 +2,14 @@
 
 #### A 95% interval for a difference in means is the estimate plus or minus a $t$ quantile times its standard error
 
-In a [Gaussian linear regression model](#def-lm-general-form) with $\nobs$ [observations](@sds:def-observation) and $p$ [coefficients](#def-linear-predictor),
+In a [Gaussian linear regression model](#def-lm-general-form) with $\nobs$ [observations](@sds:def-observation) and $\nparams$ [coefficients](#def-linear-predictor),
 suppose that the [design matrix](@sds:def-design-matrix) has [full column rank](@lads:def-full-column-rank).
 Let $\evb$ be the [ordinary least squares estimate](@sds:def-ols) of the [coefficient vector](#def-linear-predictor) $\vb$.
 Let $\Est{\diff \mean} = \dprodf{\diffvx}{\evb}$ be the [estimated](@sds:def-estimate) [difference](@mds:def-signed-difference) in [means](@pds:def-expectation)
 between the [covariate patterns](@sds:def-covariate-pattern) $\vx$ and $\vxs$,
 where $\diffvx = \vx - \vxs$,
 with [estimated standard error](@sds:def-estimated-standard-error) $\eSEf{\Est{\diff \mean}}$.
-Let $\quantilef{0.975}$ be the 0.975 [quantile](@pds:def-quantile-function) of the [$t$ distribution](@sds:def-t-dist) with $\nobs - p$ [degrees of freedom](@sds:def-t-dist). <!-- check-hardcoded-values: allow: the level that leaves 2.5% in each tail, a choice and not a result -->
+Let $\quantilef{0.975}$ be the 0.975 [quantile](@pds:def-quantile-function) of the [$t$ distribution](@sds:def-t-dist) with $\nobs - \nparams$ [degrees of freedom](@sds:def-t-dist). <!-- check-hardcoded-values: allow: the level that leaves 2.5% in each tail, a choice and not a result -->
 
 The [interval](@mcs:def-interval) from the estimated difference minus $\quantilef{0.975}$ estimated standard errors
 to the estimated difference plus the same amount

@@ -37,10 +37,10 @@ Expanding @eq-var-diff-means out of matrix-vector notation, we have:
 $$
 \ba
 \red{\qform{\covmat}{\paren{\diffvx}}}
-&= \sumto{j}{p}\sumto{k}{p} \diff\predvar_j\, \covmat_{jk}\, \diff\predvar_k
+&= \sumfrom{j}{0}{p}\sumfrom{k}{0}{p} \diff\predvar_j\, \covmat_{jk}\, \diff\predvar_k
 \\ &\quad \text{(matrix multiplication)}
 \\
-&= \red{\sumto{j}{p}\sumto{k}{p} \devof{\predvar_j}{\predvar^*_j} \Cov{\eb_j,\eb_k} \devof{\predvar_k}{\predvar^*_k}}
+&= \red{\sumfrom{j}{0}{p}\sumfrom{k}{0}{p} \devof{\predvar_j}{\predvar^*_j} \Cov{\eb_j,\eb_k} \devof{\predvar_k}{\predvar^*_k}}
 \\ &\quad \text{(entries of } \diffvx \text{ and } \covmat\text{)}
 \ea
 $$ {#eq-var-diff-means-sum}

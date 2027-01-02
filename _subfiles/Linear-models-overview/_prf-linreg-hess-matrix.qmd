@@ -17,7 +17,7 @@ $$
 &= \deriv{\tp{\vb}} \paren{\frac{1}{\ss}\tprod{\mX}{\vy} - \frac{1}{\ss}\stprod{\mX}\vb} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
 \\ &\quad \text{(distribute)}
 \\
-&= \mathbf{0}_{(p+1) \times (p+1)} - \deriv{\tp{\vb}} \paren{\frac{1}{\ss}\stprod{\mX}\vb} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+&= \mathbf{0}_{\nparams \times \nparams} - \deriv{\tp{\vb}} \paren{\frac{1}{\ss}\stprod{\mX}\vb} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
 \\ &\quad \text{(the first term does not depend on } \vb \text{)}
 \\
 &= -\deriv{\tp{\vb}} \paren{\frac{1}{\ss}\stprod{\mX}\vb} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->

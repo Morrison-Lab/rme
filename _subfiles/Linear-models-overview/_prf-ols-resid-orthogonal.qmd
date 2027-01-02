@@ -5,7 +5,7 @@ Then:
 
 $$
 \ba
-\ubf{\tp{\mX}}{(p+1) \times \nobs} \ubf{\vresid}{\nobs \times 1}
+\ubf{\tp{\mX}}{\nparams \times \nobs} \ubf{\vresid}{\nobs \times 1} % <!-- check-macro-expansions: allow: the underbraces give the dimensions of each factor, which one macro for the product would hide -->
 &= \tp{\mX}\paren{\vy - \mX\evb}
 && \text{(definition of the residuals)}
 \\
@@ -15,7 +15,7 @@ $$
 &= \tp{\mX}\vy - \tp{\mX}\vy
 && \text{(normal equations)}
 \\
-&= \ubf{\vzero}{(p+1) \times 1}
+&= \ubf{\vzero}{\nparams \times 1}
 && \text{(subtract)}
 \ea
 $$ {#eq-prf-ols-resid-orthogonal}

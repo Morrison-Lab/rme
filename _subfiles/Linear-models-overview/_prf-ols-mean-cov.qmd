@@ -1,6 +1,6 @@
 ::: proof
 Let $\matr{A} \eqdef \inv{\tprod{\mX}{\mX}}\tp{\mX}$,
-a $p \times \nobs$ [matrix](@lads:def-matrix) that is fixed once we condition on $\mX$, <!-- check-term-links: allow: "fixed" here means "held at one value", not a fixed effect or a fixed point -->
+a $\nparams \times \nobs$ [matrix](@lads:def-matrix) that is fixed once we condition on $\mX$, <!-- check-term-links: allow: "fixed" here means "held at one value", not a fixed effect or a fixed point -->
 so that $\evb = \matr{A}\vY$.
 Under the [Gaussian linear regression model](#def-lm-general-form),
 $\condE{\vY}{\mX} = \mX\vb$.
@@ -12,7 +12,7 @@ For the [mean](@pds:def-expectation):
 $$
 \ba
 \condE{\evb}{\mX}
-&= \underbrace{\matr{A}}_{p \times \nobs} \underbrace{\condE{\vY}{\mX}}_{\nobs \times 1}
+&= \underbrace{\matr{A}}_{\nparams \times \nobs} \underbrace{\condE{\vY}{\mX}}_{\nobs \times 1}
 \\ &\quad \text{(linearity of expectation)}
 \\
 &= \paren{\inv{\tprod{\mX}{\mX}}{\tp{\mX}}} \paren{\mX\vb}
@@ -21,7 +21,7 @@ $$
 &= \inv{\tprod{\mX}{\mX}}\paren{\tprod{\mX}{\mX}} \vb
 \\ &\quad \text{(regroup the factors)}
 \\
-&= \dims{\idmat_{p}}{p \times p} \dims{\vb}{p \times 1}
+&= \dims{\idmat_{\nparams}}{\nparams \times \nparams} \dims{\vb}{\nparams \times 1}
 \\ &\quad \text{(a matrix inverse times the matrix is the identity)}
 \\
 &= \vb
@@ -38,9 +38,9 @@ so its [inverse](@lads:def-matrix-inverse) is [symmetric too](@lads:cor-inverse-
 $$
 \ba
 \Cov{\evb \given \mX}
-&= \underbrace{\matr{A}}_{p \times \nobs}
+&= \underbrace{\matr{A}}_{\nparams \times \nobs}
 \underbrace{\Cov{\vY \given \mX}}_{\nobs \times \nobs}
-\underbrace{\tp{\matr{A}}}_{\nobs \times p}
+\underbrace{\tp{\matr{A}}}_{\nobs \times \nparams}
 \\ &\quad \text{(covariance of a linear transformation)}
 \\
 &= \matr{A} \paren{\ss \idmat_{\nobs}} \tp{\matr{A}}
@@ -58,7 +58,7 @@ $$
 &= \ss \inv{\tprod{\mX}{\mX}}\paren{\tprod{\mX}{\mX}}\inv{\tprod{\mX}{\mX}}
 \\ &\quad \text{(regroup the factors)}
 \\
-&= \ss \idmat_{p} \inv{\tprod{\mX}{\mX}}
+&= \ss \idmat_{\nparams} \inv{\tprod{\mX}{\mX}}
 \\ &\quad \text{(a matrix inverse times the matrix is the identity)}
 \\
 &= \ss \inv{\tprod{\mX}{\mX}}

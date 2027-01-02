@@ -24,7 +24,7 @@ $$
 &= \tp{\evb} \tp{\mX} \vresid
 && \text{(transpose of a product)}
 \\
-&= \tp{\evb} \ubf{\vzero}{(p+1) \times 1}
+&= \tp{\evb} \ubf{\vzero}{\nparams \times 1}
 && \text{(residuals are orthogonal to the covariates)}
 \\
 &= 0

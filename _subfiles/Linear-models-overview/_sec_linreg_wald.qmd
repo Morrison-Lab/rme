@@ -14,10 +14,10 @@ $$ {#eq-lm-wald-statistic}
 Under $H_0$, this [statistic](@sds:def-statistic) has [exactly a $t$ distribution](@sds:thm-coef-t-distribution):
 
 $$
-t_j \sim t_{\nobs - p}
+t_j \sim t_{\nobs - \nparams}
 $$ {#eq-lm-wald-null}
 
-Here $\nobs$ is the number of [observations](@sds:def-observation) and $p$ is the number of [coefficients](#def-linear-predictor), the [intercept term](#def-linear-predictor) included.
+Here $\nobs$ is the [number of observations](@sds:def-observation) and $\nparams$ is the number of [coefficients](#def-linear-predictor), the [intercept term](#def-linear-predictor) included.
 
 #### Confidence intervals for regression coefficients
 

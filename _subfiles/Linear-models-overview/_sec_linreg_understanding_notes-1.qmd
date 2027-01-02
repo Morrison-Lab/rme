@@ -28,7 +28,8 @@ Here $\vb = (\b_0, \b_1, \ldots, \b_p)$ is the [vector](@lads:def-column-vector)
 and $p$ is the number of covariates,
 not counting the [intercept term](@sds:def-slr-intercept).
 The vector $\vpredvar_i$ starts with a 1 for the intercept term,
-so it has length $p+1$.
+so it has length $\nparams = p + 1$,
+which is the number of coefficients.
 
 Terminology varies across texts:
 
