@@ -39,7 +39,8 @@ autoplot(
   bw_lm2,
   which = 2,
   ncol = 1
-)
+) +
+  theme_classic()
 ```
 
 `ggfortify::autoplot()`

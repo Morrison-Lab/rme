@@ -9,6 +9,7 @@ bw |>
     aes(x = predlm2, y = sqrt_abs_std_resid, col = sex, shape = sex)
   ) +
   geom_point() +
+  theme_classic() +
   geom_hline(yintercept = 0) +
   labs(
     x = "Fitted value (grams)",

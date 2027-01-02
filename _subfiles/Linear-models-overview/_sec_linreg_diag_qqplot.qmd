@@ -51,6 +51,7 @@ qqplot_lm2 <-
     )
   ) +
   geom_point() +
+  theme_classic() +
   theme(legend.position = "none") + # removing the plot legend
   ggtitle("Normal Q-Q") +
   xlab("Theoretical Quantiles") +
