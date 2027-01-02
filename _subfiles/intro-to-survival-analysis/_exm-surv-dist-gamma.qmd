@@ -20,7 +20,7 @@ $$
 \ea
 $$ {#eq-surv-dist-gamma-surv}
 
-The second row uses [the rule for integration by parts up to infinity](@mds:thm-improper-by-parts).
+The second equality uses [the rule for integration by parts up to infinity](@mds:thm-improper-by-parts).
 
 [The hazard is the density divided by the survival function](#thm-hazard-dens-surv):
 
