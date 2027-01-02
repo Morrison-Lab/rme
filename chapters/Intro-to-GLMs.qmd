@@ -346,6 +346,10 @@ and its Section 2.3.2 [@dobson4e, p. 36].
 
 {{< include _subfiles/glms/_fig-glm-links.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/glms/_exm-nonlinear-mean.qmd >}}
+
 # Exercises {.unnumbered}
 
 {{< include _subfiles/Intro-to-GLMs/_exr-prac-glm-components.qmd >}}
