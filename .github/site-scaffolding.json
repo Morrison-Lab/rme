@@ -3,9 +3,9 @@
     {
       "path": "chapters/dependency-graph.js",
       "source_path": "build-dependency-graph/dependency-graph.js",
-      "commit": "24e321d827d74b7d6b4d166564108172e35d92f7",
-      "sha256": "cbdf8ddc9532b24ecdc1202af5a1805153c2975daa89855ac47746e7da6ffdd1",
-      "source_url": "https://github.com/Morrison-Lab/gha/blob/24e321d827d74b7d6b4d166564108172e35d92f7/build-dependency-graph/dependency-graph.js",
+      "commit": "d51ababb9d00b0b50997ed59d5c9da3f4d47570c",
+      "sha256": "75db2a0a3a4675778d6d47064a0068bf3d67bae5ab7d7824459291960106de4c",
+      "source_url": "https://github.com/Morrison-Lab/gha/blob/d51ababb9d00b0b50997ed59d5c9da3f4d47570c/build-dependency-graph/dependency-graph.js",
       "source_repo": "Morrison-Lab/gha",
       "source_ref": "main"
     },
