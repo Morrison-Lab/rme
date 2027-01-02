@@ -67,10 +67,25 @@ poisson_fit.params.round(3)
 ```{r}
 #| include: false
 pois_temp <- round(pois_coef[["temp"]], 2)
+bike_dispersion <- sum(residuals(poisson_fit, type = "pearson")^2) /
+  df.residual(poisson_fit)
+bike_se_factor <- sqrt(bike_dispersion)
+bike_workingday <- broom::tidy(poisson_fit) |>
+  dplyr::filter(term == "workingday")
+bike_z <- bike_workingday$statistic
+bike_z_quasi <- bike_z / bike_se_factor
+stopifnot(bike_workingday$p.value < 0.001, abs(bike_z_quasi) < 1)
 ```
 
 @tbl-bikeshare-fit shows the [estimates](@sds:def-estimate).
 The [coefficient](#def-linear-predictor) [estimate](@sds:def-estimate) of `temp` is `r pois_temp`, a positive number,
 so the [event rate](@pds:def-event-rate) of the [fitted model](@sds:def-fitted-model) rises with the temperature.
+
+The [standard errors](@sds:def-SE) in the table are far too small,
+because they assume that the [variance](@pds:def-variance) of each [count](@sds:def-count) equals its [mean](@pds:def-expectation).
+[The estimated dispersion](#def-pearson-dispersion) is `r round(bike_dispersion)` instead of 1. <!-- check-forward-crossrefs: allow: names the later page that studies the problem this table has -->
+[Quasipoisson regression](#def-quasipoisson) multiplies each standard error by the [square root](@mds:def-square-root) of that number, `r round(bike_se_factor, 1)`. <!-- check-forward-crossrefs: allow: names the later page that corrects the standard errors -->
+For `workingday`, this correction moves the [z-statistic](@sds:def-wald-test) from `r sprintf("%.1f", bike_z)` to `r sprintf("%.1f", bike_z_quasi)`.
+So the small [p-value](@sds:def-p-value) of `workingday` in the table is not [evidence](@sds:sec-hypothesis-tests) that rentals depend on whether the day is a working day.
 
 :::

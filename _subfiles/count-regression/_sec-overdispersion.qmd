@@ -1,4 +1,4 @@
----
+{{< slidebreak >}}
 
 {{< include _subfiles/count-regression/_notes-overdispersion.qmd >}}
 
@@ -22,7 +22,7 @@ When overdispersion is present but ignored,
 the point estimates $\evb$ remain consistent,
 but the [standard errors](@sds:def-SE) produced by standard [maximum likelihood estimation](@sds:def-mle)
 are underestimated.
-So [confidence intervals](@sds:def-confidence-interval) are too narrow,
+So [confidence intervals](@sds:def-confidence-interval) are too narrow, <!-- check-stranded-transitions: allow: the sentence before this line did not change; the check read the old rule at the top of the file as front matter -->
 and hypothesis tests give too many [false positives](@sds:def-false-positive)
 [@dunn2018generalized, p. 397].
 The size of the error depends on how much the variance exceeds the mean:

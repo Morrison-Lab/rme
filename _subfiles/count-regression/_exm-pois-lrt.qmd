@@ -1,0 +1,38 @@
+:::{#exm-pois-lrt}
+#### Likelihood ratio test for car group in the insurance data
+
+<!-- no-figure: the example is one test statistic from two fitted models -->
+
+The model in @exm-pois-fitted-totals has [coefficients](#def-linear-predictor) for district and driver age, but none for car group.
+To [test](@sds:sec-hypothesis-tests) whether the claim [rate](@pds:def-event-rate) is the same in all four car groups,
+we add car group to that model:
+
+```{r}
+#| label: insurance-lrt
+#| code-fold: show
+ins_glm_group <- update(ins_glm, . ~ . + Group)
+ins_lrt <- anova(ins_glm, ins_glm_group, test = "LRT")
+ins_lrt
+```
+
+```{r}
+#| include: false
+ins_g2 <- ins_lrt$Deviance[2]
+ins_g2_by_hand <- 2 * (logLik(ins_glm_group) - logLik(ins_glm))
+stopifnot(
+  ins_glm$converged,
+  ins_glm_group$converged,
+  abs(ins_g2 - as.numeric(ins_g2_by_hand)) < 1e-6,
+  ins_lrt$`Pr(>Chi)`[2] < 0.001
+)
+```
+
+Here $M_0$ is the model without car group, and $M_1$ is the model with it.
+$M_0$ is [nested](@sds:def-nested-regression-models) in $M_1$:
+it is $M_1$ with the `r ins_lrt$Df[2]` coefficients for car group set to zero.
+The `Deviance` [column](@lads:def-matrix-column) holds the [test statistic](@sds:def-test-statistic), $G^2 \approx `r round(ins_g2, 1)`$.
+If all `r ins_lrt$Df[2]` coefficients were zero,
+then in large [samples](@sds:def-sample) $G^2$ would have approximately a [chi-square distribution](@sds:def-chi-square-dist) with `r ins_lrt$Df[2]` [degrees of freedom](@sds:def-chi-square-dist).
+The [p-value](@sds:def-p-value) is below 0.001,
+so the [data](@sds:def-data-set) give strong [evidence](@sds:sec-hypothesis-tests) that the claim rate is not the same in all the car groups.
+:::

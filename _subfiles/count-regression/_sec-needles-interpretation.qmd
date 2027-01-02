@@ -8,8 +8,9 @@ The [estimate](@sds:def-estimate) that matters most here is the ratio for homele
 The other coefficients adjust for [confounding](#def-confounding-obs), <!-- check-forward-crossrefs: allow: says why the covariates are in the model, and a later page studies confounding -->
 and their ratios are not effects of separate interest.
 The model leaves out the [mediator](#def-mediator) `nivdu`, <!-- check-forward-crossrefs: allow: the diagram earlier on this page shows the role of this variable -->
-so the ratio for homelessness describes the whole effect of homelessness,
-including the part that acts through how often a person injects.
+so the ratio for homelessness includes the part that acts through how often a person injects.
+That ratio equals the effect of homelessness only if the other covariates remove all of the confounding,
+which a cross-sectional study cannot confirm.
 
 ```{r}
 #| label: needles-pois-ratios

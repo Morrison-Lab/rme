@@ -43,7 +43,7 @@ nonsmokers <- by_smoking[by_smoking$smoking == "non-smoker", ]
 Its [estimated](@sds:def-estimate) [rate ratio](#def-rate-ratio-patterns) for smoking is `r sprintf("%.2f", rr_adjusted["rr"])`
 (95% [confidence interval](@sds:def-confidence-interval) `r sprintf("%.2f", rr_adjusted["low"])` to `r sprintf("%.2f", rr_adjusted["high"])`).
 This model assumes that the rate ratio is the same at every age,
-which the last example of this section examines.
+and @exm-doctors-rr-by-age checks that assumption. <!-- check-forward-crossrefs: allow: points to the example that relaxes the assumption -->
 
 ::: {#tbl-doctors-adjusted}
 
@@ -75,7 +75,11 @@ Two simpler comparisons give larger numbers (@fig-doctors-three-ratios):
 
 ```{r}
 #| code-fold: true
-#| fig-alt: "Three points on a logarithmic scale. The ratio of the numbers of deaths is about 6.2. The rate ratio is about 1.7, and the age-adjusted rate ratio is about 1.4."
+#| fig-alt: >-
+#|   Three points on a logarithmic scale.
+#|   The ratio of the numbers of deaths is about 6.2.
+#|   The rate ratio is about 1.7,
+#|   and the age-adjusted rate ratio is about 1.4.
 three_ratios <- data.frame(
   comparison = c("Deaths", "Rates", "Rates, age-adjusted"),
   ratio = c(

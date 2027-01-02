@@ -1,4 +1,5 @@
 ::: {#exr-zinf-moments}
+#### Mean and variance of a zero-inflated Poisson count
 
 In a [zero-inflated Poisson regression model](#def-zip-reg),
 let $\probs$ be the [probability](@pds:def-probability) of a [structural zero](#def-structural-zero),

@@ -30,8 +30,9 @@ $\mean_0 = t \expf{\eta(\vx)}$ by the [Poisson regression mean](count-regression
 which is strictly positive whenever $t > 0$.
 
 Even though we never observe $Z$,
-we can estimate the parameters $\gamma_0, \dots, \gamma_p$
-via [maximum likelihood](@sds:def-mle):
+we can [estimate](@sds:def-estimate) the [coefficients](#def-linear-predictor) of both parts of the model by [maximum likelihood](@sds:def-mle).
+The [likelihood](@sds:def-lik) needs only the [distribution](@pds:def-distribution) of the [observed](@pds:def-realization) [count](@sds:def-count),
+which we find by summing over the two values of $Z$:
 
 $$
 \ba

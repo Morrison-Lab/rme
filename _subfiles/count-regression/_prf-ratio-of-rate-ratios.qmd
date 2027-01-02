@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: t and g are the indicators of treatment and subgroup, and T, G and I label the coefficients of treatment, subgroup and their interaction -->
+<!-- check-literal-math-letters: ignore-file: w and g are the indicators of treatment and subgroup, and W, G and I label the coefficients of treatment, subgroup and their interaction -->
 :::{.proof}
 In subgroup $g$, the [rate ratio](#def-rate-ratio-patterns) for [treatment](@pds:def-exposure) is:
 
@@ -9,9 +9,9 @@ $$
 \\ &\quad \text{(definition of the rate ratio)}
 \\ &= \expf{\logf{\rate(1, g)} - \logf{\rate(0, g)}}
 \\ &\quad \text{(quotient rule for exponentials)}
-\\ &= \expf{\paren{\regcoef_0 + \regcoef_T + \regcoef_G g + \regcoef_I g} - \paren{\regcoef_0 + \regcoef_G g}}
-\\ &\quad \text{(substitute } t = 1 \text{ and } t = 0 \text{)}
-\\ &= \expf{\regcoef_T + \regcoef_I g}
+\\ &= \expf{\paren{\regcoef_0 + \regcoef_W + \regcoef_G g + \regcoef_I g} - \paren{\regcoef_0 + \regcoef_G g}}
+\\ &\quad \text{(substitute } w = 1 \text{ and } w = 0 \text{)}
+\\ &= \expf{\regcoef_W + \regcoef_I g}
 \\ &\quad \text{(subtract the equal terms)}
 \ea
 $$ {#eq-prf-subgroup-rate-ratio}
@@ -21,7 +21,7 @@ Divide the rate ratio for $g = 1$ by the one for $g = 0$:
 $$
 \ba
 \frac{\rateratio(1, 1 : 0, 1)}{\rateratio(1, 0 : 0, 0)}
-&= \frac{\expf{\regcoef_T + \regcoef_I}}{\expf{\regcoef_T}}
+&= \frac{\expf{\regcoef_W + \regcoef_I}}{\expf{\regcoef_W}}
 \\ &\quad \text{(set } g = 1 \text{ and } g = 0 \text{ in the last equation)}
 \\ &= \expf{\regcoef_I}
 \\ &\quad \text{(quotient rule for exponentials)}
