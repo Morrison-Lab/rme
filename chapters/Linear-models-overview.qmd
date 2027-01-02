@@ -23,7 +23,7 @@ format:
 include_reference_lines <- FALSE
 ```
 
----
+{{< slidebreak >}}
 
 :::{.callout-note}
 This content is adapted from:
@@ -92,17 +92,17 @@ and the $p$-value for $R^2$
 
 {{< include _subfiles/Linear-models-overview/_exr-prac-linreg-lik.qmd >}}
 
----
+{{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_exr-prac-linreg-score.qmd >}}
 
----
+{{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_exr-prac-slr-closed-form.qmd >}}
 
 {{< include _subfiles/Linear-models-overview/_sol-prac-slr-closed-form.qmd >}}
 
----
+{{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_exr-prac-coef-interp.qmd >}}
 

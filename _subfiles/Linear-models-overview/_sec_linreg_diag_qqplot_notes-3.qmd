@@ -3,7 +3,7 @@ To construct a QQ plot by hand:
 
 1. Assign each standardized residual a **plotting position** $p_i$
    based on its rank among the $\nobs$ [observations](@sds:def-observation). <!-- check-term-links: allow: a rank here is a place in a sorted list, not the rank of a matrix -->
-   R's default [formula for](@mcs:def-closed-form-expression) $\nobs > 10$ is:
+   When $\nobs > 10$, R's default [formula](@mcs:def-closed-form-expression) is:
 
    $$
    p_i = \frac{\text{rank}_i - 0.5}{\nobs}
