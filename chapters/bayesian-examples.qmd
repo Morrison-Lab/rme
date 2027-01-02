@@ -38,6 +38,14 @@ format:
 
 {{< include _subfiles/bayesian-examples/_exm-bayes-logistic.qmd >}}
 
+# Distributional regression {#sec-bayes-examples-distributional}
+
+{{< include _subfiles/bayesian-examples/_prose-distributional.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/bayesian-examples/_exm-bayes-distributional.qmd >}}
+
 # Survival analysis {#sec-bayes-examples-survival}
 
 {{< include _subfiles/bayesian-examples/_prose-survival.qmd >}}
