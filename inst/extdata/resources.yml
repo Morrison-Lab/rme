@@ -27,6 +27,27 @@ entries:
       outcomes common in public health data.
     chapters: [Linear-models-overview, logistic-regression, count-regression, intro-to-survival-analysis]
 
+  - title: "BIOS 621/821: Biostatistics II"
+    url: https://bios2.waldronlab.io/
+    by: Levi Waldron
+    topic: regression
+    about: >-
+      Lectures and labs in R from the City University of New York,
+      on logistic regression, log-linear models, survival analysis, and repeated measures.
+      Most sessions list readings in Vittinghoff et al.'s *Regression Methods in Biostatistics*.
+      The source files are [on GitHub](https://github.com/waldronlab/bios2).
+    chapters: [logistic-regression, count-regression, intro-to-survival-analysis, intro-multilevel-models]
+
+  - title: Regression Modelling for Biostatistics 1
+    url: https://bookdown.org/liz_ryan/rm1/
+    by: T. Schlub, S. Heritier, A. Teixeira-Pinto, E. G. Ryan, and R. Wolfe
+    topic: regression
+    about: >-
+      Notes, videos, exercises, and code in R and Stata for a course of the
+      Biostatistics Collaboration of Australia on linear and logistic regression.
+      Its textbook is Vittinghoff et al.'s *Regression Methods in Biostatistics*.
+    chapters: [Linear-models-overview, predictor-selection, logistic-regression]
+
   - title: Lecture notes for 36-707, Regression Analysis
     url: https://www.refsmmat.com/courses/707/lecture-notes/
     by: Alex Reinhart
