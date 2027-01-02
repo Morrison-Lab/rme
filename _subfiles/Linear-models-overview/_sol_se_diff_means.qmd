@@ -31,8 +31,10 @@ $$ {#eq-var-diff-means}
 ::: notes
 
 Next, we write @eq-var-diff-means without matrix-vector notation.
-The [sums](@mds:def-summation) start at 0, where $\predvar_0 = 1$ belongs to the [intercept term](@mds:def-intercept-term).
-[Row](@lads:def-matrix-row) and [column](@lads:def-matrix-column) 1 of $\covmat$ belong to the intercept term too, so the entry for $\eb_j$ and $\eb_k$ is $\covmat_{j+1,k+1}$.
+The [sums](@mds:def-summation) start at 0,
+where $\predvar_0 = 1$ belongs to the [intercept term](@mds:def-intercept-term).
+[Row](@lads:def-matrix-row) and [column](@lads:def-matrix-column) 1 of $\covmat$ belong to the intercept term too,
+so the entry for $\eb_j$ and $\eb_k$ is $\covmat_{j+1,k+1}$.
 
 :::
 

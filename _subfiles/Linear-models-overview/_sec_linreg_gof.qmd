@@ -33,7 +33,8 @@ $$ {#eq-aic-bic}
   [maximum-likelihood estimates](@sds:def-mle) $\evparam$.
 - $\nparams$ is the number of [estimated](@sds:def-estimate) [parameters](@sds:def-population-parameter),
   including $\evarpar$ for [Gaussian](@pds:def-normal) models.
-  For those models, it is one more than the number of [coefficients](#def-linear-predictor).
+  This meaning follows the [definition of AIC](@sds:def-aic) in the statistics notes.
+  For Gaussian models, $\nparams$ is one more than the number of [coefficients](#def-linear-predictor).
 - $\nobs$ is the [number of observations](@sds:def-observation).
 
 {{< slidebreak >}}
