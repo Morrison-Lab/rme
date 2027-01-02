@@ -24,9 +24,7 @@
 # Quarto and render artifacts
 /.quarto/
 /_site/
-/_slides/*
-!/_slides/images/
-!/_slides/images/**
+/_slides/
 /_handouts/
 /_freeze/
 

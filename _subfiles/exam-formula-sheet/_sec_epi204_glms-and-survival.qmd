@@ -22,7 +22,7 @@ $$ {#eq-formula-2x2-or}
 
 <!-- {{< include _subfiles/logistic-regression/_eq_wcgs_model_1.qmd >}} -->
 
-<!-- {{< include _subfiles/misc/_sec-logistic-interp-formulas.qmd >}} -->
+<!-- {{</* include outtakes/_sec-logistic-interp-formulas.qmd */>}} -->
 
 <!-- {{< pagebreak >}} -->
 

@@ -1,4 +1,4 @@
-<!-- {{< include _subfiles/misc/_sec_cox-bio.qmd >}} -->
+<!-- {{</* include outtakes/_sec_cox-bio.qmd */>}} -->
 
 {{< slidebreak >}}
 
