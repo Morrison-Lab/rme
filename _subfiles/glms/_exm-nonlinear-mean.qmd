@@ -60,7 +60,7 @@ half_lives <- log(2) / drug_coefs[c("fast_rate", "slow_rate")]
 At these [rates](@mds:def-rate), the first term halves every `r sprintf("%.1f", half_lives["fast_rate"])` hours
 and the second every `r sprintf("%.1f", half_lives["slow_rate"])` hours.
 @fig-nonlinear-mean compares this model with a generalized linear model for the same data.
-With its [log link](#def-link-function), the generalized linear model is a straight line on a [log](@mds:def-natural-log) axis,
+With its [log link](#def-link-function), the generalized linear model is a straight [line](@lads:def-hyperplane) on a [log](@mds:def-natural-log) axis,
 so it cannot follow the bend in the measurements.
 
 {{< include _subfiles/glms/_fig-nonlinear-mean.qmd >}}
