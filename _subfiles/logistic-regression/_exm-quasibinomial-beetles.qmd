@@ -71,6 +71,8 @@ but the quasibinomial [confidence band](@sds:def-confidence-interval) is wider (
 #|   Proportion of beetles killed against dose, with an S-shaped fitted curve.
 #|   The curve rises from about 6 percent to about 98 percent.
 #|   The quasibinomial confidence band surrounds the narrower binomial band.
+figure_text <- element_text(size = 14)
+
 dose_range <- range(beetles$dose)
 dose_values <- seq(dose_range[1], dose_range[2], length.out = 200)
 quasi_grid <- tibble::tibble(dose = dose_values)
@@ -106,7 +108,7 @@ ggplot(quasi_bands) +
     y = "Beetles killed",
     fill = "95% confidence band"
   ) +
-  theme(text = element_text(size = 14))
+  theme(text = figure_text)
 ```
 
 [Fitted](@sds:def-fitted-model) [risk](#def-risk-epi) of death for the flour beetles (curve)

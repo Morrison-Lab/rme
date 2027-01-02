@@ -21,6 +21,8 @@ and `r round(rr_from_or(or_exm, 0.5), 2)` where it is 50%.
 ```{r}
 #| code-fold: true
 #| fig-alt: "Four curves of the risk ratio against the reference risk, from 0 to 1, for odds ratios 0.5, 1.5, 3, and 5. Each curve starts at its odds ratio when the reference risk is 0 and moves steadily to a risk ratio of 1 when the reference risk is 1."
+figure_text <- element_text(size = 14)
+
 library(ggplot2)
 rr_grid <-
   expand.grid(
@@ -41,7 +43,7 @@ ggplot(rr_grid) +
     color = "Odds ratio",
     linetype = "Odds ratio"
   ) +
-  theme(text = element_text(size = 14))
+  theme(text = figure_text)
 ```
 
 [Risk ratio](#def-RR) by the [risk](#def-risk-epi) at the reference pattern,
