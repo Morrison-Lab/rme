@@ -16,7 +16,7 @@ Stepwise, criterion-based, and penalized methods
 
 Published
 
-Last modified: 2027-01-01: 20:59:13 (UTC)
+Last modified: 2027-01-01: 23:53:50 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1328,7 +1328,7 @@ The [tuning parameter](https://morrison-lab.github.io/sds/model-validation.html#
 >
 > **Example 4.2 (The penalty that removes every predictor of LDL)**
 >
-> [`glmnet()`](https://rdrr.io/pkg/glmnet/man/glmnet.html) [standardizes](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-standardization) each [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) before it fits the [LASSO](#def-lasso). Let $x_{ij}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [standardized value](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-standardization) of predictor $j$ for woman $i$. For a [Gaussian linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form), [`glmnet()`](https://rdrr.io/pkg/glmnet/man/glmnet.html) [maximizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) the penalized average ([`glmnet` vignette](https://cran.r-project.org/web/packages/glmnet/vignettes/glmnet.pdf))
+> [`glmnet()`](https://glmnet.stanford.edu/reference/glmnet.html) [standardizes](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-standardization) each [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) before it fits the [LASSO](#def-lasso). Let $x_{ij}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [standardized value](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-standardization) of predictor $j$ for woman $i$. For a [Gaussian linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form), [`glmnet()`](https://glmnet.stanford.edu/reference/glmnet.html) [maximizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) the penalized average ([`glmnet` vignette](https://cran.r-project.org/web/packages/glmnet/vignettes/glmnet.pdf))
 >
 > $$-\frac{1}{2 n} \sum_{i=1}^n{\mathopen{}\left(y_{i}- {\bar{y}}- \sum_{j=1}^{p} x_{ij} \beta_j\right)\mathclose{}}^{2} - \lambda\sum_{j=1}^{p} \mathopen{}\left|\beta_j\right|\mathclose{}
 > \tag{4.10}$$
@@ -1376,7 +1376,7 @@ The [tuning parameter](https://morrison-lab.github.io/sds/model-validation.html#
 > >
 > > Table 4.2: [Partial derivatives](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) of the first part of [Equation 4.10](#eq-lasso-glmnet) at zero [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), for LDL in HERS.
 >
-> The largest [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) is 8.05, for `statins`. According to [Theorem 4.2](#thm-lasso-all-zero), all seven [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) are zero at a penalty of 8.05 or more. [`glmnet()`](https://rdrr.io/pkg/glmnet/man/glmnet.html) starts at the same penalty: `max(lasso_fit$lambda)` is 8.05.
+> The largest [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) is 8.05, for `statins`. According to [Theorem 4.2](#thm-lasso-all-zero), all seven [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) are zero at a penalty of 8.05 or more. [`glmnet()`](https://glmnet.stanford.edu/reference/glmnet.html) starts at the same penalty: `max(lasso_fit$lambda)` is 8.05.
 
 ## 4.4 Leave-one-out error of a penalized fit
 

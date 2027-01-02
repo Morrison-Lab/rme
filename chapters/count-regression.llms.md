@@ -16,7 +16,7 @@ Poisson regression and variations
 
 Published
 
-Last modified: 2027-01-01: 20:59:13 (UTC)
+Last modified: 2027-01-01: 23:53:50 (UTC)
 
 # Acknowledgements
 
@@ -1631,7 +1631,198 @@ Under $H_0$ that the additional $p_1 - p_0$ parameters are all zero, $G^2 \ \dot
 
 Dobson and Barnett [\[1, p. 201\]](#ref-dobson4e) use this [test statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) to [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) all the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) of a [Poisson model](#def-poisson-reg) at once. There, $M_0$ has only the [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor).
 
-## 4.4 Prediction
+## 4.4 Comparing rate ratios between subgroups
+
+> **NOTE:**
+>
+> **Example 4.6 (Fracture rates in the Fracture Intervention Trial)** Postmenopausal women in the Fracture Intervention Trial were assigned to alendronate, a drug that increases bone density, or to a placebo. We [count](https://morrison-lab.github.io/sds/data.html#def-count) the fractures outside the spine in the women whose fall [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) is recorded. The high-risk women were those who did poorly on a timed walking task [\[2, Sec. 8.3.3\]](#ref-vittinghoff2e).
+>
+> Show R code
+>
+> ``` downlit
+> fracture_data <-
+>   here::here("inst/extdata/FITglm.dta") |>
+>   haven::read_dta() |>
+>   dplyr::filter(!is.na(riskcat4)) |>
+>   dplyr::mutate(
+>     high_risk = as.numeric(riskcat4),
+>     fall_risk = factor(high_risk, labels = c("Low", "High")),
+>     treatment = factor(trt01, labels = c("Placebo", "Alendronate")),
+>     log_years = log(trialyrs)
+>   )
+> fracture_rates <- fracture_data |>
+>   dplyr::summarize(
+>     .by = c(fall_risk, treatment),
+>     n = dplyr::n(),
+>     fractures = sum(numnosp),
+>     person_years = sum(trialyrs)
+>   ) |>
+>   dplyr::arrange(fall_risk, treatment) |>
+>   dplyr::mutate(rate = fractures / person_years)
+> fracture_rates
+> ```
+>
+> The [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) hold 6,369 such women. [Figure 4.1](#fig-fracture-rates) shows fewer fractures per 100 [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) with the drug for the low-risk women and nearly equal [rates](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) for the high-risk women.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > z_crit <- qnorm(0.975)
+> > dodge <- position_dodge(width = 0.3)
+> > fracture_rates |>
+> >   dplyr::mutate(
+> >     margin = z_crit / sqrt(fractures),
+> >     per_hundred = 100 * rate,
+> >     low = per_hundred * exp(-margin),
+> >     high = per_hundred * exp(margin)
+> >   ) |>
+> >   labelled::set_variable_labels(
+> >     fall_risk = "Risk of falling",
+> >     per_hundred = "Fractures per 100 person-years",
+> >     treatment = "Treatment"
+> >   ) |>
+> >   ggplot() +
+> >   aes(
+> >     x = fall_risk,
+> >     y = per_hundred,
+> >     ymin = low,
+> >     ymax = high,
+> >     color = treatment,
+> >     shape = treatment
+> >   ) +
+> >   geom_pointrange(position = dodge) +
+> >   expand_limits(y = 0) +
+> >   theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Estimated fractures per 100 person-years in four groups of women, with 95% confidence intervals. At low fall risk, the rate is 4.2 with placebo and 3.4 with alendronate, and the two short intervals barely miss each other. At high fall risk, the rates are 5.1 and 5.2, and both intervals are more than twice as wide.](count-regression_files/figure-revealjs/unnamed-chunk-15-1.png)](count-regression_files/figure-revealjs/unnamed-chunk-15-1.png "Figure 4.1: Estimated fracture rates outside the spine in the Fracture Intervention Trial, with 95% confidence intervals, by risk of falling and treatment")
+> >
+> > Figure 4.1: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) fracture [rates](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) outside the spine in the Fracture Intervention Trial, with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval), by [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of falling and [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure)
+>
+> Within each fall-risk group, we compare the two [treatments](https://morrison-lab.github.io/pds/distributions.html#def-exposure) with the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) from [Theorem 4.3](#thm-pois-two-group-se):
+>
+> Show R code
+>
+> ``` downlit
+> fracture_ratios <- fracture_rates |>
+>   dplyr::summarize(
+>     .by = fall_risk,
+>     log_ratio = log(rate[2] / rate[1]),
+>     se = sqrt(sum(1 / fractures))
+>   ) |>
+>   dplyr::mutate(
+>     ratio = exp(log_ratio),
+>     low = exp(log_ratio - z_crit * se),
+>     high = exp(log_ratio + z_crit * se),
+>     p_value = 2 * pnorm(-abs(log_ratio / se))
+>   )
+> fracture_ratios
+> ```
+>
+> At low fall risk, the [rate ratio](#def-rate-ratio-patterns) for alendronate against placebo is 0.82, with 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) 0.71 to 0.94. At high fall risk, it is 1.02, with confidence interval 0.78 to 1.34. So the first rate ratio is [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) at the 5% [level](https://morrison-lab.github.io/sds/inference.html#def-significance-level), and the second is not.
+
+> **NOTE:**
+>
+> **Theorem 4.4 (The interaction coefficient is the log of a ratio of rate ratios)** Let $t = 1$ for [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) and $t = 0$ for placebo, and let $g \in \mathopen{}\left\{0, 1\right\}\mathclose{}$ number two subgroups. Suppose that the [rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) ${\lambda}(t, g)$ follows a [Poisson regression](#def-poisson-reg) with an [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term):
+>
+> $${\operatorname{log}\mathopen{}\left\{{\lambda}(t, g)\right\}\mathclose{}} = \beta_0 + \beta_T t + \beta_G g + \beta_I t g
+> \tag{4.40}$$
+>
+> Then the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) $\beta_I$ is the [rate ratio](#def-rate-ratio-patterns) for treatment in subgroup 1 divided by the rate ratio for treatment in subgroup 0:
+>
+> $${\operatorname{exp}\mathopen{}\left\{\beta_I\right\}\mathclose{}} = \frac{\text{ϙ}_{{\lambda}}(1, 1 : 0, 1)}{\text{ϙ}_{{\lambda}}(1, 0 : 0, 0)}
+> \tag{4.41}$$
+
+> **NOTE:**
+>
+> *Proof*. In subgroup $g$, the [rate ratio](#def-rate-ratio-patterns) for [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) is:
+>
+> $$\begin{aligned}
+> \text{ϙ}_{{\lambda}}(1, g : 0, g)
+> &= \frac{{\lambda}(1, g)}{{\lambda}(0, g)}
+> \\ &\quad \text{(definition of the rate ratio)}
+> \\ &= {\operatorname{exp}\mathopen{}\left\{{\operatorname{log}\mathopen{}\left\{{\lambda}(1, g)\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{{\lambda}(0, g)\right\}\mathclose{}}\right\}\mathclose{}}
+> \\ &\quad \text{(quotient rule for exponentials)}
+> \\ &= {\operatorname{exp}\mathopen{}\left\{\mathopen{}\left(\beta_0 + \beta_T + \beta_G g + \beta_I g\right)\mathclose{} - \mathopen{}\left(\beta_0 + \beta_G g\right)\mathclose{}\right\}\mathclose{}}
+> \\ &\quad \text{(substitute } t = 1 \text{ and } t = 0 \text{)}
+> \\ &= {\operatorname{exp}\mathopen{}\left\{\beta_T + \beta_I g\right\}\mathclose{}}
+> \\ &\quad \text{(subtract the equal terms)}
+> \end{aligned}
+> \tag{4.42}$$
+>
+> Divide the rate ratio for $g = 1$ by the one for $g = 0$:
+>
+> $$\begin{aligned}
+> \frac{\text{ϙ}_{{\lambda}}(1, 1 : 0, 1)}{\text{ϙ}_{{\lambda}}(1, 0 : 0, 0)}
+> &= \frac{{\operatorname{exp}\mathopen{}\left\{\beta_T + \beta_I\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{\beta_T\right\}\mathclose{}}}
+> \\ &\quad \text{(set } g = 1 \text{ and } g = 0 \text{ in the last equation)}
+> \\ &= {\operatorname{exp}\mathopen{}\left\{\beta_I\right\}\mathclose{}}
+> \\ &\quad \text{(quotient rule for exponentials)}
+> \end{aligned}
+> \tag{4.43}$$
+
+> **NOTE:**
+>
+> **Example 4.7 (Testing whether the drug’s effect depends on fall risk)**
+>
+> We [fit](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) the model in [Equation 4.40](#eq-subgroup-interaction) to the women in [Example 4.6](#exm-fracture-rates):
+>
+> Show R code
+>
+> ``` downlit
+> fracture_interaction <- glm(
+>   numnosp ~ trt01 * high_risk + offset(log_years),
+>   family = stats::poisson,
+>   data = fracture_data
+> )
+> fracture_terms <- fracture_interaction |>
+>   broom::tidy() |>
+>   dplyr::mutate(
+>     ratio = exp(estimate),
+>     low = exp(estimate - z_crit * std.error),
+>     high = exp(estimate + z_crit * std.error)
+>   ) |>
+>   dplyr::select(term, ratio, low, high, p.value)
+> fracture_terms
+> ```
+>
+> The last [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) describes the [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient). Its [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) is 1.25, [the quotient of the two rate ratios](#thm-ratio-of-rate-ratios) in [Example 4.6](#exm-fracture-rates). The 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) runs from 0.92 to 1.70, and the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is 0.14. So the trial gives little [evidence](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) that the drug’s effect depends on the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of falling. The same comparison with [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) that do not assume that the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [count](https://morrison-lab.github.io/sds/data.html#def-count) equals its mean leads to the same reading [\[2, Table 8.7\]](#ref-vittinghoff2e).
+
+> **NOTE:**
+>
+> *Remark 4.2* (Significant in one subgroup and not in another is not an interaction). In [Example 4.6](#exm-fracture-rates), the drug has a [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) effect in one subgroup and not in the other. In [Example 4.7](#exm-fracture-interaction), the two effects do not [differ](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) [significantly](https://morrison-lab.github.io/sds/inference.html#def-significance-level). Both findings hold at once, because each subgroup’s [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) compares that subgroup’s effect with zero and neither compares the two effects with each other. The smaller subgroup also has the wider [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval), so it can miss an effect of the same size. To ask whether an effect differs between subgroups, [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) the [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) [\[2, Sec. 8.3.3\]](#ref-vittinghoff2e), [\[11\]](#ref-gelman2006significant).
+
+> **NOTE:**
+>
+> **Example 4.8 (Fractures prevented per 100 women)**
+>
+> We multiply each [difference in](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) [rates](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) from [Example 4.6](#exm-fracture-rates) by 100 women and by their average years of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up). [The variance of a Poisson count equals its mean](https://morrison-lab.github.io/pds/distributions.html#thm-poisson-properties), so we [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of each rate by its [count](https://morrison-lab.github.io/sds/data.html#def-count) divided by the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of its [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years). The two rates come from different women, so [the variances add](https://morrison-lab.github.io/pds/covariance-matrix.html#cor-var-sum-indpt):
+>
+> Show R code
+>
+> ``` downlit
+> years_followed <- mean(fracture_data$trialyrs)
+> fracture_differences <- fracture_rates |>
+>   dplyr::summarize(
+>     .by = fall_risk,
+>     difference = rate[2] - rate[1],
+>     se = sqrt(sum(fractures / person_years^2))
+>   ) |>
+>   dplyr::mutate(
+>     per_hundred = 100 * years_followed * difference,
+>     margin = 100 * years_followed * z_crit * se,
+>     low = per_hundred - margin,
+>     high = per_hundred + margin
+>   ) |>
+>   dplyr::select(fall_risk, per_hundred, low, high)
+> fracture_differences
+> ```
+>
+> The women were followed for 3.8 years on average. At low fall [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi), the drug prevented about 2.9 fractures per 100 women. At high fall risk, the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is 0.4 more fractures per 100 women, but the 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) runs from 4.8 fewer to 5.7 more. The confidence interval for the high-risk women contains the low-risk estimate of 2.9 fewer fractures, so the high-risk women may have gained as much from the drug.
+
+## 4.5 Prediction
 
 Let $\hat{y}\stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right]\mathclose{}}$ be the [predicted](../chapters/Linear-models-overview.llms.md#def-predicted-value) [count](https://morrison-lab.github.io/sds/data.html#def-count) for [covariate pattern](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $t$. Then:
 
@@ -1646,11 +1837,11 @@ $$\begin{aligned}
 &= {\operatorname{exp}\mathopen{}\left\{\hat{\beta}_0 + \hat{\beta}_1 x_1 + \dots + \hat{\beta}_p x_p\right\}\mathclose{}} \cdot t \\
 &\quad \text{(substituting estimated linear predictor } \hat{\eta}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\text{)}
 \end{aligned}
-\tag{4.40}$$
+\tag{4.44}$$
 
 > **NOTE:**
 >
-> **Example 4.6 (Predicted count for a new exposed cohort)**
+> **Example 4.9 (Predicted count for a new exposed cohort)**
 >
 > Using the two-cohort fit from [Example 4.1](#exm-pois-two-group-mle), the predicted number of events for a new exposed cohort ($x= 1$) followed for $t = 1000$ person-years is:
 >
@@ -1665,7 +1856,7 @@ $$\begin{aligned}
 > &= 6
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{4.41}$$
+> \tag{4.45}$$
 >
 > Show R code
 >
@@ -1751,7 +1942,7 @@ $$\begin{aligned}
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Death rate per 100,000 person-years against five age groups, on a logarithmic scale, with one line for smokers and one for non-smokers. Both lines rise steeply. The smokers' line starts far above, at about 61 against 11 at ages 35 to 44. The gap closes with age, and at ages 75 to 84 the smokers' rate, about 1,900, is slightly below the non-smokers' rate, about 2,100.](count-regression_files/figure-revealjs/unnamed-chunk-17-1.png)](count-regression_files/figure-revealjs/unnamed-chunk-17-1.png "Figure 5.1: Coronary death rates by age and smoking. The vertical axis is logarithmic, so equal vertical gaps are equal rate ratios.")
+> > [![Death rate per 100,000 person-years against five age groups, on a logarithmic scale, with one line for smokers and one for non-smokers. Both lines rise steeply. The smokers' line starts far above, at about 61 against 11 at ages 35 to 44. The gap closes with age, and at ages 75 to 84 the smokers' rate, about 1,900, is slightly below the non-smokers' rate, about 2,100.](count-regression_files/figure-revealjs/unnamed-chunk-25-1.png)](count-regression_files/figure-revealjs/unnamed-chunk-25-1.png "Figure 5.1: Coronary death rates by age and smoking. The vertical axis is logarithmic, so equal vertical gaps are equal rate ratios.")
 > >
 > > Figure 5.1: Coronary death [rates](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) by age and smoking. The vertical axis is [logarithmic](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so equal vertical gaps are equal [rate ratios](#def-rate-ratio-patterns).
 
@@ -1845,7 +2036,7 @@ $$\begin{aligned}
 > >   labs(x = "Ratio, smokers against non-smokers", y = NULL)
 > > ```
 > >
-> > [![Three points on a logarithmic scale. The ratio of the numbers of deaths is about 6.2. The rate ratio is about 1.7, and the age-adjusted rate ratio is about 1.4.](count-regression_files/figure-revealjs/unnamed-chunk-21-1.png)](count-regression_files/figure-revealjs/unnamed-chunk-21-1.png "Figure 5.2: Three comparisons of coronary deaths between smokers and non-smokers")
+> > [![Three points on a logarithmic scale. The ratio of the numbers of deaths is about 6.2. The rate ratio is about 1.7, and the age-adjusted rate ratio is about 1.4.](count-regression_files/figure-revealjs/unnamed-chunk-29-1.png)](count-regression_files/figure-revealjs/unnamed-chunk-29-1.png "Figure 5.2: Three comparisons of coronary deaths between smokers and non-smokers")
 > >
 > > Figure 5.2: Three comparisons of coronary deaths between smokers and non-smokers
 
@@ -2026,7 +2217,7 @@ $$\begin{aligned}
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Rate ratio for smokers against non-smokers at five age groups, on a logarithmic scale. The fitted rate ratios fall along a straight line from about 3.1 at ages 35 to 44 to about 0.9 at ages 75 to 84, and the confidence intervals cross a dashed line at 1 in the oldest two groups. The observed ratios follow the line, except in the youngest group, where the observed ratio is about 5.7.](count-regression_files/figure-revealjs/unnamed-chunk-27-1.png)](count-regression_files/figure-revealjs/unnamed-chunk-27-1.png "Figure 5.3: Rate ratio for smokers against non-smokers by age: fitted by the model in Equation 5.3, with 95% confidence intervals, and observed in Table 5.1")
+> > [![Rate ratio for smokers against non-smokers at five age groups, on a logarithmic scale. The fitted rate ratios fall along a straight line from about 3.1 at ages 35 to 44 to about 0.9 at ages 75 to 84, and the confidence intervals cross a dashed line at 1 in the oldest two groups. The observed ratios follow the line, except in the youngest group, where the observed ratio is about 5.7.](count-regression_files/figure-revealjs/unnamed-chunk-35-1.png)](count-regression_files/figure-revealjs/unnamed-chunk-35-1.png "Figure 5.3: Rate ratio for smokers against non-smokers by age: fitted by the model in Equation 5.3, with 95% confidence intervals, and observed in Table 5.1")
 > >
 > > Figure 5.3: [Rate ratio](#def-rate-ratio-patterns) for smokers against non-smokers by age: [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by the model in [Equation 5.3](#eq-doctors-interaction), with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval), and observed in [Table 5.1](#tbl-doctors-rates)
 
@@ -2130,7 +2321,7 @@ $$\begin{aligned}
 >
 > **Definition 5.1 (Exact test for two rates)**
 >
-> Let $d_0$ and $d_1$ be the [observed values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of the [counts](https://morrison-lab.github.io/sds/data.html#def-count) $D_0$ and $D_1$ in [Theorem 5.2](#thm-pois-conditional-binomial), and let $m$ be their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $d_0 + d_1$. Let $q(d)$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of $d$ successes in a [binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-binomial) with $m$ trials and success probability $T_1 / (T_0 + T_1)$. The **exact test for two rates** is the [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) of the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) $\text{ϙ}_{{\lambda}}= 1$ with this [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) $p$, the sum of the probabilities of all counts that are no more probable than $d_1$ [\[11\]](#ref-wikipedia_binomial_test):
+> Let $d_0$ and $d_1$ be the [observed values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of the [counts](https://morrison-lab.github.io/sds/data.html#def-count) $D_0$ and $D_1$ in [Theorem 5.2](#thm-pois-conditional-binomial), and let $m$ be their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $d_0 + d_1$. Let $q(d)$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of $d$ successes in a [binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-binomial) with $m$ trials and success probability $T_1 / (T_0 + T_1)$. The **exact test for two rates** is the [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) of the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) $\text{ϙ}_{{\lambda}}= 1$ with this [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) $p$, the sum of the probabilities of all counts that are no more probable than $d_1$ [\[12\]](#ref-wikipedia_binomial_test):
 >
 > $$p \stackrel{\text{def}}{=}\sum_{d \in \mathopen{}\left\{0, \ldots, m\right\}\mathclose{} \,:\, q(d) \le q(d_1)} q(d)
 > \tag{5.10}$$
@@ -2179,7 +2370,7 @@ $$\begin{aligned}
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Bar chart of the binomial probability of each possible number of smokers' deaths from 0 to 34, if smokers and non-smokers have the same event rate. The bars peak at 25 deaths. Bars at 32 or more and at 17 or fewer are red, because those counts are no more probable than the observed 32. The other bars are gray.](count-regression_files/figure-revealjs/unnamed-chunk-30-1.png)](count-regression_files/figure-revealjs/unnamed-chunk-30-1.png "Figure 5.4: Probability of each number of smokers’ deaths, if both groups have the same event rate")
+> > [![Bar chart of the binomial probability of each possible number of smokers' deaths from 0 to 34, if smokers and non-smokers have the same event rate. The bars peak at 25 deaths. Bars at 32 or more and at 17 or fewer are red, because those counts are no more probable than the observed 32. The other bars are gray.](count-regression_files/figure-revealjs/unnamed-chunk-38-1.png)](count-regression_files/figure-revealjs/unnamed-chunk-38-1.png "Figure 5.4: Probability of each number of smokers’ deaths, if both groups have the same event rate")
 > >
 > > Figure 5.4: [Probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of each number of smokers’ deaths, if both groups have the same [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate)
 >
@@ -2343,7 +2534,7 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 
 > **NOTE:**
 >
-> **Definition 6.3 (Sign function)** The **sign function** $\operatorname{sign}$ is the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $x$ whose value is $1$, $0$, or $-1$ [\[12\]](#ref-wiktionary_sign_function), [\[13\]](#ref-wikipedia_sign_function):
+> **Definition 6.3 (Sign function)** The **sign function** $\operatorname{sign}$ is the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $x$ whose value is $1$, $0$, or $-1$ [\[13\]](#ref-wiktionary_sign_function), [\[14\]](#ref-wikipedia_sign_function):
 >
 > $$\operatorname{sign}(x) \stackrel{\text{def}}{=}
 > \begin{cases}
@@ -2540,7 +2731,7 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Two sets of points against the observed count from 0 to 10, for a fitted mean of 2.5. The Pearson residuals lie on a straight line from -1.6 at a count of 0 to 4.7 at a count of 10. The deviance residuals lie below it, from -2.2 at 0 to 3.6 at 10. The two are both near zero for counts of 2 and 3.](count-regression_files/figure-revealjs/unnamed-chunk-35-1.png)](count-regression_files/figure-revealjs/unnamed-chunk-35-1.png "Figure 6.3: Pearson residuals and deviance residuals of a Poisson observation with fitted value 2.5")
+> > [![Two sets of points against the observed count from 0 to 10, for a fitted mean of 2.5. The Pearson residuals lie on a straight line from -1.6 at a count of 0 to 4.7 at a count of 10. The deviance residuals lie below it, from -2.2 at 0 to 3.6 at 10. The two are both near zero for counts of 2 and 3.](count-regression_files/figure-revealjs/unnamed-chunk-43-1.png)](count-regression_files/figure-revealjs/unnamed-chunk-43-1.png "Figure 6.3: Pearson residuals and deviance residuals of a Poisson observation with fitted value 2.5")
 > >
 > > Figure 6.3: [Pearson residuals](#def-pois-pearson-residual) and [deviance residuals](#thm-pois-deviance-residual) of a [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) 2.5
 
@@ -2558,7 +2749,7 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 > > autoplot(glm1)
 > > ```
 > >
-> > [![Four panels. In the residuals against fitted panel, most points lie on a smooth curve that falls from 0 to about -6 as the predicted value rises, and a few points lie far above it, up to about 12. The normal Q-Q panel bends far above the line at the right end. The scale-location panel rises from left to right. In the residuals against leverage panel, four points have standardized Pearson residuals above 15, and one point has a leverage near 0.7.](count-regression_files/figure-revealjs/unnamed-chunk-36-1.png)](count-regression_files/figure-revealjs/unnamed-chunk-36-1.png "Figure 6.4: Diagnostic plots for the Poisson regression model of needle sharing")
+> > [![Four panels. In the residuals against fitted panel, most points lie on a smooth curve that falls from 0 to about -6 as the predicted value rises, and a few points lie far above it, up to about 12. The normal Q-Q panel bends far above the line at the right end. The scale-location panel rises from left to right. In the residuals against leverage panel, four points have standardized Pearson residuals above 15, and one point has a leverage near 0.7.](count-regression_files/figure-revealjs/unnamed-chunk-44-1.png)](count-regression_files/figure-revealjs/unnamed-chunk-44-1.png "Figure 6.4: Diagnostic plots for the Poisson regression model of needle sharing")
 > >
 > > Figure 6.4: Diagnostic plots for the [Poisson regression model](#def-poisson-reg) of needle sharing
 >
@@ -2703,7 +2894,7 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Pearson residuals by age group, in one panel for each model, with separate symbols for smokers and non-smokers. In the panel for one rate ratio, the non-smokers' residuals rise from about -1.8 at ages 35 to 44 to about 2.0 at ages 75 to 84, and the smokers' residuals fall from about 0.9 to -0.9. In the panel where the rate ratio depends on age, all residuals are between -1 and 1.](count-regression_files/figure-revealjs/unnamed-chunk-41-1.png)](count-regression_files/figure-revealjs/unnamed-chunk-41-1.png "Figure 6.5: Pearson residuals of two models of the British doctors data")
+> > [![Pearson residuals by age group, in one panel for each model, with separate symbols for smokers and non-smokers. In the panel for one rate ratio, the non-smokers' residuals rise from about -1.8 at ages 35 to 44 to about 2.0 at ages 75 to 84, and the smokers' residuals fall from about 0.9 to -0.9. In the panel where the rate ratio depends on age, all residuals are between -1 and 1.](count-regression_files/figure-revealjs/unnamed-chunk-49-1.png)](count-regression_files/figure-revealjs/unnamed-chunk-49-1.png "Figure 6.5: Pearson residuals of two models of the British doctors data")
 > >
 > > Figure 6.5: [Pearson residuals](../chapters/Intro-to-GLMs.llms.md#def-pearson-residual-glm) of two models of the British doctors [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
 
@@ -3007,13 +3198,17 @@ W. N. Venables and B. D. Ripley, *Modern applied statistics with S*, 4th ed. New
 
 \[11\]
 
-Wikipedia contributors, “Binomial test — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Binomial_test>
+A. Gelman and H. Stern, “The difference between ‘significant’ and ‘not significant’ is not itself statistically significant,” *The American Statistician*, vol. 60, no. 4, pp. 328–331, 2006, doi: [10.1198/000313006X152649](https://doi.org/10.1198/000313006X152649).
 
 \[12\]
 
-“Sign function — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/sign_function>
+Wikipedia contributors, “Binomial test — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Binomial_test>
 
 \[13\]
+
+“Sign function — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/sign_function>
+
+\[14\]
 
 Wikipedia contributors, “Sign function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Sign_function>
 
