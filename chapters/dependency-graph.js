@@ -35,6 +35,8 @@
   /* The div colors of the notes (custom-callout in _quarto-website.yml); a theorem shares a lemma's blue. */
   var COLOR = { def: "#1B5E20", thm: "#1565C0", lem: "#1565C0", cor: "#00838F", prp: "#827717" };
   var NAME = { def: "Definition", thm: "Theorem", lem: "Lemma", cor: "Corollary", prp: "Proposition" };
+  var UNAVAILABLE = "The dependency graph could not be shown. Reload the page to try again.";
+  var EMPTY = "This dependency graph has no definitions or results yet.";
   var script = document.currentScript;
   var base = script ? script.src.replace(/[^/]*$/, "") : "";
   var page = location.pathname.split("/").pop().replace(/\.html$/, "") || "index";
@@ -1096,11 +1098,30 @@
     controls.appendChild(fit);
   }
 
+  function getJson(url) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error(url + ": HTTP " + r.status);
+      return r.json();
+    });
+  }
+
+  /* Say in a tree's own element what could not be loaded: without a word, a page whose whole
+     content is the tree looks empty.  The console has the cause. */
+  function note(host, text) {
+    if (!host) return;
+    var p = document.createElement("p");
+    p.className = "dg-note";
+    p.setAttribute("role", "status");
+    p.textContent = text;
+    host.appendChild(p);
+  }
+
   /* An element with id "dependency-graph-site" gets a tree of every div on this site. */
   function wholeSite(g, nodes, uses) {
     var host = document.getElementById("dependency-graph-site");
     if (!host) return;
     var mine = Object.keys(nodes).filter(function (k) { return nodes[k].site === g.site && !nodes[k].external; });
+    if (!mine.length) return note(host, EMPTY);
     tree(host, g, nodes, uses, mine, g.modules && g.modules.length ? ["module", "page", "none"] : ["page", "none"]);
   }
 
@@ -1110,8 +1131,9 @@
   function allSites(host) {
     var urls = (host.getAttribute("data-json") || "").split(",").map(function (u) { return u.trim(); }).filter(Boolean);
     Promise.all(urls.map(function (u) {
-      return fetch(u).then(function (r) { return r.json(); }).catch(function () { return null; });
+      return getJson(u).catch(function (err) { console.warn(err); return null; });
     })).then(function (all) {
+      var lost = urls.filter(function (u, i) { return !all[i]; });
       var nodes = {}, seen = {}, edges = [], bases = {}, uses = {};
       all.filter(Boolean).forEach(function (j) {
         bases[j.site] = j.base;
@@ -1119,7 +1141,8 @@
         j.edges.forEach(function (e) { var key = e[0] + " " + e[1]; if (!seen[key]) { seen[key] = 1; edges.push(e); } });
       });
       var keys = Object.keys(nodes);
-      if (!keys.length) return;
+      if (!keys.length) return note(host, lost.length ? UNAVAILABLE : EMPTY);
+      if (lost.length) note(host, "This graph leaves out the sites whose data could not be loaded: " + lost.map(siteName).join(", ") + ".");
       edges.forEach(function (e) { (uses[e[0]] = uses[e[0]] || []).push(e[1]); });
       var siteOrder = all.filter(Boolean).map(function (j) { return j.site; });
       Object.keys(nodes).forEach(function (k) {  // a site linked to but not loaded goes last
@@ -1128,6 +1151,11 @@
       tree(host, { site: "", edges: edges, bases: bases, siteOrder: prerequisitesFirst(siteOrder, nodes, edges) }, nodes, uses, keys, ["repo", "none"],
         focusKeys(host.getAttribute("data-focus"), keys, nodes, uses));
     });
+  }
+
+  // The first folder of a graph's address, as in https://example.org/<site>/chapters/dependency-graph.json
+  function siteName(url) {
+    return new URL(url, location.href).pathname.split("/").filter(Boolean)[0] || url;
   }
 
   /* Sort sites so each comes after every site it uses (an edge [a, b] means a uses b), keeping the
@@ -1154,7 +1182,7 @@
 
   var all = document.getElementById("dependency-graph-all");
   if (all) allSites(all);
-  fetch(base + "dependency-graph.json").then(function (r) { return r.json(); }).then(function (g) {
+  getJson(base + "dependency-graph.json").then(function (g) {
     var nodes = {}, uses = {}, usedBy = {};
     g.nodes.forEach(function (n) { nodes[n.id] = n; });
     g.edges.forEach(function (e) {
@@ -1166,5 +1194,8 @@
     wholePage(g, nodes, uses);
     pagePrereqs(g, nodes, uses);
     wholeSite(g, nodes, uses);
-  }).catch(function () { /* the graph is an extra; a missing file leaves the page as it was */ });
+  }).catch(function (err) {  // the folded graphs are extras, so only the page of the site's tree says so
+    console.warn(err);
+    note(document.getElementById("dependency-graph-site"), UNAVAILABLE);
+  });
 })();
