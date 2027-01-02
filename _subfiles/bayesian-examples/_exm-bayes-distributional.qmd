@@ -4,7 +4,7 @@
 <!-- no-figure: @exm-distributional-sbp draws the same model, and the result here is one interval -->
 
 @exm-distributional-sbp fits a [normal](@pds:def-normal) model to the systolic blood pressures in the WCGS [data](@sds:def-data-set),
-with one smooth function of age for the [mean](@pds:def-expectation) and another for the [standard deviation](@pds:def-sd).
+with one [smooth function](@mds:def-smooth-function) of age for the [mean](@pds:def-expectation) and another for the [standard deviation](@pds:def-sd).
 Here is the same model in `bamlss`:
 
 ```{r}
@@ -45,8 +45,8 @@ sd_ratio <- sd_draws[2, ] / sd_draws[1, ]
 quantile(sd_ratio, c(0.025, 0.975))
 ```
 
-The two [quantiles](@sds:def-sample-quantile) are the limits of a 95% [credible interval](@sds:def-credible-interval) for the ratio.
+The two [quantiles](@sds:def-sample-quantile) are the ends of a 95% [credible interval](@sds:def-credible-interval) for the ratio.
 When we ran this code,
-the whole interval was above 1,
+the whole [interval](@mcs:def-interval) was above 1,
 so blood pressure varies more at age 59 than at age 39.
 ::::
