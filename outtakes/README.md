@@ -20,7 +20,7 @@ The "Status" column says whether the text is already in the notes.
 | File | What it holds | Status |
 | --- | --- | --- |
 | `800px-Nci-vol-8182-300_david_cox.jpg` | The portrait of David Cox that `_sec_cox-bio.qmd` shows | Used only by `_sec_cox-bio.qmd` |
-| `_chain-rule-logistic.qmd` | Steps of the chain rule for the derivative of $\log(1 + e^{x'\beta})$ | Not compared with the notes |
+| `_chain-rule-logistic.qmd` | Steps of the chain rule for the derivative of one term of the logistic log-likelihood | Not compared with the notes |
 | `_class3.Rmd` | A one-sample t-test on simulated data, computed by hand and with `t.test()`, and the matching z-interval | Not in the notes |
 | `_cor-deriv-invodds.qmd` | The derivative of the inverse-odds function, with no proof | Duplicate: `_subfiles/logistic-regression/_thm-deriv-invodds.qmd` states and proves it |
 | `_cor_prob-nonevent.qmd` | The probability of no event as the reciprocal of one plus the odds | Overlaps `_subfiles/logistic-regression/_lem-one-minus-odds-inv.qmd`, which its proof uses |
