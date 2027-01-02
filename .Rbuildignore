@@ -8,6 +8,7 @@
 ^\.quarto$
 _handouts/
 _revealjs/
+_slides/
 _site/
 _freeze/
 .*_cache/
