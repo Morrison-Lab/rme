@@ -2,5 +2,5 @@ The [`bamlss`](https://cran.r-project.org/package=bamlss) package fits [distribu
 It finds the [mode](@pds:def-mode) of the [posterior distribution](@sds:def-posterior) first,
 and then draws [samples](@sds:def-sample) from the posterior distribution by [Markov chain Monte Carlo](#def-mcmc).
 A model is an R `formula` for each [parameter](@sds:def-population-parameter),
-with the same smooth terms as in the `mgcv` package.
+with the same smooth terms as in the [`mgcv`](https://cran.r-project.org/package=mgcv) package.
 No JAGS or Stan code is needed.

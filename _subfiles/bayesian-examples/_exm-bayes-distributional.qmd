@@ -23,7 +23,7 @@ sbp_bayes <- bamlss(
 ```
 
 The default is only 1200 iterations,
-which the authors chose for a quick first look [@umlauf2021bamlss, Section 2].
+which the authors chose so that first results come quickly [@umlauf2021bamlss, Section 2].
 So we ask for 6000,
 drop the first 1000 as [burn-in](#def-burnin),
 and keep every fifth one of the rest.
@@ -34,6 +34,7 @@ Each draw gives one value of the [ratio](@mds:def-ratio) of the standard deviati
 #| label: bayes-distributional-ratio
 #| eval: false
 #| code-fold: show
+# sd_draws has one row per age and one column per draw
 two_ages <- data.frame(age = c(39, 59))
 sd_draws <- sbp_bayes |>
   predict(
@@ -49,6 +50,6 @@ quantile(sd_ratio, c(0.025, 0.975))
 
 The two [quantiles](@sds:def-sample-quantile) are the ends of a 95% [credible interval](@sds:def-credible-interval) for the ratio.
 When we ran this code,
-the whole [interval](@mcs:def-interval) was above 1,
+the [interval](@mcs:def-interval) went from about 1.3 to about 1.7,
 so blood pressure varies more at age 59 than at age 39.
 ::::
