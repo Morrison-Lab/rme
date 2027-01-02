@@ -42,11 +42,12 @@ hers_lm_strat <-
 hers_lm_strat |>
   parameters::parameters() |>
   parameters::print_md(
-    select = "{estimate}"
+    select = "{estimate} ({ci})"
   )
 ```
 
 Stratified regression estimates for `hers` data ([Model @eq-hers-strat])
+with 95% [confidence intervals](@sds:def-confidence-interval)
 
 :::
 
@@ -70,11 +71,12 @@ hers_lm_statins_interact <- lm(
 hers_lm_statins_interact |>
   parameters::parameters() |>
   parameters::print_md(
-    select = "{estimate}"
+    select = "{estimate} ({ci})"
   )
 ```
 
 Regression parameter estimates for [Model @eq-hers-strat-interact]
+with 95% [confidence intervals](@sds:def-confidence-interval)
 
 :::
 

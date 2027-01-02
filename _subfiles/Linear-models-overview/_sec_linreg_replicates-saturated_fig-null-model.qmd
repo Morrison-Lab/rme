@@ -3,6 +3,11 @@
 :::{#fig-fit-null-only}
 
 ```{r}
+#| fig-alt: >-
+#|   Two panels, one for each sex, of birthweight against gestational age.
+#|   The fitted line is flat at about 2,970 grams in both panels, with flat
+#|   confidence and prediction bands, so most points at young ages lie below
+#|   the line and most points at old ages lie above it.
 plot_PIs_and_CIs(bw, lm0)
 ```
 Null model
@@ -11,6 +16,10 @@ Null model
 :::{#fig-fit-intxn-null-compare}
 
 ```{r}
+#| fig-alt: >-
+#|   Two panels, one for each sex, of birthweight against gestational age.
+#|   Each panel has a straight rising fitted line inside a dark confidence
+#|   band and a lighter, wider prediction band.
 plot_PIs_and_CIs(bw, bw_lm2)
 ```
 [Model](Linear-models-overview.qmd#eq-BW-lm-interact) (linear with age:sex [interaction](#def-interaction))

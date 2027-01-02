@@ -3,6 +3,10 @@
 :::{#fig-max-vs-intxn-fits-intxn}
 
 ```{r}
+#| fig-alt: >-
+#|   Two panels, one for each sex, of birthweight against gestational age.
+#|   Each panel has a straight rising fitted line inside a dark confidence
+#|   band and a lighter, wider prediction band.
 plot_PIs_and_CIs(bw, bw_lm2)
 ```
 [Model](Linear-models-overview.qmd#eq-BW-lm-interact) (linear with age:sex [interaction](#def-interaction))
@@ -11,6 +15,12 @@ plot_PIs_and_CIs(bw, bw_lm2)
 :::{#fig-max-vs-intxn-fits-max}
 
 ```{r}
+#| fig-alt: >-
+#|   Two panels, one for each sex, of birthweight against gestational age.
+#|   The fitted values are joined by a jagged line that bends at each observed
+#|   age.
+#|   The dark confidence band and the lighter prediction band are also jagged,
+#|   and both are wider than those of the straight-line model.
 plot_PIs_and_CIs(bw |> mutate(age = factor(age)), lm_max)
 ```
 Saturated model

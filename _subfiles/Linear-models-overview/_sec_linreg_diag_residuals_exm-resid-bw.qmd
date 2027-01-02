@@ -11,6 +11,11 @@ positive for [observations](@sds:def-observation) above the line and negative fo
 :::{#fig-bw-resids1}
 
 ```{r}
+#| fig-alt: >-
+#|   Birthweight against gestational age in two panels, one for each sex, with
+#|   a rising fitted line in each.
+#|   A dotted vertical segment joins each point to the line, and points lie on
+#|   both sides of it.
 plot1_interact +
   facet_wrap(~sex) +
   geom_segment(

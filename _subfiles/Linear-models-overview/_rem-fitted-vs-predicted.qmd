@@ -7,11 +7,11 @@ which is $\tprod{\vx}{\evb}$ in a [linear regression model](@sds:def-linear-regr
 However, they answer different questions:
 
 - A **fitted value** $\eoutvar_i$ describes an [observation](@sds:def-observation) that is already in the dataset.
-  Its [outcome](#def-outcome) $\outvari$ helped determine $\eb$,
+  Its [outcome](#def-outcome) $\outvari$ helped determine $\evb$,
   so the model has already "seen" $\outvari$.
 - A **predicted value** $\eoutvar$ describes a new or hypothetical observation
   with covariate vector $\vx$,
-  whose outcome was not used to estimate $\eb$
+  whose outcome was not used to [estimate](@sds:def-estimate) $\evb$
   (and $\vx$ need not match any $\vx_i$ in the data).
 
 Because each observation pulls the fitted line toward itself,

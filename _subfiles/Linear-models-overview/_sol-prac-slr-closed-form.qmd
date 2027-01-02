@@ -1,39 +1,107 @@
 ::: {.solution}
 
 Start from the two [normal equations](@sds:def-normal-equations) in @exr-prac-linreg-score.
-Divide both sides of the first one by $\nobs$:
+The first one gives $\ecoef{0}$:
 
 $$
-\outbar = \hcoef{0} + \hcoef{1}\predbar
-\quad \Rightarrow \quad
-\hcoef{0} = \outbar - \hcoef{1}\predbar
+\ba
+\sumto{i}{\nobs} \outvar_i &= \nobs\ecoef{0} + \ecoef{1}\sumto{i}{\nobs} \predvar_i
+\\ &\quad \text{(first normal equation)}
+\\
+\outbar &= \ecoef{0} + \ecoef{1}\predbar
+\\ &\quad \text{(divide both sides by } \nobs \text{)}
+\\
+\ecoef{0} &= \outbar - \ecoef{1}\predbar
+\\ &\quad \text{(subtract } \ecoef{1}\predbar \text{)}
+\ea
 $$ {#eq-slr-intercept-from-normal-eq}
 
-Substituting into the second normal equation:
+Substitute this [expression](@mcs:def-expression) for $\ecoef{0}$ into the second normal equation:
 
 $$
 \ba
 \sumto{i}{\nobs} \predvar_i \outvar_i
-&= (\outbar - \hcoef{1}\predbar)\sumto{i}{\nobs} \predvar_i
-   + \hcoef{1}\sumto{i}{\nobs} \predvar_i^2
+&= \ecoef{0}\sumto{i}{\nobs} \predvar_i
+   + \ecoef{1}\sumto{i}{\nobs} \predvar_i^2
+\\ &\quad \text{(second normal equation)}
 \\
-\sumto{i}{\nobs} \predvar_i \outvar_i - \outbar\sumto{i}{\nobs} \predvar_i
-&= \hcoef{1}\paren{\sumto{i}{\nobs} \predvar_i^2 - \predbar\sumto{i}{\nobs} \predvar_i}
+&= \paren{\outbar - \ecoef{1}\predbar}\sumto{i}{\nobs} \predvar_i
+   + \ecoef{1}\sumto{i}{\nobs} \predvar_i^2
+\\ &\quad \text{(substitute for } \ecoef{0} \text{)}
 \\
-\sumto{i}{\nobs} \predvar_i \outvar_i - \nobs\predbar\outbar
-&= \hcoef{1}\paren{\sumto{i}{\nobs} \predvar_i^2 - \nobs\predbar^2}
+&= \paren{\outbar - \ecoef{1}\predbar}\nobs\predbar
+   + \ecoef{1}\sumto{i}{\nobs} \predvar_i^2
+\\ &\quad \text{(the sum is } \nobs \text{ times the mean)}
+\\
+&= \nobs\predbar\outbar - \ecoef{1}\nobs\predbar^2
+   + \ecoef{1}\sumto{i}{\nobs} \predvar_i^2
+\\ &\quad \text{(distribute)}
+\\
+&= \nobs\predbar\outbar
+   + \ecoef{1}\paren{\sumto{i}{\nobs} \predvar_i^2 - \nobs\predbar^2}
+\\ &\quad \text{(factor out } \ecoef{1} \text{)}
 \ea
-$$ {#eq-slr-second-normal-eq-reduced}
+$$ {#eq-slr-second-normal-eq-substituted}
 
-Using the identities
-$\sumto{i}{\nobs} \predvar_i \outvar_i - \nobs\predbar\outbar = \sumto{i}{\nobs} (\predvar_i - \predbar)(\outvar_i - \outbar)$
-and
-$\sumto{i}{\nobs} \predvar_i^2 - \nobs\predbar^2 = \sumto{i}{\nobs} (\predvar_i - \predbar)^2$:
+Subtract $\nobs\predbar\outbar$ from both sides:
 
 $$
-\hcoef{1}
-= \frac{\sumto{i}{\nobs} (\predvar_i - \predbar)(\outvar_i - \outbar)}
-       {\sumto{i}{\nobs} (\predvar_i - \predbar)^2}
+\sumto{i}{\nobs} \predvar_i \outvar_i - \nobs\predbar\outbar
+= \ecoef{1}\paren{\sumto{i}{\nobs} \predvar_i^2 - \nobs\predbar^2}
+$$ {#eq-slr-second-normal-eq-reduced}
+
+The left side of @eq-slr-second-normal-eq-reduced is a [sum](@mds:def-summation) of products of [deviations from the means](@pds:def-deviation):
+
+$$
+\ba
+&\sumto{i}{\nobs} \devof{\predvar_i}{\predbar} \devof{\outvar_i}{\outbar}
+\\
+&= \sumtof{i}{\nobs}{\predvar_i\outvar_i - \predvar_i\outbar - \predbar\outvar_i + \predbar\outbar}
+\\ &\quad \text{(expand the product)}
+\\
+&= \sumto{i}{\nobs} \predvar_i\outvar_i - \sumto{i}{\nobs}\predvar_i\outbar
+   - \sumto{i}{\nobs}\predbar\outvar_i + \sumto{i}{\nobs}\predbar\outbar
+\\ &\quad \text{(split the sum)}
+\\
+&= \sumto{i}{\nobs} \predvar_i\outvar_i - \outbar\sumto{i}{\nobs}\predvar_i
+   - \predbar\sumto{i}{\nobs}\outvar_i + \sumto{i}{\nobs}\predbar\outbar
+\\ &\quad \text{(factor out the constants)}
+\\
+&= \sumto{i}{\nobs} \predvar_i\outvar_i - \outbar\sumto{i}{\nobs}\predvar_i
+   - \predbar\sumto{i}{\nobs}\outvar_i + \nobs\predbar\outbar
+\\ &\quad \text{(add } \nobs \text{ equal terms)}
+\\
+&= \sumto{i}{\nobs} \predvar_i\outvar_i - \nobs\predbar\outbar
+   - \nobs\predbar\outbar + \nobs\predbar\outbar
+\\ &\quad \text{(each sum is } \nobs \text{ times its mean)}
+\\
+&= \sumto{i}{\nobs} \predvar_i\outvar_i - \nobs\predbar\outbar
+\\ &\quad \text{(cancel)}
+\ea
+$$ {#eq-slr-cross-deviations}
+
+The same steps with $\predvar_i$ in place of $\outvar_i$ give the factor in parentheses on the right side: <!-- check-term-links: allow: "steps" are the steps of the derivation -->
+
+$$
+\sumto{i}{\nobs} \sqf{\predvar_i - \predbar}
+= \sumto{i}{\nobs} \predvar_i^2 - \nobs\predbar^2
+$$ {#eq-slr-squared-deviations}
+
+This sum is positive,
+because the $\predvar_i$ are not all equal.
+So we can divide by it:
+
+$$
+\ba
+\sumto{i}{\nobs} \devof{\predvar_i}{\predbar} \devof{\outvar_i}{\outbar}
+&= \ecoef{1}\sumto{i}{\nobs} \sqf{\predvar_i - \predbar}
+\\ &\quad \text{(substitute both sums of deviations)}
+\\
+\ecoef{1}
+&= \frac{\sumto{i}{\nobs} \devof{\predvar_i}{\predbar} \devof{\outvar_i}{\outbar}}
+        {\sumto{i}{\nobs} \sqf{\predvar_i - \predbar}}
+\\ &\quad \text{(divide by the sum of squared deviations)}
+\ea
 $$ {#eq-slr-slope-closed-form}
 
 :::

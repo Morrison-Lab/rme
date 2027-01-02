@@ -4,6 +4,12 @@
 :::{#fig-hers-no-int}
 
 ```{r}
+#| fig-alt: >-
+#|   LDL cholesterol against age, in one panel for nonsmokers and one for
+#|   smokers, with the fitted lines of the model without an intercept.
+#|   Both lines rise with age, from about 100 mg/dL at age 45 to about 170 for
+#|   nonsmokers and 185 for smokers at age 80.
+#|   The clouds of points do not rise with age.
 library(sjPlot)
 
 hers_plot1 <- hers_lm_no_int |>
@@ -26,6 +32,13 @@ No intercept
 :::{#fig-hers-with-intercept}
 
 ```{r}
+#| fig-alt: >-
+#|   LDL cholesterol against age, in one panel for nonsmokers and one for
+#|   smokers, with the fitted lines of the model with an intercept.
+#|   The line for nonsmokers is almost level near 145 mg/dL.
+#|   The line for smokers falls from about 167 mg/dL at age 45 to about 134 at
+#|   age 80.
+#|   Each line runs through the middle of its cloud of points.
 library(sjPlot)
 
 hers_plot2 <- hers_lm_with_int |>

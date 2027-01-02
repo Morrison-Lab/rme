@@ -142,7 +142,7 @@ $$\condE{\Outvar}{M=m, A=a} = \regcoef_0 + \regcoef_A a+ \regcoef_M m + \regcoef
 
 ---
 
-Here's another way we could rewrite this model (by collecting terms involving $M$):
+Here's another way we could rewrite this model (by collecting the terms that involve $A$):
 
 $$
 \condE{\Outvar}{M, A} = \regcoef_0 + \regcoef_M M+ (\regcoef_A + \regcoef_{AM} M) A

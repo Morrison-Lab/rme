@@ -20,7 +20,7 @@ and the left tail is shorter.
 
 ---
 
-#### QQ plot: typical patterns
+### QQ plot: typical patterns
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_qqplot_notes-fig-qqplot-patterns.qmd >}}
 
@@ -82,5 +82,3 @@ which is the pattern of tails lighter than [normal](@pds:def-normal).
 :::
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_qqplot_fig-qqplot-comparison.qmd >}}
-
----

@@ -8,7 +8,7 @@ according to the model.
 
 ---
 
-#### Standardized residuals in R
+### Standardized residuals in R
 
 ```{r}
 h_ii <- hatvalues(bw_lm2)
@@ -38,8 +38,7 @@ bw <-
     resid_lm2 = resid(bw_lm2),
     resid_lm2_alt = weight - fitted_lm2,
     std_resid_lm2 = rstandard(bw_lm2),
-    std_resid_lm2_alt =
-      resid_lm2 / (sigma(bw_lm2) * sqrt(1 - h_ii))
+    std_resid_lm2_alt = resid_lm2 / (sigma(bw_lm2) * sqrt(1 - h_ii))
   )
 
 bw |>
@@ -70,14 +69,13 @@ with very few in between:
 
 ---
 
-
 {{< include _subfiles/Linear-models-overview/_fig-marg-stresd.qmd >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_marginal_resid_notes-4.qmd >}}
 
 {{< slidebreak >}}
 
-#### Residuals for the HERS model
+### Residuals for the HERS model
 
 ```{r}
 #| code-fold: true
@@ -107,6 +105,3 @@ so all the [residuals](#def-resid-fitted) are divided by nearly the same number.
 {{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_fig-hers-marg-stresd.qmd >}}
-
----
-

@@ -3,6 +3,11 @@
 :::{#fig-parallel-fit1}
 
 ```{r}
+#| fig-alt: >-
+#|   Scatter plot of birthweight against gestational age with two parallel
+#|   rising lines, one for each sex.
+#|   The line for males is about 160 grams higher than the line for females at
+#|   every age.
 bw <-
   bw |>
   mutate(`E[Y|X=x]` = fitted(bw_lm1)) |>

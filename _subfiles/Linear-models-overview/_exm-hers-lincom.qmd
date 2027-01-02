@@ -44,6 +44,7 @@ ht_se <- sqrt(drop(
 ))
 ht_df <- df.residual(hers_ht)
 ht_ci <- ht_est + c(-1, 1) * qt(0.975, ht_df) * ht_se
+c(estimate = ht_est, lower = ht_ci[1], upper = ht_ci[2])
 ```
 
 Hormone therapy reduces mean LDL cholesterol among statin users
@@ -71,7 +72,11 @@ confint(hers_ht_users)[2, ]
 
 ```{r}
 #| label: hers-lincom-plot
-#| fig-alt: "Two point estimates with confidence interval bars, both below a dashed line at zero. The estimate for participants who do not use statins is farther below zero than the estimate for statin users, and its interval is narrower."
+#| fig-alt: >-
+#|   Two point estimates with confidence interval bars, both below a dashed
+#|   line at zero. The estimate for participants who do not use statins is
+#|   farther below zero than the estimate for statin users, and its interval
+#|   is narrower.
 dplyr::bind_rows(
   "No statins" = c(coef(hers_ht)[2], confint(hers_ht)[2, ]) |>
     setNames(c("est", "lower", "upper")),

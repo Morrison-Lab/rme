@@ -17,6 +17,8 @@ se_mean_predict <- predict(
   newdata = data.frame(sex = "male", age = 40),
   se.fit = TRUE
 )$se.fit
+se_mean <- sqrt(se_mean_var)
+c(by_hand = se_mean[[1]], predict = se_mean_predict[[1]])
 ```
 
 The [estimated](@sds:def-estimate) [variance](@pds:def-variance) $\qform{\eSigma}{\vx}$ is `r round(se_mean_var)` g$^2$,

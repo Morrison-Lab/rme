@@ -11,10 +11,10 @@ hers_lm2 <- lm(
 hers_lm2 |>
   parameters::parameters() |>
   parameters::print_md(
-    select = "{estimate}"
+    select = "{estimate} ({ci})"
   )
 ```
 
-Regression parameter estimates for [Model @eq-hers-interact]
+[Regression](#def-regression-model) [parameter](@sds:def-population-parameter) [estimates](@sds:def-estimate) for [Model @eq-hers-interact], with 95% [confidence intervals](@sds:def-confidence-interval)
 
 :::

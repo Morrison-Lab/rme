@@ -1,6 +1,13 @@
 :::{#fig-pred-int}
 
 ```{r}
+#| fig-alt: >-
+#|   Scatter plot of birthweight against gestational age with one rising
+#|   fitted line for each sex, each inside a shaded confidence band.
+#|   The line for males is higher at every age, and the gap between the lines
+#|   narrows with age.
+#|   The two bands overlap, and they are widest at the youngest and oldest
+#|   ages.
 library(sjPlot)
 bw_lm2 |>
   plot_model(type = "pred", terms = c("age", "sex"), show.data = TRUE) +
