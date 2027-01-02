@@ -568,7 +568,7 @@ Figure&nbsp;1: <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">C
 &amp;&amp; \text{(subtract 0)}
 \end{aligned}
 \tag{6}\]</span></span></p>
-<p>The first step uses the <a href="../chapters/intro-to-survival-analysis.html#thm-surv-and-mean">mean as an integral of the survival function</a>.</p>
+<p>The first step uses the <a href="../chapters/intro-to-survival-analysis.html#thm-surv-and-mean">mean as an integral of the survival function</a>. The third writes the <a href="https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-improper-integral" class="cross-site-xref">improper integral</a> as a <a href="https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-limit-at-infinity" class="cross-site-xref">limit at infinity</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-exp-mean-rate" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Mean survival at a rate of 0.1 per week)</strong></span> For the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> time in <a href="#/exm-exp-cuhaz-rate" class="quarto-xref">Example&nbsp;1</a>, <a href="#/thm-exp-mean" class="quarto-xref">Theorem&nbsp;2</a> gives a <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> of 10 weeks:</p>
@@ -1232,38 +1232,19 @@ Table&nbsp;2: <a href="../chapters/intro-to-survival-analysis.html#def-hazard">H
 <p><strong>Note</strong></p>
 </div>
 <div class="callout-content">
-<p><a href="#/thm-weibull-scale-mean" class="quarto-xref">Theorem&nbsp;8</a> gives the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> of a <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull distribution</a> in terms of the <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function" class="cross-site-xref">gamma function</a> <span class="math inline">\(\Gamma\)</span>. Recall from calculus:</p>
+<p><a href="#/thm-weibull-scale-mean" class="quarto-xref">Theorem&nbsp;8</a> gives the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> of a <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull distribution</a> in terms of the <a href="https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-gamma-function" class="cross-site-xref">gamma function</a> <span class="math inline">\(\Gamma\)</span>. Recall from calculus:</p>
 <ul>
-<li><p><span class="math inline">\(\Gamma(t) \stackrel{\text{def}}{=}\int_{u=0}^{\infty} u^{t-1} \text{e}^{-u} \, du\)</span> for <span class="math inline">\(t &gt; 0\)</span>. <!-- check-informal-definitions: allow: this recalls the linked definition on mds --></p></li>
 <li>
-<p><span class="math inline">\(\Gamma(t + 1) = t \, \Gamma(t)\)</span> for <span class="math inline">\(t &gt; 0\)</span>, by <a href="https://en.wikipedia.org/wiki/Integration_by_parts">integration by parts</a>:</p>
-<p><span id="eq-gamma-recursion"><span class="math display">\[
-\begin{aligned}
-\Gamma(t + 1)
-&amp;= \int_{u=0}^{\infty} u^{t} \text{e}^{-u} \, du
-\\
-&amp;\quad \text{(definition of } \Gamma\text{)}
-\\
-&amp;= \mathopen{}\left[-u^{t} \text{e}^{-u}\right]\mathclose{}_{u=0}^{\infty} + \int_{u=0}^{\infty} t u^{t-1} \text{e}^{-u} \, du
-\\
-&amp;\quad \text{(by parts)}
-\\
-&amp;= \int_{u=0}^{\infty} t u^{t-1} \text{e}^{-u} \, du
-\\
-&amp;\quad \text{(first term is 0)}
-\\
-&amp;= t \int_{u=0}^{\infty} u^{t-1} \text{e}^{-u} \, du
-\\
-&amp;\quad \text{(factor out } t \text{)}
-\\
-&amp;= t \, \Gamma(t)
-\\
-&amp;\quad \text{(definition of } \Gamma\text{)}
-\end{aligned}
-\tag{28}\]</span></span></p>
-<p>The first term is 0 because <span class="math inline">\(u^{t} \text{e}^{-u}\)</span> <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit" class="cross-site-xref">tends to</a> 0 as <span class="math inline">\(u \to 0\)</span> and as <span class="math inline">\(u \to \infty\)</span>.</p>
+<p><span class="math inline">\(\Gamma(t) \stackrel{\text{def}}{=}\int_{u=0}^{\infty} u^{t-1} \text{e}^{-u} \, du\)</span> for <span class="math inline">\(t &gt; 0\)</span>. <!-- check-informal-definitions: allow: this recalls the linked definition on mds --></p>
+<!-- check-literal-math-letters: allow: t is any argument of the gamma function -->
 </li>
-<li><p><span class="math inline">\(\Gamma(t) = (t-1)!\)</span> for <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer" class="cross-site-xref">positive integers</a> <span class="math inline">\(t\)</span>. <a href="#/eq-gamma-recursion" class="quarto-xref">Equation&nbsp;28</a> gives this one, starting from <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#exm-gamma-function-one" class="cross-site-xref"><span class="math inline">\(\Gamma(1) = 1\)</span></a>.</p></li>
+<li>
+<p><a href="https://morrison-lab.github.io/mds/calculus-improper-integrals.html#thm-gamma-recurrence" class="cross-site-xref">The gamma function at <span class="math inline">\(t + 1\)</span> is <span class="math inline">\(t\)</span> times its value at <span class="math inline">\(t\)</span></a>, for <span class="math inline">\(t &gt; 0\)</span>:</p>
+<!-- check-literal-math-letters: allow: t is any argument of the gamma function -->
+<p><span id="eq-gamma-recursion"><span class="math display">\[\Gamma(t + 1) = t \, \Gamma(t) \tag{28}\]</span></span></p>
+<!-- check-literal-math-letters: allow: t is any argument of the gamma function -->
+</li>
+<li><p><span class="math inline">\(\Gamma(t) = (t-1)!\)</span> for <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer" class="cross-site-xref">positive integers</a> <span class="math inline">\(t\)</span>, as <a href="https://morrison-lab.github.io/mds/calculus-improper-integrals.html#exm-gamma-factorial" class="cross-site-xref">the example on the factorial</a> shows.</p></li>
 <li><p>The R function <code><a href="https://rdrr.io/r/base/Special.html">gamma()</a></code> computes it.</p></li>
 </ul>
 <p><a href="#/fig-gamma-factorials" class="quarto-xref">Figure&nbsp;9</a> plots it.</p>
@@ -1278,7 +1259,7 @@ Table&nbsp;2: <a href="../chapters/intro-to-survival-analysis.html#def-hazard">H
 <span id="cb13-9"><a aria-label="9"></a>  <span class="fu">theme</span>(<span class="at">axis.title.y =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">0</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-gamma-factorials" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-gamma-factorials-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9: The <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function" class="cross-site-xref">Gamma function</a>, with dots at <span class="math inline">\((t-1)!\)</span> for each <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer" class="cross-site-xref">positive integer</a> <span class="math inline">\(t\)</span>.
+Figure&nbsp;9: The <a href="https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-gamma-function" class="cross-site-xref">Gamma function</a>, with dots at <span class="math inline">\((t-1)!\)</span> for each <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer" class="cross-site-xref">positive integer</a> <span class="math inline">\(t\)</span>.
 </figcaption><div aria-describedby="fig-gamma-factorials-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -1321,7 +1302,7 @@ Figure&nbsp;9: The <a href="https://morrison-lab.github.io/mds/calculus-ftc.html
 &amp;&amp; \text{(} a \, \Gamma(a) = \Gamma(1 + a) \text{)}
 \end{aligned}
 \tag{30}\]</span></span></p>
-<p>The first step uses the <a href="../chapters/intro-to-survival-analysis.html#thm-surv-and-mean">mean as an integral of the survival function</a>. The second step uses <a href="#/thm-weibull-survfn" class="quarto-xref">Theorem&nbsp;5</a>. The fourth step replaces the integral with a value of the <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function" class="cross-site-xref">gamma function</a>.</p>
+<p>The first step uses the <a href="../chapters/intro-to-survival-analysis.html#thm-surv-and-mean">mean as an integral of the survival function</a>. The second step uses <a href="#/thm-weibull-survfn" class="quarto-xref">Theorem&nbsp;5</a>. The fourth step replaces the integral with a value of the <a href="https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-gamma-function" class="cross-site-xref">gamma function</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-weibull-scale-mean" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (Mean time to relapse for shape 2)</strong></span> In <a href="#/exm-weibull-survfn" class="quarto-xref">Example&nbsp;6</a>, take the shape <span class="math inline">\(p = 2\)</span>. <a href="#/thm-weibull-scale-mean" class="quarto-xref">Theorem&nbsp;8</a> gives the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> time to relapse:</p>

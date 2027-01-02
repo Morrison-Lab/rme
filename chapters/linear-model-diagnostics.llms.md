@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02: 1:09:56 (UTC)
+Last modified: 2027-01-02: 5:27:13 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2822,7 +2822,7 @@ Unlike the residuals-versus-fitted plot ([Figure 3.12](#fig-bw_lm2-resid-vs-fit
 
 > **NOTE:**
 >
-> **Theorem 3.2 (The mean square root of the absolute value of a standard Gaussian variable has a closed form)** Let $Z$ have the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal), and let $\Gamma$ be the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function). Then the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\sqrt{\mathopen{}\left|Z\right|\mathclose{}}$ is:
+> **Theorem 3.2 (The mean square root of the absolute value of a standard Gaussian variable has a closed form)** Let $Z$ have the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal), and let $\Gamma$ be the [gamma function](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-gamma-function). Then the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\sqrt{\mathopen{}\left|Z\right|\mathclose{}}$ is:
 >
 > $${\mathbb{E}\mathopen{}\left[\sqrt{\mathopen{}\left|Z\right|\mathclose{}}\right]\mathclose{}} = \frac{2^{1/4} \, \Gamma\mathopen{}\left(3/4\right)\mathclose{}}{\sqrt{\pi}}
 > \tag{3.14}$$

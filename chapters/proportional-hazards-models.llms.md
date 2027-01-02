@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02: 1:09:56 (UTC)
+Last modified: 2027-01-02: 5:27:13 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -149,7 +149,7 @@ This chapter defines the model, derives its properties, and checks its main assu
 > \end{aligned}
 > \tag{1.2}$$
 >
-> The first step uses [Theorem: Equivalent expressions for the survival function](../chapters/intro-to-survival-analysis.llms.md#thm-survival-expressions-1).
+> The first step uses [Theorem: Equivalent expressions for the survival function](../chapters/intro-to-survival-analysis.llms.md#thm-survival-expressions-1). The third writes the [improper integral](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-improper-integral) as a [limit at infinity](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-limit-at-infinity).
 
 > **NOTE:**
 >
@@ -2111,7 +2111,7 @@ A [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) at time $t
 >
 > - [Theorem: Hazard equals density over survival](../chapters/intro-to-survival-analysis.llms.md#thm-hazard-dens-surv) relates the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard), the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), and the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn).
 > - [Corollary 1 in Random vectors and matrices (Probability for Data Science)](https://morrison-lab.github.io/pds/random-vectors.html#cor-total-prob-density) splits a [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) by group.
-> - [Theorem 9 in Probability basics (Probability for Data Science)](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes) gives the last step.
+> - [Theorem 11 in Probability basics (Probability for Data Science)](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes) gives the last step.
 
 > **NOTE:**
 >

@@ -16,7 +16,7 @@ The link that each outcome distribution singles out
 
 Published
 
-Last modified: 2027-01-02: 1:09:56 (UTC)
+Last modified: 2027-01-02: 5:27:13 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -939,7 +939,7 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 
 > **NOTE:**
 >
-> *Solution 4.7*. We rewrite the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [gamma density](https://morrison-lab.github.io/pds/distributions.html#def-gamma) in the [exponential dispersion form](#def-exponential-dispersion-family). Let $\Gamma$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function). When $y> 0$:
+> *Solution 4.7*. We rewrite the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [gamma density](https://morrison-lab.github.io/pds/distributions.html#def-gamma) in the [exponential dispersion form](#def-exponential-dispersion-family). Let $\Gamma$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [gamma function](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-gamma-function). When $y> 0$:
 >
 > $$\begin{aligned}
 > &{\operatorname{log}\mathopen{}\left\{\mathbb{f}\mathopen{}\left(y; \mu, \phi\right)\mathclose{}\right\}\mathclose{}}

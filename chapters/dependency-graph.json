@@ -1812,16 +1812,6 @@
    "url": "https://morrison-lab.github.io/mds/calculus-ftc.html#cor-ftc-integral-of-deriv"
   },
   {
-   "id": "mds/calculus-ftc#def-gamma-function",
-   "site": "mds",
-   "page": "calculus-ftc",
-   "div": "def-gamma-function",
-   "kind": "def",
-   "title": "Gamma function",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function"
-  },
-  {
    "id": "mds/calculus-ftc#thm-integral-even-function",
    "site": "mds",
    "page": "calculus-ftc",
@@ -1830,6 +1820,36 @@
    "title": "The integral of an even function over a symmetric interval is twice its integral over the right half",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-ftc.html#thm-integral-even-function"
+  },
+  {
+   "id": "mds/calculus-improper-integrals#def-gamma-function",
+   "site": "mds",
+   "page": "calculus-improper-integrals",
+   "div": "def-gamma-function",
+   "kind": "def",
+   "title": "Gamma function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-gamma-function"
+  },
+  {
+   "id": "mds/calculus-improper-integrals#def-improper-integral",
+   "site": "mds",
+   "page": "calculus-improper-integrals",
+   "div": "def-improper-integral",
+   "kind": "def",
+   "title": "Improper integral to infinity",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-improper-integral"
+  },
+  {
+   "id": "mds/calculus-improper-integrals#def-limit-at-infinity",
+   "site": "mds",
+   "page": "calculus-improper-integrals",
+   "div": "def-limit-at-infinity",
+   "kind": "def",
+   "title": "Limit of a function at infinity",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-limit-at-infinity"
   },
   {
    "id": "mds/calculus-integration#def-continuous",
@@ -26459,11 +26479,11 @@
   ],
   [
    "rme/linear-model-diagnostics#thm-mean-root-abs-gaussian",
-   "mds/calculus-ftc#def-gamma-function"
+   "mds/calculus-ftc#thm-integral-even-function"
   ],
   [
    "rme/linear-model-diagnostics#thm-mean-root-abs-gaussian",
-   "mds/calculus-ftc#thm-integral-even-function"
+   "mds/calculus-improper-integrals#def-gamma-function"
   ],
   [
    "rme/linear-model-diagnostics#thm-mean-root-abs-gaussian",
@@ -34459,6 +34479,14 @@
   ],
   [
    "rme/parametric-survival-models#thm-exp-mean",
+   "mds/calculus-improper-integrals#def-improper-integral"
+  ],
+  [
+   "rme/parametric-survival-models#thm-exp-mean",
+   "mds/calculus-improper-integrals#def-limit-at-infinity"
+  ],
+  [
+   "rme/parametric-survival-models#thm-exp-mean",
    "pds/expectation#def-expectation"
   ],
   [
@@ -34783,7 +34811,7 @@
   ],
   [
    "rme/parametric-survival-models#thm-weibull-scale-mean",
-   "mds/calculus-ftc#def-gamma-function"
+   "mds/calculus-improper-integrals#def-gamma-function"
   ],
   [
    "rme/parametric-survival-models#thm-weibull-scale-mean",

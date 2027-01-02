@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02: 1:09:56 (UTC)
+Last modified: 2027-01-02: 5:27:13 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -3197,6 +3197,8 @@ plot_surv_dist <- function(surv, haz, name) {
 > \\ &\quad \text{(factor out } \text{e}^{-ct} \text{)}
 > \end{aligned}
 > \tag{5.25}$$
+>
+> The second equality uses [the rule for integration by parts up to infinity](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#thm-improper-by-parts).
 >
 > [The hazard is the density divided by the survival function](#thm-hazard-dens-surv):
 >

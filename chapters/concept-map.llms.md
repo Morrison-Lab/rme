@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02: 1:09:56 (UTC)
+Last modified: 2027-01-02: 5:27:13 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -179,7 +179,7 @@ type_palette <- c(
 type_palette[[other_site]] <- "#666666"
 ```
 
-There are 900 labeled definitions and results in the notes. They use 394 prerequisites from other sites, and there are 5988 direct dependency links in all.
+There are 900 labeled definitions and results in the notes. They use 396 prerequisites from other sites, and there are 5990 direct dependency links in all.
 
 # 1 Dependency diagram
 
@@ -868,7 +868,7 @@ There are 900 labeled definitions and results in the notes. They use 394 prerequ
 > | [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) | Definition | mds | 1 | 2 |
 > | [Affine function of one variable](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-affine-function) | Definition | mds | 1 | 2 |
 > | [Quotient rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-quotient-rule) | Theorem | mds | 1 | 2 |
-> | [Gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function) | Definition | mds | 2 | 2 |
+> | [Gamma function](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-gamma-function) | Definition | mds | 2 | 2 |
 > | [Law of total covariance (covariance decomposition formula, conditional covariance formula)](https://morrison-lab.github.io/pds/covariance.html#thm-total-cov) | Theorem | pds | 2 | 2 |
 > | [Variance of the gamma distribution](https://morrison-lab.github.io/pds/distributions.html#cor-gamma-variance) | Corollary | pds | 2 | 2 |
 > | [Independence with densities: the joint density factors](https://morrison-lab.github.io/pds/independence.html#thm-indpt-density) | Theorem | pds | 1 | 2 |
@@ -983,6 +983,8 @@ There are 900 labeled definitions and results in the notes. They use 394 prerequ
 > | [Smooth function (infinitely differentiable function)](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-smooth-function) | Definition | mds | 1 | 1 |
 > | [Derivative of natural logarithm](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-deriv-log) | Theorem | mds | 1 | 1 |
 > | [The integral of an even function over a symmetric interval is twice its integral over the right half](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-integral-even-function) | Theorem | mds | 1 | 1 |
+> | [Improper integral to infinity](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-improper-integral) | Definition | mds | 1 | 1 |
+> | [Limit of a function at infinity](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-limit-at-infinity) | Definition | mds | 1 | 1 |
 > | [Measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) | Definition | mds | 1 | 1 |
 > | [Conditional expectation is linear](https://morrison-lab.github.io/pds/conditional-expectation.html#thm-cond-linearity) | Theorem | pds | 1 | 1 |
 > | [Variance of a sum of two random variables](https://morrison-lab.github.io/pds/covariance-matrix.html#cor-var-lincom2) | Corollary | pds | 1 | 1 |

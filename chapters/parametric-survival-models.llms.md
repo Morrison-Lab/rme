@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02: 1:09:56 (UTC)
+Last modified: 2027-01-02: 5:27:13 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -237,7 +237,7 @@ The [exponential distribution](https://morrison-lab.github.io/pds/random-variabl
 > \end{aligned}
 > \tag{1.6}$$
 >
-> The first step uses the [mean as an integral of the survival function](../chapters/intro-to-survival-analysis.llms.md#thm-surv-and-mean).
+> The first step uses the [mean as an integral of the survival function](../chapters/intro-to-survival-analysis.llms.md#thm-surv-and-mean). The third writes the [improper integral](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-improper-integral) as a [limit at infinity](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-limit-at-infinity).
 
 > **NOTE:**
 >
@@ -869,39 +869,15 @@ The linked definition uses one symbol for $\lambda^p$.
 
 > **NOTE:**
 >
-> [Theorem 1.8](#thm-weibull-scale-mean) gives the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of a [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull) in terms of the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function) $\Gamma$. Recall from calculus:
+> [Theorem 1.8](#thm-weibull-scale-mean) gives the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of a [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull) in terms of the [gamma function](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-gamma-function) $\Gamma$. Recall from calculus:
 >
 > - $\Gamma(t) \stackrel{\text{def}}{=}\int_{u=0}^{\infty} u^{t-1} \text{e}^{-u} \, du$ for $t > 0$.
 >
-> - $\Gamma(t + 1) = t \, \Gamma(t)$ for $t > 0$, by [integration by parts](https://en.wikipedia.org/wiki/Integration_by_parts):
+> - [The gamma function at](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#thm-gamma-recurrence) $t + 1$ is $t$ times its value at $t$, for $t > 0$:
 >
->   $$\begin{aligned}
->   \Gamma(t + 1)
->   &= \int_{u=0}^{\infty} u^{t} \text{e}^{-u} \, du
->   \\
->   &\quad \text{(definition of } \Gamma\text{)}
->   \\
->   &= \mathopen{}\left[-u^{t} \text{e}^{-u}\right]\mathclose{}_{u=0}^{\infty} + \int_{u=0}^{\infty} t u^{t-1} \text{e}^{-u} \, du
->   \\
->   &\quad \text{(by parts)}
->   \\
->   &= \int_{u=0}^{\infty} t u^{t-1} \text{e}^{-u} \, du
->   \\
->   &\quad \text{(first term is 0)}
->   \\
->   &= t \int_{u=0}^{\infty} u^{t-1} \text{e}^{-u} \, du
->   \\
->   &\quad \text{(factor out } t \text{)}
->   \\
->   &= t \, \Gamma(t)
->   \\
->   &\quad \text{(definition of } \Gamma\text{)}
->   \end{aligned}
->   \tag{1.28}$$
+>   $$\Gamma(t + 1) = t \, \Gamma(t) \tag{1.28}$$
 >
->   The first term is 0 because $u^{t} \text{e}^{-u}$ [tends to](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) 0 as $u \to 0$ and as $u \to \infty$.
->
-> - $\Gamma(t) = (t-1)!$ for [positive integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) $t$. [Equation 1.28](#eq-gamma-recursion) gives this one, starting from $\Gamma(1) = 1$.
+> - $\Gamma(t) = (t-1)!$ for [positive integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) $t$, as [the example on the factorial](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#exm-gamma-factorial) shows.
 >
 > - The R function [`gamma()`](https://rdrr.io/r/base/Special.html) computes it.
 >
@@ -925,7 +901,7 @@ The linked definition uses one symbol for $\lambda^p$.
 > >
 > > [![The Gamma function for t from 1 to 5. The curve is nearly flat at about 1 between t = 1 and t = 2, and then climbs steeply to 24 at t = 5. Points mark the values 1, 1, 2, 6, and 24 at the whole numbers.](parametric-survival-models_files/figure-revealjs/unnamed-chunk-4-1.png)](parametric-survival-models_files/figure-revealjs/unnamed-chunk-4-1.png "Figure 1.9: The Gamma function, with dots at (t-1)! for each positive integer t.")
 > >
-> > Figure 1.9: The [Gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function), with dots at $(t-1)!$ for each [positive integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) $t$.
+> > Figure 1.9: The [Gamma function](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-gamma-function), with dots at $(t-1)!$ for each [positive integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) $t$.
 
 > **NOTE:**
 >
@@ -957,7 +933,7 @@ The linked definition uses one symbol for $\lambda^p$.
 > \end{aligned}
 > \tag{1.30}$$
 >
-> The first step uses the [mean as an integral of the survival function](../chapters/intro-to-survival-analysis.llms.md#thm-surv-and-mean). The second step uses [Theorem 1.5](#thm-weibull-survfn). The fourth step replaces the integral with a value of the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function).
+> The first step uses the [mean as an integral of the survival function](../chapters/intro-to-survival-analysis.llms.md#thm-surv-and-mean). The second step uses [Theorem 1.5](#thm-weibull-survfn). The fourth step replaces the integral with a value of the [gamma function](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-gamma-function).
 
 > **NOTE:**
 >
