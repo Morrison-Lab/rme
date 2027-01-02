@@ -74,4 +74,4 @@
 
 {{< include _subfiles/logistic-regression/_exm-inverse-odds-nonevent.qmd >}}
 
-<!-- include _cor_prob-nonevent.qmd -->
+<!-- {{</* include outtakes/_cor_prob-nonevent.qmd */>}} -->
